@@ -39,7 +39,7 @@ class TestRepairEstimate(UnitTestCase):
 				"doctype": "Customer",
 				"customer_name": "RE Test Customer",
 				"customer_type": "Individual",
-				"customer_group": "All Customer Groups",
+				"customer_group": "Individual",
 				"territory": "All Territories",
 			}
 		)

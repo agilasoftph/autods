@@ -21,7 +21,7 @@ class TestRepairOrder(UnitTestCase):
 				"doctype": "Customer",
 				"customer_name": "RO Test Customer",
 				"customer_type": "Individual",
-				"customer_group": "All Customer Groups",
+				"customer_group": "Individual",
 				"territory": "All Territories",
 			}
 		)
