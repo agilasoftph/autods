@@ -9,6 +9,10 @@ from unittest.mock import patch
 
 
 def _install_frappe_stubs():
+	# Do not overwrite the real frappe.utils.data module during test discovery.
+	if getattr(sys.modules.get("frappe.utils.data"), "__file__", None):
+		return False
+
 	frappe = sys.modules.get("frappe")
 	if frappe is None:
 		frappe = types.ModuleType("frappe")
@@ -69,9 +73,10 @@ def _install_frappe_stubs():
 	data.get_datetime = utils.get_datetime
 	data.getdate = utils.getdate
 	data.today = utils.today
+	return True
 
 
-_install_frappe_stubs()
+_USING_STUB = _install_frappe_stubs()
 
 from autods.service.job_card_planning import (
 	build_plan,
@@ -127,6 +132,7 @@ class _Settings:
 	planning_technician_overlap = "warn_only"
 
 
+@unittest.skipUnless(_USING_STUB, "offline Frappe stub; skipped when Frappe is already loaded")
 class TestBuildPlanPerServiceJobCard(unittest.TestCase):
 	def _selection_get_all(self, jc_mapping=None, item_images=None, sibling_job_cards=None):
 		jc_mapping = jc_mapping or {}
@@ -422,6 +428,7 @@ class _LockRO:
 		return self._before
 
 
+@unittest.skipUnless(_USING_STUB, "offline Frappe stub; skipped when Frappe is already loaded")
 class TestChargesLockedByJobCard(unittest.TestCase):
 	def _jc_get_all(self, jc_by_service):
 		def fake_get_all(doctype, filters=None, pluck=None, order_by=None, limit=None, fields=None, **kwargs):

@@ -31,19 +31,25 @@ def _add_to_date(dt, hours=0, **kwargs):
 	return dt + timedelta(hours=hours)
 
 
-frappe_utils = types.SimpleNamespace(
-	get_datetime=_get_datetime,
-	getdate=_getdate,
-	add_to_date=_add_to_date,
-)
-sys.modules.setdefault("frappe", types.SimpleNamespace())
-sys.modules["frappe.utils"] = frappe_utils
-sys.modules["frappe.utils.data"] = frappe_utils
-sys.modules["frappe"].utils = frappe_utils
-sys.modules["frappe"]._ = lambda x: x
-sys.modules["frappe"].bold = lambda x: x
-sys.modules["frappe"].throw = MagicMock(side_effect=ValueError)
-sys.modules["frappe"].db = MagicMock()
+# Discovery imports this module before doctype tests. Do not replace a
+# Frappe utils module that is already loaded; that stub has no add_days and
+# no module name, so a later `from frappe.utils.data import add_days` fails.
+_REAL_DATA = bool(getattr(sys.modules.get("frappe.utils.data"), "__file__", None))
+
+if not _REAL_DATA:
+	frappe_utils = types.SimpleNamespace(
+		get_datetime=_get_datetime,
+		getdate=_getdate,
+		add_to_date=_add_to_date,
+	)
+	sys.modules.setdefault("frappe", types.SimpleNamespace())
+	sys.modules["frappe.utils"] = frappe_utils
+	sys.modules["frappe.utils.data"] = frappe_utils
+	sys.modules["frappe"].utils = frappe_utils
+	sys.modules["frappe"]._ = lambda x: x
+	sys.modules["frappe"].bold = lambda x: x
+	sys.modules["frappe"].throw = MagicMock(side_effect=ValueError)
+	sys.modules["frappe"].db = MagicMock()
 
 import autods.service.vehicle_schedule_utils as vehicle_schedule_utils
 from autods.service.vehicle_schedule_utils import (
@@ -59,6 +65,7 @@ from autods.service.vehicle_schedule_utils import (
 )
 
 
+@unittest.skipIf(_REAL_DATA, "offline Frappe stub; skipped when Frappe is already loaded")
 class TestVehicleScheduleUtils(unittest.TestCase):
 	def setUp(self):
 		sys.modules["frappe"].throw.reset_mock()
