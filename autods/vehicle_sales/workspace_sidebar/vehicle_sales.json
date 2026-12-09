@@ -25,6 +25,7 @@
     {"child": 1, "collapsible": 1, "icon": "pie-chart", "indent": 0, "keep_closed": 0, "label": "Vehicle Inventory Cost", "link_to": "Vehicle Inventory Cost", "link_type": "Report", "show_arrow": 0, "type": "Link"},
     {"child": 1, "collapsible": 1, "icon": "bar-chart-2", "indent": 0, "keep_closed": 0, "label": "Vehicle Units Summary", "link_to": "Vehicle Units Summary", "link_type": "Report", "show_arrow": 0, "type": "Link"},
     {"child": 1, "collapsible": 1, "icon": "truck", "indent": 0, "keep_closed": 0, "label": "Vehicle Sales Summary", "link_to": "Vehicle Sales Summary", "link_type": "Report", "show_arrow": 0, "type": "Link"},
+    {"child": 1, "collapsible": 1, "icon": "trending-up", "indent": 0, "keep_closed": 0, "label": "Vehicle Profit", "link_to": "Vehicle Profit", "link_type": "Report", "show_arrow": 0, "type": "Link"},
     {"child": 1, "collapsible": 1, "icon": "trending-up", "indent": 0, "keep_closed": 0, "label": "Vehicle Sales Trend", "link_to": "Vehicle Sales Trend", "link_type": "Report", "show_arrow": 0, "type": "Link"},
     {"child": 1, "collapsible": 1, "icon": "bar-chart", "indent": 0, "keep_closed": 0, "label": "Vehicle Sales by Make Model", "link_to": "Vehicle Sales by Make Model", "link_type": "Report", "show_arrow": 0, "type": "Link"}
   ],

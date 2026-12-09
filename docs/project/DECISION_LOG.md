@@ -71,3 +71,33 @@ Alternative considered: leave the quote field mandatory and only document the ga
 `RepairEstimate.approve` is the only path that sets status Approved. Validate rejects a save that changes status to Approved without that method, including a user who edits the Select. The caller must be Administrator or hold Service Manager or System Manager. The status options stay Draft, Submitted, Approved, Rejected, and Converted to RO. No Role record is added. Service Manager is checked when the site already has that role. Rejected remains a Select value.
 
 Alternative considered: make the status field read-only. Rejected because Rejected and the other statuses are still set by existing submit and conversion paths, and this change does not replace those. Another alternative was to add a Service Manager permission row on Repair Estimate. Rejected because that applies the unapproved role matrix.
+
+## ADR-016 — Proposed Repair Order status list (N-3, not applied)
+
+Date: 9 December 2026 (Asia/Manila). Read from `origin/develop` at `d90253c`. N-3 and B-11 stay gated. This row writes the list. It does not change `autods/service/doctype/repair_order/repair_order.json`, `autods/service/report/open_repair_orders/open_repair_orders.py`, or `autods/service/report/open_repair_orders/open_repair_orders.js`. Stored status values stay as they are.
+
+The form and Open Repair Orders can share these four values, in this order:
+
+1. Draft
+2. Submitted
+3. Completed
+4. Cancelled
+
+Draft is the field default and the only Repair Order status a controller writes. `RepairEstimate.create_repair_order` and `ServiceAppointment.create_repair_order` set the new order to Draft. The order is submittable. `RepairOrder.before_submit` requires an entry Gate Pass and does not change status. The class has no `on_submit` or `on_cancel` that writes status.
+
+Submitted is already on the form Select. It is the word for a submitted order (`docstatus` 1) that is still open. The controller does not set it today, so a submitted order can still say Draft.
+
+Completed and Cancelled are the two strings `open_repair_orders.py` already excludes (`r.status not in ('Completed', 'Cancelled')`). They are not options on the form, so that exclusion removes nothing the Select can store. Putting them on the same list makes the exclusion a real closed state. The Repair Order controller does not write either word today. Job Card completion and Gate Pass exit stay on those documents.
+
+When a later pull request applies this list, it changes the form and Open Repair Orders together. The report keeps `docstatus in (0, 1)`. It excludes Completed and Cancelled. Its client filter offers a blank, Draft, and Submitted. That is the whole open set. N-3 is met only in that later pull request.
+
+These words stay where the code already uses them. They are not Repair Order header statuses:
+
+| Word | Where the code uses it |
+|---|---|
+| Approved, Rejected, Converted to RO | Repair Estimate Select. `create_repair_order` accepts an estimate in Submitted or Approved, then sets the estimate to Converted to RO and the order to Draft. |
+| In Progress | Service Appointment, which must be Confirmed or In Progress before it creates an order, and ShopFloor Schedule. The Open Repair Orders client filter offers it. No Repair Order method sets it. |
+| Paint | `Service Type.order_type_category` in `autods/service/queries.py`, beside Body, to choose a repair type. The same client filter offers it as a status. |
+| Pending, In Progress, Completed, Rejected | `map_si_status_to_ro` writes the quality-inspection row on the order, not `Repair Order.status`. |
+
+Alternative considered: leave the form as Draft, Submitted, Approved, Rejected, Converted to RO, and change only the report to that list. Rejected because the report is an open-order list and that Select has no closed value, and Converted to RO is written on the estimate. Another alternative was to adopt the report filter Draft, In Progress, Paint, Completed, Cancelled as the form. Rejected because In Progress and Paint are not values the order controller sets.
