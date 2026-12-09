@@ -1,0 +1,52 @@
+# Quality control register
+
+**Cycle:** Phase 0 reassessment. 9 December 2026 (Asia/Manila).  
+**Tree:** `b1dda31`.  
+**Execution:** No feature was tested. This cycle is assessment-only. The counts in [TEST_PLAN.md](TEST_PLAN.md) are source tokens, not results.
+
+## Severities
+
+| Severity | Meaning |
+|---|---|
+| Critical | Wrong money in the ledger, lost vehicle identity, or a posted document that cannot be cancelled safely. Blocks any production claim. |
+| High | A core flow ends in the wrong status, a permission gap around a posting method, or two official amounts for the same job. |
+| Medium | A report or label disagrees with the DocType, and a user can work around it. |
+| Low | Naming, dead files, or docs that lag the code, with no operational mis-posting. |
+| Enhancement | A capability that was never built. Not a defect in the current flow. |
+
+## This cycle
+
+| Check | Result |
+|---|---|
+| Application tests | Not run |
+| Browser walkthrough | Not run |
+| Migrate on a site | Not run |
+| File inspection of DocTypes, hooks, patches, and controllers | Done. Findings are in [CURRENT_STATE_ASSESSMENT.md](CURRENT_STATE_ASSESSMENT.md) |
+
+No feature is marked complete. No completion percentage is recorded.
+
+## Open observations (not retested)
+
+These are code-reading observations. They are not failed test cases. Severity is the Chairperson’s classification for the backlog, and it can change when a site is exercised.
+
+| ID | Severity | Observation | Evidence | Next gate |
+|---|---|---|---|---|
+| QC-01 | High | Delivery cancel writes status Reserved when the unit still points at that delivery | `VehicleDeliveryNote._unlink_from_vehicle_unit` | B-12 |
+| QC-02 | High | Repair Order status options and Open Repair Orders filters are different lists | `repair_order.json` Select. `open_repair_orders.py` excludes Completed and Cancelled. JS options include In Progress and Paint | B-11 |
+| QC-03 | High | `add_cost_to_vehicle_serial` is whitelisted, has no permission call in the file, and targets stock valuation while vehicle items must be non-stock | `add_cost_to_vehicle_serial.py`, `validators.py` | B-06, B-10 |
+| QC-04 | High | Receiving’s optional journal debits inventory with no Purchase Invoice match in the same controller | `vehicle_receiving.py` `_post_journal_entry` | B-06 |
+| QC-05 | Medium | Legacy bill child tables are still amount-calculated beside `charges`, which is what the invoice uses | `repair_order.py` `calculate_child_table_amounts` and `calculate_totals`. `repair_order_invoice.py` | B-07 |
+| QC-06 | Medium | Job Card parts request is inserted and not submitted | `job_card.py` `material_request.insert()` | A later explicit product rule |
+| QC-07 | Medium | Service User and Service Manager are permission labels without Role records in the app | DocType JSON versus repository search | B-04 |
+| QC-08 | Medium | Four patch modules are not in `patches.txt` | [MIGRATION_PLAN.md](MIGRATION_PLAN.md) | B-03 |
+| QC-09 | Low | Repair Order series prefix remains `GR` | `repair_order.json` naming series | Administration decision |
+| QC-10 | Low | Two documentation sets describe Phase 0 | `docs/project/` and `docs/autods/` | B-01 |
+| QC-11 | Enhancement | Warranty claim, trade-in, financing application, registration, portal | No DocTypes | Phases 2 and 3 |
+
+## Previous cycle
+
+Commit `b1dda31` recorded its own test note in `docs/project/QUALITY_CONTROL_REGISTER.md`. This register does not copy those pass counts. They were not reproduced here.
+
+## Exit for Phase 0
+
+The documentation set is the deliverable. QC-01 through QC-11 stay open. Closing one requires a later cycle that runs the relevant test and writes the command output into this file.

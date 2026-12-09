@@ -1,0 +1,147 @@
+# Module specifications
+
+Evidence from the repository plus the target boundary. A section that says “target” is not implemented. DocType paths are the JSON that exists today.
+
+Frappe module names stay AutoDS, Vehicle Sales, Service, Spareparts, and Sales and Pricing.
+
+## CRM — customer relationship
+
+**Home:** ERPNext CRM, extended by `autods/crm/` and `autods/public/js/opportunity.js`, `customer.js`, `prospect.js`.
+
+**Evidence:** `make_opportunity` is the whitelisted override. Gravatar URLs are cleared on Lead and CRM Lead. Quote mappers exist on Vehicle Sales Quote: `make_from_opportunity`, `make_from_lead`, `make_from_prospect`, `make_from_customer`.
+
+**Target:** Assignment, test drive, and campaign stay future records. They reference Opportunity and Vehicle Unit. They are not built. No DocType for them was found.
+
+**Class:** ENHANCE.
+
+## VSL — vehicle sales
+
+**Home:** Frappe module Vehicle Sales.
+
+**Evidence:** Vehicle Sales Quote (`VSQ-.YYYY.-`), Vehicle Sales Order (`VSO-.YYYY.-`), Vehicle Delivery Note (`VDN-.YYYY.-`), child accessory tables, Vehicle Delivery Checklist, Delivery Checklist Item. Quote and order require `vehicle_unit`. Order type Select: Sales, Fleet, Lease. Salesperson links to Sales Person. Taxes use Sales Taxes and Charges Template and the child table Sales Taxes and Charges.
+
+**Behavior in controllers:** Order submit reserves Available → Reserved. Delivery submit sets Sold. Billing status is recomputed from Sales Invoice.`vehicle_sales_order`.
+
+**Target, not built:** Quote saved with no unit. Discount approval. Commission. A registration record for LTO, OR, and CR. A profit report is described as a future script report over Sales Invoice and Vehicle Cost Ledger, and it does not exist as a report JSON today. Existing sales reports are Vehicle Sales Summary, Vehicle Sales Trend, and Vehicle Sales by Make Model.
+
+**Class:** ENHANCE.
+
+## VIN — vehicle inventory
+
+**Home:** Vehicle Unit in Vehicle Sales.
+
+**Evidence:** Fields include code (unique), item, make, model, variant, edition, year, color, engine, chassis, plate, warehouse, status, customer, purchase price, current cost, receiving and delivery links, legacy `purchase_receipt` and `delivery_note` links, accessories. Reports include Available Vehicle Units, Reserved Vehicle Units, Vehicle Inventory by Status, Vehicle Inventory Cost, Inventory Value by Warehouse, Vehicle Units Summary, Vehicle Units In Service.
+
+**Duplicate:** `autods/autods/doctype/vehicle_unit` has fewer fields and a `pass` controller. Both modules are installed, so migrate sees both names.
+
+**Target:** One DocType. Warehouse is the location. Stock quantity for the vehicle Item stays off. Splitting VIN from `code` is an approved migration, not a silent rename.
+
+**Class:** RETAIN the sales DocType. DEPRECATE the stub.
+
+## VPR — vehicle procurement
+
+**Home:** Vehicle Receiving, plus Purchase Order custom fields from `autods/vehicle_sales/setup.py`.
+
+**Evidence:** Receiving requires supplier, item, chassis, base cost. Freight and other landed cost roll into `total_cost`. Optional Journal Entry uses accounts from Vehicle Sales Company Settings. `make_vehicle_receiving_from_purchase_order` is whitelisted. Purchase Receipt is rejected for vehicle items while the block flag is on.
+
+**Target:** Document the single inventory debit before any change to `auto_post_je`. Purchase Invoice matching is unspecified in code and stays unspecified until finance writes the posting case.
+
+**Class:** ENHANCE.
+
+## SVC — service and workshop
+
+**Home:** Frappe module Service.
+
+**Evidence:** Service Appointment, Repair Estimate, Repair Order, Job Card, Gate Pass, ShopFloor Schedule, Service Inspection, Service Template, Spareparts Request, Work Area, Technician Group, Technician Skills Group, Employee Service Skill. Planning code is `autods/service/job_card_planning.py`. Schedule conflict checks are `autods/service/vehicle_schedule_utils.py`. Settings single holds planning windows, default warehouse, and insurance fee items.
+
+**Target:** Align Repair Order status options with the reports, or align the reports with the options, after one approved list. Keep approval on the server. Submit or explicitly document the draft Material Request. Quality inspection records that exist (Service Inspection) stay the inspection document.
+
+**Class:** ENHANCE.
+
+## PRT — parts
+
+**Home:** Frappe module Spareparts, plus ERPNext stock.
+
+**Evidence:** Parts Compatibility (part, make, model, variant, transmission, year from/to, applies-to-all, active). Parts Supersession. Reports such as Parts Compatibility List, Compatible Parts by Model, Open Orders Parts Demand, Parts Supersession List, Top Parts by Usage. Counter-sale links on the workspace point at Quotation, Sales Order, Delivery Note, and Sales Invoice.
+
+**Target:** Kits, min, and max are ERPNext Item reorder and product bundle features first. A new DocType is justified only when those do not cover the dealer case. That case is not specified here as a built design.
+
+**Class:** RETAIN compatibility. ENHANCE supersession (master only, empty extra behavior).
+
+## WTY — warranty and recall
+
+**Home:** Intended inside Service, using Customer.`custom_is_warranty` and charge `bill_type` Warranty.
+
+**Evidence:** Repair Order header field `warranty` links to Customer. `make_sales_invoice` can build a warranty payer invoice from charges. VINCheck (`autods/autods/doctype/vincheck`) stores a notice message and has no recall campaign parent.
+
+**Target:** A warranty claim document that references Repair Order, Vehicle Unit, and Sales Invoice, with recovery posted in ERPNext. Not designed as fields in this phase, and not created.
+
+**Class:** CREATE.
+
+## FNI — finance and insurance
+
+**Home:** Sales and Pricing, plus the AutoDS shells.
+
+**Evidence:**
+
+| DocType | Path | Used by the sale or the repair? |
+|---|---|---|
+| Insurance Company | `autods/sales_and_pricing/doctype/insurance_company` | No controller linkage to Vehicle Sales Quote or Repair Order was found. It has its own Customer link. |
+| Pricing Strategy | `autods/sales_and_pricing/doctype/pricing_strategy` | Table options `Pricing Rule`. Not called by the quote controller. |
+| Insurance | `autods/autods/doctype/insurance` | Code and name only. |
+| Financing Institution | `autods/autods/doctype/financing_institution` | Code and name only. |
+
+Repair Order `insurance_company` is a Link to Customer, not to Insurance Company.
+
+**Target:** One insurer master that points at Customer. Financing is an application that points at Vehicle Sales Order and Sales Invoice. Amortization, if required, uses ERPNext loan or payment schedule tools after a product decision. No amortization DocType exists, and this spec does not invent its fields.
+
+**Class:** REFACTOR the shells. CREATE applications in a later phase.
+
+## UVC — used vehicle and trade-in
+
+**Home:** Intended on Vehicle Unit, inside Vehicle Sales.
+
+**Evidence:** No appraisal, odometer-at-acquisition, or trade-in allowance DocType. Vehicle Unit already has purchase date, purchase price, and status.
+
+**Target:** Extra facts on the same unit, or a child table, specified when the buying process is written. Phase 0 does not add fields.
+
+**Class:** CREATE.
+
+## OEM — principal
+
+**Home:** Vehicle Make (`autods/vehicle_sales/doctype/vehicle_make`), autoname `field:code`.
+
+**Evidence:** Make is linked from the unit, the quote, the order, the delivery, and parts compatibility. No target quantity, incentive, or holdback document.
+
+**Target:** Commercial programs post through ERPNext. Vehicle Make stays the brand key across companies.
+
+**Class:** RETAIN the master. CREATE programs later.
+
+## CEX — customer experience
+
+**Home:** None in the desk. Static file `autods/public/customer_portal.html`.
+
+**Evidence:** The file is a self-contained page (title CElectro). Hooks do not register a website route for it. Service Appointment is the scheduling document inside the desk.
+
+**Target:** Notification and portal work starts from Service Appointment and Sales Invoice events. The HTML file is not the specification of that portal.
+
+**Class:** CREATE.
+
+## ADM — administration
+
+**Home:** Settings singles and `autods/vehicle_sales/setup.py`.
+
+**Evidence:**
+
+| Single | `issingle` | Notable fields |
+|---|---|---|
+| Vehicle Sales Settings | 1 | Series defaults, `block_vehicle_items_in_standard_flow`, `auto_post_je`, `auto_create_vehicle_unit`, company settings table |
+| Service Settings | 1 | Warehouse, price list, planning window, insurance fee items |
+| Spareparts Settings | 1 | Settings JSON, System Manager |
+| Sales and Pricing Settings | 1 | Settings JSON, System Manager |
+
+Numbering series are also stored on each transaction DocType. Accounting dimension patches add Vehicle Unit and Repair Order for reporting. No Branch field was found on the vehicle transactions.
+
+**Target:** ERPNext Branch, approval thresholds, and a role fixture for Service User and Service Manager, each as its own approved change. Privacy fields are declared in hooks only after the field list is approved.
+
+**Class:** ENHANCE.

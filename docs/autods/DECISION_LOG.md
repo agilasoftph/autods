@@ -1,0 +1,58 @@
+# Decision log
+
+Decisions for the Phase 0 reassessment on 9 December 2026 (Asia/Manila). They sit beside ADR-001 through ADR-012 in `docs/project/DECISION_LOG.md`. They do not revoke those rows. Later cycles add rows.
+
+## ADR-P0R-001 — Second documentation folder, rule files unchanged
+
+This assignment asked for living docs under `docs/autods/`. The repository already had the same file names under `docs/project/`, and `AGENTS.md` plus `.cursor/rules/autods-architecture.mdc` cite that folder. The markdown style (title, Manila date, tables, repository paths, no YAML frontmatter) is copied. The path is the assignment path.
+
+Overwriting `autods-architecture.mdc` or `autods-council.mdc` to point only at `docs/autods/` would conflict with the merged rule. Those files were not edited.
+
+**Proposal, not applied:** if a human accepts B-01, a follow-up may change the “read this first” links in `AGENTS.md` and the architecture rule so they name one folder. Until that yes, agents follow the always-apply rule, and this folder is the independent reassessment.
+
+## ADR-P0R-002 — Assessment does not change behavior
+
+Phase 0 in this branch is documentation. No DocType, hook, patch list, workspace, or controller is edited. No migrate is run. No test is run. Open defects stay open.
+
+## ADR-P0R-003 — Reaffirm the merged architecture
+
+From inspection of `b1dda31`, these statements in `docs/project/DECISION_LOG.md` still match the code:
+
+- ERPNext posts money (ADR-001). Receiving and delivery create Journal Entry. Sales Invoice is revenue.
+- Canonical vehicle is `autods/vehicle_sales/doctype/vehicle_unit` (ADR-002). The stub controller says so in its docstring.
+- The stub is not deleted here (ADR-003).
+- Five Frappe modules (ADR-004). Twelve product codes are specifications.
+- Sales reports join Vehicle Delivery Note and still select legacy `delivery_note` (ADR-005), via `sales_reporting.py`.
+- Billing SQL uses `tabSales Invoice.vehicle_sales_order` (ADR-006).
+- Sales and Pricing is in `modules.txt` (ADR-007).
+- Vehicle Sales navigation links the AutoDS transactions and Sales Invoice (ADR-009).
+- Service Appointment includes System Manager (ADR-010).
+- Vehicle Sales Settings, Spareparts Settings, and Sales and Pricing Settings use `issingle` (ADR-011).
+
+ADR-008 (council text) was not re-audited line by line beyond `design.md`, which names the AutoDS vehicle documents. ADR-012 (no new claim or trade-in DocType in the assessment) is honored here as well.
+
+## ADR-P0R-004 — Corrections this inspection adds
+
+These were visible in the tree and are easy to miss if a reader stops at the earlier status page:
+
+1. Patch modules `add_repair_order_to_stock_entry`, `add_spareparts_request_to_material_request`, `add_vehicle_unit_to_delivery_note_and_sales_invoice`, and `migrate_body_repair_order_to_repair_order` are on disk and are not listed in `autods/patches.txt`.
+2. Service User and Service Manager are not created by any file found in the app.
+3. Repair Order `grand_total` is computed from `charges`. `table_wlxj` and `insurance_bills` are still amount-calculated. The invoice builder reads `charges`.
+4. `add_cost_to_vehicle_serial` remains, whitelisted, without a permission call in that file.
+5. `autods/public/customer_portal.html` exists and is not routed from `hooks.py`.
+6. Pricing Strategy’s child table options are the string `Pricing Rule`.
+7. Service BOM’s vehicle field links to Item, filtered by `custom_vehicle_item`, while a DocType named Vehicle Item also exists.
+
+None of these are “fixed” in this branch.
+
+## ADR-P0R-005 — Identity stays chassis-as-code until a mapped migrate
+
+`VehicleReceiving._ensure_vehicle_unit` sets `code` from `chassis_number`. Plate, engine, and chassis uniqueness is in `VehicleUnit._validate_unique_identifiers`. A separate VIN field is not added in this cycle.
+
+## ADR-P0R-006 — Backlog is approval-gated foundations
+
+[DEVELOPMENT_BACKLOG.md](DEVELOPMENT_BACKLOG.md) is limited to decisions a human must make before schema, migrate, permissions, or posting changes. It is not a build queue for Phase 2 modules.
+
+## ADR-P0R-007 — Tests are not claimed
+
+The quality register states that no feature was tested. Static `assert` counts are inventory. They are not results.

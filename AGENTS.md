@@ -10,6 +10,8 @@ AutoDS is the Frappe application for Agilasoft dealership operations. It extends
 - `.cursor/rules/autods-architecture.mdc` — rules that apply to every change
 - `.cursor/rules/autods-council.mdc` — how a council design round runs
 
+`docs/autods/` is a later file-by-file reassessment of the same tree (patch files missing from `patches.txt`, service roles, charge totals). It does not replace `docs/project/` or the architecture rule. Where the two sets disagree, follow the code and `docs/project/DECISION_LOG.md` until a human accepts backlog item B-01 in `docs/autods/DECISION_LOG.md`.
+
 ## Working agreements
 
 - The canonical vehicle is Vehicle Sales **Vehicle Unit**. The copy under `autods/autods/doctype/vehicle_unit` is a legacy stub.

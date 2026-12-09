@@ -1,0 +1,87 @@
+# Project status
+
+**Cycle:** Phase 0 assessment and architectural redesign.  
+**Date:** 9 December 2026 (Asia/Manila).  
+**Branch:** `cursor/phase-0-architecture-assessment-c160`.  
+**Base:** `origin/develop` at `b1dda31`.  
+**Code changes:** none.
+
+## Executive summary
+
+AutoDS on `develop` is a Frappe app with a working vehicle-sale chain and a working workshop chain, both posted through ERPNext. The sale uses Vehicle Sales Quote, Vehicle Sales Order, Vehicle Receiving, Vehicle Delivery Note, Vehicle Cost Ledger, and Sales Invoice. The workshop uses Service Appointment, Repair Estimate, Repair Order, Job Card, Gate Pass, and ShopFloor Schedule. Parts quantity stays on ERPNext Item and stock. There are 95 DocTypes in five modules.
+
+The twelve product areas are not all present. Warranty claim, trade-in, financing application, principal targets, registration, and a routed customer channel were not found. Two folders define Vehicle Unit. Four patch files are not registered. Service roles are named and not created. Frappe and ERPNext versions are not pinned.
+
+This cycle writes that assessment to `docs/autods/` and leaves behavior unchanged. `docs/project/` from the same baseline commit remains the set cited by `AGENTS.md` and the always-apply rule.
+
+Phase 0 here is documentation. It is not UAT and not production readiness.
+
+## Agent findings
+
+| Agent | Findings | Actions this cycle | Status |
+|---|---|---|---|
+| Chairperson | One architecture: extend ERPNext, one Vehicle Unit, assessment-only PR. Existing rule cites `docs/project/`. | Wrote this folder. Did not retarget the rule. | Accepted as documentation |
+| Business process | Sale and workshop flows exist in controllers. Registration, test drive, trade-in, claim, and F&I application do not. | [BUSINESS_PROCESS_FLOWS.md](BUSINESS_PROCESS_FLOWS.md) | Assessment complete |
+| Experience | Vehicle Sales links open the AutoDS documents. Repair status lists disagree. Portal HTML is unwired. | [UX_DESIGN_STANDARDS.md](UX_DESIGN_STANDARDS.md) | Not checked in a browser |
+| Architect | 95 DocTypes. Stub Vehicle Unit. Chassis stored as `code`. No branch field. | Dictionary and data model | Stub deletion not approved |
+| Backend | Hooks, whitelists, and four unregistered patches inventoried. Delivery cancel sets Reserved. | No code edit | Open under B-03 and B-12 |
+| Frontend | `doctype_js` and three workspaces read from files. | No UI edit | Not browser-verified |
+| Finance | Journal on receive and delivery. Invoice uses `charges`. Stock-ledger helper still present. Purchase Invoice and Payment Entry are not hooked. | [FINANCIAL_INTEGRATION.md](FINANCIAL_INTEGRATION.md) | Open under B-06 |
+| Quality | Assertion-bearing files exist. Empty scaffolds exist. | Register states tests were not run | No result to certify |
+| Security | System Manager dominates. Service roles undefined in-repo. Privacy hook commented. Cost whitelist has no permission call. | Matrix recorded, not applied | Open under B-04, B-09, B-10 |
+| DevOps | CI unpinned. Python `>=3.10`. Patch comment cites Frappe v14 docs. | No workflow edit | Open under B-02 |
+| Documentation | `docs/project/` is the rule-cited set. This folder is the assignment path. | Decision log records the choice | B-01 waits on a human |
+
+## Module progress
+
+“Completed” means a document or controller exists and was read. It does not mean tested or accepted for go-live. Remaining work is the backlog or a later phase, not a percentage.
+
+| Module | Current state | Target state | Completed work (in the repo, not this PR) | Remaining work |
+|---|---|---|---|---|
+| CRM | Lead, Opportunity, Customer, Prospect hooks and quote mappers | Activities such as test drive | Hooks and mappers present | Phase 2 processes. Not started. |
+| VSL Vehicle Sales | Quote through delivery and Sales Invoice | Unallocated quote, registration, profit | Controllers, reports, navigation on `develop` | B-12. Registration is Phase 2. |
+| VIN Vehicle Inventory | Vehicle Sales Vehicle Unit plus a stub | One identity | Sales DocType and cost rollup | Stub stays until a rehearsed migrate |
+| VPR Procurement | Receiving, PO flag, optional journal | One inventory debit matched to the supplier invoice | Receiving controller | B-06 |
+| SVC Service | Appointment through gate pass and payer invoice | Shared status list, explicit parts issue | Workshop DocTypes and `repair_order_invoice.py` | B-07, B-11, QC-06 |
+| PRT Parts | Compatibility engine, supersession master, ERPNext stock | Kits and reorder only if ERPNext is insufficient | Compatibility module and reports | No new DocType on this backlog |
+| WTY Warranty | Bill type and Customer flag. VINCheck shell | A claim tied to the repair and the invoice | Payer invoice path | Phase 2. Not started. |
+| FNI Finance and insurance | Four masters, weakly linked | Applications posted in ERPNext | DocTypes on disk | B-08. Applications not started. |
+| UVC Used / trade-in | No DocType | Same Vehicle Unit plus acquisition facts | — | Phase 2. Not started. |
+| OEM Principal | Vehicle Make | Targets as ERPNext postings | Make master | Phase 2. Not started. |
+| CEX Customer experience | Static `customer_portal.html` | Notifications, then a portal | HTML file only | Phase 3. Not started. |
+| ADM Administration | Settings, series, company rows, dimensions | Branch, roles, privacy fields | Settings JSON and `setup.py` | B-02, B-04, B-09 |
+
+## Architecture decisions
+
+Recorded in [DECISION_LOG.md](DECISION_LOG.md). Constraints for the next cycle: ERPNext posts the money, Vehicle Sales Vehicle Unit is the identity to extend, the stub stays, the twelve areas are not twelve Frappe modules, and this folder does not replace `docs/project/` until B-01 is approved.
+
+## Quality control
+
+No features were tested, because this cycle is assessment-only. See [QUALITY_CONTROL_REGISTER.md](QUALITY_CONTROL_REGISTER.md). QC-01 through QC-11 are open observations from reading code.
+
+## Risk and blockers
+
+See [RISK_REGISTER.md](RISK_REGISTER.md). Production is blocked by the duplicate Vehicle Unit (R-01), unsettled inventory posting (R-02), the stock-ledger helper (R-03), repair status disagreement (R-05), and unpinned framework versions (R-10).
+
+## Repository changes
+
+Created: `docs/autods/*.md` listed in [RELEASE_NOTES.md](RELEASE_NOTES.md).
+
+Updated: `AGENTS.md` (additive pointer only), `README.md` (one pointer), `.cursor/rules/autods-docs-location.mdc` (not always applied, does not override the architecture rule).
+
+Not modified: DocTypes, controllers, `hooks.py`, `patches.txt`, `docs/project/`, `.cursor/rules/autods-architecture.mdc`, `.cursor/rules/autods-council.mdc`.
+
+Not deleted: stub Vehicle Unit, legacy repair children, portal HTML, or the older flow document.
+
+## Next development cycle
+
+Prioritized tasks, all waiting on a human before any breaking edit:
+
+1. **B-01** Chairperson. Choose whether agents should cite `docs/autods/` or keep citing `docs/project/`. Depends on nothing. Acceptance: a decision-log row. The rule file changes only if the row says to change it.
+2. **B-02** DevOps. Name the site’s Frappe and ERPNext branches. Depends on access to the site. Acceptance: branches written down before CI is edited.
+3. **B-04** Security. Confirm Service User and Service Manager exist on the site. Depends on the site. Acceptance: recorded role names. Do not apply the full matrix in that change.
+4. **B-03** Backend. Keep or drop the four unregistered patches. Depends on B-02 if the decision is validated by a migrate. Acceptance: a line per patch in the migration plan.
+5. **B-06** Finance. Write the single inventory-debit case and the fate of `add_cost_to_vehicle_serial`. Depends on B-02 for a scratch site if they want a posting experiment. Acceptance: the case is in the decision log before controller edits.
+6. **B-11** and **B-12** Service, QA, and backend. Approve the repair status list and the delivery-cancel rule. Depend on B-01 only for where the rule is written. Acceptance: the list and the rule, then a later PR.
+
+Do not start Phase 2 DocTypes from this status page.
