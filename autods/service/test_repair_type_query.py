@@ -33,6 +33,7 @@ def _install_frappe_stubs():
 	sys.modules["frappe.desk.reportview"] = reportview
 	sys.modules["frappe.desk.search"] = search
 	sys.modules["frappe.utils"] = utils
+	sys.modules["frappe.utils.data"] = utils
 
 
 _install_frappe_stubs()

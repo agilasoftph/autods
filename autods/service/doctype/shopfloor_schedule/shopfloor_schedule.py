@@ -7,7 +7,7 @@ import json
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import cint, get_datetime, get_time, getdate
+from frappe.utils.data import cint, get_datetime, get_time, getdate
 
 
 class ShopFloorSchedule(Document):

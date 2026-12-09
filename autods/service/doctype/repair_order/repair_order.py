@@ -4,7 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import cint, flt, getdate, nowdate, nowtime
+from frappe.utils.data import cint, flt, getdate, nowdate, nowtime
 
 from autods.service.charge_service_row import (
 	persist_charge_service_links,

@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import frappe
 from frappe.tests import UnitTestCase
-from frappe.utils import flt, today
+from frappe.utils.data import flt, today
 
 
 class TestRepairOrder(UnitTestCase):

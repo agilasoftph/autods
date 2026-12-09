@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import frappe
 from frappe import _
-from frappe.utils import add_to_date, get_datetime, getdate
+from frappe.utils.data import add_to_date, get_datetime, getdate
 
 try:
 	from erpnext.stock.utils import get_combine_datetime

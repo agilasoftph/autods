@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import frappe
 from frappe import _
-from frappe.utils import add_to_date, cint, flt, get_datetime, getdate, today
+from frappe.utils.data import add_to_date, cint, flt, get_datetime, getdate, today
 
 from autods.service.charge_service_row import (
 	iter_service_charge_rows,

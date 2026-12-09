@@ -9,7 +9,7 @@ import frappe
 from frappe import scrub
 from frappe.desk.reportview import get_filters_cond, get_match_cond
 from frappe.desk.search import validate_and_sanitize_search_inputs
-from frappe.utils import nowdate
+from frappe.utils.data import nowdate
 
 
 def _repair_type_flag_for_service_type(service_type):

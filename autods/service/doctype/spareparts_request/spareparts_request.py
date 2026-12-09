@@ -4,7 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import getdate, now, nowdate
+from frappe.utils.data import getdate, now, nowdate
 
 try:
 	import erpnext

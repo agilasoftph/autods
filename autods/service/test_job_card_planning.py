@@ -61,6 +61,14 @@ def _install_frappe_stubs():
 	)
 	utils.getdate = lambda value: str(value)[:10]
 	utils.today = lambda: "2026-06-16"
+	data = sys.modules.get("frappe.utils.data", utils)
+	sys.modules["frappe.utils.data"] = data
+	data.add_to_date = utils.add_to_date
+	data.cint = utils.cint
+	data.flt = utils.flt
+	data.get_datetime = utils.get_datetime
+	data.getdate = utils.getdate
+	data.today = utils.today
 
 
 _install_frappe_stubs()

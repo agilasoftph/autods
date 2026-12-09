@@ -4,7 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import today
+from frappe.utils.data import today
 
 from autods.service.service_inspection_sync import link_service_inspection_to_repair_order
 
