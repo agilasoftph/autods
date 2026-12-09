@@ -7,7 +7,7 @@
 # This DOES NOT post to GL (Opening entries are operational only).
 
 import frappe
-from frappe.utils import flt
+from frappe.utils.data import flt
 
 
 def execute():

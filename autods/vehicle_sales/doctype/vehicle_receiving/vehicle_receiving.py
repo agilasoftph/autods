@@ -4,7 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import flt, getdate
+from frappe.utils.data import flt, getdate
 
 from autods.vehicle_sales.doctype.vehicle_cost_ledger.vehicle_cost_ledger import (
 	add_entry as add_cost_ledger_entry,

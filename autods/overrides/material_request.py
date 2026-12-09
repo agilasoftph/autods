@@ -3,7 +3,7 @@
 
 import frappe
 from frappe.model.mapper import get_mapped_doc
-from frappe.utils import flt
+from frappe.utils.data import flt
 
 from autods.overrides.stock_entry import apply_service_job_card_material_issue, is_service_job_card
 

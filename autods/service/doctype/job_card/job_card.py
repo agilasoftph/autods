@@ -736,7 +736,7 @@ def _link_material_request_to_spareparts_rows(job_card_name, material_request_na
 
 def _create_material_request_from_repair_order(repair_order, job_card, items):
 	"""Create Material Request (Material Issue) from Repair Order spareparts. References: job_card, repair_order."""
-	from frappe.utils import getdate, nowdate
+	from frappe.utils.data import getdate, nowdate
 	try:
 		import erpnext
 	except ImportError:

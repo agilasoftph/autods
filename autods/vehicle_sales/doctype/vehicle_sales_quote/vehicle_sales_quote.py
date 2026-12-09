@@ -5,7 +5,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.model.mapper import get_mapped_doc
-from frappe.utils import flt, getdate
+from frappe.utils.data import flt, getdate
 
 
 class VehicleSalesQuote(Document):
@@ -61,7 +61,7 @@ class VehicleSalesQuote(Document):
 		self.total_taxes_and_charges = self._calculate_taxes(taxable)
 		self.grand_total = flt(taxable + self.total_taxes_and_charges, 2)
 		try:
-			from frappe.utils import money_in_words
+			from frappe.utils.data import money_in_words
 
 			self.in_words = money_in_words(self.grand_total, self.currency)
 		except Exception:

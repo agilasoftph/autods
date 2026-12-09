@@ -38,6 +38,7 @@ frappe_utils = types.SimpleNamespace(
 )
 sys.modules.setdefault("frappe", types.SimpleNamespace())
 sys.modules["frappe.utils"] = frappe_utils
+sys.modules["frappe.utils.data"] = frappe_utils
 sys.modules["frappe"].utils = frappe_utils
 sys.modules["frappe"]._ = lambda x: x
 sys.modules["frappe"].bold = lambda x: x

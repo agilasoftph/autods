@@ -5,7 +5,7 @@
 
 import frappe
 from frappe import _
-from frappe.utils import flt
+from frappe.utils.data import flt
 
 
 def _get_current_bundle_and_rate(vehicle_unit_code, item_code, warehouse):

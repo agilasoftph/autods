@@ -3,7 +3,7 @@
 
 import frappe
 from frappe.model.document import Document
-from frappe.utils import flt
+from frappe.utils.data import flt
 
 
 class VehicleUnitAccessory(Document):
