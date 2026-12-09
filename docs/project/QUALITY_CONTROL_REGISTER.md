@@ -47,6 +47,12 @@ No critical defect was introduced by this cycle's diff. QC-01 through QC-03 were
 
 The report is one row per delivered unit. Gross profit is submitted Sales Invoice `grand_total` where `custom_vehicle_sales` is set, minus submitted Vehicle Cost Ledger `amount` where `cost_type` is COGS, for the delivery company. Company and delivery-date filters are on the query. Journal posting is unchanged. The report was not executed on MariaDB.
 
+## Service role records
+
+9 December 2026 (Asia/Manila). Offline tests, no site: `python3 -m unittest autods.service.test_service_roles autods.service.test_estimate_approval` (12 passed, 0 failed).
+
+`ensure_service_roles` inserts Service Manager and Service User when the Role name is missing. It leaves an existing Role unchanged, assigns neither role to a user, and adds no permission row. The roles were not created on a bench site in this run.
+
 ## Release judgement
 
 Phase 0 documentation and the reversible corrections are accepted as an assessment deliverable. The product is not UAT ready and not production ready.
