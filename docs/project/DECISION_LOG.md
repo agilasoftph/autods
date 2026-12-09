@@ -59,3 +59,9 @@ No test-drive, registration, warranty-claim, financing, or trade-in DocType is a
 Once a submitted Vehicle Receiving, Vehicle Sales Order, or Vehicle Delivery Note names the unit, `code` and `chassis_number` cannot be changed. A blank value can still be filled. Plate and engine stay editable. Duplicate checks on plate, engine, and chassis are unchanged. No new DocType is added for the exception; a later approval record can own an authorized correction.
 
 Alternative considered: reject every chassis edit after the first save, including units with no receiving or sale. Rejected because a unit created before the chassis is known must still accept the number. Another alternative was a 17-character VIN pattern with an exception flag. Rejected because this app stores the dealer chassis in `code` and `chassis_number`, and a fixed pattern would reject legitimate numbers.
+
+## ADR-014 — A quote may be saved before a unit is chosen
+
+Vehicle Sales Quote.`vehicle_unit` is not mandatory. Validate sets `allocation_status` to Unallocated when the unit is empty and Allocated when it is set. Vehicle Sales Order still requires a unit before reserve: submit and `_reserve_vehicle_unit` throw when the unit is empty. A draft order validate does not throw for an empty unit; the order field stays mandatory on the form. Cancelling an order that has no unit does not change a vehicle status.
+
+Alternative considered: leave the quote field mandatory and only document the gap. Rejected because a quote is written before a VIN is allocated. Another alternative was to let the order submit with no unit and skip reserve. Rejected because that is the early return this change removes.
