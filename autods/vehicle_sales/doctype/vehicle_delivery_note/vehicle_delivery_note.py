@@ -237,12 +237,17 @@ class VehicleDeliveryNote(Document):
 		)
 
 	def _status_after_delivery_cancel(self):
-		"""Reserved only while a submitted Vehicle Sales Order still holds the unit."""
-		remaining = frappe.db.exists(
+		"""Reserved only while the order on this delivery is still submitted.
+
+		Another submitted Vehicle Sales Order for the same unit did not reserve it.
+		"""
+		if not self.vehicle_sales_order:
+			return "Available"
+		still_submitted = frappe.db.exists(
 			"Vehicle Sales Order",
-			{"vehicle_unit": self.vehicle_unit, "docstatus": 1},
+			{"name": self.vehicle_sales_order, "docstatus": 1},
 		)
-		return "Reserved" if remaining else "Available"
+		return "Reserved" if still_submitted else "Available"
 
 	def _update_sales_order_status(self):
 		if not self.vehicle_sales_order:

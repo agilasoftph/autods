@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Vehicle Delivery Note cancel follows the remaining submitted sales order."""
+"""Vehicle Delivery Note cancel follows the order linked on that delivery."""
 
 import sys
 import types
@@ -70,20 +70,22 @@ class TestDeliveryCancelStatus(unittest.TestCase):
 		doc = VehicleDeliveryNote.__new__(VehicleDeliveryNote)
 		doc.name = "VDN-1"
 		doc.vehicle_unit = "VU-1"
+		doc.vehicle_sales_order = "VSO-HOLD"
 		return doc
 
-	def test_available_when_no_submitted_order_remains(self):
+	def test_available_when_the_linked_order_is_not_submitted(self):
 		import frappe
 
 		frappe.db.get_value.return_value = "VDN-1"
 		frappe.db.exists.return_value = None
+		frappe.db.exists.reset_mock()
 		frappe.db.set_value.reset_mock()
 
 		VehicleDeliveryNote._unlink_from_vehicle_unit(self._note())
 
-		frappe.db.exists.assert_called_with(
+		frappe.db.exists.assert_called_once_with(
 			"Vehicle Sales Order",
-			{"vehicle_unit": "VU-1", "docstatus": 1},
+			{"name": "VSO-HOLD", "docstatus": 1},
 		)
 		frappe.db.set_value.assert_called_once_with(
 			"Vehicle Unit",
@@ -91,19 +93,42 @@ class TestDeliveryCancelStatus(unittest.TestCase):
 			{"vehicle_delivery_note": None, "status": "Available"},
 		)
 
-	def test_reserved_when_a_submitted_order_remains(self):
+	def test_reserved_when_the_linked_order_is_still_submitted(self):
 		import frappe
 
 		frappe.db.get_value.return_value = "VDN-1"
-		frappe.db.exists.return_value = "VSO-1"
+		frappe.db.exists.return_value = "VSO-HOLD"
+		frappe.db.exists.reset_mock()
 		frappe.db.set_value.reset_mock()
 
 		VehicleDeliveryNote._unlink_from_vehicle_unit(self._note())
 
+		frappe.db.exists.assert_called_once_with(
+			"Vehicle Sales Order",
+			{"name": "VSO-HOLD", "docstatus": 1},
+		)
 		frappe.db.set_value.assert_called_once_with(
 			"Vehicle Unit",
 			"VU-1",
 			{"vehicle_delivery_note": None, "status": "Reserved"},
+		)
+
+	def test_second_submitted_order_does_not_reserve_the_unit(self):
+		import frappe
+
+		doc = self._note()
+		doc.vehicle_sales_order = None
+		frappe.db.get_value.return_value = "VDN-1"
+		frappe.db.exists.reset_mock()
+		frappe.db.set_value.reset_mock()
+
+		VehicleDeliveryNote._unlink_from_vehicle_unit(doc)
+
+		frappe.db.exists.assert_not_called()
+		frappe.db.set_value.assert_called_once_with(
+			"Vehicle Unit",
+			"VU-1",
+			{"vehicle_delivery_note": None, "status": "Available"},
 		)
 
 	def test_leaves_status_when_the_unit_points_at_another_delivery(self):

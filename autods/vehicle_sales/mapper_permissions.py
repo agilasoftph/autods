@@ -4,13 +4,16 @@
 """Read check for vehicle-sales mappers, before the source document is loaded.
 
 Frappe ``get_mapped_doc`` loads the source and then calls ``check_permission``.
-A caller who cannot read that DocType, and who has no share of this name, must
-fail before that load.
+On version-16, ``get_role_permissions`` sets ``read`` to 1 for the list when the
+only right is if_owner. That bit must not load the source. A DocShare read is
+``frappe.share.get_shared`` after ``import frappe.share``; it is not an
+attribute of the ``frappe`` package until that import.
 """
 
 import frappe
 from frappe import _
 from frappe.permissions import get_role_permissions
+from frappe.share import get_shared
 
 
 def require_source_read(doctype, name):
@@ -22,26 +25,33 @@ def require_source_read(doctype, name):
 	if user == "Administrator":
 		return
 
-	if get_role_permissions(doctype, user=user).get("read"):
+	if _role_can_read_without_loading(doctype, name, user):
 		return
 
-	shared = []
-	share_api = getattr(frappe, "share", None)
-	if share_api is not None:
-		shared = (
-			share_api.get_shared(
-				doctype,
-				user,
-				rights=["read"],
-				filters=[["share_name", "=", name]],
-				limit=1,
-			)
-			or []
-		)
-	if shared:
+	if get_shared(
+		doctype,
+		user,
+		rights=["read"],
+		filters=[["share_name", "=", name]],
+		limit=1,
+	):
 		return
 
 	frappe.throw(
 		_("Not permitted to read {0} {1}").format(doctype, name),
 		frappe.PermissionError,
 	)
+
+
+def _role_can_read_without_loading(doctype, name, user):
+	"""Role read of this name that does not load the source document.
+
+	When ``read`` is present under ``if_owner``, version-16 still reports
+	list-level ``read`` as 1. Compare the owner column only in that case.
+	"""
+	perms = get_role_permissions(doctype, user=user) or {}
+	if_owner = perms.get("if_owner") or {}
+	if "read" in if_owner:
+		owner = frappe.db.get_value(doctype, name, "owner")
+		return bool(owner) and str(owner).lower() == str(user).lower()
+	return bool(perms.get("read"))
