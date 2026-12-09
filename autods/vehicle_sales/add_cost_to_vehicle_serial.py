@@ -51,6 +51,20 @@ def _get_current_bundle_and_rate(vehicle_unit_code, item_code, warehouse):
 	return None, 1, None
 
 
+# Vehicle Receiving permissions. Stock User is the vehicle sales role for receiving.
+VEHICLE_SERIAL_COST_ROLES = ("System Manager", "Stock User")
+
+
+def _require_vehicle_serial_cost_role():
+	"""Reject callers who do not already manage vehicle cost through receiving."""
+	roles = set(frappe.get_roles() or [])
+	if roles.isdisjoint(VEHICLE_SERIAL_COST_ROLES):
+		frappe.throw(
+			_("Not permitted to add cost to a vehicle serial"),
+			frappe.PermissionError,
+		)
+
+
 @frappe.whitelist()
 def add_cost_to_vehicle_serial(vehicle_unit, amount_to_add, reason=None):
 	"""
@@ -63,6 +77,7 @@ def add_cost_to_vehicle_serial(vehicle_unit, amount_to_add, reason=None):
 	:param reason: Optional remark for the Stock Reconciliation
 	:return: dict with stock_reconciliation name and message
 	"""
+	_require_vehicle_serial_cost_role()
 	amount_to_add = flt(amount_to_add, 2)
 	if amount_to_add <= 0:
 		frappe.throw(_("Amount to add must be greater than zero"))
