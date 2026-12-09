@@ -4,7 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import flt, get_datetime, getdate, now, time_diff_in_hours
+from frappe.utils.data import flt, get_datetime, getdate, now, time_diff_in_hours
 
 from autods.service.charge_service_row import (
 	service_line_index_for_charge_row_name,
