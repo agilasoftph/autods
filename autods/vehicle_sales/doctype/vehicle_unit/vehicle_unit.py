@@ -11,6 +11,7 @@ class VehicleUnit(Document):
 	def validate(self):
 		self._strip_identifiers()
 		self._validate_unique_identifiers()
+		self._reject_vin_change_after_transaction()
 		self.update_current_cost()
 		self.update_cost_summary()
 
@@ -44,6 +45,54 @@ class VehicleUnit(Document):
 					),
 					title=_("Duplicate {0}").format(label),
 				)
+
+	def _reject_vin_change_after_transaction(self):
+		"""Block a VIN change once a submitted dealership document holds this unit.
+
+		Filling a blank chassis or code is still allowed. Plate and engine stay editable.
+		"""
+		if self.is_new() or not self.name:
+			return
+		previous = frappe.db.get_value(
+			"Vehicle Unit", self.name, ["code", "chassis_number"], as_dict=True
+		)
+		if not previous:
+			return
+		changed = [
+			fieldname
+			for fieldname in ("code", "chassis_number")
+			if _identifier_changed(previous.get(fieldname), self.get(fieldname))
+		]
+		if not changed:
+			return
+		holder = _submitted_identity_transaction(self.name)
+		if not holder:
+			return
+		doctype, docname = holder
+		labels = {"code": _("Code"), "chassis_number": _("Chassis Number")}
+		frappe.throw(
+			_("{0} cannot be changed after submitted {1} {2}.").format(
+				", ".join(str(labels[fieldname]) for fieldname in changed),
+				doctype,
+				docname,
+			)
+		)
+
+
+def _identifier_changed(previous, current):
+	old = (previous or "").strip()
+	new = (current or "").strip()
+	if not old:
+		return False
+	return old.lower() != new.lower()
+
+
+def _submitted_identity_transaction(vehicle_unit):
+	for doctype in ("Vehicle Receiving", "Vehicle Sales Order", "Vehicle Delivery Note"):
+		name = frappe.db.exists(doctype, {"vehicle_unit": vehicle_unit, "docstatus": 1})
+		if name:
+			return doctype, name
+	return None
 
 	def update_current_cost(self):
 		"""

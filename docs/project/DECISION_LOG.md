@@ -53,3 +53,9 @@ Vehicle Sales Settings, Spareparts Settings, and Sales and Pricing Settings had 
 ## ADR-012 — Phase 0 does not open Phase 1 features
 
 No test-drive, registration, warranty-claim, financing, or trade-in DocType is added in the assessment cycle. The backlog is the queue.
+
+## ADR-013 — A submitted vehicle document locks the VIN
+
+Once a submitted Vehicle Receiving, Vehicle Sales Order, or Vehicle Delivery Note names the unit, `code` and `chassis_number` cannot be changed. A blank value can still be filled. Plate and engine stay editable. Duplicate checks on plate, engine, and chassis are unchanged. No new DocType is added for the exception; a later approval record can own an authorized correction.
+
+Alternative considered: reject every chassis edit after the first save, including units with no receiving or sale. Rejected because a unit created before the chassis is known must still accept the number. Another alternative was a 17-character VIN pattern with an exception flag. Rejected because this app stores the dealer chassis in `code` and `chassis_number`, and a fixed pattern would reject legitimate numbers.
