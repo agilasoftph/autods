@@ -31,6 +31,16 @@
 
 No critical defect was introduced by this cycle's diff. QC-01 through QC-03 were already in the code and block a production claim. They are not marked resolved.
 
+## Phase 1 first slice
+
+9 December 2026 (Asia/Manila). Offline tests, no site: `python3 -m unittest autods.service.test_repair_charge_amounts autods.vehicle_sales.test_delivery_cancel_status autods.vehicle_sales.test_mapper_permissions` (9 passed).
+
+| Earlier ID | What the code does now |
+|---|---|
+| QC-02 | Repair Order header totals and payer invoice groups follow `charges`. Legacy bill tables stay. |
+| QC-04 | Delivery cancel sets Reserved only when a submitted Vehicle Sales Order remains, otherwise Available. |
+| QC-07 | Vehicle-sales mappers check source read before they load the document. Other whitelisted methods are unchanged. |
+
 ## Release judgement
 
 Phase 0 documentation and the reversible corrections are accepted as an assessment deliverable. The product is not UAT ready and not production ready.

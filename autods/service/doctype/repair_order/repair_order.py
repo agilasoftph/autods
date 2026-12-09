@@ -82,16 +82,15 @@ class RepairOrder(Document):
 		persist_charge_service_links(self, "Repair Order Charges")
 
 	def calculate_child_table_amounts(self):
+		"""Line amounts the desk and the payer invoice use come from ``charges``.
+
+		``table_wlxj``, ``insurance_bills``, and the other legacy child tables stay
+		on the document. Their rows are not an amount source.
+		"""
 		for row in self._charge_rows():
 			t = (row.service_item_type or "").strip()
-			if t == "Service":
+			if t in ("Service", "Spareparts", "Overhead"):
 				row.amount = flt(row.qty) * flt(row.rate)
-			elif t in ("Spareparts", "Overhead"):
-				row.amount = flt(row.qty) * flt(row.rate)
-		for row in self.table_wlxj or []:
-			row.amount = flt(row.qty) * flt(row.rate)
-		for row in self.insurance_bills or []:
-			row.amount = flt(row.qty) * flt(row.rate)
 
 	def calculate_totals(self):
 		ch = self._charge_rows()
