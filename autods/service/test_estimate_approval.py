@@ -8,16 +8,13 @@ import sys
 import types
 import unittest
 from pathlib import Path
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 
 def _install_import_stubs():
 	frappe_mod = sys.modules.get("frappe")
-	if (
-		frappe_mod is not None
-		and getattr(frappe_mod, "__file__", None)
-		and "site-packages" in frappe_mod.__file__
-	):
+	# A bench install lives under apps/frappe, not site-packages. Leave that module alone.
+	if frappe_mod is not None and getattr(frappe_mod, "__file__", None):
 		return
 
 	def _module(name, **attrs):
@@ -130,16 +127,16 @@ class TestEstimateApproval(unittest.TestCase):
 		import frappe
 
 		doc = _estimate(status="Approved")
-		frappe.db.get_value.return_value = "Submitted"
-		with self.assertRaises(frappe.PermissionError) as raised:
-			RepairEstimate._reject_manual_approval(doc)
+		with patch.object(frappe.db, "get_value", return_value="Submitted"):
+			with self.assertRaises(frappe.PermissionError) as raised:
+				RepairEstimate._reject_manual_approval(doc)
 		self.assertIn("Approve Estimate", str(raised.exception))
 
 	def test_saving_an_already_approved_estimate_is_allowed(self):
 		import frappe
 
-		frappe.db.get_value.return_value = "Approved"
-		RepairEstimate._reject_manual_approval(_estimate(status="Approved"))
+		with patch.object(frappe.db, "get_value", return_value="Approved"):
+			RepairEstimate._reject_manual_approval(_estimate(status="Approved"))
 
 	def test_other_statuses_are_not_blocked(self):
 		RepairEstimate._reject_manual_approval(_estimate(status="Rejected"))
@@ -147,33 +144,39 @@ class TestEstimateApproval(unittest.TestCase):
 	def test_user_without_the_role_cannot_approve(self):
 		import frappe
 
-		frappe.session.user = "advisor@example.com"
-		frappe.get_roles = lambda user=None: ["Service User"]
 		doc = _estimate()
-		with self.assertRaises(frappe.PermissionError) as raised:
-			RepairEstimate.approve(doc)
-		self.assertIn("Not permitted", str(raised.exception))
-		self.assertEqual(doc.status, "Submitted")
-		doc.save.assert_not_called()
-		self.assertFalse(user_can_approve_estimate())
+		with (
+			patch.object(frappe.session, "user", "advisor@example.com"),
+			patch.object(frappe, "get_roles", lambda user=None: ["Service User"]),
+		):
+			with self.assertRaises(frappe.PermissionError) as raised:
+				RepairEstimate.approve(doc)
+			self.assertIn("Not permitted", str(raised.exception))
+			self.assertEqual(doc.status, "Submitted")
+			doc.save.assert_not_called()
+			self.assertFalse(user_can_approve_estimate())
 
 	def test_system_manager_approve_sets_status_through_the_method(self):
 		import frappe
 
-		frappe.session.user = "manager@example.com"
-		frappe.get_roles = lambda user=None: ["System Manager"]
 		doc = _estimate()
-		self.assertEqual(RepairEstimate.approve(doc), "RE-1")
-		self.assertEqual(doc.status, "Approved")
-		self.assertTrue(doc.flags.get("via_approve_method"))
-		doc.save.assert_called_once_with()
+		with (
+			patch.object(frappe.session, "user", "manager@example.com"),
+			patch.object(frappe, "get_roles", lambda user=None: ["System Manager"]),
+		):
+			self.assertEqual(RepairEstimate.approve(doc), "RE-1")
+			self.assertEqual(doc.status, "Approved")
+			self.assertTrue(doc.flags.get("via_approve_method"))
+			doc.save.assert_called_once_with()
 
 	def test_service_manager_can_approve(self):
 		import frappe
 
-		frappe.session.user = "lead@example.com"
-		frappe.get_roles = lambda user=None: ["Service Manager"]
-		self.assertTrue(user_can_approve_estimate())
+		with (
+			patch.object(frappe.session, "user", "lead@example.com"),
+			patch.object(frappe, "get_roles", lambda user=None: ["Service Manager"]),
+		):
+			self.assertTrue(user_can_approve_estimate())
 
 	def test_approve_method_is_not_rejected_as_a_select_edit(self):
 		doc = _estimate(status="Approved", flags=_Flags(via_approve_method=True))
