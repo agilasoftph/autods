@@ -137,3 +137,16 @@ Repair Order and Repair Estimate fetch these from the unit:
 Vehicle Sales Quote fetches `engine_number` from `vehicle_unit.engine_number` and `chassis_number` from `vehicle_unit.chassis_number`. Service Appointment fetches `plate_no` from `vehicle_unit.plate_no` and has no engine or chassis field.
 
 `vehicle_id_no` on Repair Order, Repair Estimate, and Service Appointment is fetched from `vehicle_unit.code`. On received units that code is the chassis. It is a separate field from `chassis_number`.
+
+## ADR-P0R-010 — Remove the four unregistered patch modules
+
+ADR-P0R-004 recorded that these modules were on disk and absent from `autods/patches.txt`. Nothing imports them. They are not migrations the current tree still needs, so the files were removed. `patches.txt` was not rewritten. No database column was dropped.
+
+| Module | Disposition |
+|---|---|
+| `add_repair_order_to_stock_entry` | Removed. `Stock Entry.repair_order` is created by the registered accounting-dimension patch. |
+| `add_spareparts_request_to_material_request` | Removed. Same Stock Entry field. Material Request keeps a `repair_order` value only when that field is already on the document. |
+| `add_vehicle_unit_to_delivery_note_and_sales_invoice` | Removed. `setup.py` creates the Sales Invoice fields the sale path reads (`custom_vehicle_sales`, `vehicle_unit`). |
+| `migrate_body_repair_order_to_repair_order` | Removed. It copied a column on Body Repair DocTypes that are not in the app. |
+
+The per-file note is in [MIGRATION_PLAN.md](MIGRATION_PLAN.md).

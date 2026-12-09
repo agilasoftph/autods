@@ -30,7 +30,7 @@ Classes: RETAIN, ENHANCE, REFACTOR, REPLACE, DEPRECATE, CREATE.
 | Stock valuation helper | `add_cost_to_vehicle_serial.py` reads `tabStock Ledger Entry` | Cost changes go through Vehicle Cost Ledger and Journal Entry | REFACTOR |
 | Repair status language | Repair Order Select versus `open_repair_orders.py` | One status list | ENHANCE |
 | Parallel repair amount tables | `charges` drives totals and the invoice. `table_wlxj` and `insurance_bills` are still calculated | One charge table | DEPRECATE the legacy tables after an approved data check |
-| Unregistered patch files | Four modules under `autods/patches/` are not listed in `patches.txt` | Every patch that should run is listed, and the others are documented as inactive | REFACTOR the patch list after approval |
+| Unregistered patch files | Four modules under `autods/patches/` were not listed in `patches.txt` | Removed. Nothing imported them. `patches.txt` is unchanged. See [MIGRATION_PLAN.md](MIGRATION_PLAN.md) | Done for those four files |
 | Permissions | System Manager on Vehicle Unit and most masters. Service User has no Role document in the app | Matrix in [ROLE_PERMISSION_MATRIX.md](ROLE_PERMISSION_MATRIX.md), applied only after approval | ENHANCE |
 | Privacy export | `user_data_fields` commented in `hooks.py` | Declared fields for plate, chassis, engine, and contact data | CREATE the hook content after approval |
 | Version pin | CI `bench init` has no ref | Named Frappe and ERPNext branches | ENHANCE |
