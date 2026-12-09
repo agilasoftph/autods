@@ -66,7 +66,7 @@ Vehicle Sales Quote.`vehicle_unit` is not mandatory. Validate sets `allocation_s
 
 Alternative considered: leave the quote field mandatory and only document the gap. Rejected because a quote is written before a VIN is allocated. Another alternative was to let the order submit with no unit and skip reserve. Rejected because that is the early return this change removes.
 
-## ADR-015 — Proposed Repair Order status list (N-3, not applied)
+## ADR-016 — Proposed Repair Order status list (N-3, not applied)
 
 Date: 9 December 2026 (Asia/Manila). Read from `origin/develop` at `d90253c`. N-3 and B-11 stay gated. This row writes the list. It does not change `autods/service/doctype/repair_order/repair_order.json`, `autods/service/report/open_repair_orders/open_repair_orders.py`, or `autods/service/report/open_repair_orders/open_repair_orders.js`. Stored status values stay as they are.
 
