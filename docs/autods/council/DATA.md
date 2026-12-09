@@ -18,7 +18,7 @@ One DocType name, `Vehicle Unit`. Two JSON files. One table, `tabVehicle Unit`.
 | Identity on the form | Unique `code` (labeled serial or VIN). `plate_no`, `engine_number`, `chassis_number`. `status` Available, Reserved, Sold, In Service. `warehouse`, `customer`, `vehicle_receiving`, `vehicle_delivery_note`, `sales_invoice`. Hidden read-only `purchase_receipt` and `delivery_note` | `code`, description, image, Item, make, model, year, transmission, drive, fuel, body, a specifications editor. `variant` is Data |
 | `variant` | Link to Vehicle Variant | Data |
 
-`autods/modules.txt` lists AutoDS, then Vehicle Sales, Service, Spareparts, and Sales and Pricing. Both folders are inside the app, so a migrate imports both definitions of the same name. ADR-002 names the Vehicle Sales file as the record. ADR-003 leaves the stub on disk until the procedure in `docs/project/MIGRATION_PLAN.md` is run on a copy and approved. The stub's fields are a subset of the canonical list, except `variant` as Data rather than a Link.
+`autods/modules.txt` lists AutoDS, then Vehicle Sales, Service, Spareparts, and Sales and Pricing. Both folders are inside the app, so a migrate imports both definitions of the same name. ADR-002 names the Vehicle Sales file as the record. ADR-003 leaves the stub on disk until the procedure in `docs/autods/MIGRATION_PLAN.md` is run on a copy and approved. The stub's fields are a subset of the canonical list, except `variant` as Data rather than a Link.
 
 Vehicle Receiving creates the row the sale uses. On submit, when no unit is linked and `auto_create_vehicle_unit` is on, it inserts a Vehicle Unit whose `code` and `chassis_number` are the receiving chassis number, and sets status Available (`autods/vehicle_sales/doctype/vehicle_receiving/vehicle_receiving.py`).
 
@@ -54,4 +54,4 @@ No workshop controller creates a Journal Entry, a Payment Entry, or a Purchase I
 
 ## Left in place
 
-The stub folder stays. No second vehicle quantity is added. No posting rule is changed. Deleting the stub still requires the copy-site procedure in `docs/project/MIGRATION_PLAN.md`.
+The stub folder stays. No second vehicle quantity is added. No posting rule is changed. Deleting the stub still requires the copy-site procedure in `docs/autods/MIGRATION_PLAN.md`.

@@ -4,13 +4,14 @@ AutoDS is the Frappe application for Agilasoft dealership operations. It extends
 
 ## Read this first
 
-- `docs/project/PROJECT_STATUS.md` — current cycle, what is done, what is not
-- `docs/project/DECISION_LOG.md` — decisions already made
-- `docs/project/TARGET_ARCHITECTURE.md` — module boundaries and vehicle identity
+- `docs/autods/PROJECT_STATUS.md` — current cycle, what is done, what is not
+- `docs/project/DECISION_LOG.md` — ADR-001 through ADR-012. This file stays in `docs/project/`.
+- `docs/autods/DECISION_LOG.md` — later decisions, including which folder agents cite
+- `docs/autods/TARGET_ARCHITECTURE.md` — module boundaries and vehicle identity
 - `.cursor/rules/autods-architecture.mdc` — rules that apply to every change
 - `.cursor/rules/autods-council.mdc` — how a council design round runs
 
-`docs/autods/` is a later file-by-file reassessment of the same tree (patch files missing from `patches.txt`, service roles, charge totals). It does not replace `docs/project/` or the architecture rule. Where the two sets disagree, follow the code and `docs/project/DECISION_LOG.md` until a human accepts backlog item B-01 in `docs/autods/DECISION_LOG.md`.
+Living project documents are in `docs/autods/`. ADR-001 through ADR-012 remain in `docs/project/DECISION_LOG.md` and are linked, not moved. Where a document disagrees with those rows, follow the code and `docs/project/DECISION_LOG.md`.
 
 ## Working agreements
 
@@ -19,7 +20,7 @@ AutoDS is the Frappe application for Agilasoft dealership operations. It extends
 - Workshop transactions are Service Appointment, Repair Estimate, Repair Order, Job Card, Gate Pass, and ShopFloor Schedule. Invoice lines come from Repair Order Charges.
 - Parts inventory stays on ERPNext Item and Stock. Parts Compatibility and Parts Supersession are the automotive extensions.
 - Do not post money by writing ledger tables. Do not remove a DocType or run a destructive patch without an approved decision.
-- `docs/vehicle-sales-quotation-to-delivery-flow.md` describes an earlier design. The current flow is `docs/project/BUSINESS_PROCESS_FLOWS.md`.
+- `docs/vehicle-sales-quotation-to-delivery-flow.md` describes an earlier design. The current flow is `docs/autods/BUSINESS_PROCESS_FLOWS.md`.
 
 ## Council
 

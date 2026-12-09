@@ -26,8 +26,8 @@ Frappe app `autods` at the repository root. Python package layout:
 | `autods/public/` | Desk JS, CSS, icons, and `customer_portal.html` |
 | `autods-panel/` | Separate Agent SDK bot |
 | `.cursor/` | Council agents and rules |
-| `docs/project/` | Prior living set cited by the rules |
-| `docs/autods/` | This reassessment |
+| `docs/project/` | Earlier set. ADR-001 through ADR-012 stay in `docs/project/DECISION_LOG.md`. |
+| `docs/autods/` | This reassessment. The cited set. |
 
 Git at the start of this cycle: local `develop` was three commits behind `origin/develop` (`6ba78cb` versus `b1dda31`). The working tree was clean. This branch is `cursor/phase-0-architecture-assessment-c160`, created from `origin/develop`.
 
