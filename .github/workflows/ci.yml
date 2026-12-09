@@ -47,12 +47,14 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.10'
+          # Frappe version-16 requires Python >=3.14,<3.15 (PEP 695 type statements).
+          python-version: '3.14'
 
       - name: Setup Node
         uses: actions/setup-node@v3
         with:
-          node-version: 18
+          # Frappe version-16 package.json sets engines.node to >=24.
+          node-version: 24
           check-latest: true
 
       - name: Cache pip
@@ -77,21 +79,27 @@ jobs:
             ${{ runner.os }}-yarn-
 
       - name: Install MariaDB Client
-        run: sudo apt-get install -y mariadb-client
+        run: |
+          sudo apt-get install -y mariadb-client
+          # Ubuntu's MariaDB 11.8 client requires TLS. The mariadb:10.6 service has none.
+          # Bench's own mariadb calls read this file, so a flag on our two commands is not enough.
+          printf '[client]\nskip-ssl\n' > ~/.my.cnf
 
       - name: Setup
         run: |
           pip install frappe-bench
-          bench init --skip-redis-config-generation --skip-assets --python "$(which python)" ~/frappe-bench
+          bench init --frappe-branch version-16 --skip-redis-config-generation --skip-assets --python "$(which python)" ~/frappe-bench
           mariadb --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL character_set_server = 'utf8mb4'"
           mariadb --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL collation_server = 'utf8mb4_unicode_ci'"
 
       - name: Install
         working-directory: /home/runner/frappe-bench
         run: |
+          bench get-app --branch version-16 erpnext https://github.com/frappe/erpnext
           bench get-app autods $GITHUB_WORKSPACE
           bench setup requirements --dev
           bench new-site --db-root-password root --admin-password admin test_site
+          bench --site test_site install-app erpnext
           bench --site test_site install-app autods
           bench build
         env:

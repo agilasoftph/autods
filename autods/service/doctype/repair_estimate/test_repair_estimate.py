@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 
 import frappe
 from frappe.tests import UnitTestCase
-from frappe.utils import add_days, flt, getdate, today
+from frappe.utils.data import add_days, flt, getdate, today
 
 from autods.service.doctype.repair_estimate.repair_estimate import RepairEstimate
 from autods.service.service_appointment_utils import get_expected_completion_datetime

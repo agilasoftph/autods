@@ -5,7 +5,7 @@ from unittest.mock import MagicMock, patch
 
 import frappe
 from frappe.tests import UnitTestCase
-from frappe.utils import add_days, today
+from frappe.utils.data import add_days, today
 
 from autods.service.doctype.service_appointment.service_appointment import ServiceAppointment
 

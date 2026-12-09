@@ -8,7 +8,7 @@ requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
 dependencies = [
-    # "frappe~=15.0.0" # Installed and managed by bench.
+    # Frappe and ERPNext are installed by bench from the version-16 branches (Frappe Cloud v16). Not pip dependencies of this app.
 ]
 
 [build-system]
