@@ -7,6 +7,7 @@ import json
 import sys
 import types
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -104,6 +105,38 @@ class _Flags(dict):
 		self[key] = value
 
 
+@contextmanager
+def _session_user(user):
+	"""Point the session at one user, then put the previous user back.
+
+	A bench session is a dict. patch.object reads session.__dict__, and that
+	lookup is None, so it is not used here. A missing session is left alone.
+	"""
+	import frappe
+
+	session = getattr(frappe, "session", None)
+	if session is None:
+		yield
+		return
+	if isinstance(session, dict):
+		previous = session.get("user")
+		session["user"] = user
+		try:
+			yield
+		finally:
+			if previous is None:
+				session.pop("user", None)
+			else:
+				session["user"] = previous
+		return
+	previous = getattr(session, "user", None)
+	session.user = user
+	try:
+		yield
+	finally:
+		session.user = previous
+
+
 def _estimate(**values):
 	doc = RepairEstimate.__new__(RepairEstimate)
 	doc.name = "RE-1"
@@ -146,7 +179,7 @@ class TestEstimateApproval(unittest.TestCase):
 
 		doc = _estimate()
 		with (
-			patch.object(frappe.session, "user", "advisor@example.com"),
+			_session_user("advisor@example.com"),
 			patch.object(frappe, "get_roles", lambda user=None: ["Service User"]),
 		):
 			with self.assertRaises(frappe.PermissionError) as raised:
@@ -161,7 +194,7 @@ class TestEstimateApproval(unittest.TestCase):
 
 		doc = _estimate()
 		with (
-			patch.object(frappe.session, "user", "manager@example.com"),
+			_session_user("manager@example.com"),
 			patch.object(frappe, "get_roles", lambda user=None: ["System Manager"]),
 		):
 			self.assertEqual(RepairEstimate.approve(doc), "RE-1")
@@ -173,7 +206,7 @@ class TestEstimateApproval(unittest.TestCase):
 		import frappe
 
 		with (
-			patch.object(frappe.session, "user", "lead@example.com"),
+			_session_user("lead@example.com"),
 			patch.object(frappe, "get_roles", lambda user=None: ["Service Manager"]),
 		):
 			self.assertTrue(user_can_approve_estimate())
