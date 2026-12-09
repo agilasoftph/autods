@@ -23,7 +23,7 @@ Ordered for the next cycles. Priority is the Chairperson's. "Approval" means a h
 | N-2 | Delivery cancel restores Available when no submitted order remains | Sales | Unit status after cancel matches the remaining submitted order |
 | N-3 | Repair Order status options match the reports, or the reports match the options | Service | Open Repair Orders no longer filters statuses the Select does not contain |
 | N-4 | Estimate Approved is set only by an explicit server method | Service | A user without the role cannot set Approved by editing the Select |
-| N-5 | Document the manual Material Request submit, or submit it in the controller with a permission check | Parts | A submitted job card can issue parts without a hidden field error |
+| N-5 | Done. Job Card submits the Material Request when the user may submit it, and tells them to submit the draft when they may not | Parts | A submitted job card can issue parts without the hidden `job_card_item` manufacturing check |
 | N-6 | Stop using header totals from RO Customer Bill when the invoice uses charges | Finance | Customer, insurance, and warranty header totals equal the charge lines |
 | N-7 | Permission checks on the vehicle sales mappers | Security | A user who cannot read the quote cannot call `make_sales_order` |
 | N-8 | Declare `user_data_fields` for customer and vehicle identifiers | Security | Hooks list the DocTypes and the personal fields |

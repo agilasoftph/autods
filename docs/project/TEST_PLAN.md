@@ -43,6 +43,7 @@ New tests use `unittest` or Frappe's `UnitTestCase`. Do not add a second test fr
 | Exit gate pass while a job card is open | Throw |
 | Invoice per payer | One draft Sales Invoice per bill-to party, lines only from `charges` |
 | Stock Entry for a service job card | Purpose Material Issue, and the part row becomes Issued on submit |
+| Material Request from a Job Card | One request. Submitted when the user may submit Material Request. Draft, with a submit instruction, when they may not. No Stock Entry and no Journal Entry from this step |
 
 ## What this cycle ran
 

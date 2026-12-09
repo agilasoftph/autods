@@ -39,7 +39,7 @@ Phase 0 is accepted as an assessment. It is not UAT ready and not production rea
 | Vehicle Sales | Quote through delivery and invoice | Allocated sale with registration and profit | Reports, billing query, navigation | N-1, N-2, N-10, permissions |
 | Vehicle Inventory | Unit status and cost | Separate ownership, condition, VIN | Identity documented | A-3 when approved |
 | Vehicle Procurement | Receiving and a journal | One inventory posting and supplier invoice | Documented the double-debit risk | R-02 |
-| Service | Appointment through gate pass | Statuses, approval, parts issue | System Manager on appointments | N-3, N-4, N-5, QC-02 |
+| Service | Appointment through gate pass | Statuses, approval, parts issue | System Manager on appointments. Material Request submit from the Job Card when permitted | N-3, N-4, QC-02 |
 | Parts | Compatibility and ERPNext stock | Kits, backorder, min/max | None this cycle | Phase 1 reports only |
 | Warranty | A bill type | A claim tied to the repair and the invoice | None | Phase 2 |
 | Finance and insurance | Unused masters and Customer flags | Applications and distinct receivables | Module can now install | Do not add DocTypes yet |

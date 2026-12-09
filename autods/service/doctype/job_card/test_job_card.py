@@ -119,6 +119,7 @@ class TestLinkMaterialRequestToSparepartsRows(unittest.TestCase):
 		row_c = self._row("PART-C", material_request="MAT-MR-OLD")
 		row_d = self._row("PART-D")
 		job_doc = MagicMock()
+		job_doc.docstatus = 0
 		job_doc.spareparts_requests = [row_a, row_b, row_c, row_d]
 
 		with patch(

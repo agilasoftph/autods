@@ -125,17 +125,17 @@ For comparison, the order controller uses a narrower rule, and this note records
 
 No test in this tree calls `_unlink_from_vehicle_unit`. The Reserved write is the controller source.
 
-## Job Card material request stays a draft
+## Job Card material request
 
 `JobCard.create_material_request` (`autods/service/doctype/job_card/job_card.py`) is whitelisted. It requires a saved Job Card and a Repair Order. Items come from Repair Order spareparts (explicit charge names, otherwise the Job Card’s `service_charge_row`, otherwise all spareparts) plus Job Card `spareparts_requests` rows whose `material_request` is empty. Items already fully linked to a Material Request are skipped.
 
-`_create_material_request_from_repair_order` builds a Material Request with `material_request_type` Material Issue, `job_card`, and `repair_order`. Company comes from the item warehouses. A stock item without a warehouse throws. The last persistence call is `material_request.insert()`. The function returns that document. `submit` is not called.
+`_create_material_request_from_repair_order` builds a Material Request with `material_request_type` Material Issue, `job_card`, and `repair_order`. Company comes from the item warehouses. A stock item without a warehouse throws. The insert is still the create step. ADR-017 then submits that same request when the caller has Material Request submit permission, and leaves the draft when they do not. `validate_incoming_material_demand` and `set_requested_qty` on the service Job Card return without using the hidden `job_card_item` field.
 
 `create_material_request` then writes the new name onto matching Job Card spareparts rows and returns `{doctype, name}`.
 
-The whitelisted Stock Entry mapper in `autods/overrides/material_request.py` takes the service-Job-Card path when the request type is Material Issue, `job_card` is set, and `is_service_job_card` is true. That mapper’s validation requires `docstatus` 1. A request left at draft by `insert()` does not satisfy that check. `before_insert` on Stock Entry copies `job_card` and `repair_order` from the request. `on_submit` of a Material Issue marks the Job Card spareparts rows Issued.
+The whitelisted Stock Entry mapper in `autods/overrides/material_request.py` takes the service-Job-Card path when the request type is Material Issue, `job_card` is set, and `is_service_job_card` is true. That mapper’s validation requires `docstatus` 1. A request left at draft, because the caller cannot submit it, does not satisfy that check. `before_insert` on Stock Entry copies `job_card` and `repair_order` from the request. `on_submit` of a Material Issue marks the Job Card spareparts rows Issued.
 
-`autods/service/doctype/job_card/test_job_card.py` covers spareparts-row linking and payload filtering. It does not call `create_material_request` or Material Request `insert` / `submit`. `autods/overrides/test_stock_entry.py` covers the mapper branch and Stock Entry cancel status. This note did not run either file.
+`autods/service/doctype/job_card/test_job_card.py` covers spareparts-row linking and payload filtering. `autods/service/test_job_card_material_request.py` covers the submit permission gate. `autods/overrides/test_stock_entry.py` covers the mapper branch and Stock Entry cancel status. This note did not run those files on a site.
 
 ## Left unchanged
 
