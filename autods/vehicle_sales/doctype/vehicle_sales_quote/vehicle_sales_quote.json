@@ -21,6 +21,7 @@
   "amended_from",
   "vehicle_section",
   "vehicle_unit",
+  "allocation_status",
   "item",
   "item_name",
   "make",
@@ -174,8 +175,17 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Vehicle Unit (VIN/Serial)",
-   "options": "Vehicle Unit",
-   "reqd": 1
+   "options": "Vehicle Unit"
+  },
+  {
+   "default": "Unallocated",
+   "fieldname": "allocation_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Allocation",
+   "options": "Unallocated\nAllocated",
+   "read_only": 1
   },
   {
    "fetch_from": "vehicle_unit.item",

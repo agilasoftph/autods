@@ -12,10 +12,15 @@ from autods.vehicle_sales.mapper_permissions import require_source_read
 
 class VehicleSalesQuote(Document):
 	def validate(self):
+		self._set_allocation_status()
 		self._set_currency_defaults()
 		self._compute_accessory_lines()
 		self._compute_totals()
 		self._set_status_on_validate()
+
+	def _set_allocation_status(self):
+		"""Unallocated until a Vehicle Unit is chosen. The order still reserves a unit."""
+		self.allocation_status = "Allocated" if self.vehicle_unit else "Unallocated"
 
 	def on_submit(self):
 		self.db_set("status", "Open")

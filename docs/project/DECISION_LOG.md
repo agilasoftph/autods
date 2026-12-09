@@ -60,9 +60,15 @@ Once a submitted Vehicle Receiving, Vehicle Sales Order, or Vehicle Delivery Not
 
 Alternative considered: reject every chassis edit after the first save, including units with no receiving or sale. Rejected because a unit created before the chassis is known must still accept the number. Another alternative was a 17-character VIN pattern with an exception flag. Rejected because this app stores the dealer chassis in `code` and `chassis_number`, and a fixed pattern would reject legitimate numbers.
 
-## ADR-014 — Proposed Repair Order status list (N-3, not applied)
+## ADR-014 — A quote may be saved before a unit is chosen
 
-Date: 9 December 2026 (Asia/Manila). Read from `origin/develop` at `8544cee`. N-3 and B-11 stay gated. This row writes the list. It does not change `autods/service/doctype/repair_order/repair_order.json`, `autods/service/report/open_repair_orders/open_repair_orders.py`, or `autods/service/report/open_repair_orders/open_repair_orders.js`. Stored status values stay as they are.
+Vehicle Sales Quote.`vehicle_unit` is not mandatory. Validate sets `allocation_status` to Unallocated when the unit is empty and Allocated when it is set. Vehicle Sales Order still requires a unit before reserve: submit and `_reserve_vehicle_unit` throw when the unit is empty. A draft order validate does not throw for an empty unit; the order field stays mandatory on the form. Cancelling an order that has no unit does not change a vehicle status.
+
+Alternative considered: leave the quote field mandatory and only document the gap. Rejected because a quote is written before a VIN is allocated. Another alternative was to let the order submit with no unit and skip reserve. Rejected because that is the early return this change removes.
+
+## ADR-015 — Proposed Repair Order status list (N-3, not applied)
+
+Date: 9 December 2026 (Asia/Manila). Read from `origin/develop` at `d90253c`. N-3 and B-11 stay gated. This row writes the list. It does not change `autods/service/doctype/repair_order/repair_order.json`, `autods/service/report/open_repair_orders/open_repair_orders.py`, or `autods/service/report/open_repair_orders/open_repair_orders.js`. Stored status values stay as they are.
 
 The form and Open Repair Orders can share these four values, in this order:
 

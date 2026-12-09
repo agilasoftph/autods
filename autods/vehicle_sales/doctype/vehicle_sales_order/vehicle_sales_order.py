@@ -82,6 +82,8 @@ class VehicleSalesOrder(Document):
 
 	def _validate_vehicle_unit_status(self):
 		if not self.vehicle_unit:
+			if self.docstatus == 1:
+				frappe.throw(_("Select a Vehicle Unit before reserving this order."))
 			return
 		if self.docstatus == 0:
 			status = frappe.db.get_value("Vehicle Unit", self.vehicle_unit, "status")
@@ -90,7 +92,7 @@ class VehicleSalesOrder(Document):
 
 	def _reserve_vehicle_unit(self):
 		if not self.vehicle_unit:
-			return
+			frappe.throw(_("Select a Vehicle Unit before reserving this order."))
 		current = frappe.db.get_value("Vehicle Unit", self.vehicle_unit, "status")
 		if current in (None, "Available"):
 			frappe.db.set_value("Vehicle Unit", self.vehicle_unit, {"status": "Reserved", "customer": self.customer})

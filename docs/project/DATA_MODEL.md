@@ -38,7 +38,7 @@ The AutoDS-module Vehicle Unit has `code`, a text `variant`, and the spec links.
 
 | From | To | Field |
 |---|---|---|
-| Vehicle Sales Quote | Vehicle Unit, Opportunity, Customer, Item | `vehicle_unit` required |
+| Vehicle Sales Quote | Vehicle Unit, Opportunity, Customer, Item | `vehicle_unit` optional. `allocation_status` is Unallocated until a unit is set |
 | Vehicle Sales Order | Vehicle Sales Quote, Vehicle Unit | `vehicle_sales_quote`, `vehicle_unit` |
 | Vehicle Delivery Note | Vehicle Sales Order, Vehicle Unit, Sales Invoice | set by mapper and by invoice submit |
 | Vehicle Receiving | Purchase Order, Supplier, Vehicle Unit | created or linked on submit |
