@@ -317,6 +317,8 @@ class TestJobCardClose(unittest.TestCase):
 		jc.actual_completion_date = None
 		jc.end_time = None
 		jc.work_details = [self._work_detail("Pending"), self._work_detail("Completed")]
+		# spec=JobCard replaces set_completion_timestamps with a mock, so the clock write never runs.
+		jc.set_completion_timestamps.side_effect = lambda: JobCard.set_completion_timestamps(jc)
 
 		with patch(
 			"autods.service.doctype.job_card.job_card.now",
@@ -335,6 +337,7 @@ class TestJobCardClose(unittest.TestCase):
 		jc.status = "Open"
 		jc.work_details = [self._work_detail("Pending")]
 
-		with patch.object(JobCard, "mark_completed_for_close") as mark_completed:
+		# spec=JobCard serves its own mark_completed_for_close, so a class patch is never called.
+		with patch.object(jc, "mark_completed_for_close") as mark_completed:
 			JobCard.before_submit(jc)
 			mark_completed.assert_called_once_with()

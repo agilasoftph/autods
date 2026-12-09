@@ -4,12 +4,13 @@
 import frappe
 from frappe.tests import IntegrationTestCase
 
+from autods.install import erpnext_leaf_item_group
+from autods.service.queries import spareparts_item_link_query
 from autods.spareparts.compatibility import (
 	get_compatible_parts,
 	is_part_compatible,
 	rule_matches,
 )
-from autods.service.queries import spareparts_item_link_query
 
 
 class TestPartsCompatibility(IntegrationTestCase):
@@ -55,7 +56,7 @@ class TestPartsCompatibility(IntegrationTestCase):
 
 	@classmethod
 	def _create_test_items(cls):
-		item_group = frappe.db.get_value("Item Group", {"is_group": 0}, "name") or "All Item Groups"
+		item_group = erpnext_leaf_item_group()
 		cls.item_universal = cls._create_sparepart("PC-TEST-SHOP-TOWEL", item_group)
 		cls.item_model = cls._create_sparepart("PC-TEST-OIL-FILTER", item_group)
 		cls.item_manual = cls._create_sparepart("PC-TEST-CLUTCH-KIT", item_group)
@@ -246,7 +247,7 @@ class TestPartsCompatibility(IntegrationTestCase):
 			doc.insert(ignore_permissions=True)
 
 	def test_universal_flag_clears_vehicle_fields(self):
-		item_group = frappe.db.get_value("Item Group", {"is_group": 0}, "name") or "All Item Groups"
+		item_group = erpnext_leaf_item_group()
 		temp_part = self._create_sparepart("PC-TEST-UNIVERSAL-FLAG", item_group)
 		doc = frappe.get_doc(
 			{

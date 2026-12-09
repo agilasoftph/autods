@@ -7,12 +7,15 @@ import frappe
 from frappe.tests import UnitTestCase
 from frappe.utils.data import flt, today
 
+from autods.install import ensure_erpnext_test_masters, erpnext_leaf_item_group
+
 
 class TestRepairOrder(UnitTestCase):
 	def _make_customer(self):
 		name = frappe.db.get_value("Customer", {}, "name")
 		if name:
 			return name
+		ensure_erpnext_test_masters()
 		doc = frappe.get_doc(
 			{
 				"doctype": "Customer",
@@ -46,7 +49,7 @@ class TestRepairOrder(UnitTestCase):
 		item_code = "RO-TEST-SERVICE-ITEM"
 		if frappe.db.exists("Item", item_code):
 			return item_code
-		item_group = frappe.db.get_value("Item Group", {"is_group": 0}, "name") or "All Item Groups"
+		item_group = erpnext_leaf_item_group()
 		doc = frappe.get_doc(
 			{
 				"doctype": "Item",
