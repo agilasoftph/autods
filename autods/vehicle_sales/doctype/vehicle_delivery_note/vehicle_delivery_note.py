@@ -112,7 +112,9 @@ class VehicleDeliveryNote(Document):
 		cost = self._get_vehicle_cost()
 		if cost <= 0:
 			frappe.msgprint(
-				_("Vehicle Unit {0} has zero cost recorded; skipping COGS posting.").format(self.vehicle_unit),
+				_("Vehicle Unit {0} has zero cost recorded; skipping COGS posting.").format(
+					self.vehicle_unit
+				),
 				alert=True,
 				indicator="orange",
 			)
@@ -149,7 +151,9 @@ class VehicleDeliveryNote(Document):
 		je.voucher_type = "Journal Entry"
 		je.posting_date = self.posting_date
 		je.company = self.company
-		je.user_remark = _("Vehicle Delivery {0} - VIN {1}").format(self.name, self.chassis_number or self.vehicle_unit)
+		je.user_remark = _("Vehicle Delivery {0} - VIN {1}").format(
+			self.name, self.chassis_number or self.vehicle_unit
+		)
 		je.append(
 			"accounts",
 			{
@@ -221,12 +225,24 @@ class VehicleDeliveryNote(Document):
 		if not self.vehicle_unit:
 			return
 		current = frappe.db.get_value("Vehicle Unit", self.vehicle_unit, "vehicle_delivery_note")
-		if current == self.name:
-			frappe.db.set_value(
-				"Vehicle Unit",
-				self.vehicle_unit,
-				{"vehicle_delivery_note": None, "status": "Reserved"},
-			)
+		if current != self.name:
+			return
+		frappe.db.set_value(
+			"Vehicle Unit",
+			self.vehicle_unit,
+			{
+				"vehicle_delivery_note": None,
+				"status": self._status_after_delivery_cancel(),
+			},
+		)
+
+	def _status_after_delivery_cancel(self):
+		"""Reserved only while a submitted Vehicle Sales Order still holds the unit."""
+		remaining = frappe.db.exists(
+			"Vehicle Sales Order",
+			{"vehicle_unit": self.vehicle_unit, "docstatus": 1},
+		)
+		return "Reserved" if remaining else "Available"
 
 	def _update_sales_order_status(self):
 		if not self.vehicle_sales_order:

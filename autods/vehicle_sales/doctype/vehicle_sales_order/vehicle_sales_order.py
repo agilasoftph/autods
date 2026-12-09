@@ -7,6 +7,7 @@ from frappe.model.document import Document
 from frappe.model.mapper import get_mapped_doc
 from frappe.utils.data import flt, getdate
 
+from autods.vehicle_sales.mapper_permissions import require_source_read
 from autods.vehicle_sales.sales_reporting import SALES_INVOICE_FOR_VSO, billing_status_for_amounts
 
 
@@ -137,6 +138,7 @@ class VehicleSalesOrder(Document):
 @frappe.whitelist()
 def make_vehicle_delivery_note(source_name, target_doc=None):
 	"""Map a Vehicle Sales Order to a Vehicle Delivery Note."""
+	require_source_read("Vehicle Sales Order", source_name)
 
 	def update_item(source, target, source_parent):
 		target.amount = source.amount
@@ -175,7 +177,7 @@ def make_sales_invoice(source_name, target_doc=None):
 	"""Map a Vehicle Sales Order to a standard Sales Invoice (one item line: vehicle item)."""
 	from frappe.model.mapper import get_mapped_doc
 
-	source = frappe.get_doc("Vehicle Sales Order", source_name)
+	require_source_read("Vehicle Sales Order", source_name)
 
 	def postprocess(src, target):
 		target.vehicle_unit = src.vehicle_unit

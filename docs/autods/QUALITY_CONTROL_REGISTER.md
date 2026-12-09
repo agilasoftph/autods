@@ -47,6 +47,20 @@ These are code-reading observations. They are not failed test cases. Severity is
 
 Commit `b1dda31` recorded its own test note in `docs/project/QUALITY_CONTROL_REGISTER.md`. This register does not copy those pass counts. They were not reproduced here.
 
+## Phase 1 first slice
+
+Recorded 9 December 2026 (Asia/Manila) from the chair note in `docs/autods/council/CHAIR.md`. Offline tests, no site:
+
+`python3 -m unittest autods.service.test_repair_charge_amounts autods.vehicle_sales.test_delivery_cancel_status autods.vehicle_sales.test_mapper_permissions`
+
+9 tests, 0 failures.
+
+| Acceptance | Result |
+|---|---|
+| N-6, B-07 | Repair Order customer, insurance, and warranty header totals, and the payer invoice groups, follow `charges`. `table_wlxj` and `insurance_bills` stay and are not recalculated as the amount source. |
+| N-2, B-12 | Delivery cancel sets Reserved when a submitted Vehicle Sales Order remains for the unit, and Available when none remains. |
+| N-7 | Vehicle-sales mappers call `require_source_read` before `get_mapped_doc` loads the source. A user without read on the quote cannot run `make_sales_order`. |
+
 ## Exit for Phase 0
 
-The documentation set is the deliverable. QC-01 through QC-11 stay open. Closing one requires a later cycle that runs the relevant test and writes the command output into this file.
+The documentation set is the Phase 0 deliverable. The open table above is that reading. The first-slice section records the later code for N-6, N-2, and N-7. Closing any other row still requires a later cycle that runs the relevant test and writes the command output into this file.

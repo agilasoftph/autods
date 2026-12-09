@@ -7,6 +7,8 @@ from frappe.model.document import Document
 from frappe.model.mapper import get_mapped_doc
 from frappe.utils.data import flt, getdate
 
+from autods.vehicle_sales.mapper_permissions import require_source_read
+
 
 class VehicleSalesQuote(Document):
 	def validate(self):
@@ -99,6 +101,7 @@ def make_from_opportunity(source_name, target_doc=None):
 	Customer (`party_name`) is copied only when Opportunity From is Customer.
 	Lead / Prospect party names are never written into the Customer Link field.
 	"""
+	require_source_read("Opportunity", source_name)
 
 	def postprocess(source, target):
 		target.naming_series = target.naming_series or "VSQ-.YYYY.-"
@@ -150,6 +153,7 @@ def make_from_lead(source_name, target_doc=None):
 	Customer (`party_name`) is left empty — Lead is not a Customer.
 	Contact email / mobile are copied when present.
 	"""
+	require_source_read("Lead", source_name)
 
 	def postprocess(source, target):
 		target.naming_series = target.naming_series or "VSQ-.YYYY.-"
@@ -182,6 +186,7 @@ def make_from_prospect(source_name, target_doc=None):
 
 	Customer (`party_name`) is left empty — Prospect is not a Customer.
 	"""
+	require_source_read("Prospect", source_name)
 
 	def postprocess(source, target):
 		target.naming_series = target.naming_series or "VSQ-.YYYY.-"
@@ -209,6 +214,7 @@ def make_from_prospect(source_name, target_doc=None):
 @frappe.whitelist()
 def make_from_customer(source_name, target_doc=None):
 	"""Map a Customer to a Vehicle Sales Quote with party_name prefilled."""
+	require_source_read("Customer", source_name)
 
 	def postprocess(source, target):
 		target.naming_series = target.naming_series or "VSQ-.YYYY.-"
@@ -239,6 +245,7 @@ def make_from_customer(source_name, target_doc=None):
 @frappe.whitelist()
 def make_sales_order(source_name, target_doc=None):
 	"""Map a Vehicle Sales Quote to a Vehicle Sales Order."""
+	require_source_read("Vehicle Sales Quote", source_name)
 
 	def update_item(source, target, source_parent):
 		target.amount = source.amount

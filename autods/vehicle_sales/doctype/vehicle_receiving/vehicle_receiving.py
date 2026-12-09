@@ -13,6 +13,7 @@ from autods.vehicle_sales.doctype.vehicle_sales_settings.vehicle_sales_settings 
 	get_company_settings,
 	get_settings,
 )
+from autods.vehicle_sales.mapper_permissions import require_source_read
 
 
 class VehicleReceiving(Document):
@@ -233,6 +234,8 @@ class VehicleReceiving(Document):
 def make_vehicle_receiving_from_purchase_order(source_name, target_doc=None):
 	"""Map a Purchase Order line to a single-VIN Vehicle Receiving (Fixed-Asset-style)."""
 	from frappe.model.mapper import get_mapped_doc
+
+	require_source_read("Purchase Order", source_name)
 
 	def postprocess(source, target):
 		target.posting_date = frappe.utils.getdate()
