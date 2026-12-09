@@ -11,11 +11,8 @@ from unittest.mock import MagicMock, patch
 
 def _install_import_stubs():
 	frappe_mod = sys.modules.get("frappe")
-	if (
-		frappe_mod is not None
-		and getattr(frappe_mod, "__file__", None)
-		and "site-packages" in frappe_mod.__file__
-	):
+	# A bench install lives under apps/frappe, not site-packages. Leave that module alone.
+	if frappe_mod is not None and getattr(frappe_mod, "__file__", None):
 		return
 
 	def _module(name, **attrs):
@@ -99,7 +96,9 @@ class TestMapperReadBeforeLoad(unittest.TestCase):
 	def setUp(self):
 		import frappe
 
+		previous = frappe.session.user
 		frappe.session.user = "sales@example.com"
+		self.addCleanup(setattr, frappe.session, "user", previous)
 		self.perm = patch(
 			"autods.vehicle_sales.mapper_permissions.get_role_permissions",
 			side_effect=lambda doctype, user=None: {"read": 1},
@@ -172,14 +171,14 @@ class TestMapperReadBeforeLoad(unittest.TestCase):
 			return {"read": 1}
 
 		self.role_perms.side_effect = perms
-		frappe.db.get_value.return_value = "other@example.com"
-		with patch(QUOTE_MAPPER) as read:
-			with patch.object(frappe, "get_doc", create=True) as loaded:
-				with self.assertRaises(frappe.PermissionError):
-					make_sales_order("VSQ-1")
-				read.assert_not_called()
-				loaded.assert_not_called()
-		frappe.db.get_value.assert_called_with("Vehicle Sales Quote", "VSQ-1", "owner")
+		with patch.object(frappe.db, "get_value", return_value="other@example.com") as owner:
+			with patch(QUOTE_MAPPER) as read:
+				with patch.object(frappe, "get_doc", create=True) as loaded:
+					with self.assertRaises(frappe.PermissionError):
+						make_sales_order("VSQ-1")
+					read.assert_not_called()
+					loaded.assert_not_called()
+		owner.assert_called_with("Vehicle Sales Quote", "VSQ-1", "owner")
 
 	def test_if_owner_of_the_quote_may_load_it(self):
 		import frappe
@@ -200,9 +199,9 @@ class TestMapperReadBeforeLoad(unittest.TestCase):
 			return "mapped"
 
 		self.role_perms.side_effect = perms
-		frappe.db.get_value.side_effect = owner
-		with patch(QUOTE_MAPPER, side_effect=mapped):
-			self.assertEqual(make_sales_order("VSQ-1"), "mapped")
+		with patch.object(frappe.db, "get_value", side_effect=owner):
+			with patch(QUOTE_MAPPER, side_effect=mapped):
+				self.assertEqual(make_sales_order("VSQ-1"), "mapped")
 		self.assertEqual(
 			events,
 			[
@@ -210,7 +209,6 @@ class TestMapperReadBeforeLoad(unittest.TestCase):
 				("load", "Vehicle Sales Quote", "VSQ-1"),
 			],
 		)
-		frappe.db.get_value.side_effect = None
 
 	def test_read_share_allows_the_quote_before_load(self):
 		events = []

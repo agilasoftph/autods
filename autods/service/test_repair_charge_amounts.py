@@ -9,11 +9,8 @@ import unittest
 
 
 def _install_import_stubs():
-	if (
-		"frappe" in sys.modules
-		and hasattr(sys.modules["frappe"], "__file__")
-		and "site-packages" in (sys.modules["frappe"].__file__ or "")
-	):
+	# A bench install lives under apps/frappe, not site-packages. Leave that module alone.
+	if "frappe" in sys.modules and getattr(sys.modules["frappe"], "__file__", None):
 		return
 
 	def _module(name, **attrs):

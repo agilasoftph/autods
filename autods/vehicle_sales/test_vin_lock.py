@@ -6,16 +6,13 @@
 import sys
 import types
 import unittest
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 
 def _install_import_stubs():
 	frappe_mod = sys.modules.get("frappe")
-	if (
-		frappe_mod is not None
-		and getattr(frappe_mod, "__file__", None)
-		and "site-packages" in frappe_mod.__file__
-	):
+	# A bench install lives under apps/frappe, not site-packages. Leave that module alone.
+	if frappe_mod is not None and getattr(frappe_mod, "__file__", None):
 		return
 
 	def _module(name, **attrs):
@@ -79,62 +76,70 @@ class TestVinLock(unittest.TestCase):
 	def test_chassis_change_is_rejected_after_submitted_receiving(self):
 		import frappe
 
-		frappe.db.get_value.return_value = {"code": "VIN-1", "chassis_number": "VIN-1"}
-		frappe.db.exists.side_effect = lambda doctype, filters: (
-			"VRC-1" if doctype == "Vehicle Receiving" else None
-		)
 		doc = self._unit(chassis_number="VIN-2")
-		with self.assertRaises(frappe.ValidationError) as raised:
-			VehicleUnit._reject_vin_change_after_transaction(doc)
+		with (
+			patch.object(frappe.db, "get_value", return_value={"code": "VIN-1", "chassis_number": "VIN-1"}),
+			patch.object(
+				frappe.db,
+				"exists",
+				side_effect=lambda doctype, filters: "VRC-1" if doctype == "Vehicle Receiving" else None,
+			),
+		):
+			with self.assertRaises(frappe.ValidationError) as raised:
+				VehicleUnit._reject_vin_change_after_transaction(doc)
 		self.assertIn("Chassis Number", str(raised.exception))
 		self.assertIn("Vehicle Receiving", str(raised.exception))
 		self.assertIn("VRC-1", str(raised.exception))
-		frappe.db.exists.side_effect = None
 
 	def test_code_change_is_rejected_after_submitted_order(self):
 		import frappe
-
-		frappe.db.get_value.return_value = {"code": "VIN-1", "chassis_number": "VIN-1"}
 
 		def exists(doctype, filters):
 			if doctype == "Vehicle Sales Order":
 				return "VSO-1"
 			return None
 
-		frappe.db.exists.side_effect = exists
 		doc = self._unit(code="VIN-2")
-		with self.assertRaises(frappe.ValidationError) as raised:
-			VehicleUnit._reject_vin_change_after_transaction(doc)
+		with (
+			patch.object(frappe.db, "get_value", return_value={"code": "VIN-1", "chassis_number": "VIN-1"}),
+			patch.object(frappe.db, "exists", side_effect=exists),
+		):
+			with self.assertRaises(frappe.ValidationError) as raised:
+				VehicleUnit._reject_vin_change_after_transaction(doc)
 		self.assertIn("Code", str(raised.exception))
 		self.assertIn("VSO-1", str(raised.exception))
-		frappe.db.exists.side_effect = None
 
 	def test_blank_chassis_can_be_filled_after_a_transaction(self):
 		import frappe
 
-		frappe.db.get_value.return_value = {"code": "VU-1", "chassis_number": ""}
-		frappe.db.exists.reset_mock()
 		doc = self._unit(code="VU-1", chassis_number="VIN-NEW")
-		VehicleUnit._reject_vin_change_after_transaction(doc)
-		frappe.db.exists.assert_not_called()
+		with (
+			patch.object(frappe.db, "get_value", return_value={"code": "VU-1", "chassis_number": ""}),
+			patch.object(frappe.db, "exists") as exists,
+		):
+			VehicleUnit._reject_vin_change_after_transaction(doc)
+		exists.assert_not_called()
 
 	def test_unchanged_vin_does_not_look_for_a_transaction(self):
 		import frappe
 
-		frappe.db.get_value.return_value = {"code": " vin-1 ", "chassis_number": "VIN-1"}
-		frappe.db.exists.reset_mock()
-		VehicleUnit._reject_vin_change_after_transaction(self._unit())
-		frappe.db.exists.assert_not_called()
+		with (
+			patch.object(frappe.db, "get_value", return_value={"code": " vin-1 ", "chassis_number": "VIN-1"}),
+			patch.object(frappe.db, "exists") as exists,
+		):
+			VehicleUnit._reject_vin_change_after_transaction(self._unit())
+		exists.assert_not_called()
 
 	def test_change_is_allowed_when_no_submitted_transaction_holds_the_unit(self):
 		import frappe
 
-		frappe.db.get_value.return_value = {"code": "VIN-1", "chassis_number": "VIN-1"}
-		frappe.db.exists.side_effect = lambda doctype, filters: None
-		VehicleUnit._reject_vin_change_after_transaction(self._unit(chassis_number="VIN-2"))
-		called = [call.args[0] for call in frappe.db.exists.call_args_list]
+		with (
+			patch.object(frappe.db, "get_value", return_value={"code": "VIN-1", "chassis_number": "VIN-1"}),
+			patch.object(frappe.db, "exists", side_effect=lambda doctype, filters: None) as exists,
+		):
+			VehicleUnit._reject_vin_change_after_transaction(self._unit(chassis_number="VIN-2"))
+		called = [call.args[0] for call in exists.call_args_list]
 		self.assertEqual(
 			called,
 			["Vehicle Receiving", "Vehicle Sales Order", "Vehicle Delivery Note"],
 		)
-		frappe.db.exists.side_effect = None

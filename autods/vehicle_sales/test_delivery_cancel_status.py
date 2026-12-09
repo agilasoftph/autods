@@ -6,16 +6,13 @@
 import sys
 import types
 import unittest
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 
 def _install_import_stubs():
 	frappe_mod = sys.modules.get("frappe")
-	if (
-		frappe_mod is not None
-		and getattr(frappe_mod, "__file__", None)
-		and "site-packages" in frappe_mod.__file__
-	):
+	# A bench install lives under apps/frappe, not site-packages. Leave that module alone.
+	if frappe_mod is not None and getattr(frappe_mod, "__file__", None):
 		return
 
 	def _module(name, **attrs):
@@ -73,72 +70,53 @@ class TestDeliveryCancelStatus(unittest.TestCase):
 		doc.vehicle_sales_order = "VSO-HOLD"
 		return doc
 
-	def test_available_when_the_linked_order_is_not_submitted(self):
+	def _run(self, doc, get_value, exists=None):
 		import frappe
 
-		frappe.db.get_value.return_value = "VDN-1"
-		frappe.db.exists.return_value = None
-		frappe.db.exists.reset_mock()
-		frappe.db.set_value.reset_mock()
+		with (
+			patch.object(frappe.db, "get_value", return_value=get_value),
+			patch.object(frappe.db, "exists", return_value=exists) as exists_mock,
+			patch.object(frappe.db, "set_value") as set_value,
+		):
+			VehicleDeliveryNote._unlink_from_vehicle_unit(doc)
+		return exists_mock, set_value
 
-		VehicleDeliveryNote._unlink_from_vehicle_unit(self._note())
-
-		frappe.db.exists.assert_called_once_with(
+	def test_available_when_the_linked_order_is_not_submitted(self):
+		exists, set_value = self._run(self._note(), "VDN-1", None)
+		exists.assert_called_once_with(
 			"Vehicle Sales Order",
 			{"name": "VSO-HOLD", "docstatus": 1},
 		)
-		frappe.db.set_value.assert_called_once_with(
+		set_value.assert_called_once_with(
 			"Vehicle Unit",
 			"VU-1",
 			{"vehicle_delivery_note": None, "status": "Available"},
 		)
 
 	def test_reserved_when_the_linked_order_is_still_submitted(self):
-		import frappe
-
-		frappe.db.get_value.return_value = "VDN-1"
-		frappe.db.exists.return_value = "VSO-HOLD"
-		frappe.db.exists.reset_mock()
-		frappe.db.set_value.reset_mock()
-
-		VehicleDeliveryNote._unlink_from_vehicle_unit(self._note())
-
-		frappe.db.exists.assert_called_once_with(
+		exists, set_value = self._run(self._note(), "VDN-1", "VSO-HOLD")
+		exists.assert_called_once_with(
 			"Vehicle Sales Order",
 			{"name": "VSO-HOLD", "docstatus": 1},
 		)
-		frappe.db.set_value.assert_called_once_with(
+		set_value.assert_called_once_with(
 			"Vehicle Unit",
 			"VU-1",
 			{"vehicle_delivery_note": None, "status": "Reserved"},
 		)
 
 	def test_second_submitted_order_does_not_reserve_the_unit(self):
-		import frappe
-
 		doc = self._note()
 		doc.vehicle_sales_order = None
-		frappe.db.get_value.return_value = "VDN-1"
-		frappe.db.exists.reset_mock()
-		frappe.db.set_value.reset_mock()
-
-		VehicleDeliveryNote._unlink_from_vehicle_unit(doc)
-
-		frappe.db.exists.assert_not_called()
-		frappe.db.set_value.assert_called_once_with(
+		exists, set_value = self._run(doc, "VDN-1")
+		exists.assert_not_called()
+		set_value.assert_called_once_with(
 			"Vehicle Unit",
 			"VU-1",
 			{"vehicle_delivery_note": None, "status": "Available"},
 		)
 
 	def test_leaves_status_when_the_unit_points_at_another_delivery(self):
-		import frappe
-
-		frappe.db.get_value.return_value = "VDN-OTHER"
-		frappe.db.exists.reset_mock()
-		frappe.db.set_value.reset_mock()
-
-		VehicleDeliveryNote._unlink_from_vehicle_unit(self._note())
-
-		frappe.db.exists.assert_not_called()
-		frappe.db.set_value.assert_not_called()
+		exists, set_value = self._run(self._note(), "VDN-OTHER")
+		exists.assert_not_called()
+		set_value.assert_not_called()

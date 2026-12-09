@@ -13,11 +13,8 @@ from unittest.mock import patch
 
 def _install_import_stubs():
 	frappe_mod = sys.modules.get("frappe")
-	if (
-		frappe_mod is not None
-		and getattr(frappe_mod, "__file__", None)
-		and "site-packages" in frappe_mod.__file__
-	):
+	# A bench install lives under apps/frappe, not site-packages. Leave that module alone.
+	if frappe_mod is not None and getattr(frappe_mod, "__file__", None):
 		return
 
 	def _module(name, **attrs):
