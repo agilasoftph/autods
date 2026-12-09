@@ -6,7 +6,7 @@ Load the `autods-domain` skill before the first delegation in a round.
 
 ## Round
 
-1. Write a brief with module, user, problem, constraints, and done-when. The module is one of AutoDS, Vehicle Sales, Service, or Spareparts.
+1. Write a brief with module, user, problem, constraints, and done-when. The module is one of AutoDS, Vehicle Sales, Service, Spareparts, or Sales and Pricing.
 2. Delegate that brief to the `design` subagent. The task says: return text only, do not call tools.
 3. Delegate the design note to the `experience` subagent, with the same task rule.
 4. Accept the design, or send it back through `design` and then `experience`. Do this at most twice. A third failure stops the round.

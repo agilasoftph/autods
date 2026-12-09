@@ -1,7 +1,7 @@
 {
  "app": "autods",
  "charts": [],
- "content": "[{\"id\":\"Uv659-fRw3\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Vehicle Units\",\"col\":4}},{\"id\":\"ZoaHi4tqVj\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Available Vehicle Units\",\"col\":4}},{\"id\":\"UDboMyiLqZ\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Reserved Vehicle Units\",\"col\":4}},{\"id\":\"rFkLIe_53p\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Sold Vehicle Units\",\"col\":4}},{\"id\":\"LIlRSzWdbc\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Vehicle Units In Service\",\"col\":4}},{\"id\":\"mLMLEW92v9\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"tLYsC37xpm\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Quick Access</b></span>\",\"col\":12}},{\"id\":\"ExhVJhloLg\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Quotation\",\"col\":3}},{\"id\":\"spZIKU23UP\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Order\",\"col\":3}},{\"id\":\"WaAICu4M4J\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Delivery Note\",\"col\":3}},{\"id\":\"MH2vMMm8RE\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Invoice\",\"col\":3}},{\"id\":\"M8XjzlM6KB\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"h1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Masters and Setup</b></span>\",\"col\":12}},{\"id\":\"c1\",\"type\":\"card\",\"data\":{\"card_name\":\"Vehicle Units\",\"col\":4}},{\"id\":\"38iQ6Vqfnr\",\"type\":\"card\",\"data\":{\"card_name\":\"Selling\",\"col\":4}},{\"id\":\"DHXvRPEZ-U\",\"type\":\"card\",\"data\":{\"card_name\":\"Stocks\",\"col\":4}},{\"id\":\"cCWw46u3ak\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"h3\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Reports</b></span>\",\"col\":12}},{\"id\":\"c3\",\"type\":\"card\",\"data\":{\"card_name\":\"Operational\",\"col\":4}},{\"id\":\"gZWo5Ygvzj\",\"type\":\"card\",\"data\":{\"card_name\":\"Cost Analysis\",\"col\":4}},{\"id\":\"h5x_BkoJEa\",\"type\":\"card\",\"data\":{\"card_name\":\"Analytics & Insights\",\"col\":4}}]",
+ "content": "[{\"id\":\"Uv659-fRw3\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Vehicle Units\",\"col\":4}},{\"id\":\"ZoaHi4tqVj\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Available Vehicle Units\",\"col\":4}},{\"id\":\"UDboMyiLqZ\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Reserved Vehicle Units\",\"col\":4}},{\"id\":\"rFkLIe_53p\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Sold Vehicle Units\",\"col\":4}},{\"id\":\"LIlRSzWdbc\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Vehicle Units In Service\",\"col\":4}},{\"id\":\"mLMLEW92v9\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"tLYsC37xpm\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Quick Access</b></span>\",\"col\":12}},{\"id\":\"ExhVJhloLg\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Quotation\",\"col\":3}},{\"id\":\"spZIKU23UP\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Sales Order\",\"col\":3}},{\"id\":\"WaAICu4M4J\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Delivery\",\"col\":3}},{\"id\":\"MH2vMMm8RE\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Invoice\",\"col\":3}},{\"id\":\"M8XjzlM6KB\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"h1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Masters and Setup</b></span>\",\"col\":12}},{\"id\":\"c1\",\"type\":\"card\",\"data\":{\"card_name\":\"Vehicle Units\",\"col\":4}},{\"id\":\"38iQ6Vqfnr\",\"type\":\"card\",\"data\":{\"card_name\":\"Selling\",\"col\":4}},{\"id\":\"DHXvRPEZ-U\",\"type\":\"card\",\"data\":{\"card_name\":\"Stocks\",\"col\":4}},{\"id\":\"cCWw46u3ak\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"h3\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Reports</b></span>\",\"col\":12}},{\"id\":\"c3\",\"type\":\"card\",\"data\":{\"card_name\":\"Operational\",\"col\":4}},{\"id\":\"gZWo5Ygvzj\",\"type\":\"card\",\"data\":{\"card_name\":\"Cost Analysis\",\"col\":4}},{\"id\":\"h5x_BkoJEa\",\"type\":\"card\",\"data\":{\"card_name\":\"Analytics & Insights\",\"col\":4}}]",
  "creation": "2026-02-06 15:48:19.757224",
  "custom_blocks": [],
  "docstatus": 0,
@@ -95,9 +95,9 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Quotation",
+   "label": "Vehicle Sales Quote",
    "link_count": 0,
-   "link_to": "Quotation",
+   "link_to": "Vehicle Sales Quote",
    "link_type": "DocType",
    "onboard": 1,
    "type": "Link"
@@ -106,9 +106,9 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Sales Order",
+   "label": "Vehicle Sales Order",
    "link_count": 0,
-   "link_to": "Sales Order",
+   "link_to": "Vehicle Sales Order",
    "link_type": "DocType",
    "onboard": 1,
    "type": "Link"
@@ -117,9 +117,9 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Delivery Note",
+   "label": "Vehicle Delivery Note",
    "link_count": 0,
-   "link_to": "Delivery Note",
+   "link_to": "Vehicle Delivery Note",
    "link_type": "DocType",
    "onboard": 1,
    "type": "Link"
@@ -139,9 +139,9 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Purchase Receipt",
+   "label": "Vehicle Receiving",
    "link_count": 0,
-   "link_to": "Purchase Receipt",
+   "link_to": "Vehicle Receiving",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -524,7 +524,7 @@
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Quotation",
+   "label": "Vehicle Quotation",
    "link_to": "Vehicle Sales Quote",
    "stats_filter": "[]",
    "type": "DocType"
@@ -532,7 +532,7 @@
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Sales Order",
+   "label": "Vehicle Sales Order",
    "link_to": "Vehicle Sales Order",
    "stats_filter": "[]",
    "type": "DocType"
@@ -540,7 +540,7 @@
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Delivery Note",
+   "label": "Vehicle Delivery",
    "link_to": "Vehicle Delivery Note",
    "stats_filter": "[]",
    "type": "DocType"

@@ -2,6 +2,8 @@
 
 An app for automotive dealers.
 
+Project assessment, architecture, and the development backlog live in [`docs/project/`](docs/project/PROJECT_STATUS.md). Start with `PROJECT_STATUS.md`. Agent instructions are in `AGENTS.md`.
+
 ### Installation
 
 You can install this app using the [bench](https://github.com/frappe/bench) CLI:
