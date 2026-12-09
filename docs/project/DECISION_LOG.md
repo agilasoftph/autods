@@ -102,7 +102,7 @@ These words stay where the code already uses them. They are not Repair Order hea
 
 Alternative considered: leave the form as Draft, Submitted, Approved, Rejected, Converted to RO, and change only the report to that list. Rejected because the report is an open-order list and that Select has no closed value, and Converted to RO is written on the estimate. Another alternative was to adopt the report filter Draft, In Progress, Paint, Completed, Cancelled as the form. Rejected because In Progress and Paint are not values the order controller sets.
 
-## ADR-017 — Job Card submits its Material Request when permitted
+## ADR-018 — Job Card submits its Material Request when permitted
 
 `JobCard.create_material_request` still creates one ERPNext Material Request of type Material Issue for the job's parts. After insert, it submits that request when the caller has Material Request submit permission. A caller without that permission keeps the draft and is told to submit it before issuing parts. Submitting the request does not create a Stock Entry and does not post a journal. Parts leave stock only when the Stock Entry from that request is submitted.
 

@@ -129,7 +129,7 @@ No test in this tree calls `_unlink_from_vehicle_unit`. The Reserved write is th
 
 `JobCard.create_material_request` (`autods/service/doctype/job_card/job_card.py`) is whitelisted. It requires a saved Job Card and a Repair Order. Items come from Repair Order spareparts (explicit charge names, otherwise the Job Card’s `service_charge_row`, otherwise all spareparts) plus Job Card `spareparts_requests` rows whose `material_request` is empty. Items already fully linked to a Material Request are skipped.
 
-`_create_material_request_from_repair_order` builds a Material Request with `material_request_type` Material Issue, `job_card`, and `repair_order`. Company comes from the item warehouses. A stock item without a warehouse throws. The insert is still the create step. ADR-017 then submits that same request when the caller has Material Request submit permission, and leaves the draft when they do not. `validate_incoming_material_demand` and `set_requested_qty` on the service Job Card return without using the hidden `job_card_item` field.
+`_create_material_request_from_repair_order` builds a Material Request with `material_request_type` Material Issue, `job_card`, and `repair_order`. Company comes from the item warehouses. A stock item without a warehouse throws. The insert is still the create step. ADR-018 then submits that same request when the caller has Material Request submit permission, and leaves the draft when they do not. `validate_incoming_material_demand` and `set_requested_qty` on the service Job Card return without using the hidden `job_card_item` field.
 
 `create_material_request` then writes the new name onto matching Job Card spareparts rows and returns `{doctype, name}`.
 
