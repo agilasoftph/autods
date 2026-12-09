@@ -7,7 +7,7 @@ import datetime
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import get_time, getdate, today
+from frappe.utils.data import get_time, getdate, today
 
 from autods.service.service_appointment_utils import get_expected_completion_datetime
 from autods.service.vehicle_schedule_utils import validate_vehicle_service_appointment_conflict
