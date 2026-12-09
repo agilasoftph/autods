@@ -10,7 +10,7 @@
 
 AutoDS on `develop` is a Frappe app with a working vehicle-sale chain and a working workshop chain, both posted through ERPNext. The sale uses Vehicle Sales Quote, Vehicle Sales Order, Vehicle Receiving, Vehicle Delivery Note, Vehicle Cost Ledger, and Sales Invoice. The workshop uses Service Appointment, Repair Estimate, Repair Order, Job Card, Gate Pass, and ShopFloor Schedule. Parts quantity stays on ERPNext Item and stock. There are 95 DocTypes in five modules.
 
-The twelve product areas are not all present. Warranty claim, trade-in, financing application, principal targets, registration, and a routed customer channel were not found. Two folders define Vehicle Unit. Four patch files are not registered. Service roles are named and not created. Frappe and ERPNext versions are not pinned.
+The twelve product areas are not all present. Warranty claim, trade-in, financing application, principal targets, registration, and a routed customer channel were not found. Two folders define Vehicle Unit. Four patch files are not registered. Service roles are named and not created. CI pins Frappe and ERPNext to `version-16`, the branches for the Frappe Cloud v16 site the owner named. No site URL and no patch build were given.
 
 This cycle writes that assessment to `docs/autods/` and leaves behavior unchanged. `docs/project/` from the same baseline commit remains the set cited by `AGENTS.md` and the always-apply rule.
 
@@ -29,7 +29,7 @@ Phase 0 here is documentation. It is not UAT and not production readiness.
 | Finance | Journal on receive and delivery. Invoice uses `charges`. Stock-ledger helper still present. Purchase Invoice and Payment Entry are not hooked. | [FINANCIAL_INTEGRATION.md](FINANCIAL_INTEGRATION.md) | Open under B-06 |
 | Quality | Assertion-bearing files exist. Empty scaffolds exist. | Register states tests were not run | No result to certify |
 | Security | System Manager dominates. Service roles undefined in-repo. Privacy hook commented. Cost whitelist has no permission call. | Matrix recorded, not applied | Open under B-04, B-09, B-10 |
-| DevOps | CI unpinned. Python `>=3.10`. Patch comment cites Frappe v14 docs. | No workflow edit | Open under B-02 |
+| DevOps | CI pins Frappe `version-16` and ERPNext `version-16`. The server job uses Python 3.14. The patch comment still cites Frappe v14 docs. | `.github/workflows/ci.yml` | Recorded under B-02 |
 | Documentation | `docs/project/` is the rule-cited set. This folder is the assignment path. | Decision log records the choice | B-01 waits on a human |
 
 ## Module progress
@@ -49,7 +49,7 @@ Phase 0 here is documentation. It is not UAT and not production readiness.
 | UVC Used / trade-in | No DocType | Same Vehicle Unit plus acquisition facts | — | Phase 2. Not started. |
 | OEM Principal | Vehicle Make | Targets as ERPNext postings | Make master | Phase 2. Not started. |
 | CEX Customer experience | Static `customer_portal.html` | Notifications, then a portal | HTML file only | Phase 3. Not started. |
-| ADM Administration | Settings, series, company rows, dimensions | Branch, roles, privacy fields | Settings JSON and `setup.py` | B-02, B-04, B-09 |
+| ADM Administration | Settings, series, company rows, dimensions | Branch, roles, privacy fields | Settings JSON and `setup.py`. Framework branch recorded as Frappe Cloud v16 | B-04, B-09 |
 
 ## Architecture decisions
 
@@ -61,7 +61,7 @@ No features were tested, because this cycle is assessment-only. See [QUALITY_CON
 
 ## Risk and blockers
 
-See [RISK_REGISTER.md](RISK_REGISTER.md). Production is blocked by the duplicate Vehicle Unit (R-01), unsettled inventory posting (R-02), the stock-ledger helper (R-03), repair status disagreement (R-05), and unpinned framework versions (R-10).
+See [RISK_REGISTER.md](RISK_REGISTER.md). Production is blocked by the duplicate Vehicle Unit (R-01), unsettled inventory posting (R-02), the stock-ledger helper (R-03), and repair status disagreement (R-05). B-02 records the framework branches as Frappe Cloud v16 / `version-16`.
 
 ## Repository changes
 
@@ -78,7 +78,7 @@ Not deleted: stub Vehicle Unit, legacy repair children, portal HTML, or the olde
 Prioritized tasks, all waiting on a human before any breaking edit:
 
 1. **B-01** Chairperson. Choose whether agents should cite `docs/autods/` or keep citing `docs/project/`. Depends on nothing. Acceptance: a decision-log row. The rule file changes only if the row says to change it.
-2. **B-02** DevOps. Name the site’s Frappe and ERPNext branches. Depends on access to the site. Acceptance: branches written down before CI is edited.
+2. **B-02** DevOps. The site owner named Frappe Cloud v16. CI pins Frappe `version-16` and ERPNext `version-16`. No site URL and no patch build. Acceptance met in ADR-P0R-008: the branches are in the decision log and the workflow names them.
 3. **B-04** Security. Confirm Service User and Service Manager exist on the site. Depends on the site. Acceptance: recorded role names. Do not apply the full matrix in that change.
 4. **B-03** Backend. Keep or drop the four unregistered patches. Depends on B-02 if the decision is validated by a migrate. Acceptance: a line per patch in the migration plan.
 5. **B-06** Finance. Write the single inventory-debit case and the fate of `add_cost_to_vehicle_serial`. Depends on B-02 for a scratch site if they want a posting experiment. Acceptance: the case is in the decision log before controller edits.
