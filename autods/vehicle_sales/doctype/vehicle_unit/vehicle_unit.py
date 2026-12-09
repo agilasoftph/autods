@@ -53,9 +53,7 @@ class VehicleUnit(Document):
 		"""
 		if self.is_new() or not self.name:
 			return
-		previous = frappe.db.get_value(
-			"Vehicle Unit", self.name, ["code", "chassis_number"], as_dict=True
-		)
+		previous = frappe.db.get_value("Vehicle Unit", self.name, ["code", "chassis_number"], as_dict=True)
 		if not previous:
 			return
 		changed = [
