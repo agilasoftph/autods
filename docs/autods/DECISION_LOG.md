@@ -64,3 +64,76 @@ The site owner confirmed the dealership site runs Frappe Cloud v16. That name is
 `.github/workflows/ci.yml` runs `bench init --frappe-branch version-16` and `bench get-app --branch version-16` for ERPNext. The server job uses Python 3.14 because Frappe `version-16` declares `requires-python = ">=3.14,<3.15"`. Python 3.10 cannot parse the `type ConfType = ...` statement in that branch. Node is 24 because that branch’s `package.json` sets `engines.node` to `>=24`. MariaDB stays at 10.6, which that branch still accepts (older than 10.6 warns; newer than 11.8 is untested). The workflow writes `skip-ssl` for the client because Ubuntu’s MariaDB 11.8 client requires TLS and the 10.6 service has none.
 
 The commented `frappe~=15.0.0` line in `pyproject.toml` no longer names version 15. Frappe stays a bench install. No package was added.
+
+## ADR-P0R-009 — Personal fields for `user_data_fields`, N-8 still gated
+
+N-8 in `docs/project/DEVELOPMENT_BACKLOG.md` would declare these names in `autods/hooks.py`. That edit stays gated. This row is the field list B-09 asks for. `user_data_fields` in `hooks.py` remains the commented Frappe template. This is a repository inventory for a later hook. It is not a finding that the Data Privacy Act is met.
+
+Names below are the `fieldname` values in the DocType JSON on `develop`. The canonical Vehicle Unit is `autods/vehicle_sales/doctype/vehicle_unit`. The legacy stub `autods/autods/doctype/vehicle_unit` has no `plate_no`, `engine_number`, `chassis_number`, or `customer`.
+
+### Vehicle Unit plate, engine, and chassis
+
+| Fieldname | Type | Label |
+|---|---|---|
+| `plate_no` | Data | Plate No |
+| `engine_number` | Data | Engine Number |
+| `chassis_number` | Data | Chassis Number |
+
+### Quote contact email and mobile
+
+Vehicle Sales Quote (`autods/vehicle_sales/doctype/vehicle_sales_quote/vehicle_sales_quote.json`):
+
+| Fieldname | Type | Label | Notes |
+|---|---|---|---|
+| `contact_email` | Data, options `Email` | Contact Email | read only |
+| `contact_mobile` | Small Text | Mobile No | read only |
+
+The same two field names, types, and labels are on Vehicle Sales Order and Vehicle Delivery Note. A later hook that redacts only the quote leaves the copies.
+
+### Repair contact email and mobile
+
+Repair Order and Repair Estimate have no `contact_email` and no `contact_mobile`.
+
+Service Appointment has `contact_mobile` (Data, label Contact Mobile). It has no `contact_email`. Its `contact_person` is Data, not a Link to Contact. The quote's `contact_person` is a Link to Contact.
+
+### Customer links
+
+These are Link fields whose options are `Customer`.
+
+| DocType | Fieldname | Label |
+|---|---|---|
+| Vehicle Unit | `customer` | Customer |
+| Vehicle Sales Quote | `party_name` | Customer |
+| Vehicle Sales Order | `customer` | Customer |
+| Vehicle Delivery Note | `customer` | Customer |
+| Repair Order | `customer` | Customer |
+| Repair Order | `insurance` | Insurance |
+| Repair Order | `insurance_company` | Insurance Company |
+| Repair Order | `warranty` | Warranty |
+| Repair Order | `insurance_bill_to` | Insurance Bill To |
+| Repair Estimate | `customer` | Customer |
+| Repair Estimate | `insurance_company` | Insurance Company |
+| Repair Estimate | `warranty` | Warranty |
+| Service Appointment | `customer` | Customer |
+| Job Card | `customer` | Customer |
+| Gate Pass | `customer` | Customer |
+
+The quote has no field named `customer`. The Customer link is `party_name`. `customer_name` on the quote is Data, fetched from `party_name.customer_name`.
+
+Insurance, insurance company, warranty, and insurance bill-to links are filtered to Customer rows with `custom_is_insurance` or `custom_is_warranty`. They still point at Customer.
+
+Child rows store another Customer link named `bill_to` on Repair Order Charges, Repair Order Services, Repair Order Spareparts, Repair Order Overhead, Repair Estimate Charges, Repair Estimate Services, Repair Estimate Spareparts, Repair Estimate Overhead, RO Legacy Service Row, and Service Template Charges.
+
+### Copies of plate, engine, and chassis
+
+Repair Order and Repair Estimate fetch these from the unit:
+
+| Fieldname | Fetched from | Label |
+|---|---|---|
+| `plate_no` | `vehicle_unit.plate_no` | Plate No |
+| `vehicle_engine_number` | `vehicle_unit.engine_number` | Engine Number |
+| `vehicle_chassis_number` | `vehicle_unit.chassis_number` | Chassis Number |
+
+Vehicle Sales Quote fetches `engine_number` from `vehicle_unit.engine_number` and `chassis_number` from `vehicle_unit.chassis_number`. Service Appointment fetches `plate_no` from `vehicle_unit.plate_no` and has no engine or chassis field.
+
+`vehicle_id_no` on Repair Order, Repair Estimate, and Service Appointment is fetched from `vehicle_unit.code`. On received units that code is the chassis. It is a separate field from `chassis_number`.
