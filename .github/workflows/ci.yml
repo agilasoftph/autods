@@ -79,7 +79,11 @@ jobs:
             ${{ runner.os }}-yarn-
 
       - name: Install MariaDB Client
-        run: sudo apt-get install -y mariadb-client
+        run: |
+          sudo apt-get install -y mariadb-client
+          # Ubuntu's MariaDB 11.8 client requires TLS. The mariadb:10.6 service has none.
+          # Bench's own mariadb calls read this file, so a flag on our two commands is not enough.
+          printf '[client]\nskip-ssl\n' > ~/.my.cnf
 
       - name: Setup
         run: |

@@ -61,6 +61,6 @@ The quality register states that no feature was tested. Static `assert` counts a
 
 The site owner confirmed the dealership site runs Frappe Cloud v16. That name is Frappe `version-16` and ERPNext `version-16`. No site URL and no patch build were named, so CI does not pin a commit or a `16.x.y` release.
 
-`.github/workflows/ci.yml` runs `bench init --frappe-branch version-16` and `bench get-app --branch version-16` for ERPNext. The server job uses Python 3.14 because Frappe `version-16` declares `requires-python = ">=3.14,<3.15"`. Python 3.10 cannot parse the `type ConfType = ...` statement in that branch. Node is 24 because that branch’s `package.json` sets `engines.node` to `>=24`. MariaDB stays at 10.6, which that branch still accepts (older than 10.6 warns; newer than 11.8 is untested).
+`.github/workflows/ci.yml` runs `bench init --frappe-branch version-16` and `bench get-app --branch version-16` for ERPNext. The server job uses Python 3.14 because Frappe `version-16` declares `requires-python = ">=3.14,<3.15"`. Python 3.10 cannot parse the `type ConfType = ...` statement in that branch. Node is 24 because that branch’s `package.json` sets `engines.node` to `>=24`. MariaDB stays at 10.6, which that branch still accepts (older than 10.6 warns; newer than 11.8 is untested). The workflow writes `skip-ssl` for the client because Ubuntu’s MariaDB 11.8 client requires TLS and the 10.6 service has none.
 
 The commented `frappe~=15.0.0` line in `pyproject.toml` no longer names version 15. Frappe stays a bench install. No package was added.
