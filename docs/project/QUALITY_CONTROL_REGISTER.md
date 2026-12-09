@@ -41,6 +41,12 @@ No critical defect was introduced by this cycle's diff. QC-01 through QC-03 were
 | QC-04 | Delivery cancel sets Reserved only when a submitted Vehicle Sales Order remains, otherwise Available. |
 | QC-07 | Vehicle-sales mappers check source read before they load the document. Other whitelisted methods are unchanged. |
 
+## N-10 Vehicle Profit
+
+9 December 2026 (Asia/Manila). Offline tests, no site: `python3 -m unittest autods.vehicle_sales.test_sales_reporting` (7 passed, 0 failed).
+
+The report is one row per delivered unit. Gross profit is submitted Sales Invoice `grand_total` where `custom_vehicle_sales` is set, minus submitted Vehicle Cost Ledger `amount` where `cost_type` is COGS, for the delivery company. Company and delivery-date filters are on the query. Journal posting is unchanged. The report was not executed on MariaDB.
+
 ## Release judgement
 
 Phase 0 documentation and the reversible corrections are accepted as an assessment deliverable. The product is not UAT ready and not production ready.
