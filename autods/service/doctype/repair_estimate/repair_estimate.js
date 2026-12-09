@@ -182,6 +182,18 @@ frappe.ui.form.on('Repair Estimate', {
 			load_service_template(frm);
 		}, __('Actions'));
 
+		if (frm.doc.docstatus === 1 && frm.doc.status === 'Submitted') {
+			frm.add_custom_button(__('Approve'), function() {
+				frm.call({
+					method: 'approve',
+					doc: frm.doc,
+					callback: function() {
+						frm.reload_doc();
+					},
+				});
+			}, __('Actions'));
+		}
+
 		// Create Repair Order: when Submitted or Approved and not yet converted
 		if (frm.doc.docstatus === 1 && (frm.doc.status === 'Submitted' || frm.doc.status === 'Approved') && !frm.doc.repair_order) {
 			frm.add_custom_button(__('Repair Order'), function() {

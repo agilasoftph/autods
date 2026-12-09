@@ -48,7 +48,7 @@ Service Appointment
         submit: Scheduled -> Confirmed
         |
         +-> Repair Estimate (charges required to submit)
-        |         Approved is a manual status
+        |         Approved is set only by RepairEstimate.approve
         |         create_repair_order copies charges
         |
         +-> Repair Order (also created directly)
@@ -64,7 +64,7 @@ Service Appointment
                   +-> Exit Gate Pass after job cards are Completed
 ```
 
-Not built: server-side estimate approval, repair-order Completed status, road test, separate quality-control document, customer follow-up.
+Not built: repair-order Completed status, road test, separate quality-control document, customer follow-up. Estimate approval is `RepairEstimate.approve`.
 
 ## Parts counter
 

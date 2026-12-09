@@ -13,9 +13,21 @@ from autods.service.charge_service_row import (
 )
 from autods.service.service_appointment_utils import get_expected_completion_datetime
 
+# Service Manager is the dealership approver when that role exists on the site.
+# System Manager is the role this DocType already grants. No new Role record is added.
+ESTIMATE_APPROVER_ROLES = frozenset({"Service Manager", "System Manager"})
+
+
+def user_can_approve_estimate(user=None):
+	user = user or frappe.session.user
+	if user == "Administrator":
+		return True
+	return bool(ESTIMATE_APPROVER_ROLES.intersection(frappe.get_roles(user)))
+
 
 class RepairEstimate(Document):
 	def validate(self):
+		self._reject_manual_approval()
 		self.set_expected_completion_from_appointment()
 		self.set_financial_defaults()
 		self.calculate_child_table_amounts()
@@ -252,6 +264,21 @@ class RepairEstimate(Document):
 		if has_warranty and not self.warranty:
 			frappe.throw(_("Warranty is required when any line has Bill To = Warranty."))
 
+	def _reject_manual_approval(self):
+		"""Approved comes from approve(), not from the status Select."""
+		if self.status != "Approved":
+			return
+		if self.flags.get("via_approve_method"):
+			return
+		if self.name and not self.is_new():
+			previous = frappe.db.get_value("Repair Estimate", self.name, "status")
+			if previous == "Approved":
+				return
+		frappe.throw(
+			_("Approved is set only by Approve Estimate."),
+			frappe.PermissionError,
+		)
+
 	def before_submit(self):
 		if not self._charge_rows():
 			frappe.throw(_("Add at least one charge line before submitting the Repair Estimate."))
@@ -324,6 +351,24 @@ class RepairEstimate(Document):
 		except Exception as e:
 			frappe.log_error(f"Error fetching template items: {str(e)}", "Repair Estimate - Fetch Template")
 			frappe.throw(_("Error fetching items from template: {0}").format(str(e)))
+
+	@frappe.whitelist()
+	def approve(self):
+		"""Set status to Approved. Editing the status Select cannot do this."""
+		if not user_can_approve_estimate():
+			frappe.throw(_("Not permitted to approve a Repair Estimate."), frappe.PermissionError)
+		if self.docstatus != 1:
+			frappe.throw(_("Submit the Repair Estimate before approving it."))
+		if self.status == "Approved":
+			return self.name
+		if self.status != "Submitted":
+			frappe.throw(
+				_("Only a Submitted estimate can be approved. Current status is {0}.").format(self.status)
+			)
+		self.flags.via_approve_method = True
+		self.status = "Approved"
+		self.save()
+		return self.name
 
 	@frappe.whitelist()
 	def create_repair_order(self):

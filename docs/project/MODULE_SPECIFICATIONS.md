@@ -65,7 +65,7 @@ Outcome: appointment to released vehicle, with parts and labor billed to the rig
 Lifecycle in controllers:
 
 1. Service Appointment submit moves Scheduled to Confirmed.
-2. Repair Estimate submit requires at least one charge and sets Submitted. Approved and Rejected are manual.
+2. Repair Estimate submit requires at least one charge and sets Submitted. Approved is set only by `RepairEstimate.approve` for Service Manager, System Manager, or Administrator. Rejected stays a manual status. The status options are unchanged.
 3. `create_repair_order` copies charges when the estimate is Submitted or Approved.
 4. Repair Order submit requires an entry Gate Pass. The controller does not set a new status.
 5. Job Card planning creates one card per selected service charge. Submit sets Completed.

@@ -65,3 +65,9 @@ Alternative considered: reject every chassis edit after the first save, includin
 Vehicle Sales Quote.`vehicle_unit` is not mandatory. Validate sets `allocation_status` to Unallocated when the unit is empty and Allocated when it is set. Vehicle Sales Order still requires a unit before reserve: submit and `_reserve_vehicle_unit` throw when the unit is empty. A draft order validate does not throw for an empty unit; the order field stays mandatory on the form. Cancelling an order that has no unit does not change a vehicle status.
 
 Alternative considered: leave the quote field mandatory and only document the gap. Rejected because a quote is written before a VIN is allocated. Another alternative was to let the order submit with no unit and skip reserve. Rejected because that is the early return this change removes.
+
+## ADR-015 — Repair Estimate Approved is a server method
+
+`RepairEstimate.approve` is the only path that sets status Approved. Validate rejects a save that changes status to Approved without that method, including a user who edits the Select. The caller must be Administrator or hold Service Manager or System Manager. The status options stay Draft, Submitted, Approved, Rejected, and Converted to RO. No Role record is added. Service Manager is checked when the site already has that role. Rejected remains a Select value.
+
+Alternative considered: make the status field read-only. Rejected because Rejected and the other statuses are still set by existing submit and conversion paths, and this change does not replace those. Another alternative was to add a Service Manager permission row on Repair Estimate. Rejected because that applies the unapproved role matrix.
