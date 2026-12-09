@@ -27,6 +27,7 @@ Run the CLI under Node, never Bun.
 - `bot/lib/` is shared code. Never discovered.
 - `evals/` is filesystem evals (`evals/evals.config.ts` required).
   Not `bot/evals/`. That path is ignored.
+- `tsconfig.json` is plain JSON. `npm run check` typechecks only. tsx runs the bot, so nothing is compiled. The repo `check-json` hook rejects comments in this file.
 
 ## Do not
 
