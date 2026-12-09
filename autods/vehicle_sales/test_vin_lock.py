@@ -73,6 +73,10 @@ class TestVinLock(unittest.TestCase):
 			setattr(doc, key, value)
 		return doc
 
+	def test_cost_methods_remain_on_the_unit(self):
+		self.assertTrue(callable(VehicleUnit.update_current_cost))
+		self.assertTrue(callable(VehicleUnit.update_cost_summary))
+
 	def test_chassis_change_is_rejected_after_submitted_receiving(self):
 		import frappe
 

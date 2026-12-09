@@ -76,22 +76,6 @@ class VehicleUnit(Document):
 			)
 		)
 
-
-def _identifier_changed(previous, current):
-	old = (previous or "").strip()
-	new = (current or "").strip()
-	if not old:
-		return False
-	return old.lower() != new.lower()
-
-
-def _submitted_identity_transaction(vehicle_unit):
-	for doctype in ("Vehicle Receiving", "Vehicle Sales Order", "Vehicle Delivery Note"):
-		name = frappe.db.exists(doctype, {"vehicle_unit": vehicle_unit, "docstatus": 1})
-		if name:
-			return doctype, name
-	return None
-
 	def update_current_cost(self):
 		"""
 		Compute current cost from the Vehicle Cost Ledger (sum of submitted entries:
@@ -148,3 +132,19 @@ def _submitted_identity_transaction(vehicle_unit):
 			self.total_unit_cost = flt(self.current_cost, 2)
 		else:
 			self.total_unit_cost = flt(self.current_cost, 2) + flt(accessory_total, 2)
+
+
+def _identifier_changed(previous, current):
+	old = (previous or "").strip()
+	new = (current or "").strip()
+	if not old:
+		return False
+	return old.lower() != new.lower()
+
+
+def _submitted_identity_transaction(vehicle_unit):
+	for doctype in ("Vehicle Receiving", "Vehicle Sales Order", "Vehicle Delivery Note"):
+		name = frappe.db.exists(doctype, {"vehicle_unit": vehicle_unit, "docstatus": 1})
+		if name:
+			return doctype, name
+	return None
