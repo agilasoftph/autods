@@ -1,0 +1,63 @@
+# Test plan
+
+This plan says what to run later. **This assessment ran nothing.** No pass, fail, or coverage figure is claimed.
+
+## What exists
+
+Frappe integration tests are `test_*.py` files intended for `bench --site <site> run-tests --app autods`. CI (`.github/workflows/ci.yml`) does that after `bench init` with no Frappe or ERPNext branch and `bench --site test_site install-app autods`.
+
+`AGENTS.md` also names `python3 -m unittest autods.vehicle_sales.test_sales_reporting` as a run that does not need a site. This cycle did not execute that command.
+
+Static `assert` counts (source inspection, not a run):
+
+| File | `def test_` | `assert` tokens |
+|---|---|---|
+| `autods/overrides/test_stock_entry.py` | 14 | 28 |
+| `autods/service/doctype/job_card/test_job_card.py` | 25 | 41 |
+| `autods/service/doctype/repair_estimate/test_repair_estimate.py` | 6 | 10 |
+| `autods/service/doctype/repair_order/test_repair_order.py` | 1 | 5 |
+| `autods/service/doctype/service_appointment/test_service_appointment.py` | 7 | 15 |
+| `autods/service/test_charge_service_row.py` | 14 | 28 |
+| `autods/service/test_gate_pass_utils.py` | 6 | 10 |
+| `autods/service/test_job_card_planning.py` | 17 | 55 |
+| `autods/service/test_repair_order_invoice.py` | 12 | 37 |
+| `autods/service/test_repair_type_query.py` | 3 | 3 |
+| `autods/service/test_vehicle_schedule_utils.py` | 17 | 29 |
+| `autods/spareparts/test_compatibility.py` | 9 | 17 |
+| `autods/vehicle_sales/doctype/vehicle_unit/test_vehicle_unit.py` | 6 | 7 |
+| `autods/vehicle_sales/test_sales_reporting.py` | 4 | 17 |
+
+Empty scaffold classes (0 `def test_`) include the AutoDS-module tests for Body Type, Drive Type, Financing Institution, Fuel Type, Insurance, Repair Diagnostic, Repair Type, Service BOM, Service BOO, Transmission Type, Vehicle Item, the stub Vehicle Unit, VINCheck, Insurance Company, and several service masters (Gate Pass DocType test, Repair Concern, Service Inspection, Service Settings, ShopFloor Schedule, Spareparts Request, technician masters, Work Area) plus Vehicle Make, Model, Accessory, and Delivery Checklist Item.
+
+`autods/functionality_test.py` checks that DocTypes and files exist. `autods/docs/functionality_test_results.md` is a stored write-up. This assessment does not adopt that write-up as a current result.
+
+## Severity used when a test fails later
+
+Defined in [QUALITY_CONTROL_REGISTER.md](QUALITY_CONTROL_REGISTER.md): Critical, High, Medium, Low, Enhancement.
+
+## Cases to add when implementation starts
+
+These are not written as tests in this pull request.
+
+| ID | Case | Level |
+|---|---|---|
+| T-01 | Vehicle Item with Maintain Stock is rejected | Integration |
+| T-02 | Quotation with a vehicle item is rejected when the block flag is on | Integration |
+| T-03 | Receiving creates a unit whose `code` equals chassis, status Available, and one Base cost-ledger row | Integration |
+| T-04 | With `auto_post_je`, one Journal Entry is linked, debit inventory, credit stock received not billed | Integration |
+| T-05 | Order submit sets Reserved. Cancel with no delivery returns Available | Integration |
+| T-06 | Delivery submit sets Sold and a COGS ledger row. Cancel follows the approved B-12 rule | Integration |
+| T-07 | Sales Invoice billing status uses `vehicle_sales_order` on the header | Unit (`test_sales_reporting`) and one integration invoice |
+| T-08 | Repair Order invoice totals equal the charge lines for customer, insurance, and warranty | Extend `test_repair_order_invoice.py` |
+| T-09 | Open Repair Orders returns rows using only statuses the Select contains | Integration, after B-11 |
+| T-10 | `get_compatible_parts` respects make, model, and year | Already sketched in `test_compatibility.py`. Re-run on the pinned stack |
+| T-11 | A user without Sales Invoice create cannot call repair `make_sales_invoice` | Integration |
+| T-12 | `add_cost_to_vehicle_serial` is denied for a user without the approved role, after B-10 | Integration |
+
+## Site rule
+
+Integration tests run on a disposable site. They do not run against the dealership’s production database. Document names from a future run are copied into the quality register. A local unittest that stubs Frappe, such as `test_stock_entry.py` and `test_sales_reporting.py`, can run without a site and is still recorded as a command plus an outcome.
+
+## Phase 0 result
+
+No command was run. The register states that explicitly.

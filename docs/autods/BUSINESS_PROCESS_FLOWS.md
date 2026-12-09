@@ -1,0 +1,76 @@
+# Business process flows
+
+Flows below are either implemented in controllers or marked **Target**. Target steps have no DocType and are not in progress.
+
+Date: 9 December 2026 (Asia/Manila). Tree: `b1dda31`.
+
+## New vehicle, from supplier to customer
+
+Implemented path:
+
+1. Item is flagged `custom_vehicle_item` and is non-stock (`validators.validate_vehicle_item`).
+2. Purchase Order that contains such an item is flagged `is_vehicle_po`. Receiving status on the PO is Pending, Partially Received, or Fully Received, counted from submitted Vehicle Receiving documents.
+3. Vehicle Receiving posts. If no unit is linked, and `auto_create_vehicle_unit` is on, the controller creates Vehicle Unit with `code = chassis_number`, status Available, and a cost ledger Base row. Optional Journal Entry when `auto_post_je` is on.
+4. Vehicle Sales Quote requires a Vehicle Unit today (`reqd` on the field). Submit path exists. Mappers can start a quote from Opportunity, Lead, Prospect, or Customer.
+5. `make_sales_order` builds Vehicle Sales Order. Submit sets the unit Reserved when it was Available, and sets customer.
+6. `make_vehicle_delivery_note` builds Vehicle Delivery Note. Submit sets the unit Sold, writes COGS on the cost ledger, and can post the COGS journal.
+7. `make_sales_invoice` on the order builds a Sales Invoice. `si_integration.on_si_submit` maintains links. Billing status on the order follows the invoice grand total.
+
+Cancel of the order releases Reserved to Available. Cancel of the delivery sets the unit to Reserved when the delivery link matches. It does not look for another submitted order before choosing Reserved. That behavior is in `_unlink_from_vehicle_unit`.
+
+**Target, no document:** test drive, unallocated quote, discount approval, commission, pre-delivery inspection as its own record, release authorization separate from the checklist, LTO, OR, CR.
+
+## Workshop
+
+Implemented path:
+
+1. Service Appointment (Scheduled, Confirmed, In Progress, Completed, No-show, Cancelled). Creating an estimate or a repair order requires the appointment to be submitted and Confirmed or In Progress, with customer and vehicle.
+2. Repair Estimate can load a Service Template into charges and can create a Repair Order.
+3. Repair Order validate sums charges into service, parts, sundry, and bill-type nets, and computes insurance collectibles from participation, depreciation, and other fee fields. Sales taxes use the ERPNext tax row validator when the import is available.
+4. Job cards are created from selected service lines (`create_job_cards_from_plan`). One card is tied to a service charge row.
+5. Gate Pass (Entry, Exit, Both) can be created from the repair order. Job Card validate checks an entry gate pass.
+6. ShopFloor Schedule is a submittable bay booking with overlap checks in its controller.
+7. `create_material_request` inserts a Material Request and returns it. The method does not submit it.
+8. `make_sales_invoice` builds a draft Sales Invoice for one payer (`bill_type`, `bill_to`) from charges. Stock is not updated on that invoice (`repair_order_invoice.py` module docstring).
+
+**Target, no agreed status list yet:** a single lifecycle whose Select options match Open Repair Orders, Repair Orders by Status, and the form. Approval that cannot be typed into the status field by every user who can edit the document.
+
+## Parts
+
+Implemented path:
+
+1. Item is the part. Compatibility rows restrict make, model, variant, transmission, and year.
+2. `get_compatible_parts` and `is_part_compatible` are the whitelisted lookups.
+3. Supersession records an original part, a replacement, a type, and dates.
+4. Workshop demand becomes a Material Request from the job card or from Spareparts Request.`make_material_request`.
+5. Counter sale uses ERPNext Quotation, Sales Order, Delivery Note, and Sales Invoice. Those documents allow items that are not vehicle-tagged.
+
+**Target:** backorder and min/max specified against ERPNext reorder rules before any new DocType.
+
+## Warranty billing versus warranty claim
+
+Implemented: a charge line with bill type Warranty, a Customer in the warranty field, and a Sales Invoice for that payer.
+
+**Target:** claim submission, OEM approval, and reimbursement. VINCheck’s notice fields are a shell, not this process.
+
+## Finance and insurance at the sale
+
+**Target entirely.** The quote and order have price, discount, and taxes. They have no finance-application status and no insurance-policy link. Insurance Company in Sales and Pricing is not on the quote.
+
+## Used vehicle and trade-in
+
+**Target entirely.** No intake document was found. A used unit would still be a Vehicle Unit once the acquisition facts are specified.
+
+## Principal
+
+**Target entirely** beyond maintaining Vehicle Make and using it on the unit and on compatibility.
+
+## Customer channel
+
+Implemented scheduling is the desk Service Appointment. The static HTML file is not a step in this flow.
+
+## Administration
+
+Implemented: settings singles, per-company vehicle accounts, series, custom fields on migrate, accounting dimensions from the registered patches.
+
+**Target:** branch on the operational documents, role records for the service desk, and a personal-data field list.
