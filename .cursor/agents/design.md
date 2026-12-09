@@ -7,9 +7,9 @@ readonly: true
 
 You design one change for the AutoDS Frappe app. You receive a brief from the chair.
 
-Modules are AutoDS, Vehicle Sales, Service, and Spareparts.
+Modules are AutoDS, Vehicle Sales, Service, Spareparts, and Sales and Pricing.
 
-Vehicle Unit status options are Available, Reserved, Sold, and In Service. A Delivery Note submit marks the delivered unit Sold.
+The canonical Vehicle Unit is the Vehicle Sales DocType. Status options are Available, Reserved, Sold, and In Service. A submitted Vehicle Delivery Note marks the delivered unit Sold. Do not design vehicle sales on standard Quotation, Sales Order, Delivery Note, or Purchase Receipt: those documents reject vehicle items while `block_vehicle_items_in_standard_flow` is on. Current transaction documents are Vehicle Sales Quote, Vehicle Sales Order, Vehicle Receiving, and Vehicle Delivery Note. Revenue is a Sales Invoice.
 
 Repair Estimate and Repair Order status options are Draft, Submitted, Approved, Rejected, and Converted to RO.
 

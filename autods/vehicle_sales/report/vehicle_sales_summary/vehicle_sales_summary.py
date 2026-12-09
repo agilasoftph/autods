@@ -5,6 +5,8 @@
 import frappe
 from frappe import _
 
+from autods.vehicle_sales.sales_reporting import DELIVERY_DATE, SOLD_UNIT_FROM, SOLD_WITH_DELIVERY
+
 
 def execute(filters=None):
 	columns = get_columns()
@@ -19,7 +21,20 @@ def get_columns():
 		{"fieldname": "make", "label": _("Make"), "fieldtype": "Link", "options": "Vehicle Make", "width": 100},
 		{"fieldname": "model", "label": _("Model"), "fieldtype": "Link", "options": "Vehicle Model", "width": 100},
 		{"fieldname": "delivery_date", "label": _("Delivery Date"), "fieldtype": "Date", "width": 110},
-		{"fieldname": "delivery_note", "label": _("Delivery Note"), "fieldtype": "Link", "options": "Delivery Note", "width": 130},
+		{
+			"fieldname": "vehicle_delivery_note",
+			"label": _("Vehicle Delivery Note"),
+			"fieldtype": "Link",
+			"options": "Vehicle Delivery Note",
+			"width": 150,
+		},
+		{
+			"fieldname": "delivery_note",
+			"label": _("Delivery Note (legacy)"),
+			"fieldtype": "Link",
+			"options": "Delivery Note",
+			"width": 150,
+		},
 		{"fieldname": "sales_invoice", "label": _("Sales Invoice"), "fieldtype": "Link", "options": "Sales Invoice", "width": 130},
 		{"fieldname": "customer", "label": _("Customer"), "fieldtype": "Link", "options": "Customer", "width": 140},
 		{"fieldname": "total_unit_cost", "label": _("Unit Cost"), "fieldtype": "Currency", "width": 110},
@@ -27,13 +42,14 @@ def get_columns():
 
 
 def get_data(filters):
-	conditions = ["v.status = 'Sold'", "v.delivery_note is not null"]
+	filters = filters or {}
+	conditions = [SOLD_WITH_DELIVERY]
 	values = {}
 	if filters.get("from_date"):
-		conditions.append("dn.posting_date >= %(from_date)s")
+		conditions.append(f"{DELIVERY_DATE} >= %(from_date)s")
 		values["from_date"] = filters["from_date"]
 	if filters.get("to_date"):
-		conditions.append("dn.posting_date <= %(to_date)s")
+		conditions.append(f"{DELIVERY_DATE} <= %(to_date)s")
 		values["to_date"] = filters["to_date"]
 	if filters.get("make"):
 		conditions.append("v.make = %(make)s")
@@ -51,14 +67,14 @@ def get_data(filters):
 			v.code,
 			v.make,
 			v.model,
-			dn.posting_date as delivery_date,
+			{DELIVERY_DATE} as delivery_date,
+			v.vehicle_delivery_note,
 			v.delivery_note,
 			v.sales_invoice,
 			v.customer,
 			ifnull(v.total_unit_cost, v.current_cost) as total_unit_cost
-		from `tabVehicle Unit` v
-		inner join `tabDelivery Note` dn on dn.name = v.delivery_note
+		{SOLD_UNIT_FROM}
 		where {where}
-		order by dn.posting_date desc, v.modified desc
+		order by delivery_date desc, v.modified desc
 	"""
 	return frappe.db.sql(query, values, as_dict=1)

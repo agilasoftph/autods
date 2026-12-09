@@ -1,0 +1,30 @@
+---
+description: AutoDS architecture and governance for every change in this repository.
+alwaysApply: true
+---
+
+# AutoDS
+
+AutoDS extends Frappe and ERPNext. It does not replace Customer, Supplier, Item, Warehouse, Company, or the stock, buying, selling, and accounts documents.
+
+## Modules
+
+Frappe modules stay AutoDS, Vehicle Sales, Service, Spareparts, and Sales and Pricing. The twelve product areas in `docs/project/MODULE_SPECIFICATIONS.md` are boundaries inside those modules until a module split is approved in `docs/project/DECISION_LOG.md`.
+
+## Vehicle identity
+
+The canonical vehicle record is Vehicle Sales **Vehicle Unit** (`autods/vehicle_sales/doctype/vehicle_unit`). Do not add fields to `autods/autods/doctype/vehicle_unit`. Do not delete that duplicate folder without the approved migration.
+
+Vehicle items are non-stock Items with `custom_vehicle_item`. A Vehicle Unit is the inventory record. Do not keep a second quantity in ERPNext stock for the same unit. Standard Quotation, Sales Order, Delivery Note, and Purchase Receipt keep rejecting vehicle items while `block_vehicle_items_in_standard_flow` is on.
+
+## Money
+
+Post money through Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. Do not insert into GL Entry or Stock Ledger Entry. Vehicle Cost Ledger is the automotive cost subledger.
+
+## Change control
+
+No hardcoded company, branch, brand, tax rate, or manufacturer rule. No secrets in the repository. No destructive patch, DocType removal, or submitted-document rewrite without a decision-log entry and explicit approval.
+
+Read `docs/project/PROJECT_STATUS.md` before a large change. A council request still follows `.cursor/rules/autods-council.mdc`.
+
+Do not mark a feature complete unless the acceptance criteria in `docs/project/TEST_PLAN.md` are met and the result is recorded in `docs/project/QUALITY_CONTROL_REGISTER.md`.

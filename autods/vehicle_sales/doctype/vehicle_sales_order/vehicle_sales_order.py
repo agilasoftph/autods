@@ -7,6 +7,8 @@ from frappe.model.document import Document
 from frappe.model.mapper import get_mapped_doc
 from frappe.utils import flt, getdate
 
+from autods.vehicle_sales.sales_reporting import SALES_INVOICE_FOR_VSO, billing_status_for_amounts
+
 
 class VehicleSalesOrder(Document):
 	def validate(self):
@@ -123,20 +125,11 @@ class VehicleSalesOrder(Document):
 
 	def update_billing_status(self):
 		"""Recompute billing_status from Sales Invoices linked to this VSO."""
-		billed = frappe.db.sql(
-			"""
-			select coalesce(sum(grand_total), 0) as total
-			from `tabSales Invoice`
-			where docstatus = 1 and (vehicle_sales_order = %(name)s or vehicle_sales_order is null
-				and exists (select 1 from `tabSales Invoice Item` sii
-					where sii.parent = `tabSales Invoice`.name and sii.sales_order = %(name)s))
-			""",
-			{"name": self.name},
-		)
+		if not frappe.get_meta("Sales Invoice").has_field("vehicle_sales_order"):
+			return
+		billed = frappe.db.sql(SALES_INVOICE_FOR_VSO, {"name": self.name})
 		billed_total = flt(billed[0][0]) if billed else 0
-		new_status = "Not Billed"
-		if billed_total > 0:
-			new_status = "Fully Billed" if billed_total >= flt(self.grand_total) else "Partly Billed"
+		new_status = billing_status_for_amounts(billed_total, self.grand_total)
 		self.db_set("billing_status", new_status)
 		self.db_set("status", self._compute_overall_status())
 

@@ -1,0 +1,36 @@
+# Quality control register
+
+**Cycle:** Phase 0, 9 December 2026 (Asia/Manila)  
+**Reviewer stance:** Independent of the fact that the code runs. A query change is accepted only where the assertion matches the rule in `TEST_PLAN.md`.
+
+## Evidence
+
+| Feature | Tests executed | Passed | Failed | Defects | Status |
+|---|---|---|---|---|---|
+| Billing status thresholds and invoice SQL shape | `python3 -m unittest autods.vehicle_sales.test_sales_reporting` | 4 | 0 | None in these four tests | Testing complete for the pure rule. Not UAT |
+| Sold-unit SQL includes Vehicle Delivery Note and legacy Delivery Note | Same module, `test_sold_unit_query_prefers_vehicle_delivery_note_and_keeps_legacy` | 1 | 0 | None | Testing complete for the SQL text. The report was not executed on MariaDB |
+| Vehicle Sales navigation | JSON parse of the workspace and sidebar | Parse succeeded | 0 | None found in the edited JSON | Not a browser test |
+| Service Appointment System Manager permission | Inspection of the permission array | Row present | — | — | Not migrated on a site |
+| Settings `issingle` key | Inspection of the three DocType JSON files | Key is `issingle` | — | — | Not migrated on a site |
+| Full AutoDS suite | Not run | — | — | Environment has no bench site | Not tested |
+| Financial postings | Not re-executed | — | — | Open defects below remain | Not accepted as financially validated |
+
+## Defects still open
+
+| ID | Class | Finding |
+|---|---|---|
+| QC-01 | High | Vehicle Receiving can debit inventory through a Journal Entry while a later Purchase Invoice may debit it again. No code change this cycle |
+| QC-02 | High | Repair Order header totals still include legacy bill tables that `make_sales_invoice` does not read |
+| QC-03 | High | Sales User cannot read Vehicle Unit, and Repair Order is System Manager only, so the desks do not match the roles who do the work |
+| QC-04 | Medium | Delivery cancel always sets the unit to Reserved |
+| QC-05 | Medium | Open Repair Orders filters statuses the Repair Order Select does not contain |
+| QC-06 | Medium | Job Card creates a draft Material Request, and the stock mapper requires a submitted one |
+| QC-07 | Medium | Most whitelisted mappers do not call `has_permission` |
+| QC-08 | Low | Vehicle Sales Quote requires a unit before the customer has chosen a car |
+| QC-09 | Low | Repair Order status includes "Converted to RO" |
+
+No critical defect was introduced by this cycle's diff. QC-01 through QC-03 were already in the code and block a production claim. They are not marked resolved.
+
+## Release judgement
+
+Phase 0 documentation and the reversible corrections are accepted as an assessment deliverable. The product is not UAT ready and not production ready.

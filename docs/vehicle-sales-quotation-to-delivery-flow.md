@@ -1,5 +1,7 @@
 # Vehicle Sales: Quotation to Delivery Flow
 
+> **Superseded for implementation.** This note describes an earlier design that posts vehicle sales through ERPNext Quotation, Sales Order, Delivery Note, and Serial No. The code on `develop` uses Vehicle Sales Quote, Vehicle Sales Order, Vehicle Receiving, and Vehicle Delivery Note, and blocks vehicle items on the standard selling documents when `Vehicle Sales Settings.block_vehicle_items_in_standard_flow` is enabled. Use `docs/project/BUSINESS_PROCESS_FLOWS.md` and `docs/project/FINANCIAL_INTEGRATION.md` as the current reference. This file is kept so the earlier design remains visible.
+
 **Document version:** 1.0  
 **Module:** Vehicle Sales (AutoDS)  
 **Scope:** End-to-end flow from Quotation to Delivery, including cost and revenue accounting; adding costs on Vehicle Unit (accessories, features, configurations); how inventory cost is updated for the serial number; and **Vehicle Unit as an accounting dimension** for P&amp;L, inventory cost, and movement tracking per vehicle unit (auto-populated from serial numbers).

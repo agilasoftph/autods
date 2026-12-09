@@ -4,6 +4,8 @@
 import frappe
 from frappe import _
 
+from autods.vehicle_sales.sales_reporting import DELIVERY_DATE, SOLD_UNIT_FROM, SOLD_WITH_DELIVERY
+
 
 def execute(filters=None):
 	columns = get_columns()
@@ -20,19 +22,20 @@ def get_columns():
 
 
 def get_data(filters):
-	conditions = ["v.status = 'Sold'"]
+	filters = filters or {}
+	conditions = [SOLD_WITH_DELIVERY]
 	values = {}
 	if filters.get("from_date"):
-		conditions.append("dn.posting_date >= %(from_date)s")
+		conditions.append(f"{DELIVERY_DATE} >= %(from_date)s")
 		values["from_date"] = filters["from_date"]
 	if filters.get("to_date"):
-		conditions.append("dn.posting_date <= %(to_date)s")
+		conditions.append(f"{DELIVERY_DATE} <= %(to_date)s")
 		values["to_date"] = filters["to_date"]
 	where = " and ".join(conditions)
 	query = (
-		"select date_format(dn.posting_date, '%%Y-%%m') as period, count(*) as units_sold, "
+		f"select date_format({DELIVERY_DATE}, '%%Y-%%m') as period, count(*) as units_sold, "
 		"sum(ifnull(v.total_unit_cost, v.current_cost)) as total_cost "
-		"from `tabVehicle Unit` v inner join `tabDelivery Note` dn on dn.name = v.delivery_note "
-		"where " + where + " group by period order by period desc"
+		f"{SOLD_UNIT_FROM} "
+		f"where {where} group by period order by period desc"
 	)
 	return frappe.db.sql(query, values, as_dict=1)
