@@ -109,6 +109,9 @@ jobs:
         working-directory: /home/runner/frappe-bench
         run: |
           bench --site test_site set-config allow_tests true
+          # install-app does not run the ERPNext setup wizard. Those fixtures own the
+          # Customer Group, Territory, Item Group, and UOM records the server tests link to.
+          bench --site test_site execute autods.install.ensure_erpnext_test_masters
           bench --site test_site run-tests --app autods
         env:
           TYPE: server

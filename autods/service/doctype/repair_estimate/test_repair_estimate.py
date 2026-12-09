@@ -9,6 +9,7 @@ import frappe
 from frappe.tests import UnitTestCase
 from frappe.utils.data import add_days, flt, getdate, today
 
+from autods.install import ensure_erpnext_test_masters, erpnext_leaf_item_group
 from autods.service.doctype.repair_estimate.repair_estimate import RepairEstimate
 from autods.service.service_appointment_utils import get_expected_completion_datetime
 
@@ -32,6 +33,7 @@ class TestRepairEstimate(UnitTestCase):
 		name = frappe.db.get_value("Customer", {}, "name")
 		if name:
 			return name
+		ensure_erpnext_test_masters()
 		doc = frappe.get_doc(
 			{
 				"doctype": "Customer",
@@ -104,7 +106,7 @@ class TestRepairEstimate(UnitTestCase):
 		item_code = "RE-TEST-SERVICE-ITEM"
 		if frappe.db.exists("Item", item_code):
 			return item_code
-		item_group = frappe.db.get_value("Item Group", {"is_group": 0}, "name") or "All Item Groups"
+		item_group = erpnext_leaf_item_group()
 		doc = frappe.get_doc(
 			{
 				"doctype": "Item",
