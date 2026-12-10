@@ -81,7 +81,7 @@ Prioritized tasks, all waiting on a human before any breaking edit:
 2. **B-02** DevOps. The site owner named Frappe Cloud v16. CI pins Frappe `version-16` and ERPNext `version-16`. No site URL and no patch build. Acceptance met in ADR-P0R-008: the branches are in the decision log and the workflow names them.
 3. **B-04** Security. Confirm Service User and Service Manager exist on the site. Depends on the site. Acceptance: recorded role names. Do not apply the full matrix in that change.
 4. **B-03** Backend. Keep or drop the four unregistered patches. Depends on B-02 if the decision is validated by a migrate. Acceptance: a line per patch in the migration plan.
-5. **B-06** Finance. Write the single inventory-debit case and the fate of `add_cost_to_vehicle_serial`. Depends on B-02 for a scratch site if they want a posting experiment. Acceptance: the case is in the decision log before controller edits.
+5. **B-06** Finance. Write the single inventory-debit case and the fate of `add_cost_to_vehicle_serial`. Depends on B-02 for a scratch site if they want a posting experiment. Acceptance: the case is ADR-019 and ADR-020.
 6. **B-11** and **B-12** Service, QA, and backend. Approve the repair status list and the delivery-cancel rule. Depend on B-01 only for where the rule is written. Acceptance: the list and the rule, then a later PR.
 
 Do not start Phase 2 DocTypes from this status page.

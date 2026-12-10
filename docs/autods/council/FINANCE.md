@@ -117,3 +117,5 @@ A search of `autods/` Python, client scripts, and DocType JSON found no Purchase
 ## Left unchanged
 
 Controllers, settings, and the cost-ledger formula stay as they are. A later posting change needs an accepted case before any edit: one inventory debit per received unit, a delivery journal that uses the COGS cost-ledger amount, and a Purchase Invoice that clears stock received but not billed into creditors. Payment Entry remains ERPNext's collection document against the Sales Invoice. None of those is a new ledger.
+
+ADR-019 and ADR-020 are that case. The delivery journal uses the COGS ledger amount, and a Purchase Invoice debits stock received but not billed only when that receiving journal is submitted.

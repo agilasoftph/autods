@@ -121,3 +121,51 @@ Alternative considered: ship the roles as JSON under `autods/fixtures/`. Rejecte
 ERPNext's Material Request submit calls `validate_incoming_material_demand` and `set_requested_qty` on the linked Job Card. Those manufacturing methods read the hidden `job_card_item` field. The service Job Card implements both as no-ops so a service request can be submitted. Legacy spareparts child rows stay. No column is dropped.
 
 Alternative considered: leave every request as a draft and only document the manual submit. Rejected because ERPNext 16 rejects that submit unless the Job Card accepts the manufacturing calls, so the documented step still failed. Another alternative was a second parts ledger on the Job Card. Rejected because stock stays on ERPNext.
+
+## ADR-019 — Delivery COGS journal uses the cost-ledger amount
+
+Date: 10 December 2026 (Asia/Manila). On Vehicle Delivery Note submit, the COGS Journal Entry amount is the Vehicle Cost Ledger row passed into `_post_cogs_journal_entry` (field `amount`). It is not a second read of Vehicle Unit `current_cost`. `auto_post_je` still gates the journal. A missing row or an amount of zero or less skips the journal. Debit `cogs_account`, credit `vehicle_inventory_account`. A submit error may leave a new draft. Submitted journals already on sites are not rewritten. Accessory and installation amounts are not new ledger rows. The receiving journal, `add_cost_to_vehicle_serial`, and the cost-ledger formula stay.
+
+## ADR-020 — A draft receiving journal does not own the inventory debit
+
+Date: 10 December 2026 (Asia/Manila). A receiving Journal Entry owns the vehicle-inventory debit only when `docstatus` is 1. A draft (0) does not. On a vehicle line that would debit the receiving inventory account or the company inventory account, a draft journal leaves the account unchanged and stops the Purchase Invoice. The message names the journal and tells the accountant to submit it or cancel it, then bill again. A posted journal still points that line at stock received but not billed, and a missing clearing account still stops the invoice. A cancelled journal or no journal does not hold the line. A vehicle line on any other expense account stays. This app does not insert a GL Entry. When a draft and a posted journal both match the same line, the draft hold wins and the line is not redirected.
+
+## ADR-021 — user_data_fields stays the commented template
+
+Date: 10 December 2026 (Asia/Manila). `user_data_fields` stays the commented template in `autods/hooks.py`. Frappe matches `filter_by` to the User id and the request email only. No customer row on Repair Order, Vehicle Sales Quote, Vehicle Sales Order, or Vehicle Delivery Note stores that value. `contact_email`, `owner`, and `released_by` are not used as `filter_by`. No field is added. No saved row is rewritten. `partial` is not set. This is not a finding that the Data Privacy Act is met.
+
+## ADR-022 — The stub Vehicle Unit stays
+
+Date: 10 December 2026 (Asia/Manila). The stub Vehicle Unit at `autods/autods/doctype/vehicle_unit` stays. Removal still waits on the copied-site rehearsal in `docs/autods/MIGRATION_PLAN.md`. This cycle does not run it. No field is added there.
+
+## ADR-023 — charges stays the repair amount source
+
+Date: 10 December 2026 (Asia/Manila). `charges` stays the repair amount source. `table_wlxj`, `insurance_bills`, and the other legacy children stay. No column is dropped.
+
+## ADR-024 — Chassis remains Vehicle Unit code
+
+Date: 10 December 2026 (Asia/Manila). Receiving still copies the chassis into Vehicle Unit `code`. No mapped migrate and no rename in this cycle. ADR-013 stays in force.
+
+## ADR-025 — Service roles stay as ADR-017 left them
+
+Date: 10 December 2026 (Asia/Manila). Service User and Service Manager stay as ADR-017 left them. The target role matrix is not applied. Service Advisor, Technician, Parts User, Warranty Officer, and General Repair Manager are not created. No permission row is added or removed.
+
+## ADR-026 — Repair Order series stays GR
+
+Date: 10 December 2026 (Asia/Manila). Repair Order `naming_series` stays `GR.#########`.
+
+## ADR-027 — Pricing Strategy options stay Pricing Rule
+
+Date: 10 December 2026 (Asia/Manila). Pricing Strategy child table options stay the string `Pricing Rule`. The JSON is not edited. There is no migrate log.
+
+## ADR-028 — Repair Order status is not allow_on_submit
+
+Date: 10 December 2026 (Asia/Manila). Repair Order status is not `allow_on_submit`. A submitted order keeps the status it had at submit. The controller still does not write Submitted, Completed, or Cancelled. ADR-016 stays in force.
+
+## ADR-029 — Delivery cancel follows the order on that delivery
+
+Date: 10 December 2026 (Asia/Manila). On Vehicle Delivery Note cancel, the unit is Reserved only while the Vehicle Sales Order named on that delivery is still submitted. Otherwise Available. Another submitted order for the same unit does not reserve it. The controller already does this. This row does not change it.
+
+## ADR-030 — No Phase 2 or Phase 3 DocType in this cycle
+
+Date: 10 December 2026 (Asia/Manila). This cycle adds no test-drive, registration, warranty-claim, financing-application, trade-in, principal-target, or portal DocType. `customer_portal.html` stays unwired. Service BOM's vehicle field stays a link to Item. Vehicle Item stays. No branch field is added. ADR-012 stays in force.
