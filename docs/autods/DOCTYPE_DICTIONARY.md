@@ -1,6 +1,6 @@
 # DocType dictionary
 
-**Assessed tree:** `origin/develop` at `b1dda31` (9 December 2026, Asia/Manila). Warranty Claim (ADR-031), Trade In (ADR-032, appraisal facts in ADR-035), Financing (ADR-033, lender in ADR-036), and Registration (ADR-034, fee and authority labels in ADR-037) were added on 10 December 2026 (Asia/Manila).
+**Assessed tree:** `origin/develop` at `b1dda31` (9 December 2026, Asia/Manila). Warranty Claim (ADR-031), Trade In (ADR-032, appraisal facts in ADR-035), Financing (ADR-033, lender in ADR-036), and Registration (ADR-034, fee and authority labels in ADR-037) were added on 10 December 2026 (Asia/Manila). Customer Notice (ADR-038) was added the same day.
 
 **Method:** Every DocType JSON under `autods/`. 99 files. This catalog lists what is in the repository. It does not claim that a site has data in each table.
 
@@ -97,6 +97,7 @@ Child tables have no permission rows. `issingle` is the Frappe single-document f
 | Service | Technician Skills Group | Main | No | `field:skill_group_name` | System Manager | 3 | `autods/service/doctype/technician_skills_group/technician_skills_group.json` |
 | Service | Work Area | Main | No | `field:work_area_name` | System Manager | 6 | `autods/service/doctype/work_area/work_area.json` |
 | Service | Warranty Claim | Main | Yes | `naming_series:` | System Manager | 6 | `autods/service/doctype/warranty_claim/warranty_claim.json` |
+| Service | Customer Notice | Main | Yes | `naming_series:` | Service User, Service Manager, System Manager | 5 | `autods/service/doctype/customer_notice/customer_notice.json` |
 | Spareparts | Parts Compatibility | Main | No | `naming_series:` | System Manager | 15 | `autods/spareparts/doctype/parts_compatibility/parts_compatibility.json` |
 | Spareparts | Parts Supersession | Main | No | `naming_series:` | System Manager | 10 | `autods/spareparts/doctype/parts_supersession/parts_supersession.json` |
 | Spareparts | Spareparts Settings | Single | No | `—` | System Manager | 10 | `autods/spareparts/doctype/spareparts_settings/spareparts_settings.json` |
@@ -214,6 +215,10 @@ Links: repair_order → Repair Order; inspection_items → Service Inspection It
 - status: Draft / Submitted
 Links: vehicle_unit → Vehicle Unit; repair_order → Repair Order; sales_invoice → Sales Invoice
 
+### Customer Notice
+- status: Draft / Submitted
+Links: service_appointment → Service Appointment; sales_invoice → Sales Invoice
+
 ### Service Template Charges
 - service_item_type: Service / Spareparts / Overhead
 - bill_type: Customer / Insurance / Warranty
@@ -281,6 +286,7 @@ Links: item → Item; warehouse → Warehouse; sales_invoice → Sales Invoice; 
 | Service Appointment | SA-.######### |
 | Service Inspection | SI.######### |
 | Warranty Claim | WC-.YYYY.- |
+| Customer Notice | CN-.YYYY.- |
 | ShopFloor Schedule | SFS.######### |
 | Spareparts Request | SPR.######### |
 | Parts Compatibility | PC.######### |

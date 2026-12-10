@@ -75,6 +75,10 @@ Implemented slice (ADR-032, ADR-035): Trade In links a Vehicle Sales Order that 
 
 Implemented scheduling is the desk Service Appointment. The static HTML file is not a step in this flow.
 
+Implemented slice (ADR-038): Customer Notice names one Service Appointment or one Sales Invoice. The customer stays on that document. Status is Draft, then Submitted. The notice does not send a message, does not route the portal, and does not post a ledger.
+
+**Target:** sending the notice, a website route, and a portal after roles and `user_data_fields` exist. Principal targets stay a later document.
+
 ## Administration
 
 Implemented: settings singles, per-company vehicle accounts, series, custom fields on migrate, accounting dimensions from the registered patches.

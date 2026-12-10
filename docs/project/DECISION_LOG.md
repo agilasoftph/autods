@@ -271,3 +271,19 @@ Date: 10 December 2026 (Asia/Manila). ADR-034 left a fee amount off the document
 | LTO, OR, and CR | Not labels, not links, and not statuses. A link would need an authority master this document does not create. Status stays `Draft` then `Submitted`, so those names are not workflow values. They stay the Philippine configuration values of the authority, the receipt, and the certificate. |
 
 The registration still does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. No column is dropped.
+
+## ADR-038 — Customer Notice field list
+
+Date: 10 December 2026 (Asia/Manila). Phase 3 starts with one customer event and no new ledger. The roadmap names notifications on Service Appointment and Sales Invoice, and a portal only after roles and `user_data_fields` exist. The static HTML file is not that portal. This row is the smallest field list. ADR-030 kept a portal DocType out of that earlier cycle. ADR-021 stays: `user_data_fields` remains the commented template. Principal targets stay out. This row does not change a workspace, a desktop icon, or a module desktop file.
+
+Service DocType **Customer Notice** (`autods/service/doctype/customer_notice`). Series `CN-.YYYY.-`. System Manager, Service User, and Service Manager may create, submit, cancel, and amend. System Manager may also delete. No new role.
+
+| Field | Choice |
+|---|---|
+| `service_appointment` | Link to Service Appointment. Optional on the form. The notice names this appointment or a Sales Invoice, not both. The appointment must exist, must not be cancelled, and must name a Customer. The customer, the unit, and the plate are not copied. |
+| `sales_invoice` | Link to Sales Invoice. Optional on the form. Used only when the appointment is blank. This is the only money field. The notice has no Currency amount. The invoice must exist, must still be open (`docstatus` 0 or 1), and must name a Customer. The customer is not copied. |
+| `status` | Select `Draft` then `Submitted`. Default Draft. Read only. Not copied on amend. Not `allow_on_submit`. A draft cannot be labeled Submitted. Submit stores Submitted. Cancel stores Draft and does not change the appointment or the invoice. |
+
+The controller does not send mail, enqueue a job, publish a realtime event, or insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. It does not route `customer_portal.html`. `hooks.py` is not edited.
+
+Still open: sending the notice, a website route, a portal session, and principal targets. A target quantity, an incentive, and a holdback are not fields.
