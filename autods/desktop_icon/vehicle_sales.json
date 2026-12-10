@@ -14,7 +14,7 @@
  "modified_by": "Administrator",
  "name": "Vehicle Sales",
  "owner": "Administrator",
- "parent_icon": "ERPNext",
+ "parent_icon": "",
  "restrict_removal": 0,
  "roles": [],
  "standard": 1

@@ -4,22 +4,25 @@ app_publisher = "Agilasoft Technologies Inc."
 app_description = "An app for automotive dealers."
 app_email = "info@agilasoft.com"
 app_license = "mit"
+app_logo_url = "/assets/autods/images/autods-logo.svg"
+# Opens the Vehicle Sales workspace, which is the first icon on the AutoDS dock.
+app_home = "/desk/vehicle-sales"
 
 # Apps
 # ------------------
 
 # required_apps = []
 
-# Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "autods",
-# 		"logo": "/assets/autods/logo.png",
-# 		"title": "AutoDS",
-# 		"route": "/autods",
-# 		"has_permission": "autods.api.permission.has_app_permission"
-# 	}
-# ]
+# Frappe v16 apps screen reads this hook. A route under /desk keeps the tile on the desk.
+add_to_apps_screen = [
+	{
+		"name": app_name,
+		"logo": app_logo_url,
+		"title": app_title,
+		"route": app_home,
+		"sequence_id": 3,
+	}
+]
 
 # Includes in <head>
 # ------------------
