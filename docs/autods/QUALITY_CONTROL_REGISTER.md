@@ -92,3 +92,7 @@ ADR-019. On Vehicle Delivery Note submit, the COGS Journal Entry amount is the V
 Recorded 10 December 2026 (Asia/Manila).
 
 ADR-020. A receiving Journal Entry owns the vehicle-inventory debit only when `docstatus` is 1. On a vehicle line that would debit the receiving inventory account or the company inventory account, a draft journal leaves the account unchanged and stops the Purchase Invoice. The message names the journal. A posted journal still points that line at stock received but not billed. This app does not insert a GL Entry.
+
+`python3 -m unittest autods.vehicle_sales.test_purchase_invoice_inventory`
+
+20 tests, 0 failures.

@@ -3,9 +3,25 @@
 """Purchase Invoice debit for a vehicle that Vehicle Receiving already posted.
 
 The receiving journal debits vehicle inventory and credits stock received but
-not billed. The supplier invoice debits that clearing account. Delivery still
-posts cost of goods on the Vehicle Delivery Note.
+not billed. The supplier invoice debits that clearing account only when that
+journal is submitted. A draft journal leaves the account unchanged and stops
+the invoice. Delivery still posts cost of goods on the Vehicle Delivery Note.
 """
+
+
+def journal_debit_state(docstatus):
+	"""Whether the receiving journal has posted the inventory debit.
+
+	Integer 1 is posted. Integer 0 is draft. Cancelled, missing, and every
+	other value do not own the debit.
+	"""
+	if isinstance(docstatus, bool) or not isinstance(docstatus, int):
+		return "none"
+	if docstatus == 1:
+		return "posted"
+	if docstatus == 0:
+		return "draft"
+	return "none"
 
 
 def _serials(serial_no):
@@ -28,9 +44,7 @@ def matching_receivings(
 	pool = [
 		row
 		for row in receivings or []
-		if row.get("item") == item_code
-		and row.get("company") == company
-		and row.get("journal_owns_debit")
+		if row.get("item") == item_code and row.get("company") == company and row.get("journal_owns_debit")
 	]
 	if not pool:
 		return []
@@ -78,6 +92,77 @@ def debit_account(expense_account, receivings, company_inventory=None, company_c
 	return expense_account
 
 
+def matching_drafts(
+	receivings,
+	*,
+	item_code,
+	company,
+	purchase_order=None,
+	supplier=None,
+	serial_no=None,
+):
+	"""Receivings whose journal is still a draft for this line."""
+	pool = [
+		row
+		for row in receivings or []
+		if row.get("item") == item_code
+		and row.get("company") == company
+		and row.get("journal_debit_state") == "draft"
+	]
+	if not pool:
+		return []
+	serials = _serials(serial_no)
+	if serials:
+		return [
+			row
+			for row in pool
+			if (row.get("chassis_number") or "").strip() in serials
+			or (row.get("vehicle_unit") or "").strip() in serials
+		]
+	if purchase_order:
+		po_matches = [row for row in pool if row.get("purchase_order") == purchase_order]
+		if po_matches:
+			return po_matches
+	if supplier:
+		return [row for row in pool if row.get("supplier") == supplier]
+	return []
+
+
+def inventory_hold(
+	item_code,
+	expense_account,
+	receivings,
+	*,
+	company,
+	purchase_order=None,
+	supplier=None,
+	serial_no=None,
+	company_inventory=None,
+):
+	"""Draft journal that must stop this line before any clearing redirect.
+
+	The hold names the item and the journal. Any other expense account is
+	not a hold.
+	"""
+	if not expense_account:
+		return None
+	drafts = matching_drafts(
+		receivings,
+		item_code=item_code,
+		company=company,
+		purchase_order=purchase_order,
+		supplier=supplier,
+		serial_no=serial_no,
+	)
+	for row in drafts:
+		inventory = row.get("vehicle_inventory_account")
+		on_receiving = bool(inventory) and expense_account == inventory
+		on_company = bool(company_inventory) and expense_account == company_inventory
+		if on_receiving or on_company:
+			return {"item_code": item_code, "journal_entry": row.get("journal_entry")}
+	return None
+
+
 def apply_inventory_guard(
 	doc,
 	receivings,
@@ -87,14 +172,29 @@ def apply_inventory_guard(
 ):
 	"""Point received-vehicle lines at the clearing account.
 
-	Returns the item code when the line would debit vehicle inventory and no
-	clearing account exists. Returns None when the invoice can post.
+	Returns a hold when a draft journal matches a line that would debit
+	vehicle inventory. That line keeps its account. A draft wins over a
+	posted journal on the same line. Returns the item code when a posted
+	journal would debit vehicle inventory and no clearing account exists.
+	Returns None when the invoice can post.
 	"""
 	vehicle_item_codes = set(vehicle_item_codes or [])
 	for row in doc.get("items") or []:
 		item_code = row.get("item_code")
 		if item_code not in vehicle_item_codes:
 			continue
+		hold = inventory_hold(
+			item_code,
+			row.get("expense_account"),
+			receivings,
+			company=doc.get("company"),
+			purchase_order=row.get("purchase_order"),
+			supplier=doc.get("supplier"),
+			serial_no=row.get("serial_no"),
+			company_inventory=company_inventory,
+		)
+		if hold:
+			return hold
 		matched = matching_receivings(
 			receivings,
 			item_code=item_code,
@@ -175,6 +275,7 @@ def guard_purchase_invoice_inventory(doc, event=None):
 	}
 	receivings = []
 	for row in raw:
+		state = journal_debit_state(journal_status.get(row.journal_entry))
 		receivings.append(
 			{
 				"item": row.item,
@@ -185,7 +286,9 @@ def guard_purchase_invoice_inventory(doc, event=None):
 				"chassis_number": row.chassis_number,
 				"vehicle_inventory_account": row.vehicle_inventory_account,
 				"stock_received_but_not_billed": row.stock_received_but_not_billed,
-				"journal_owns_debit": journal_status.get(row.journal_entry) in (0, 1),
+				"journal_entry": row.journal_entry,
+				"journal_debit_state": state,
+				"journal_owns_debit": state == "posted",
 			}
 		)
 	company = get_company_settings(doc.company)
@@ -196,6 +299,12 @@ def guard_purchase_invoice_inventory(doc, event=None):
 		company_inventory=company.get("default_vehicle_inventory_account"),
 		company_clearing=company.get("default_stock_received_but_not_billed"),
 	)
+	if isinstance(blocked, dict):
+		frappe.throw(
+			_("Journal Entry {0} is a draft for {1}. Submit it or cancel it, then bill again.").format(
+				blocked.get("journal_entry"), blocked.get("item_code")
+			)
+		)
 	if blocked:
 		frappe.throw(
 			_(
