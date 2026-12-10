@@ -326,3 +326,21 @@ No new DocType, column, role, or Frappe module. No desktop icon and no Module Wo
 The page reads through `frappe.db`. It does not add Customer Notice permissions for Website User. `visible_customer_notices` is the filter. It does not import Frappe.
 
 Still open: principal targets. A target quantity, an incentive, and a holdback are not fields.
+
+## ADR-041 — Principal Target field list
+
+Date: 10 December 2026 (Asia/Manila). The roadmap had no field list for a principal target. This row is that list, for the smallest slice. The same row is in `docs/autods/DECISION_LOG.md`. ADR-040 left principal targets out. No new Frappe module is created, so no desktop icon and no Module Workspace are added. Vehicle Sales already has its icon and workspace. This row does not add the target to that workspace.
+
+Vehicle Sales DocType **Principal Target** (`autods/vehicle_sales/doctype/principal_target`). Series `PT-.YYYY.-`. System Manager and Sales User may create, submit, cancel, and amend. System Manager may also delete. No new role.
+
+| Field | Choice |
+|---|---|
+| `vehicle_make` | Link, required, to Vehicle Make. The make must exist. It is the principal. The master stays code and description. This record does not copy those fields. |
+| `sales_invoice` | Link to Sales Invoice. Optional. This is the only money field. The record has no Currency amount. When the link is set, the invoice must exist and must not be cancelled (`docstatus` 2). A blank link is allowed. |
+| `status` | Select `Draft` then `Submitted`. Default Draft. Read only. Not copied on amend. Not `allow_on_submit`. A draft cannot be labeled Submitted. Submit stores Submitted. Cancel stores Draft and does not change the make or the invoice. |
+| Quantity | Not a field. |
+| Incentive and holdback | Not fields. A Currency amount would be a second ledger beside the Sales Invoice. |
+
+The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. `hooks.py` is not edited. Logo and favicon files are not edited.
+
+Still open: a target quantity, an incentive, and a holdback, each as its own later decision. Incentive and holdback stay on the Sales Invoice.
