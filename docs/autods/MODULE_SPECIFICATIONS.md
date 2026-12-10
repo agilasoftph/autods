@@ -111,9 +111,9 @@ Repair Order `insurance_company` is a Link to Customer, not to Insurance Company
 
 **Evidence:** Vehicle Unit already has purchase date, purchase price, and status.
 
-**Built slice (ADR-032):** Trade In in Vehicle Sales. Fields are `vehicle_sales_order` (required; the order names the unit being sold), `acquired_vehicle_unit` (required; a different Vehicle Unit), `sales_invoice` (optional link; no amount on the trade-in), and `status` Draft then Submitted. Series `TI-.YYYY.-`. The trade-in does not create the unit and does not post a ledger.
+**Built slice (ADR-032, ADR-035):** Trade In in Vehicle Sales. Fields are `vehicle_sales_order` (required; the order names the unit being sold), `acquired_vehicle_unit` (required; a different Vehicle Unit), `odometer` (optional whole number, zero or more), `condition` (optional Good, Fair, or Poor), `encumbered` (check; the incoming registration carries a security interest), `sales_invoice` (optional link; no amount on the trade-in), and `status` Draft then Submitted. Series `TI-.YYYY.-`. The trade-in does not create the unit and does not post a ledger. The allowance is not a column. It stays on the Sales Invoice.
 
-**Still open:** Supplier versus Customer, odometer, condition, encumbrance, the incoming registration, the transfer document, and the allowance line or journal.
+**Still open:** Supplier versus Customer, the incoming registration, and the transfer document. The allowance line or journal stays on ERPNext.
 
 **Class:** ENHANCE the slice. CREATE the rest when those fields are decided.
 

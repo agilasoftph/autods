@@ -63,9 +63,9 @@ Implemented slice: Financing (ADR-033) links a Vehicle Sales Order that names a 
 
 ## Used vehicle and trade-in
 
-Implemented slice (ADR-032): Trade In links a Vehicle Sales Order that names the unit being sold, and a different acquired Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice link is the money. The trade-in does not post a ledger and does not create the unit.
+Implemented slice (ADR-032, ADR-035): Trade In links a Vehicle Sales Order that names the unit being sold, and a different acquired Vehicle Unit. Optional fields record the appraisal odometer, the condition, and whether the incoming registration is encumbered. Status is Draft, then Submitted. The Sales Invoice link is the allowance. The trade-in does not post a ledger, does not store an allowance amount, and does not create the unit.
 
-**Target:** odometer, condition, encumbrance, the party who sells the used unit, and the allowance line or journal.
+**Target:** the party who sells the used unit, the incoming registration, and the transfer document. The allowance line or journal stays on ERPNext.
 
 ## Principal
 

@@ -235,3 +235,16 @@ Vehicle Sales DocType **Registration** (`autods/vehicle_sales/doctype/registrati
 A linked Sales Invoice must still be open (`docstatus` 0 or 1). When that invoice has `vehicle_unit`, the value must be this unit. A missing dimension field does not block the link. `vehicle_sales_order` on the invoice is not compared. The registration does not insert a Sales Invoice, a Journal Entry, a Payment Entry, a GL Entry, or a Vehicle Cost Ledger row.
 
 Still open: filing date, who filed, receipt number, certificate number, paper-release date, conduction sticker, chattel mortgage, compulsory cover, a financing link, a Vehicle Delivery Note link, and a Customer link. LTO, OR, and CR stay configuration and are not field labels.
+
+## ADR-035 — Trade In appraisal facts
+
+Date: 10 December 2026 (Asia/Manila). ADR-032 left the allowance, the odometer, the condition, and the encumbrance open, and it left Supplier versus Customer open. This row closes the first four. It does not choose Supplier or Customer. `docs/autods/council/PROCESS.md` still does not choose that party, so the open choice stands. The incoming registration and the transfer document stay open. ADR-032's links and status list stay.
+
+| Field | Choice |
+|---|---|
+| `odometer` | Int. Optional. A whole number of zero or more when set. Blank is allowed on draft and on submit. It is the reading on the acquired unit at appraisal. It is not the delivery's `odometer_reading`, and it is not copied onto the Vehicle Unit. |
+| `condition` | Select. Optional. Blank, `Good`, `Fair`, or `Poor`. Any other value is rejected. This is the appraiser's grade of the acquired unit. |
+| `encumbered` | Check. Default clear. Checked means the incoming registration carries a security interest. It stores no payoff amount. |
+| Allowance | Not a field. A Currency amount would be a second ledger beside the Sales Invoice. The optional Sales Invoice remains the only money link. The allowance line or journal stays on that invoice. |
+
+No Supplier link and no Customer link is added. The trade-in still does not insert a Sales Invoice line, a Journal Entry, a Payment Entry, a GL Entry, or a Vehicle Cost Ledger row. Status stays Draft, then Submitted.

@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Trade In follows ADR-032.
+"""Trade In follows ADR-032 and ADR-035.
 
 This file reads the DocType JSON and the controller source, and it imports
 ``trade_in_rules``, which does not import Frappe. A bench that has already
@@ -12,7 +12,13 @@ import json
 import unittest
 from pathlib import Path
 
-from autods.vehicle_sales.trade_in_rules import DRAFT, SUBMITTED, TradeInError, evaluate_trade_in
+from autods.vehicle_sales.trade_in_rules import (
+	CONDITIONS,
+	DRAFT,
+	SUBMITTED,
+	TradeInError,
+	evaluate_trade_in,
+)
 
 SALES = Path(__file__).resolve().parent
 TRADE_JSON = SALES / "doctype" / "trade_in" / "trade_in.json"
@@ -48,6 +54,9 @@ def _trade(**overrides):
 		"invoice_docstatus": None,
 		"invoice_vehicle_sales_order": None,
 		"invoice_vehicle_unit": None,
+		"odometer": None,
+		"condition": None,
+		"encumbered": 0,
 		"status": DRAFT,
 		"docstatus": 0,
 		"submitting": False,
@@ -72,15 +81,39 @@ class TestTradeInDocument(unittest.TestCase):
 		self.assertEqual(status.get("default"), "Draft")
 		self.assertFalse(status.get("allow_on_submit"))
 		self.assertEqual(_field(meta, "naming_series")["options"], "TI-.YYYY.-")
+		odometer = _field(meta, "odometer")
+		self.assertEqual(odometer["fieldtype"], "Int")
+		self.assertEqual(odometer.get("non_negative"), 1)
+		self.assertFalse(odometer.get("reqd"))
+		condition = _field(meta, "condition")
+		self.assertEqual(condition["fieldtype"], "Select")
+		self.assertEqual(condition["options"], "\nGood\nFair\nPoor")
+		self.assertFalse(condition.get("reqd"))
+		encumbered = _field(meta, "encumbered")
+		self.assertEqual(encumbered["fieldtype"], "Check")
+		self.assertEqual(encumbered.get("default"), "0")
+		self.assertFalse(encumbered.get("reqd"))
 
 	def test_trade_in_does_not_copy_identity_or_store_money(self):
 		meta = _meta()
 		fieldnames = {field["fieldname"] for field in meta["fields"]}
 		fieldtypes = {field["fieldtype"] for field in meta["fields"]}
-		for copied in ("plate_no", "engine_number", "chassis_number", "code", "grand_total", "allowance"):
+		for copied in (
+			"plate_no",
+			"engine_number",
+			"chassis_number",
+			"code",
+			"grand_total",
+			"allowance",
+			"supplier",
+			"customer",
+		):
 			self.assertNotIn(copied, fieldnames)
 		self.assertNotIn("Currency", fieldtypes)
 		source = TRADE_PY.read_text(encoding="utf-8")
+		self.assertIn("odometer", source)
+		self.assertIn("condition", source)
+		self.assertIn("encumbered", source)
 		for word in MONEY_WORDS:
 			self.assertNotIn(word, source)
 		self.assertNotIn("insert(", source)
@@ -156,3 +189,17 @@ class TestTradeInRules(unittest.TestCase):
 				invoice_docstatus=1,
 				invoice_vehicle_unit="USED-1",
 			)
+
+	def test_appraisal_facts_are_optional_and_checked(self):
+		self.assertEqual(_trade(odometer=0, condition="Good", encumbered=1), DRAFT)
+		self.assertEqual(_trade(odometer=None, condition="", encumbered=None), DRAFT)
+		self.assertEqual(_trade(condition="Fair", encumbered="0"), DRAFT)
+		self.assertEqual(_trade(condition="Poor", encumbered=True), DRAFT)
+		self.assertEqual(CONDITIONS, ("Good", "Fair", "Poor"))
+		for odometer in (-1, 1.5, True, "100"):
+			with self.assertRaises(TradeInError):
+				_trade(odometer=odometer)
+		with self.assertRaises(TradeInError):
+			_trade(condition="Wreck")
+		with self.assertRaises(TradeInError):
+			_trade(encumbered=2)

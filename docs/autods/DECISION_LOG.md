@@ -162,3 +162,14 @@ ADR-P0R-004 recorded that these modules were on disk and absent from `autods/pat
 | `migrate_body_repair_order_to_repair_order` | Removed. It copied a column on Body Repair DocTypes that are not in the app. |
 
 The per-file note is in [MIGRATION_PLAN.md](MIGRATION_PLAN.md).
+
+## ADR-035 — Trade In appraisal facts
+
+Date: 10 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. ADR-032 left the allowance, the odometer, the condition, and the encumbrance open. This row closes those four. Supplier versus Customer stays open because `docs/autods/council/PROCESS.md` still does not choose that party.
+
+| Field | Choice |
+|---|---|
+| `odometer` | Int. Optional. A whole number of zero or more when set. Blank is allowed. The reading stays on the trade-in. |
+| `condition` | Select. Optional. Blank, `Good`, `Fair`, or `Poor`. |
+| `encumbered` | Check. Default clear. A security interest on the incoming registration. No payoff amount. |
+| Allowance | Not a field. The optional Sales Invoice remains the only money link. |
