@@ -1,8 +1,8 @@
 # DocType dictionary
 
-**Assessed tree:** `origin/develop` at `b1dda31` (9 December 2026, Asia/Manila). Warranty Claim was added on 10 December 2026 (Asia/Manila) under ADR-031.
+**Assessed tree:** `origin/develop` at `b1dda31` (9 December 2026, Asia/Manila). Warranty Claim (ADR-031) and Trade In (ADR-032) were added on 10 December 2026 (Asia/Manila).
 
-**Method:** Every DocType JSON under `autods/`. 96 files. This catalog lists what is in the repository. It does not claim that a site has data in each table.
+**Method:** Every DocType JSON under `autods/`. 97 files. This catalog lists what is in the repository. It does not claim that a site has data in each table.
 
 Two files share the name Vehicle Unit. The operational document is `autods/vehicle_sales/doctype/vehicle_unit` (40 fields, status Available / Reserved / Sold / In Service). The stub is `autods/autods/doctype/vehicle_unit` (16 fields, controller is `pass`).
 
@@ -12,13 +12,13 @@ Child tables have no permission rows. `issingle` is the Frappe single-document f
 ## Counts
 | Measure | Count |
 |---|---|
-| DocTypes | 96 |
-| Main | 49 |
+| DocTypes | 97 |
+| Main | 50 |
 | Child | 43 |
 | Single | 4 |
-| Submittable | 11 |
+| Submittable | 12 |
 | Module Service | 50 |
-| Module Vehicle Sales | 22 |
+| Module Vehicle Sales | 23 |
 | Module AutoDS | 17 |
 | Module Sales and Pricing | 4 |
 | Module Spareparts | 3 |
@@ -103,6 +103,7 @@ Child tables have no permission rows. `issingle` is the Frappe single-document f
 | Vehicle Sales | Compatible Vehicle Models | Child | No | `—` | — | 3 | `autods/vehicle_sales/doctype/compatible_vehicle_models/compatible_vehicle_models.json` |
 | Vehicle Sales | Delivery Checklist Item | Main | No | `field:code` | System Manager | 3 | `autods/vehicle_sales/doctype/delivery_checklist_item/delivery_checklist_item.json` |
 | Vehicle Sales | Edition Features | Child | No | `—` | — | 2 | `autods/vehicle_sales/doctype/edition_features/edition_features.json` |
+| Vehicle Sales | Trade In | Main | Yes | `naming_series:` | Sales User, System Manager | 6 | `autods/vehicle_sales/doctype/trade_in/trade_in.json` |
 | Vehicle Sales | Vehicle Accessory | Main | No | `field:accessory_code` | System Manager | 8 | `autods/vehicle_sales/doctype/vehicle_accessory/vehicle_accessory.json` |
 | Vehicle Sales | Vehicle Cost Ledger | Main | Yes | `naming_series:` | Accounts User, System Manager | 17 | `autods/vehicle_sales/doctype/vehicle_cost_ledger/vehicle_cost_ledger.json` |
 | Vehicle Sales | Vehicle Delivery Checklist | Child | No | `—` | — | 4 | `autods/vehicle_sales/doctype/vehicle_delivery_checklist/vehicle_delivery_checklist.json` |
@@ -240,6 +241,10 @@ Links: customer → Customer; sales_invoice → Sales Invoice; company → Compa
 - status: Draft / Received / Cancelled
 Links: company → Company; vehicle_unit → Vehicle Unit; item → Item; warehouse → Warehouse; journal_entry → Journal Entry
 
+### Trade In
+- status: Draft / Submitted
+Links: vehicle_sales_order → Vehicle Sales Order; acquired_vehicle_unit → Vehicle Unit; sales_invoice → Sales Invoice
+
 ### Vehicle Sales Order
 - status: Draft / To Deliver and Bill / To Bill / To Deliver / Completed / Cancelled / Closed
 - order_type: Sales / Fleet / Lease
@@ -269,6 +274,7 @@ Links: item → Item; warehouse → Warehouse; sales_invoice → Sales Invoice; 
 | Parts Compatibility | PC.######### |
 | Parts Supersession | PS.######### |
 | Spareparts Settings | PS.######### |
+| Trade In | TI-.YYYY.- |
 | Vehicle Cost Ledger | VCL-.YYYY.- |
 | Vehicle Delivery Note | VDN-.YYYY.- |
 | Vehicle Receiving | VRC-.YYYY.- |

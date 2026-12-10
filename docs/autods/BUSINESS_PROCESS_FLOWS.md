@@ -59,7 +59,9 @@ Implemented: a charge line with bill type Warranty, a Customer in the warranty f
 
 ## Used vehicle and trade-in
 
-**Target entirely.** No intake document was found. A used unit would still be a Vehicle Unit once the acquisition facts are specified.
+Implemented slice (ADR-032): Trade In links a Vehicle Sales Order that names the unit being sold, and a different acquired Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice link is the money. The trade-in does not post a ledger and does not create the unit.
+
+**Target:** odometer, condition, encumbrance, the party who sells the used unit, and the allowance line or journal.
 
 ## Principal
 

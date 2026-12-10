@@ -89,4 +89,4 @@ Registered patches add accounting dimensions Vehicle Unit and Repair Order. `app
 
 ## Target posting cases (not implemented)
 
-One inventory debit per received unit, documented against either the journal or the purchase invoice. Warranty reimbursement as a normal receivable. The ADR-031 Warranty Claim stores a Sales Invoice link and no amount; it does not create that invoice or a payment. Trade-in allowance as a line on the selling invoice or a journal, specified with the used-vehicle process. No new ledger table for any of these.
+One inventory debit per received unit, documented against either the journal or the purchase invoice. Warranty reimbursement as a normal receivable. The ADR-031 Warranty Claim stores a Sales Invoice link and no amount; it does not create that invoice or a payment. The ADR-032 Trade In stores a Sales Invoice link and no allowance amount; it does not add the invoice line or a journal. No new ledger table for any of these.

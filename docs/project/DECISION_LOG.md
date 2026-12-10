@@ -186,3 +186,20 @@ Service DocType **Warranty Claim** (`autods/service/doctype/warranty_claim`). Se
 A linked Sales Invoice must still be open (`docstatus` 0 or 1). When that invoice has `vehicle_unit` or `repair_order`, the value must match the claim. A missing dimension field does not block the link. The claim does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. Warranty billing stays Repair Order `make_sales_invoice`.
 
 Still open on this document: eligibility, coverage, campaign, partial approval, failed-part return, and a recall population. VINCheck stays a shell.
+
+## ADR-032 — Trade In field list
+
+Date: 10 December 2026 (Asia/Manila). The process note describes a trade-in and does not name fields. This row is that list, for the smallest slice. ADR-030 still covers financing, registration, principal targets, and the portal.
+
+Vehicle Sales DocType **Trade In** (`autods/vehicle_sales/doctype/trade_in`). Series `TI-.YYYY.-`. System Manager and Sales User may create, submit, and cancel. No new role is created.
+
+| Field | Choice |
+|---|---|
+| `vehicle_sales_order` | Link, required, to Vehicle Sales Order. The order must name the Vehicle Unit being sold. That unit is the sold identity. It is not copied onto the trade-in. |
+| `acquired_vehicle_unit` | Link, required, to Vehicle Unit. It must be a different unit from the one on the order. Plate, engine, chassis, and `code` stay on the unit. The trade-in does not create the unit. |
+| `sales_invoice` | Link to Sales Invoice. Optional. This is the only money field. The trade-in has no Currency amount and no allowance column. |
+| `status` | Select `Draft` then `Submitted`. Default Draft. Not `allow_on_submit`. A draft cannot be labeled Submitted. Submit stores Submitted. Cancel stores Draft and does not change either unit. |
+
+A linked Sales Invoice must still be open (`docstatus` 0 or 1). When that invoice has `vehicle_sales_order`, it must be this order. When it has `vehicle_unit`, it must be the unit on the order, the unit being sold. A missing dimension field does not block the link. The trade-in does not insert a Sales Invoice line, a Journal Entry, a Payment Entry, a GL Entry, or a Vehicle Cost Ledger row.
+
+Supplier versus Customer for the person selling the used unit stays open. Odometer, condition, encumbrance, the incoming registration, and the transfer document stay open. The allowance amount stays on the Sales Invoice until a later decision adds the line or a journal. Company stays on the order and the invoice.
