@@ -186,3 +186,13 @@ ADR-039. Submit queues one `frappe.sendmail` to `Customer.email_id`. The address
 `python3 -m unittest autods.service.test_customer_notice`
 
 48 tests, 0 failures.
+
+## ADR-040 Customer Notice website route
+
+Recorded 10 December 2026 (Asia/Manila).
+
+ADR-040. `/customer-notice` is the portal session: a logged-in website user with a Portal User row on a Customer. Guest is redirected to login before a database read. The page lists submitted notices for those customers only, one ADR-039 sentence each. No new column, module, icon, or workspace. `hooks.py` is not edited. `customer_portal.html` stays unwired. `user_data_fields` stays commented. Principal targets stay out. The test reads the www files and imports `customer_notice_rules`, which does not import Frappe.
+
+`python3 -m unittest autods.service.test_customer_notice`
+
+63 tests, 0 failures.

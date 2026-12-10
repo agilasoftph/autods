@@ -213,3 +213,15 @@ Submit calls `frappe.sendmail` once, with `delayed=True` and `add_unsubscribe_li
 The form intro is computed and not saved. `hooks.py` is not edited. `user_data_fields` stays commented. `customer_portal.html` stays unwired.
 
 Still open: a website route, a portal session, and principal targets. No target quantity, incentive, or holdback.
+
+## ADR-040 — Customer Notice website route and portal session
+
+Date: 10 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. ADR-039 left the route and the session open. This row is both. Principal targets stay out. They still have no field list. No target quantity, incentive, or holdback.
+
+The route is `/customer-notice`. Frappe serves `autods/www/customer-notice.html`. The controller is `autods/www/customer_notice.py`. `hooks.py` is not edited. `user_data_fields` stays the commented template. `customer_portal.html` stays unwired. No new DocType, column, role, or module. No desktop icon and no Module Workspace.
+
+The portal session is the logged-in website user who has a Portal User row on a Customer (`user`, `parent`, `parenttype` Customer). Guest is not a session. Guest is redirected to `/login?redirect-to=/customer-notice` before any database read. The page reads `frappe.session.user` and does not assign it.
+
+A signed-in user with no such row sees “This login is not a portal user for a customer.” and no notices. A portal user sees submitted Customer Notices, one sentence each, from `notice_mail`. The notice must name one Service Appointment or one Sales Invoice, and that document’s customer must be one of the user’s Portal User parents. Drafts, cancelled notices, and any other customer stay off the page. No amount, plate, or address is shown.
+
+Still open: principal targets. No target quantity, incentive, or holdback.

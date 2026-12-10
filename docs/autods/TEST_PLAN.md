@@ -57,7 +57,8 @@ These are not written as tests in this pull request.
 | T-14 | Trade In links a Vehicle Sales Order and a different acquired Vehicle Unit. Odometer, condition, and encumbrance are optional and checked. Status is Draft, then Submitted. The Sales Invoice is the only money link. No allowance column | Unit (`test_trade_in`) |
 | T-15 | Financing links a Vehicle Sales Order that names a Vehicle Unit and a Financing Institution. Status is Draft, then Submitted. The Sales Invoice is the only money link. No down payment, proceeds, or amortization column | Unit (`test_financing`) |
 | T-16 | Registration links a Sold Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice is the only money link. No fee column. LTO, OR, and CR are not labels, links, or statuses | Unit (`test_registration`) |
-| T-17 | Customer Notice names one Service Appointment or one Sales Invoice. Status is Draft, then Submitted. Submit queues one email to `Customer.email_id` and does not store the address. The invoice is the only money link. No customer column, amount, or portal route | Unit (`test_customer_notice`) |
+| T-17 | Customer Notice names one Service Appointment or one Sales Invoice. Status is Draft, then Submitted. Submit queues one email to `Customer.email_id` and does not store the address. The invoice is the only money link. No customer column or amount | Unit (`test_customer_notice`) |
+| T-18 | `/customer-notice` is a Portal User session. Guest is redirected before a query. The page lists only that user's submitted notices, as the email sentence. No amount, plate, or address | Unit (`test_customer_notice`) |
 
 ## Site rule
 

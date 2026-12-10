@@ -307,3 +307,22 @@ The form script `customer_notice.js` calls `preview_notice` and shows the intro.
 The controller still does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. `customer_portal.html` stays unwired. `hooks.py` is not edited. `user_data_fields` stays the commented template. The Email permission flag stays 1. That menu is a different send from Submit.
 
 Still open: a website route, a portal session, and principal targets. A target quantity, an incentive, and a holdback are not fields.
+
+## ADR-040 — Customer Notice website route and portal session
+
+Date: 10 December 2026 (Asia/Manila). ADR-039 left the route and the session open. This row is both. The same row is in `docs/autods/DECISION_LOG.md`. Principal targets stay out. `DEVELOPMENT_ROADMAP.md` still has no field list for them. A target quantity, an incentive, and a holdback are not fields.
+
+The route is `/customer-notice`, from `autods/www/customer-notice.html` and `autods/www/customer_notice.py`. Frappe turns the hyphen in the page name into the underscore in the controller name. `no_cache = 1` and `sitemap = 0`. `hooks.py` is not edited, so the logo hook and the favicon hook stay as they are. `user_data_fields` stays the commented template. `website_route_rules` stays absent. `customer_portal.html` stays unwired.
+
+No new DocType, column, role, or Frappe module. No desktop icon and no Module Workspace. Service already has its icon and workspace. Customer Notice stays off the workspace JSON.
+
+| Choice | What the page does |
+|---|---|
+| Portal session | The logged-in website user with an ERPNext Portal User row whose `parenttype` is Customer. Several rows list the notices for each of those customers. |
+| Guest | `frappe.redirect("/login?redirect-to=/customer-notice")` before any `frappe.db` read. Guest is not a session. |
+| No Portal User row | The sentence “This login is not a portal user for a customer.” No notices are read. |
+| Listed notice | `docstatus` 1, exactly one of Service Appointment or Sales Invoice, and that document’s customer is a Portal User parent for this login. The line is the ADR-039 sentence. No amount, plate, address, or customer name. |
+
+The page reads through `frappe.db`. It does not add Customer Notice permissions for Website User. `visible_customer_notices` is the filter. It does not import Frappe.
+
+Still open: principal targets. A target quantity, an incentive, and a holdback are not fields.
