@@ -12,7 +12,7 @@ AutoDS on `develop` is a Frappe app with a working vehicle-sale chain and a work
 
 The twelve product areas are not all present. Warranty claim, trade-in, financing application, principal targets, registration, and a routed customer channel were not found. Two folders define Vehicle Unit. Four patch files are not registered. Service roles are named and not created. CI pins Frappe and ERPNext to `version-16`, the branches for the Frappe Cloud v16 site the owner named. No site URL and no patch build were given.
 
-This cycle writes that assessment to `docs/autods/` and leaves behavior unchanged. `docs/project/` from the same baseline commit remains the set cited by `AGENTS.md` and the always-apply rule.
+This cycle writes that assessment to `docs/autods/` and leaves behavior unchanged. `AGENTS.md` and the always-apply rule cite this folder. ADR-001 through ADR-012 remain in `docs/project/DECISION_LOG.md`.
 
 Phase 0 here is documentation. It is not UAT and not production readiness.
 
@@ -20,7 +20,7 @@ Phase 0 here is documentation. It is not UAT and not production readiness.
 
 | Agent | Findings | Actions this cycle | Status |
 |---|---|---|---|
-| Chairperson | One architecture: extend ERPNext, one Vehicle Unit, assessment-only PR. Existing rule cites `docs/project/`. | Wrote this folder. Did not retarget the rule. | Accepted as documentation |
+| Chairperson | One architecture: extend ERPNext, one Vehicle Unit, assessment-only PR. | Wrote this folder. Did not retarget the rule in that pull request. | Accepted. Cited set is `docs/autods/` (ADR-P0R-010). |
 | Business process | Sale and workshop flows exist in controllers. Registration, test drive, trade-in, claim, and F&I application do not. | [BUSINESS_PROCESS_FLOWS.md](BUSINESS_PROCESS_FLOWS.md) | Assessment complete |
 | Experience | Vehicle Sales links open the AutoDS documents. Repair status lists disagree. Portal HTML is unwired. | [UX_DESIGN_STANDARDS.md](UX_DESIGN_STANDARDS.md) | Not checked in a browser |
 | Architect | 95 DocTypes. Stub Vehicle Unit. Chassis stored as `code`. No branch field. | Dictionary and data model | Stub deletion not approved |
@@ -30,7 +30,7 @@ Phase 0 here is documentation. It is not UAT and not production readiness.
 | Quality | Assertion-bearing files exist. Empty scaffolds exist. | Register states tests were not run | No result to certify |
 | Security | System Manager dominates. Service roles undefined in-repo. Privacy hook commented. Cost whitelist has no permission call. | Matrix recorded, not applied | Open under B-04, B-09, B-10 |
 | DevOps | CI pins Frappe `version-16` and ERPNext `version-16`. The server job uses Python 3.14. The patch comment still cites Frappe v14 docs. | `.github/workflows/ci.yml` | Recorded under B-02 |
-| Documentation | `docs/project/` is the rule-cited set. This folder is the assignment path. | Decision log records the choice | B-01 waits on a human |
+| Documentation | `docs/autods/` is the rule-cited set. ADR-001 through ADR-012 stay in `docs/project/DECISION_LOG.md`. | Decision log records the choice | B-01 accepted in ADR-P0R-010 |
 
 ## Module progress
 
@@ -53,7 +53,7 @@ Phase 0 here is documentation. It is not UAT and not production readiness.
 
 ## Architecture decisions
 
-Recorded in [DECISION_LOG.md](DECISION_LOG.md). Constraints for the next cycle: ERPNext posts the money, Vehicle Sales Vehicle Unit is the identity to extend, the stub stays, the twelve areas are not twelve Frappe modules, and this folder does not replace `docs/project/` until B-01 is approved.
+Recorded in [DECISION_LOG.md](DECISION_LOG.md). Constraints for the next cycle: ERPNext posts the money, Vehicle Sales Vehicle Unit is the identity to extend, the stub stays, the twelve areas are not twelve Frappe modules, and agents cite this folder. ADR-001 through ADR-012 stay in `docs/project/DECISION_LOG.md`.
 
 ## Quality control
 
@@ -77,7 +77,7 @@ Not deleted: stub Vehicle Unit, legacy repair children, portal HTML, or the olde
 
 Prioritized tasks, all waiting on a human before any breaking edit:
 
-1. **B-01** Chairperson. Choose whether agents should cite `docs/autods/` or keep citing `docs/project/`. Depends on nothing. Acceptance: a decision-log row. The rule file changes only if the row says to change it.
+1. **B-01** Accepted in ADR-P0R-010. Agents cite `docs/autods/`. ADR-001 through ADR-012 stay in `docs/project/DECISION_LOG.md`.
 2. **B-02** DevOps. The site owner named Frappe Cloud v16. CI pins Frappe `version-16` and ERPNext `version-16`. No site URL and no patch build. Acceptance met in ADR-P0R-008: the branches are in the decision log and the workflow names them.
 3. **B-04** Security. Confirm Service User and Service Manager exist on the site. Depends on the site. Acceptance: recorded role names. Do not apply the full matrix in that change.
 4. **B-03** Backend. Keep or drop the four unregistered patches. Depends on B-02 if the decision is validated by a migrate. Acceptance: a line per patch in the migration plan.

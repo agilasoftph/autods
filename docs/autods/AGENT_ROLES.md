@@ -8,7 +8,7 @@ The Cursor council in `.cursor/agents/` (`design`, `experience`, `quality`, `dev
 
 **Mandate:** One product story, one vehicle, ERPNext as the system of record for money and parts quantity. Protect Phase 0 from feature work.
 
-**Findings:** The app already runs a vehicle sale and a workshop. It is not yet the twelve-area platform. `docs/project/` already holds an accepted Phase 0 set and twelve decisions (ADR-001 through ADR-012). This folder is a second inspection of the same tree, placed at `docs/autods/` because this assignment named that path. The always-apply rule still cites `docs/project/`. Retargeting it would conflict, so the proposal sits in [DECISION_LOG.md](DECISION_LOG.md) and the rule file is unchanged.
+**Findings:** The app already runs a vehicle sale and a workshop. It is not yet the twelve-area platform. `docs/project/` already holds an accepted Phase 0 set and twelve decisions (ADR-001 through ADR-012). This folder is a second inspection of the same tree, placed at `docs/autods/` because this assignment named that path. ADR-P0R-010 names `docs/autods/` as the set `AGENTS.md` and the always-apply rule cite. ADR-001 through ADR-012 stay in `docs/project/DECISION_LOG.md`.
 
 **Action this cycle:** Documentation only.
 
@@ -34,7 +34,7 @@ The Cursor council in `.cursor/agents/` (`design`, `experience`, `quality`, `dev
 
 **Mandate:** Controllers, hooks, patches, whitelisted methods.
 
-**Findings:** `autods/hooks.py` overrides Stock Entry, blocks vehicle items on Quotation, Sales Order, Delivery Note, and Purchase Receipt, flags Purchase Order, and links Sales Invoice through `si_integration.py`. `after_install` and `after_migrate` call `autods.vehicle_sales.setup`. Four patch modules sit on disk and are absent from `autods/patches.txt`: `add_repair_order_to_stock_entry`, `add_spareparts_request_to_material_request`, `add_vehicle_unit_to_delivery_note_and_sales_invoice`, `migrate_body_repair_order_to_repair_order`. Job Card `create_material_request` calls `insert()` and does not submit (`job_card.py` near the return). Vehicle Delivery Note cancel sets the unit status to Reserved when the delivery link matches. Whitelist inventory: [API_SPECIFICATIONS.md](API_SPECIFICATIONS.md).
+**Findings:** `autods/hooks.py` overrides Stock Entry, blocks vehicle items on Quotation, Sales Order, Delivery Note, and Purchase Receipt, flags Purchase Order, and links Sales Invoice through `si_integration.py`. `after_install` and `after_migrate` call `autods.vehicle_sales.setup`. Four patch modules sit on disk and are absent from `autods/patches.txt`: `add_repair_order_to_stock_entry`, `add_spareparts_request_to_material_request`, `add_vehicle_unit_to_delivery_note_and_sales_invoice`, `migrate_body_repair_order_to_repair_order`. Job Card `create_material_request` calls `insert()` and submits when the caller may submit Material Request (`job_card.py`). Vehicle Delivery Note cancel sets the unit status to Reserved when the delivery link matches. Whitelist inventory: [API_SPECIFICATIONS.md](API_SPECIFICATIONS.md).
 
 ## Frontend Developer
 
@@ -70,4 +70,4 @@ The Cursor council in `.cursor/agents/` (`design`, `experience`, `quality`, `dev
 
 **Mandate:** Where a reader should start, and which older pages disagree with the code.
 
-**Findings:** `docs/project/` (22 files) is the set `AGENTS.md` and `.cursor/rules/autods-architecture.mdc` cite. It was committed in `b1dda31` (“Record the AutoDS Phase 0 assessment and align the vehicle sale path”). `docs/vehicle-sales-quotation-to-delivery-flow.md` describes an earlier standard-document flow. `docs/version-naming.md` defines release codenames (Asphalt, Blaze, and the rest) and is a naming policy, not an implemented version. `docs/ro_dashboard_css_style_guide.md` and `docs/release-web-page-blaze-v2.md` are page notes. This folder follows that markdown style (heading, date, tables, repo paths) and records the path choice in the decision log.
+**Findings:** `docs/autods/` is the set `AGENTS.md` and `.cursor/rules/autods-architecture.mdc` cite (ADR-P0R-010). `docs/project/` (22 files) was committed in `b1dda31` (“Record the AutoDS Phase 0 assessment and align the vehicle sale path”). ADR-001 through ADR-012 stay in `docs/project/DECISION_LOG.md`. `docs/vehicle-sales-quotation-to-delivery-flow.md` describes an earlier standard-document flow. `docs/version-naming.md` defines release codenames (Asphalt, Blaze, and the rest) and is a naming policy, not an implemented version. `docs/ro_dashboard_css_style_guide.md` and `docs/release-web-page-blaze-v2.md` are page notes. This folder follows that markdown style (heading, date, tables, repo paths) and records the path choice in the decision log.

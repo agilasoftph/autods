@@ -26,8 +26,8 @@ Frappe app `autods` at the repository root. Python package layout:
 | `autods/public/` | Desk JS, CSS, icons, and `customer_portal.html` |
 | `autods-panel/` | Separate Agent SDK bot |
 | `.cursor/` | Council agents and rules |
-| `docs/project/` | Prior living set cited by the rules |
-| `docs/autods/` | This reassessment |
+| `docs/project/` | Earlier set. ADR-001 through ADR-012 stay in `docs/project/DECISION_LOG.md`. |
+| `docs/autods/` | This reassessment. The cited set. |
 
 Git at the start of this cycle: local `develop` was three commits behind `origin/develop` (`6ba78cb` versus `b1dda31`). The working tree was clean. This branch is `cursor/phase-0-architecture-assessment-c160`, created from `origin/develop`.
 
@@ -78,7 +78,7 @@ Repair Order and Repair Estimate status options are Draft, Submitted, Approved, 
 
 `RepairOrder.calculate_totals` sums `charges`. The same validate path still computes amounts on `table_wlxj` (RO Customer Bill) and `insurance_bills` (RO Insurance Bill). Legacy child DocTypes remain on disk: Repair Order Services, Repair Order Spareparts, Repair Order Overhead, and the estimate equivalents.
 
-Job Card can create a Material Request of type Material Issue and inserts it as a draft. Stock Entry is overridden so a service Job Card issues parts instead of following manufacturing job-card checks (`autods/overrides/stock_entry.py`). The override copies `repair_order` when the attribute exists.
+Job Card can create a Material Request of type Material Issue and submits it when the caller has submit permission. Stock Entry is overridden so a service Job Card issues parts instead of following manufacturing job-card checks (`autods/overrides/stock_entry.py`). The override copies `repair_order` when the attribute exists.
 
 Open Repair Orders (`autods/service/report/open_repair_orders/open_repair_orders.py`) keeps rows whose status is outside `Completed` and `Cancelled`. Those two values are not options on Repair Order. The report’s JS filter offers Draft, In Progress, and Paint.
 

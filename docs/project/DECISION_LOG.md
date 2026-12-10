@@ -113,3 +113,11 @@ General Repair Manager stays the allow-role on `autods/service/module_onboarding
 `hooks.fixtures` is not set. A fixture export would write whatever Role rows the site holds. These two records are created by the install path instead.
 
 Alternative considered: ship the roles as JSON under `autods/fixtures/`. Rejected because Frappe imports that folder on every migrate by deleting and reinserting the document, which would reset a site's later edits to the same Role. Another alternative was to add the roles to a Role Profile or to Administrator. Rejected because that grants the roles to users.
+
+## ADR-018 — Job Card submits its Material Request when permitted
+
+`JobCard.create_material_request` still creates one ERPNext Material Request of type Material Issue for the job's parts. After insert, it submits that request when the caller has Material Request submit permission. A caller without that permission keeps the draft and is told to submit it before issuing parts. Submitting the request does not create a Stock Entry and does not post a journal. Parts leave stock only when the Stock Entry from that request is submitted.
+
+ERPNext's Material Request submit calls `validate_incoming_material_demand` and `set_requested_qty` on the linked Job Card. Those manufacturing methods read the hidden `job_card_item` field. The service Job Card implements both as no-ops so a service request can be submitted. Legacy spareparts child rows stay. No column is dropped.
+
+Alternative considered: leave every request as a draft and only document the manual submit. Rejected because ERPNext 16 rejects that submit unless the Job Card accepts the manufacturing calls, so the documented step still failed. Another alternative was a second parts ledger on the Job Card. Rejected because stock stays on ERPNext.

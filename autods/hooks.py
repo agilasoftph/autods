@@ -187,6 +187,10 @@ doc_events = {
 	"Purchase Receipt": {
 		"validate": "autods.vehicle_sales.validators.block_vehicle_items_in_pr",
 	},
+	"Purchase Invoice": {
+		"validate": "autods.vehicle_sales.purchase_invoice_inventory.guard_purchase_invoice_inventory",
+		"before_submit": "autods.vehicle_sales.purchase_invoice_inventory.guard_purchase_invoice_inventory",
+	},
 	"Quotation": {
 		"validate": "autods.vehicle_sales.validators.block_vehicle_items_in_standard",
 	},
