@@ -6,6 +6,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils.data import flt, getdate, now_datetime
 
+from autods.vehicle_sales.cogs_journal import cogs_journal_amount
 from autods.vehicle_sales.doctype.vehicle_cost_ledger.vehicle_cost_ledger import (
 	add_entry as add_cost_ledger_entry,
 )
@@ -137,8 +138,8 @@ class VehicleDeliveryNote(Document):
 		settings = get_settings()
 		if not settings.auto_post_je:
 			return None
-		cost = self._get_vehicle_cost()
-		if cost <= 0:
+		cost = cogs_journal_amount(ledger)
+		if cost is None:
 			return None
 		if not self.cogs_account or not self.vehicle_inventory_account:
 			frappe.msgprint(

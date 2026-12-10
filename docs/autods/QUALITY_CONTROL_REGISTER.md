@@ -76,3 +76,13 @@ Recorded 10 December 2026 (Asia/Manila) from ADR-016. Offline test, no site. The
 | Acceptance | Result |
 |---|---|
 | N-3, B-11, QC-02 | Repair Order status options are Draft, Submitted, Completed, Cancelled. Open Repair Orders keeps `docstatus in (0, 1)`, excludes Completed and Cancelled, and offers blank, Draft, and Submitted. Repair Orders by Status, Service Repair Order Summary, and Service Revenue Analysis offer that full list. Estimate options stay Draft, Submitted, Approved, Rejected, Converted to RO. No status column is dropped and no stored status is rewritten. |
+
+## ADR-019 COGS journal amount
+
+Recorded 10 December 2026 (Asia/Manila).
+
+ADR-019. On Vehicle Delivery Note submit, the COGS Journal Entry amount is the Vehicle Cost Ledger row passed into `_post_cogs_journal_entry` (field `amount`). It is not a second read of Vehicle Unit `current_cost`. A missing row or an amount of zero or less skips the journal. Debit `cogs_account`, credit `vehicle_inventory_account`.
+
+`python3 -m unittest autods.vehicle_sales.test_cogs_journal`
+
+6 tests, 0 failures.
