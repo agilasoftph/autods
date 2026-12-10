@@ -246,3 +246,11 @@ Still open: a target quantity, an incentive, and a holdback. Those wait for thei
 ## ADR-042 — Principal Target quantity
 
 Date: 11 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. ADR-041 left quantity, incentive, and holdback open. This row closes them. `quantity` is an optional Int, zero or more when set, and blank is allowed. Incentive and holdback are not fields. They stay on the optional Sales Invoice. No second ledger. No new module, so no desktop icon and no Module Workspace. The target stays off the Vehicle Sales workspace. `hooks.py` is not edited. Logo and favicon files are not edited. Status stays Draft, then Submitted. No column is dropped.
+
+## ADR-043 — Financing decision and policy
+
+Date: 11 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. ADR-036 left approval, condition, decline, and the policy open. `decision` is an optional Select: blank, Approval, Condition, or Decline. It is not `status`, and it is not an amount. `policy` is an optional link to Insurance. When set, that row must exist. It stores no premium. Document status stays Draft, then Submitted. No new module, desktop icon, or Module Workspace. Financing stays off the Vehicle Sales workspace. `hooks.py` is not edited. Logo and favicon files are not edited. No column is dropped. A chattel mortgage and an ERPNext loan tool stay out.
+
+## ADR-044 — Registration filing facts
+
+Date: 11 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. ADR-037 left the filing date, who filed, the receipt number, and the certificate number open. This row adds those four, all optional. `filing_date` is a Date. `filed_by` links to User and must exist when set. `receipt_number` and `certificate_number` are text. Labels are Filing Date, Filed By, Receipt Number, and Certificate Number. No fee. LTO, OR, and CR are not labels. Paper release, a conduction sticker, a chattel mortgage, compulsory cover, a financing link, a delivery-note link, and a customer link stay out. No new module, desktop icon, or Module Workspace. Registration stays off the Vehicle Sales workspace. `hooks.py` is not edited. Logo and favicon files are not edited. Status stays Draft, then Submitted. No column is dropped.

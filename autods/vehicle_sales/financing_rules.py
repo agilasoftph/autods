@@ -1,15 +1,16 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Financing rules for ADR-033 and ADR-036.
+"""Financing rules for ADR-033, ADR-036, and ADR-043.
 
 This module does not import Frappe. The DocType controller loads the documents
 and passes the values in. Down payment, proceeds, and amortization stay off
-this record.
+this record. The decision is a status. The policy is a link. Neither is an amount.
 """
 
 DRAFT = "Draft"
 SUBMITTED = "Submitted"
+DECISIONS = ("Approval", "Condition", "Decline")
 
 
 class FinancingError(Exception):
@@ -23,6 +24,9 @@ def evaluate_financing(
 	order_vehicle_unit,
 	financing_institution,
 	institution_found,
+	decision,
+	policy,
+	policy_found,
 	sales_invoice,
 	invoice_found,
 	invoice_docstatus,
@@ -40,6 +44,8 @@ def evaluate_financing(
 	if not sold_unit:
 		raise FinancingError("Vehicle Sales Order must name a Vehicle Unit.")
 	_check_lender(financing_institution, institution_found)
+	_check_decision(decision)
+	_check_policy(policy, policy_found)
 	_check_sales_invoice(
 		sales_invoice,
 		invoice_found,
@@ -65,6 +71,24 @@ def _check_lender(financing_institution, institution_found):
 		raise FinancingError("Financing Institution is required.")
 	if not institution_found:
 		raise FinancingError("Financing Institution was not found.")
+
+
+def _check_decision(value):
+	if value is None:
+		return
+	if not isinstance(value, str) or value.strip() not in ("", *DECISIONS):
+		raise FinancingError("Decision must be Approval, Condition, or Decline.")
+
+
+def _check_policy(policy, policy_found):
+	if policy is None:
+		return
+	if not isinstance(policy, str):
+		raise FinancingError("Policy was not found.")
+	if not policy.strip():
+		return
+	if not policy_found:
+		raise FinancingError("Policy was not found.")
 
 
 def _check_sales_invoice(

@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Financing follows ADR-033 and ADR-036.
+"""Financing follows ADR-033, ADR-036, and ADR-043.
 
 This file reads the DocType JSON and the controller source, and it imports
 ``financing_rules``, which does not import Frappe. A bench that has already
@@ -13,6 +13,7 @@ import unittest
 from pathlib import Path
 
 from autods.vehicle_sales.financing_rules import (
+	DECISIONS,
 	DRAFT,
 	SUBMITTED,
 	FinancingError,
@@ -65,6 +66,9 @@ def _financing(**overrides):
 		"order_vehicle_unit": "UNIT-1",
 		"financing_institution": "FI-1",
 		"institution_found": True,
+		"decision": None,
+		"policy": None,
+		"policy_found": False,
 		"sales_invoice": None,
 		"invoice_found": False,
 		"invoice_docstatus": None,
@@ -103,6 +107,16 @@ class TestFinancingDocument(unittest.TestCase):
 		self.assertEqual(lender["options"], "Financing Institution")
 		self.assertEqual(lender["fieldtype"], "Link")
 		self.assertEqual(lender["reqd"], 1)
+		decision = _field(meta, "decision")
+		self.assertEqual(decision["fieldtype"], "Select")
+		self.assertEqual(decision["options"], "\nApproval\nCondition\nDecline")
+		self.assertFalse(decision.get("reqd"))
+		self.assertFalse(decision.get("allow_on_submit"))
+		policy = _field(meta, "policy")
+		self.assertEqual(policy["fieldtype"], "Link")
+		self.assertEqual(policy["options"], "Insurance")
+		self.assertEqual(policy["label"], "Policy")
+		self.assertFalse(policy.get("reqd"))
 
 	def test_record_does_not_copy_identity_or_store_money(self):
 		meta = _meta()
@@ -111,11 +125,15 @@ class TestFinancingDocument(unittest.TestCase):
 		for copied in COPIED:
 			self.assertNotIn(copied, fieldnames)
 		self.assertNotIn("Currency", fieldtypes)
+		for amount_name in ("premium", "approval_amount", "condition_amount", "decline_amount"):
+			self.assertNotIn(amount_name, fieldnames)
 		source = FINANCING_PY.read_text(encoding="utf-8")
 		for word in MONEY_WORDS:
 			self.assertNotIn(word, source)
 		self.assertIn("evaluate_financing", source)
 		self.assertIn("financing_institution", source)
+		self.assertIn("decision", source)
+		self.assertIn("policy", source)
 		self.assertIn('db_set("status"', source)
 		self.assertNotIn("set_value", source)
 		rules = RULES_PY.read_text(encoding="utf-8")
@@ -222,3 +240,24 @@ class TestFinancingRules(unittest.TestCase):
 				invoice_docstatus=1,
 				invoice_vehicle_unit="UNIT-2",
 			)
+
+	def test_decision_is_approval_condition_or_decline(self):
+		self.assertEqual(DECISIONS, ("Approval", "Condition", "Decline"))
+		for decision in ("", "   ", None, *DECISIONS):
+			self.assertEqual(_financing(decision=decision), DRAFT)
+		self.assertEqual(_financing(decision="Approval", submitting=True), SUBMITTED)
+		for decision in ("Approved", "Declined", "Pending", 1, True):
+			with self.assertRaises(FinancingError) as raised:
+				_financing(decision=decision)
+			self.assertEqual(str(raised.exception), "Decision must be Approval, Condition, or Decline.")
+
+	def test_policy_links_an_existing_insurance_row(self):
+		self.assertEqual(_financing(policy=None), DRAFT)
+		self.assertEqual(_financing(policy=""), DRAFT)
+		self.assertEqual(_financing(policy="   "), DRAFT)
+		self.assertEqual(_financing(policy="INS-1", policy_found=True), DRAFT)
+		with self.assertRaises(FinancingError) as raised:
+			_financing(policy="INS-1", policy_found=False)
+		self.assertEqual(str(raised.exception), "Policy was not found.")
+		with self.assertRaises(FinancingError):
+			_financing(policy=1, policy_found=True)
