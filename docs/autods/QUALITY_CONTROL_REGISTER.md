@@ -76,3 +76,13 @@ Recorded 10 December 2026 (Asia/Manila) from ADR-016. Offline test, no site. The
 | Acceptance | Result |
 |---|---|
 | N-3, B-11, QC-02 | Repair Order status options are Draft, Submitted, Completed, Cancelled. Open Repair Orders keeps `docstatus in (0, 1)`, excludes Completed and Cancelled, and offers blank, Draft, and Submitted. Repair Orders by Status, Service Repair Order Summary, and Service Revenue Analysis offer that full list. Estimate options stay Draft, Submitted, Approved, Rejected, Converted to RO. No status column is dropped and no stored status is rewritten. |
+
+## ADR-020 Draft receiving journal
+
+Recorded 10 December 2026 (Asia/Manila).
+
+ADR-020. A receiving Journal Entry owns the vehicle-inventory debit only when `docstatus` is 1. On a vehicle line that would debit the receiving inventory account or the company inventory account, a draft journal leaves the account unchanged and stops the Purchase Invoice. The message names the journal. A posted journal still points that line at stock received but not billed. This app does not insert a GL Entry.
+
+`python3 -m unittest autods.vehicle_sales.test_purchase_invoice_inventory`
+
+20 tests, 0 failures.

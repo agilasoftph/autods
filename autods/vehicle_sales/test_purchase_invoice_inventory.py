@@ -2,10 +2,12 @@
 # For license information, please see license.txt
 
 import unittest
+from pathlib import Path
 
 from autods.vehicle_sales.purchase_invoice_inventory import (
 	apply_inventory_guard,
 	debit_account,
+	journal_debit_state,
 	matching_receivings,
 )
 
@@ -181,3 +183,170 @@ class TestPurchaseInvoiceInventoryDebit(unittest.TestCase):
 			company_clearing="Stock Received But Not Billed - A",
 		)
 		self.assertEqual(account, "Stock Received But Not Billed - A")
+
+	def test_journal_debit_state_maps_docstatus(self):
+		self.assertEqual(journal_debit_state(1), "posted")
+		self.assertEqual(journal_debit_state(0), "draft")
+		self.assertEqual(journal_debit_state(2), "none")
+		self.assertEqual(journal_debit_state(None), "none")
+
+	def test_posted_inventory_account_with_clearing_redirects(self):
+		vehicle = _Line(
+			item_code="VIOS",
+			expense_account="Vehicle Inventory - A",
+			purchase_order="PO-1",
+		)
+		doc = _Doc(company="Agila", supplier="Toyota", items=[vehicle])
+		blocked = apply_inventory_guard(
+			doc,
+			[_receiving(journal_debit_state="posted", journal_entry="JE-POSTED")],
+			{"VIOS"},
+		)
+		self.assertIsNone(blocked)
+		self.assertEqual(vehicle.expense_account, "Stock Received But Not Billed - A")
+
+	def test_posted_inventory_account_without_clearing_blocks(self):
+		vehicle = _Line(
+			item_code="VIOS",
+			expense_account="Vehicle Inventory - A",
+			purchase_order="PO-1",
+		)
+		doc = _Doc(company="Agila", supplier="Toyota", items=[vehicle])
+		blocked = apply_inventory_guard(
+			doc,
+			[
+				_receiving(
+					journal_debit_state="posted",
+					journal_entry="JE-POSTED",
+					stock_received_but_not_billed=None,
+				)
+			],
+			{"VIOS"},
+		)
+		self.assertEqual(blocked, "VIOS")
+		self.assertEqual(vehicle.expense_account, "Vehicle Inventory - A")
+
+	def test_draft_on_the_receiving_inventory_account_holds(self):
+		vehicle = _Line(
+			item_code="VIOS",
+			expense_account="Vehicle Inventory - A",
+			purchase_order="PO-1",
+		)
+		doc = _Doc(company="Agila", supplier="Toyota", items=[vehicle])
+		blocked = apply_inventory_guard(
+			doc,
+			[
+				_receiving(
+					journal_owns_debit=False,
+					journal_debit_state="draft",
+					journal_entry="JE-DRAFT",
+				)
+			],
+			{"VIOS"},
+		)
+		self.assertEqual(blocked["item_code"], "VIOS")
+		self.assertEqual(blocked["journal_entry"], "JE-DRAFT")
+		self.assertEqual(vehicle.expense_account, "Vehicle Inventory - A")
+
+	def test_draft_on_the_company_inventory_account_holds_when_clearing_is_present(self):
+		vehicle = _Line(
+			item_code="VIOS",
+			expense_account="Vehicle Inventory - A",
+			purchase_order="PO-1",
+		)
+		doc = _Doc(company="Agila", supplier="Toyota", items=[vehicle])
+		blocked = apply_inventory_guard(
+			doc,
+			[
+				_receiving(
+					journal_owns_debit=False,
+					journal_debit_state="draft",
+					journal_entry="JE-DRAFT",
+					vehicle_inventory_account="Old Inventory - A",
+				)
+			],
+			{"VIOS"},
+			company_inventory="Vehicle Inventory - A",
+			company_clearing="Stock Received But Not Billed - A",
+		)
+		self.assertEqual(blocked["journal_entry"], "JE-DRAFT")
+		self.assertEqual(vehicle.expense_account, "Vehicle Inventory - A")
+
+	def test_draft_wins_over_a_posted_journal_on_the_same_line(self):
+		vehicle = _Line(
+			item_code="VIOS",
+			expense_account="Vehicle Inventory - A",
+			purchase_order="PO-1",
+		)
+		doc = _Doc(company="Agila", supplier="Toyota", items=[vehicle])
+		blocked = apply_inventory_guard(
+			doc,
+			[
+				_receiving(
+					journal_owns_debit=True,
+					journal_debit_state="posted",
+					journal_entry="JE-POSTED",
+				),
+				_receiving(
+					journal_owns_debit=False,
+					journal_debit_state="draft",
+					journal_entry="JE-DRAFT",
+				),
+			],
+			{"VIOS"},
+		)
+		self.assertEqual(blocked["journal_entry"], "JE-DRAFT")
+		self.assertNotEqual(blocked["journal_entry"], "JE-POSTED")
+		self.assertEqual(vehicle.expense_account, "Vehicle Inventory - A")
+
+	def test_draft_on_another_expense_account_does_not_hold(self):
+		vehicle = _Line(
+			item_code="VIOS",
+			expense_account="Freight Clearing - A",
+			purchase_order="PO-1",
+		)
+		doc = _Doc(company="Agila", supplier="Toyota", items=[vehicle])
+		blocked = apply_inventory_guard(
+			doc,
+			[
+				_receiving(
+					journal_owns_debit=False,
+					journal_debit_state="draft",
+					journal_entry="JE-DRAFT",
+				)
+			],
+			{"VIOS"},
+		)
+		self.assertIsNone(blocked)
+		self.assertEqual(vehicle.expense_account, "Freight Clearing - A")
+
+	def test_cancelled_and_missing_journals_do_not_hold(self):
+		for journal_name in ("JE-CANCELLED", None):
+			vehicle = _Line(
+				item_code="VIOS",
+				expense_account="Vehicle Inventory - A",
+				purchase_order="PO-1",
+			)
+			doc = _Doc(company="Agila", supplier="Toyota", items=[vehicle])
+			blocked = apply_inventory_guard(
+				doc,
+				[
+					_receiving(
+						journal_owns_debit=False,
+						journal_debit_state="none",
+						journal_entry=journal_name,
+					)
+				],
+				{"VIOS"},
+			)
+			self.assertIsNone(blocked)
+			self.assertEqual(vehicle.expense_account, "Vehicle Inventory - A")
+
+	def test_source_does_not_treat_a_draft_as_posted_or_insert_a_general_ledger(self):
+		source = (Path(__file__).resolve().parent / "purchase_invoice_inventory.py").read_text(
+			encoding="utf-8"
+		)
+		self.assertNotIn("in (0, 1)", source)
+		self.assertNotIn("GL Entry", source)
+		self.assertIn("Submit it or cancel it, then bill again.", source)
+		self.assertIn('journal_owns_debit": state == "posted"', source)
