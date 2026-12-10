@@ -4,10 +4,12 @@
  "creation": "2026-12-10 13:20:00",
  "doctype": "DocType",
  "engine": "InnoDB",
- "field_order": [
+  "field_order": [
   "naming_series",
   "vehicle_sales_order",
   "financing_institution",
+  "decision",
+  "policy",
   "column_break_status",
   "status",
   "sales_invoice"
@@ -41,6 +43,20 @@
    "reqd": 1
   },
   {
+   "description": "The lender's answer. Blank is allowed. Approval, Condition, and Decline are not amounts.",
+   "fieldname": "decision",
+   "fieldtype": "Select",
+   "label": "Decision",
+   "options": "\nApproval\nCondition\nDecline"
+  },
+  {
+   "description": "The cover the lender requires. Links to Insurance. This link stores no premium.",
+   "fieldname": "policy",
+   "fieldtype": "Link",
+   "label": "Policy",
+   "options": "Insurance"
+  },
+  {
    "fieldname": "column_break_status",
    "fieldtype": "Column Break"
   },
@@ -68,7 +84,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-10 16:30:00",
+ "modified": "2026-12-11 06:10:00",
  "modified_by": "Administrator",
  "module": "Vehicle Sales",
  "name": "Financing",
@@ -106,7 +122,7 @@
   }
  ],
  "row_format": "Dynamic",
- "search_fields": "vehicle_sales_order, financing_institution, sales_invoice",
+ "search_fields": "vehicle_sales_order, financing_institution, policy, sales_invoice",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],

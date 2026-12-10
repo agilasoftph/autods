@@ -1,12 +1,13 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Financing (ADR-033, ADR-036).
+"""Financing (ADR-033, ADR-036, ADR-043).
 
-The record links a Vehicle Sales Order and the Financing Institution that is
-the lender. Down payment, proceeds, and any amortization stay on the linked
-Sales Invoice. This controller does not create that invoice, a journal, a
-payment, or a cost-ledger row, and it does not change the order or the unit.
+The record links a Vehicle Sales Order, the Financing Institution that is the
+lender, an optional decision, and an optional Insurance policy. Down payment,
+proceeds, and any amortization stay on the linked Sales Invoice. This
+controller does not create that invoice, a journal, a payment, or a
+cost-ledger row, and it does not change the order, the unit, or the policy.
 """
 
 import frappe
@@ -37,6 +38,9 @@ class Financing(Document):
 				),
 				financing_institution=self.financing_institution,
 				institution_found=self._exists("Financing Institution", self.financing_institution),
+				decision=self.decision,
+				policy=self.policy,
+				policy_found=self._exists("Insurance", self.policy),
 				sales_invoice=self.sales_invoice,
 				**self._invoice_facts(),
 				status=self.status,
