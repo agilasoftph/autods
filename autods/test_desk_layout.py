@@ -80,8 +80,7 @@ class TestDeskLayout(unittest.TestCase):
 			"Vehicle Sales": APP / "vehicle_sales/workspace/vehicle_sales/vehicle_sales.json",
 			"Service": APP / "service/workspace/service/service.json",
 			"Spareparts": APP / "spareparts/workspace/spareparts/spareparts.json",
-			"Sales and Pricing": APP
-			/ "sales_and_pricing/workspace/sales_and_pricing/sales_and_pricing.json",
+			"Sales and Pricing": APP / "sales_and_pricing/workspace/sales_and_pricing/sales_and_pricing.json",
 		}
 		for name, path in pages.items():
 			page = _load(path)
