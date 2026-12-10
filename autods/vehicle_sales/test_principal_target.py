@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Principal Target follows ADR-041.
+"""Principal Target follows ADR-041 and ADR-042.
 
 This file reads the DocType JSON and the controller source, and it imports
 ``principal_target_rules``, which does not import Frappe. A bench that has
@@ -40,7 +40,6 @@ MONEY_WORDS = (
 
 FORBIDDEN_FIELDS = (
 	"target_quantity",
-	"quantity",
 	"incentive",
 	"holdback",
 	"amount",
@@ -63,6 +62,7 @@ def _target(**overrides):
 	values = {
 		"vehicle_make": "MAKE-1",
 		"make_found": True,
+		"quantity": None,
 		"sales_invoice": None,
 		"invoice_found": False,
 		"invoice_docstatus": None,
@@ -99,10 +99,17 @@ class TestPrincipalTargetDocument(unittest.TestCase):
 		self.assertNotIn("Currency", {field["fieldtype"] for field in meta["fields"]})
 		self.assertNotIn("Table", {field["fieldtype"] for field in meta["fields"]})
 
-	def test_record_does_not_store_quantity_incentive_or_holdback(self):
-		fieldnames = {field["fieldname"] for field in _meta()["fields"]}
+	def test_quantity_is_a_count_and_incentive_and_holdback_are_not_fields(self):
+		meta = _meta()
+		quantity = _field(meta, "quantity")
+		self.assertEqual(quantity["fieldtype"], "Int")
+		self.assertEqual(quantity["label"], "Quantity")
+		self.assertEqual(quantity.get("non_negative"), 1)
+		self.assertFalse(quantity.get("reqd"))
+		fieldnames = {field["fieldname"] for field in meta["fields"]}
 		for forbidden in FORBIDDEN_FIELDS:
 			self.assertNotIn(forbidden, fieldnames)
+		self.assertNotIn("Currency", {field["fieldtype"] for field in meta["fields"]})
 		source = TARGET_PY.read_text(encoding="utf-8")
 		rules = RULES_PY.read_text(encoding="utf-8")
 		for word in MONEY_WORDS:
@@ -185,3 +192,15 @@ class TestPrincipalTargetRules(unittest.TestCase):
 		with self.assertRaises(PrincipalTargetError) as raised:
 			_target(sales_invoice="SINV-1", invoice_found=True, invoice_docstatus=2)
 		self.assertEqual(str(raised.exception), "Sales Invoice is cancelled.")
+
+	def test_blank_or_zero_quantity_is_allowed(self):
+		self.assertEqual(_target(quantity=None), DRAFT)
+		self.assertEqual(_target(quantity=""), DRAFT)
+		self.assertEqual(_target(quantity=0), DRAFT)
+		self.assertEqual(_target(quantity=12, submitting=True), SUBMITTED)
+
+	def test_quantity_must_be_a_whole_number_of_zero_or_more(self):
+		for quantity in (-1, True, False, 1.5, "12", "  "):
+			with self.assertRaises(PrincipalTargetError) as raised:
+				_target(quantity=quantity)
+			self.assertEqual(str(raised.exception), "Quantity must be a whole number of zero or more.")

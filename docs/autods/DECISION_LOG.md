@@ -242,3 +242,7 @@ Vehicle Sales DocType **Principal Target** (`autods/vehicle_sales/doctype/princi
 The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. `hooks.py` is not edited.
 
 Still open: a target quantity, an incentive, and a holdback. Those wait for their own decision. The money ones stay on the Sales Invoice.
+
+## ADR-042 — Principal Target quantity
+
+Date: 11 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. ADR-041 left quantity, incentive, and holdback open. This row closes them. `quantity` is an optional Int, zero or more when set, and blank is allowed. Incentive and holdback are not fields. They stay on the optional Sales Invoice. No second ledger. No new module, so no desktop icon and no Module Workspace. The target stays off the Vehicle Sales workspace. `hooks.py` is not edited. Logo and favicon files are not edited. Status stays Draft, then Submitted. No column is dropped.

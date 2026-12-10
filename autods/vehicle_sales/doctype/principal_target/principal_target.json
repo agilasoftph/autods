@@ -4,9 +4,10 @@
  "creation": "2026-12-10 20:21:00",
  "doctype": "DocType",
  "engine": "InnoDB",
- "field_order": [
+  "field_order": [
   "naming_series",
   "vehicle_make",
+  "quantity",
   "column_break_status",
   "status",
   "sales_invoice"
@@ -20,7 +21,7 @@
    "reqd": 1
   },
   {
-   "description": "The principal. The make's code is not copied. Quantity, incentive, and holdback are not fields. Any money stays on the Sales Invoice.",
+   "description": "The principal. The make's code is not copied. Any money stays on the Sales Invoice.",
    "fieldname": "vehicle_make",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -28,6 +29,13 @@
    "label": "Vehicle Make",
    "options": "Vehicle Make",
    "reqd": 1
+  },
+  {
+   "description": "Units in the target. Blank is allowed. Incentive and holdback stay on the Sales Invoice.",
+   "fieldname": "quantity",
+   "fieldtype": "Int",
+   "label": "Quantity",
+   "non_negative": 1
   },
   {
    "fieldname": "column_break_status",
@@ -57,7 +65,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-10 20:21:00",
+ "modified": "2026-12-11 06:00:00",
  "modified_by": "Administrator",
  "module": "Vehicle Sales",
  "name": "Principal Target",
