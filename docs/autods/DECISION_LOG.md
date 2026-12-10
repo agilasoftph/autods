@@ -8,7 +8,9 @@ This assignment asked for living docs under `docs/autods/`. The repository alrea
 
 Overwriting `autods-architecture.mdc` or `autods-council.mdc` to point only at `docs/autods/` would conflict with the merged rule. Those files were not edited.
 
-**Proposal, not applied:** if a human accepts B-01, a follow-up may change the “read this first” links in `AGENTS.md` and the architecture rule so they name one folder. Until that yes, agents follow the always-apply rule, and this folder is the independent reassessment.
+**Proposal, not applied in that change:** if a human accepts B-01, a follow-up may change the “read this first” links in `AGENTS.md` and the architecture rule so they name one folder. Until that yes, agents follow the always-apply rule, and this folder is the independent reassessment.
+
+**Applied in ADR-P0R-010.** That row records the acceptance and the retarget. ADR-001 through ADR-012 stay in `docs/project/DECISION_LOG.md`.
 
 ## ADR-P0R-002 — Assessment does not change behavior
 
@@ -138,7 +140,17 @@ Vehicle Sales Quote fetches `engine_number` from `vehicle_unit.engine_number` an
 
 `vehicle_id_no` on Repair Order, Repair Estimate, and Service Appointment is fetched from `vehicle_unit.code`. On received units that code is the chassis. It is a separate field from `chassis_number`.
 
-## ADR-P0R-010 — Remove the four unregistered patch modules
+## ADR-P0R-010 — Cited folder is docs/autods
+
+Jeff accepted backlog item B-01 on 9 December 2026 (Asia/Manila). Agents cite `docs/autods/` for the living project documents.
+
+`AGENTS.md` and `.cursor/rules/autods-architecture.mdc` name that folder. `.cursor/rules/autods-docs-location.mdc` matches them.
+
+ADR-001 through ADR-012 stay in `docs/project/DECISION_LOG.md`. That file is not moved. Citations of those decisions link to it. This log does not copy those rows and does not revoke them.
+
+`docs/project/` stays on disk. It is not the set the rules cite.
+
+## ADR-P0R-011 — Remove the four unregistered patch modules
 
 ADR-P0R-004 recorded that these modules were on disk and absent from `autods/patches.txt`. Nothing imports them. They are not migrations the current tree still needs, so the files were removed. `patches.txt` was not rewritten. No database column was dropped.
 

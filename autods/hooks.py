@@ -113,11 +113,17 @@ doctype_js = {
 # ------------
 
 # before_install = "autods.install.before_install"
-after_install = "autods.vehicle_sales.setup.after_install"
+after_install = [
+	"autods.vehicle_sales.setup.after_install",
+	"autods.service.setup.ensure_service_roles",
+]
 
 # Migration
 # ---------
-after_migrate = "autods.vehicle_sales.setup.after_migrate"
+after_migrate = [
+	"autods.vehicle_sales.setup.after_migrate",
+	"autods.service.setup.ensure_service_roles",
+]
 
 # Uninstallation
 # ------------
@@ -180,6 +186,10 @@ doc_events = {
 	},
 	"Purchase Receipt": {
 		"validate": "autods.vehicle_sales.validators.block_vehicle_items_in_pr",
+	},
+	"Purchase Invoice": {
+		"validate": "autods.vehicle_sales.purchase_invoice_inventory.guard_purchase_invoice_inventory",
+		"before_submit": "autods.vehicle_sales.purchase_invoice_inventory.guard_purchase_invoice_inventory",
 	},
 	"Quotation": {
 		"validate": "autods.vehicle_sales.validators.block_vehicle_items_in_standard",

@@ -4,6 +4,8 @@ Read from DocType JSON on 9 December 2026. Child tables have no permission rows,
 
 Roles named on AutoDS DocTypes: System Manager, Service Manager, Service User, Sales User, Stock User, Accounts User, Accounts Manager.
 
+Service Manager and Service User are Role records created by `autods.service.setup.ensure_service_roles` on install and on migrate when the name is missing (ADR-017). The function does not assign either role to a user. The permission rows below are unchanged.
+
 Roles named on some reports but not as a DocType permission row: All, Sales Manager, Stock Manager. A report role of All exposes the report to every user who can open the ref DocType.
 
 `permission_query_conditions` and `has_permission` are not set in `hooks.py`. There is no record-level split by branch, company, or owner.

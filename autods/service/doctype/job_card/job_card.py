@@ -167,6 +167,18 @@ class JobCard(Document):
 		frappe.db.set_value("Job Card", self.name, "status", "Cancelled")
 		self.status = "Cancelled"
 
+	def validate_incoming_material_demand(self, material_request=None):
+		"""ERPNext Material Request submit calls this when `job_card` is set.
+
+		The manufacturing check reads the hidden `job_card_item` link. Service
+		rows do not have that link. Parts leave stock only on Stock Entry submit.
+		"""
+		return None
+
+	def set_requested_qty(self):
+		"""ERPNext Material Request submit calls this to store manufacturing qty."""
+		return None
+
 	@frappe.whitelist()
 	def assign_technician_by_skills(self):
 		"""Rank active employees by skill coverage, same-skills-group history, bay presence, and daily load."""
@@ -275,12 +287,14 @@ class JobCard(Document):
 
 	@frappe.whitelist()
 	def create_material_request(self, charge_row_names=None):
-		"""Create Material Request (Material Issue) from Job Card. Items from Repair Order spareparts.
+		"""Create one Material Request (Material Issue) from Job Card spareparts.
 
 		``charge_row_names``: optional list of ``Repair Order Charges`` row names (Spareparts) to include.
 		When omitted, spareparts are scoped to :py:attr:`service_charge_row` when set, otherwise all RO spareparts.
 		Skips items whose Job Card spareparts_requests rows are already linked to a Material Request,
 		unless an unlinked spareparts_requests row still exists for that item.
+		Submits that request when the caller has Material Request submit permission.
+		Otherwise the same draft stays for a manual submit. This does not issue stock.
 		"""
 		if not self.name:
 			frappe.throw(_("Please save the Job Card first"))
@@ -331,10 +345,22 @@ class JobCard(Document):
 			if getattr(row, "item", None)
 		}
 		_link_material_request_to_spareparts_rows(self.name, material_request.name, item_codes)
-		frappe.msgprint(_("Material Request {0} created for issue.").format(
-			frappe.bold(material_request.name)
-		))
-		return {"doctype": material_request.doctype, "name": material_request.name}
+		_submit_material_request_for_issue(material_request)
+		if material_request.docstatus == 1:
+			frappe.msgprint(_("Material Request {0} submitted for issue.").format(
+				frappe.bold(material_request.name)
+			))
+		else:
+			frappe.msgprint(
+				_(
+					"Material Request {0} saved as a draft. Submit it before issuing parts."
+				).format(frappe.bold(material_request.name))
+			)
+		return {
+			"doctype": material_request.doctype,
+			"name": material_request.name,
+			"docstatus": material_request.docstatus,
+		}
 
 	@frappe.whitelist()
 	def create_shopfloor_schedule(self):
@@ -731,7 +757,23 @@ def _link_material_request_to_spareparts_rows(job_card_name, material_request_na
 			row.material_request = material_request_name
 			updated = True
 	if updated:
+		if job_doc.docstatus == 1:
+			job_doc.flags.ignore_validate_update_after_submit = True
 		job_doc.save(ignore_permissions=True)
+
+
+def _submit_material_request_for_issue(material_request):
+	"""Submit the draft Material Issue when the caller may submit it.
+
+	Does not create a Stock Entry and does not post a journal. A caller without
+	submit permission keeps the draft and submits that same request manually.
+	"""
+	if getattr(material_request, "docstatus", 0) != 0:
+		return material_request
+	if not frappe.has_permission("Material Request", "submit", material_request):
+		return material_request
+	material_request.submit()
+	return material_request
 
 
 def _create_material_request_from_repair_order(repair_order, job_card, items):

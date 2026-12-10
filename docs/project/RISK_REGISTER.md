@@ -11,7 +11,7 @@
 | R-07 | `user_data_fields` is empty | Medium | No supported personal-data export or deletion list for the Data Privacy Act | Declare the fields before customer data is loaded | Security |
 | R-08 | Delivery cancel forces Reserved | Medium | A cancelled delivery looks reserved with no order | N-2 | Sales |
 | R-09 | Reports filter Repair Order statuses that are not options | Medium | Open-order counts are wrong | N-3 | Service |
-| R-10 | Parts issue stops on a draft Material Request | Medium | The job looks complete while the part is still in stock | N-5 | Parts |
+| R-10 | Parts issue still needs a submitted Material Request before the Stock Entry | Medium | A user who cannot submit Material Request leaves the part in stock until someone submits that draft | Submit from the Job Card when permitted. The draft message names the manual submit | Parts |
 | R-11 | `code` is copied from chassis at receiving | Medium | VIN and chassis cannot differ without a migration | Leave until A-3 is approved | Architect |
 | R-12 | Council and the old flow document described a serialised Delivery Note | Medium | The next change rebuilds the path the code blocked | Corrected this cycle. Keep `AGENTS.md` as the entry point | Documentation |
 | R-13 | Sales and Pricing series refer to claim, promotion, and agreement documents that do not exist | Low | An administrator expects those documents | Do not add the DocTypes until the process is specified | Product |

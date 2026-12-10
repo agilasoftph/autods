@@ -9,7 +9,7 @@ AutoDS extends Frappe and ERPNext. It does not replace Customer, Supplier, Item,
 
 ## Modules
 
-Frappe modules stay AutoDS, Vehicle Sales, Service, Spareparts, and Sales and Pricing. The twelve product areas in `docs/project/MODULE_SPECIFICATIONS.md` are boundaries inside those modules until a module split is approved in `docs/project/DECISION_LOG.md`.
+Frappe modules stay AutoDS, Vehicle Sales, Service, Spareparts, and Sales and Pricing. The twelve product areas in `docs/autods/MODULE_SPECIFICATIONS.md` are boundaries inside those modules until a module split is approved in `docs/autods/DECISION_LOG.md`. ADR-001 through ADR-012 stay in `docs/project/DECISION_LOG.md`. Link that file. Do not move it.
 
 ## Vehicle identity
 
@@ -25,6 +25,6 @@ Post money through Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and
 
 No hardcoded company, branch, brand, tax rate, or manufacturer rule. No secrets in the repository. No destructive patch, DocType removal, or submitted-document rewrite without a decision-log entry and explicit approval.
 
-Read `docs/project/PROJECT_STATUS.md` before a large change. A council request still follows `.cursor/rules/autods-council.mdc`.
+Read `docs/autods/PROJECT_STATUS.md` before a large change. A council request still follows `.cursor/rules/autods-council.mdc`.
 
-Do not mark a feature complete unless the acceptance criteria in `docs/project/TEST_PLAN.md` are met and the result is recorded in `docs/project/QUALITY_CONTROL_REGISTER.md`.
+Do not mark a feature complete unless the acceptance criteria in `docs/autods/TEST_PLAN.md` are met and the result is recorded in `docs/autods/QUALITY_CONTROL_REGISTER.md`.

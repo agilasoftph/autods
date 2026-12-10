@@ -30,7 +30,7 @@ Implemented path:
 4. Job cards are created from selected service lines (`create_job_cards_from_plan`). One card is tied to a service charge row.
 5. Gate Pass (Entry, Exit, Both) can be created from the repair order. Job Card validate checks an entry gate pass.
 6. ShopFloor Schedule is a submittable bay booking with overlap checks in its controller.
-7. `create_material_request` inserts a Material Request and returns it. The method does not submit it.
+7. `create_material_request` inserts one Material Request and submits it when the caller may submit Material Request. Otherwise the draft stays.
 8. `make_sales_invoice` builds a draft Sales Invoice for one payer (`bill_type`, `bill_to`) from charges. Stock is not updated on that invoice (`repair_order_invoice.py` module docstring).
 
 **Target, no agreed status list yet:** a single lifecycle whose Select options match Open Repair Orders, Repair Orders by Status, and the form. Approval that cannot be typed into the status field by every user who can edit the document.

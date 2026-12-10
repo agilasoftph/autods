@@ -40,7 +40,7 @@ These are code-reading observations. They are not failed test cases. Severity is
 | QC-07 | Medium | Service User and Service Manager are permission labels without Role records in the app | DocType JSON versus repository search | B-04 |
 | QC-08 | Medium | Four patch modules are not in `patches.txt` | [MIGRATION_PLAN.md](MIGRATION_PLAN.md) | B-03 |
 | QC-09 | Low | Repair Order series prefix remains `GR` | `repair_order.json` naming series | Administration decision |
-| QC-10 | Low | Two documentation sets describe Phase 0 | `docs/project/` and `docs/autods/` | B-01 |
+| QC-10 | Low | Two documentation sets describe Phase 0 | `docs/autods/` is the cited set. `docs/project/DECISION_LOG.md` still holds ADR-001 through ADR-012. | ADR-P0R-010 |
 | QC-11 | Enhancement | Warranty claim, trade-in, financing application, registration, portal | No DocTypes | Phases 2 and 3 |
 
 ## Previous cycle
