@@ -58,7 +58,7 @@ Recorded 9 December 2026 (Asia/Manila) from the chair note in `docs/autods/counc
 | Acceptance | Result |
 |---|---|
 | N-6, B-07 | Repair Order customer, insurance, and warranty header totals, and the payer invoice groups, follow `charges`. `table_wlxj` and `insurance_bills` stay and are not recalculated as the amount source. |
-| N-2, B-12 | Delivery cancel sets Reserved when a submitted Vehicle Sales Order remains for the unit, and Available when none remains. |
+| N-2, B-12 | On Vehicle Delivery Note cancel, the unit is Reserved only while the Vehicle Sales Order named on that delivery is still submitted. Otherwise Available. Another submitted order for the same unit does not reserve it. This decision does not change the controller. |
 | N-7 | Vehicle-sales mappers call `require_source_read` before `get_mapped_doc` loads the source. A user without read on the quote cannot run `make_sales_order`. |
 
 ## Exit for Phase 0
@@ -76,3 +76,15 @@ Recorded 10 December 2026 (Asia/Manila) from ADR-016. Offline test, no site. The
 | Acceptance | Result |
 |---|---|
 | N-3, B-11, QC-02 | Repair Order status options are Draft, Submitted, Completed, Cancelled. Open Repair Orders keeps `docstatus in (0, 1)`, excludes Completed and Cancelled, and offers blank, Draft, and Submitted. Repair Orders by Status, Service Repair Order Summary, and Service Revenue Analysis offer that full list. Estimate options stay Draft, Submitted, Approved, Rejected, Converted to RO. No status column is dropped and no stored status is rewritten. |
+
+## ADR-019 COGS journal amount
+
+Recorded 10 December 2026 (Asia/Manila).
+
+ADR-019. On Vehicle Delivery Note submit, the COGS Journal Entry amount is the Vehicle Cost Ledger row passed into `_post_cogs_journal_entry` (field `amount`). It is not a second read of Vehicle Unit `current_cost`. A missing row or an amount of zero or less skips the journal. Debit `cogs_account`, credit `vehicle_inventory_account`.
+
+## ADR-020 Draft receiving journal
+
+Recorded 10 December 2026 (Asia/Manila).
+
+ADR-020. A receiving Journal Entry owns the vehicle-inventory debit only when `docstatus` is 1. On a vehicle line that would debit the receiving inventory account or the company inventory account, a draft journal leaves the account unchanged and stops the Purchase Invoice. The message names the journal. A posted journal still points that line at stock received but not billed. This app does not insert a GL Entry.
