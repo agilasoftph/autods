@@ -1,10 +1,11 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Financing rules for ADR-033.
+"""Financing rules for ADR-033 and ADR-036.
 
 This module does not import Frappe. The DocType controller loads the documents
-and passes the values in.
+and passes the values in. Down payment, proceeds, and amortization stay off
+this record.
 """
 
 DRAFT = "Draft"
@@ -20,6 +21,8 @@ def evaluate_financing(
 	vehicle_sales_order,
 	order_found,
 	order_vehicle_unit,
+	financing_institution,
+	institution_found,
 	sales_invoice,
 	invoice_found,
 	invoice_docstatus,
@@ -36,6 +39,7 @@ def evaluate_financing(
 	sold_unit = (order_vehicle_unit or "").strip()
 	if not sold_unit:
 		raise FinancingError("Vehicle Sales Order must name a Vehicle Unit.")
+	_check_lender(financing_institution, institution_found)
 	_check_sales_invoice(
 		sales_invoice,
 		invoice_found,
@@ -53,6 +57,14 @@ def _required(value, label):
 	if not cleaned:
 		raise FinancingError(f"{label} is required.")
 	return cleaned
+
+
+def _check_lender(financing_institution, institution_found):
+	name = (financing_institution or "").strip()
+	if not name:
+		raise FinancingError("Financing Institution is required.")
+	if not institution_found:
+		raise FinancingError("Financing Institution was not found.")
 
 
 def _check_sales_invoice(

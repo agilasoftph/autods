@@ -39,13 +39,13 @@ Phase 0 here is documentation. It is not UAT and not production readiness.
 | Module | Current state | Target state | Completed work (in the repo, not this PR) | Remaining work |
 |---|---|---|---|---|
 | CRM | Lead, Opportunity, Customer, Prospect hooks and quote mappers | Activities such as test drive | Hooks and mappers present | Phase 2 processes. Not started. |
-| VSL Vehicle Sales | Quote through delivery, Sales Invoice, and Registration (ADR-034) | Unallocated quote, filing facts, profit | Sales Invoice link. No amount on the registration. | Phase 2 slice started. Filing facts stay open. B-12 stays for the unallocated quote. |
+| VSL Vehicle Sales | Quote through delivery, Sales Invoice, and Registration (ADR-034, ADR-037) | Unallocated quote, filing date, receipt, certificate, paper release, profit | Sales Invoice link. No fee column. No LTO, OR, or CR label. | Phase 2 slice started. Those filing facts stay open. B-12 stays for the unallocated quote. |
 | VIN Vehicle Inventory | Vehicle Sales Vehicle Unit plus a stub | One identity | Sales DocType and cost rollup | Stub stays until a rehearsed migrate |
 | VPR Procurement | Receiving, PO flag, optional journal | One inventory debit matched to the supplier invoice | Receiving controller | B-06 |
 | SVC Service | Appointment through gate pass and payer invoice | Shared status list, explicit parts issue | Workshop DocTypes and `repair_order_invoice.py` | B-07, B-11, QC-06 |
 | PRT Parts | Compatibility engine, supersession master, ERPNext stock | Kits and reorder only if ERPNext is insufficient | Compatibility module and reports | No new DocType on this backlog |
 | WTY Warranty | Bill type and Customer flag. VINCheck shell. Warranty Claim slice (ADR-031) | Eligibility, approval, and recall on that claim | Payer invoice path. Claim links the sold unit, the repair order, and the Sales Invoice | Phase 2 slice started. The rest of the claim is open. |
-| FNI Finance and insurance | Four masters, weakly linked. Financing slice (ADR-033) | Lender party, down payment, proceeds, and the policy | Financing links the Vehicle Sales Order and the Sales Invoice | Phase 2 slice started. The rest of the application is open. |
+| FNI Finance and insurance | Financing (ADR-033, ADR-036) links the order and a Financing Institution | Approval, condition, decline, and the policy | One Sales Invoice link. No down payment, proceeds, or amortization amount | Phase 2 slice started. The decision and the policy stay open. |
 | UVC Used / trade-in | Trade In (ADR-032, ADR-035) links the sale and a second unit, with odometer, condition, and encumbrance | The party choice, the incoming registration, and the transfer document | Sales Invoice link. No allowance amount on the trade-in | Phase 2 slice started. Those three facts stay open. |
 | OEM Principal | Vehicle Make | Targets as ERPNext postings | Make master | Phase 2. Not started. |
 | CEX Customer experience | Static `customer_portal.html` | Notifications, then a portal | HTML file only | Phase 3. Not started. |

@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Registration follows ADR-034.
+"""Registration follows ADR-034 and ADR-037.
 
 This file reads the DocType JSON and the controller source, and it imports
 ``registration_rules``, which does not import Frappe. A bench that has already
@@ -126,6 +126,30 @@ class TestRegistrationDocument(unittest.TestCase):
 		by_role = {row["role"]: row for row in rows}
 		self.assertEqual(by_role["System Manager"]["delete"], 1)
 		self.assertFalse(by_role["Sales User"].get("delete"))
+
+	def test_fee_and_authority_names_are_not_fields(self):
+		meta = _meta()
+		fieldnames = {field["fieldname"] for field in meta["fields"]}
+		for refused in (
+			"fee",
+			"registration_fee",
+			"lto",
+			"or_number",
+			"cr_number",
+			"or_no",
+			"cr_no",
+			"official_receipt",
+			"certificate_of_registration",
+		):
+			self.assertNotIn(refused, fieldnames)
+		links = {field["options"] for field in meta["fields"] if field["fieldtype"] == "Link"}
+		self.assertEqual(links, {"Vehicle Unit", "Sales Invoice"})
+		self.assertEqual(_field(meta, "status")["options"], "Draft\nSubmitted")
+		self.assertNotIn("Currency", {field["fieldtype"] for field in meta["fields"]})
+		for field in meta["fields"]:
+			for key in ("fieldname", "label", "options"):
+				tokens = {token.upper() for token in _LABEL_TOKENS.findall(field.get(key) or "")}
+				self.assertTrue(_BANNED_LABEL_TOKENS.isdisjoint(tokens), field.get(key))
 
 
 class TestRegistrationRules(unittest.TestCase):
