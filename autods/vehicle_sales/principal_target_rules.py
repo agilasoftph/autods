@@ -1,11 +1,11 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Principal Target rules for ADR-041.
+"""Principal Target rules for ADR-041 and ADR-042.
 
 This module does not import Frappe. The DocType controller loads the documents
-and passes the values in. Quantity, incentive, and holdback stay off this
-record. Any money stays on the Sales Invoice.
+and passes the values in. The target quantity is a count. Incentive and
+holdback stay off this record. Any money stays on the Sales Invoice.
 """
 
 DRAFT = "Draft"
@@ -20,6 +20,7 @@ def evaluate_principal_target(
 	*,
 	vehicle_make,
 	make_found,
+	quantity,
 	sales_invoice,
 	invoice_found,
 	invoice_docstatus,
@@ -33,6 +34,7 @@ def evaluate_principal_target(
 		raise PrincipalTargetError("Vehicle Make is required.")
 	if not make_found:
 		raise PrincipalTargetError("Vehicle Make was not found.")
+	_check_quantity(quantity)
 	invoice = _clean(sales_invoice)
 	if invoice:
 		if not invoice_found:
@@ -40,6 +42,13 @@ def evaluate_principal_target(
 		if invoice_docstatus == 2:
 			raise PrincipalTargetError("Sales Invoice is cancelled.")
 	return _status(status, docstatus, submitting)
+
+
+def _check_quantity(value):
+	if value is None or value == "":
+		return
+	if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+		raise PrincipalTargetError("Quantity must be a whole number of zero or more.")
 
 
 def _clean(value):
