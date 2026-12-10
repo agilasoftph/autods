@@ -24,9 +24,9 @@ Frappe module names stay AutoDS, Vehicle Sales, Service, Spareparts, and Sales a
 
 **Target, not built:** Quote saved with no unit. Discount approval. Commission. A profit report is described as a future script report over Sales Invoice and Vehicle Cost Ledger, and it does not exist as a report JSON today. Existing sales reports are Vehicle Sales Summary, Vehicle Sales Trend, and Vehicle Sales by Make Model.
 
-**Built slice (ADR-034, ADR-037):** Registration in Vehicle Sales. Fields are `vehicle_unit` (required; status must be Sold), `sales_invoice` (optional link; no amount on the registration), and `status` Draft then Submitted. Series `RG-.YYYY.-`. The registration does not copy the unit and does not post a ledger. The fee is not a column. LTO, OR, and CR are not labels, not links, and not statuses.
+**Built slice (ADR-034, ADR-037, ADR-044):** Registration in Vehicle Sales. Fields are `vehicle_unit` (required; status must be Sold), `filing_date` (optional Date), `filed_by` (optional link to User), `receipt_number` (optional), `certificate_number` (optional), `sales_invoice` (optional link; no amount on the registration), and `status` Draft then Submitted. Series `RG-.YYYY.-`. filing_date, filed_by (User), receipt_number, and certificate_number are already optional. The registration does not copy the unit and does not post a ledger. The fee is not a column. LTO, OR, and CR are not labels, not links, and not statuses.
 
-**Still open:** filing date, who filed, receipt number, certificate number, and paper release. Those stay country-neutral facts. The fee line stays on the Sales Invoice.
+**Still open:** paper release. Paper release stays off the form. The fee line stays on the Sales Invoice.
 
 **Class:** ENHANCE.
 
@@ -99,11 +99,9 @@ Frappe module names stay AutoDS, Vehicle Sales, Service, Spareparts, and Sales a
 
 Repair Order `insurance_company` is a Link to Customer, not to Insurance Company.
 
-**Built slice (ADR-033, ADR-036):** Financing in Vehicle Sales. Fields are `vehicle_sales_order` (required; the order must name a Vehicle Unit, and that unit is not copied), `financing_institution` (required link to the code-and-name lender master), `sales_invoice` (optional link; no amount on the record), and `status` Draft then Submitted. Series `FN-.YYYY.-`. The record does not post a ledger. Down payment and financier proceeds stay on that one Sales Invoice. There is no second invoice link, no amortization table, and no term, rate, or installment amount.
+**Built slice (ADR-033, ADR-036, ADR-043):** Financing in Vehicle Sales. Fields are `vehicle_sales_order` (required; the order must name a Vehicle Unit, and that unit is not copied), `financing_institution` (required link to the code-and-name lender master), `decision` (optional Select: blank, Approval, Condition, or Decline; it is not document status), `policy` (optional link to Insurance), `sales_invoice` (optional link; no amount on the record), and `status` Draft then Submitted. Series `FN-.YYYY.-`. The record does not post a ledger. There is no second invoice link, no amortization table, and no term, rate, or installment amount. Down payment, proceeds, amortization, premium, chattel mortgage, and an ERPNext loan tool stay off the document. Document status stays Draft, then Submitted. Financing Institution stays code and name.
 
-**Still open:** approval, condition, and decline; the policy. Financing Institution stays code and name. Amortization, if a later decision needs a schedule, uses the Sales Invoice payment schedule or an ERPNext loan tool. This document does not invent that ledger.
-
-**Class:** ENHANCE the slice. REFACTOR the shells. CREATE the rest when those fields are decided.
+**Class:** ENHANCE the slice. REFACTOR the shells.
 
 ## UVC — used vehicle and trade-in
 
@@ -123,9 +121,7 @@ Repair Order `insurance_company` is a Link to Customer, not to Insurance Company
 
 **Evidence:** Make is linked from the unit, the quote, the order, the delivery, and parts compatibility.
 
-**Built slice (ADR-041):** Principal Target links a Vehicle Make and an optional Sales Invoice. Status is Draft then Submitted. Series `PT-.YYYY.-`. No quantity, incentive, or holdback column. The invoice is the only money link. Vehicle Make stays the brand key. No new module.
-
-**Still open:** a target quantity, an incentive, and a holdback. Incentive and holdback stay on the Sales Invoice.
+**Built slice (ADR-041, ADR-042):** Principal Target links a Vehicle Make, an optional `quantity`, and an optional Sales Invoice. `quantity` is an optional Int, zero or more when set, blank allowed. Status is Draft then Submitted. Series `PT-.YYYY.-`. There is a quantity column. Incentive and holdback stay on the Sales Invoice. The invoice is the only money link. Vehicle Make stays the brand key. No new module.
 
 **Class:** ENHANCE the slice. RETAIN the make master.
 
@@ -137,7 +133,7 @@ Repair Order `insurance_company` is a Link to Customer, not to Insurance Company
 
 **Built slice (ADR-038, ADR-039, ADR-040):** Customer Notice in Service. Fields are `service_appointment` and `sales_invoice`. Exactly one is set. The customer stays on that document. `status` is Draft then Submitted. Series `CN-.YYYY.-`. Submit queues one email to `Customer.email_id`. The address is not a field. `/customer-notice` lists the ADR-039 sentence for a Portal User. The notice does not post a ledger. `user_data_fields` stays the commented template. `customer_portal.html` stays unwired.
 
-**Still open:** principal targets. They have no field list. No new module, so no new desktop icon or workspace. Customer Notice stays off the workspace JSON.
+No new module, so no new desktop icon or workspace. Customer Notice stays off the workspace JSON. Principal Target quantity is an optional Int, zero or more when set, blank allowed (ADR-042). Incentive and holdback stay on the Sales Invoice.
 
 **Class:** ENHANCE the slice. The mock file stays until a human decides to remove it.
 
