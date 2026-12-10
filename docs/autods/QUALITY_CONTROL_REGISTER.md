@@ -83,6 +83,10 @@ Recorded 10 December 2026 (Asia/Manila).
 
 ADR-019. On Vehicle Delivery Note submit, the COGS Journal Entry amount is the Vehicle Cost Ledger row passed into `_post_cogs_journal_entry` (field `amount`). It is not a second read of Vehicle Unit `current_cost`. A missing row or an amount of zero or less skips the journal. Debit `cogs_account`, credit `vehicle_inventory_account`.
 
+`python3 -m unittest autods.vehicle_sales.test_cogs_journal`
+
+6 tests, 0 failures.
+
 ## ADR-020 Draft receiving journal
 
 Recorded 10 December 2026 (Asia/Manila).
