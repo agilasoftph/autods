@@ -203,3 +203,13 @@ Service DocType **Customer Notice** (`autods/service/doctype/customer_notice`). 
 The controller does not send mail or insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. `customer_portal.html` stays unwired. `hooks.py` is not edited.
 
 Still open: sending the notice, a website route, a portal session, and principal targets.
+
+## ADR-039 — Send the Customer Notice
+
+Date: 10 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. ADR-038 left the send open. This row closes it. A website route, a portal session, and principal targets stay out. No new module, desktop icon, or Module Workspace. Customer Notice stays off the workspace JSON.
+
+Submit calls `frappe.sendmail` once, with `delayed=True` and `add_unsubscribe_link=0`. The recipient is `Customer.email_id`. It is not stored. A missing or unusable address throws `Customer has no email address.` and the notice stays Draft. Save and Cancel do not send. The message names the notice and the appointment or the invoice. It has no amount, plate, or URL.
+
+The form intro is computed and not saved. `hooks.py` is not edited. `user_data_fields` stays commented. `customer_portal.html` stays unwired.
+
+Still open: a website route, a portal session, and principal targets. No target quantity, incentive, or holdback.

@@ -60,7 +60,7 @@ Warranty Claim fields are ADR-031. Trade In fields are ADR-032 and ADR-035: a Ve
 
 Aim: the customer and the staff see events without a new ledger. Notifications on Service Appointment and Sales Invoice. A portal only after roles and `user_data_fields` exist. The static HTML file is not Phase 3 delivered.
 
-Customer Notice fields are ADR-038: a Service document that names one Service Appointment or one Sales Invoice, with the customer left on that document, status Draft then Submitted, and no amount. The notice does not send a message and does not route the portal. `user_data_fields` stays the commented template. Principal targets still have no field list.
+Customer Notice fields are ADR-038: a Service document that names one Service Appointment or one Sales Invoice, with the customer left on that document, status Draft then Submitted, and no amount. ADR-039 queues one email on submit to `Customer.email_id` and does not store that address. The notice does not route the portal. `user_data_fields` stays the commented template. Principal targets still have no field list.
 
 ## Phase 4 — intelligent
 

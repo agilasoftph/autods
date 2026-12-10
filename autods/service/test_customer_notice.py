@@ -1,12 +1,12 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Customer Notice follows ADR-038.
+"""Customer Notice follows ADR-038 and ADR-039.
 
-This file reads the DocType JSON and the controller source, and it imports
-``customer_notice_rules``, which does not import Frappe. A bench that has already
-loaded Frappe is left alone. Workspace, desktop icon, and module desktop files
-are read only to confirm this slice does not add a shortcut.
+This file reads the DocType JSON, the controller, and the form script, and it
+imports ``customer_notice_rules``, which does not import Frappe. A bench that has
+already loaded Frappe is left alone. Workspace, desktop icon, and module desktop
+files are read only to confirm this slice does not add a shortcut.
 """
 
 import json
@@ -15,15 +15,25 @@ from pathlib import Path
 
 from autods.service.customer_notice_rules import (
 	DRAFT,
+	EARLIER_MAIL,
+	NAME_LATER,
+	NEED_EVENT,
+	NO_EMAIL,
+	ONE_EVENT,
+	QUEUE_LINE,
 	SUBMITTED,
 	CustomerNoticeError,
 	evaluate_customer_notice,
+	notice_form_text,
+	notice_mail,
+	require_customer_email,
 )
 
 SERVICE = Path(__file__).resolve().parent
 APP = SERVICE.parent
 NOTICE_JSON = SERVICE / "doctype" / "customer_notice" / "customer_notice.json"
 NOTICE_PY = SERVICE / "doctype" / "customer_notice" / "customer_notice.py"
+NOTICE_JS = SERVICE / "doctype" / "customer_notice" / "customer_notice.js"
 RULES_PY = SERVICE / "customer_notice_rules.py"
 HOOKS_PY = APP / "hooks.py"
 
@@ -40,7 +50,6 @@ MONEY_WORDS = (
 	"Payment Entry",
 	"Vehicle Cost Ledger",
 	"grand_total",
-	"sendmail",
 	"customer_portal",
 	"user_data_fields",
 	"enqueue",
@@ -168,6 +177,8 @@ class TestCustomerNoticeDocument(unittest.TestCase):
 		self.assertEqual(by_role["System Manager"]["delete"], 1)
 		self.assertFalse(by_role["Service User"].get("delete"))
 		self.assertFalse(by_role["Service Manager"].get("delete"))
+		for row in rows:
+			self.assertEqual(row["email"], 1)
 
 
 class TestCustomerNoticeRules(unittest.TestCase):
@@ -198,7 +209,7 @@ class TestCustomerNoticeRules(unittest.TestCase):
 			_notice(status=SUBMITTED)
 
 	def test_submitting_returns_submitted(self):
-		self.assertEqual(_notice(submitting=True), SUBMITTED)
+		self.assertEqual(_notice(submitting=True, customer_email="customer@example.com"), SUBMITTED)
 
 	def test_submitted_docstatus_returns_submitted(self):
 		self.assertEqual(_notice(docstatus=1), SUBMITTED)
@@ -280,3 +291,280 @@ class TestCustomerNoticeRules(unittest.TestCase):
 				),
 				DRAFT,
 			)
+
+	def test_draft_ignores_a_bad_address(self):
+		for customer_email in ("", "  ", None, "no-at-sign", "a b@example.com", "a@b\tc", "a@b\nc"):
+			self.assertEqual(_notice(customer_email=customer_email), DRAFT)
+
+	def test_submit_rejects_a_bad_address(self):
+		for customer_email in ("", "  ", None, "no-at-sign", "a b@example.com", "a@b\tc", "a@b\nc"):
+			with self.assertRaises(CustomerNoticeError) as raised:
+				_notice(submitting=True, customer_email=customer_email)
+			self.assertEqual(str(raised.exception), NO_EMAIL)
+
+	def test_submit_with_both_links_keeps_the_link_sentence(self):
+		with self.assertRaises(CustomerNoticeError) as raised:
+			_notice(
+				submitting=True,
+				customer_email="",
+				sales_invoice="SINV-1",
+				invoice_found=True,
+				invoice_docstatus=1,
+				invoice_customer="CUST-1",
+			)
+		self.assertEqual(str(raised.exception), ONE_EVENT)
+
+	def test_submit_with_neither_link_keeps_the_link_sentence(self):
+		with self.assertRaises(CustomerNoticeError) as raised:
+			_notice(
+				submitting=True,
+				customer_email="customer@example.com",
+				service_appointment="",
+				sales_invoice="",
+			)
+		self.assertEqual(str(raised.exception), NEED_EVENT)
+
+
+def _method(source, name):
+	marker = f"def {name}("
+	start = source.index(marker)
+	rest = source[start + 1 :]
+	ends = [at for token in ("\n\tdef ", "\ndef ") if (at := rest.find(token)) != -1]
+	end = min(ends) if ends else len(rest)
+	return source[start : start + 1 + end]
+
+
+def _sendmail_call(source):
+	start = source.index("frappe.sendmail(")
+	depth = 0
+	for index in range(start, len(source)):
+		if source[index] == "(":
+			depth += 1
+		elif source[index] == ")":
+			depth -= 1
+			if depth == 0:
+				return source[start : index + 1]
+	raise AssertionError("sendmail call does not close")
+
+
+class TestCustomerNoticeSend(unittest.TestCase):
+	def test_rules_do_not_import_frappe_or_send(self):
+		rules = RULES_PY.read_text(encoding="utf-8")
+		self.assertNotIn("import frappe", rules)
+		self.assertNotIn("sendmail", rules)
+		self.assertNotIn("sys.modules", rules)
+
+	def test_stored_fields_stay_the_adr_038_list(self):
+		fieldnames = [field["fieldname"] for field in _meta()["fields"]]
+		self.assertEqual(
+			fieldnames,
+			["naming_series", "service_appointment", "sales_invoice", "column_break_status", "status"],
+		)
+
+	def test_submit_queues_one_email_and_cancel_does_not(self):
+		source = NOTICE_PY.read_text(encoding="utf-8")
+		self.assertEqual(source.count("frappe.sendmail("), 1)
+		self.assertNotIn("enqueue", source)
+		self.assertNotIn("allow_guest", source)
+		self.assertNotIn("session", source)
+		self.assertEqual(source.count("@frappe.whitelist()"), 1)
+		call = _sendmail_call(source)
+		self.assertIn(call, _method(source, "on_submit"))
+		self.assertNotIn("frappe.sendmail(", _method(source, "validate"))
+		self.assertNotIn("frappe.sendmail(", _method(source, "before_submit"))
+		self.assertNotIn("frappe.sendmail(", _method(source, "on_cancel"))
+		self.assertNotIn("frappe.sendmail(", _method(source, "preview_notice"))
+		self.assertIn("delayed=True", call)
+		self.assertIn("add_unsubscribe_link=0", call)
+		self.assertIn("recipients=[email]", call)
+		self.assertIn("reference_doctype=self.doctype", call)
+		self.assertIn("reference_name=self.name", call)
+		for forbidden in (
+			"sender=",
+			"cc=",
+			"bcc=",
+			"template=",
+			"attachments=",
+			"communication=",
+			"header=",
+			"now=",
+		):
+			self.assertNotIn(forbidden, call)
+		self.assertNotIn("try", _method(source, "on_submit"))
+		on_cancel = _method(source, "on_cancel")
+		self.assertIn('self.db_set("status", self.status)', on_cancel)
+		self.assertIn("DRAFT", on_cancel)
+		validate = _method(source, "validate")
+		self.assertNotIn("customer_email", validate)
+		self.assertNotIn("_read_customer_email", validate)
+		self.assertIn("_read_customer_email", _method(source, "before_submit"))
+		self.assertIn("_email_for_send", _method(source, "on_submit"))
+		self.assertIn("_message_for_send", _method(source, "on_submit"))
+		self.assertIn("_read_customer_email", _method(source, "_email_for_send"))
+		self.assertIn("notice_mail", _method(source, "_message_for_send"))
+		reader = _method(source, "_read_customer_email")
+		self.assertIn('"Customer"', reader)
+		self.assertIn('"email_id"', reader)
+		self.assertIn('has_permission("Customer", "read"', reader)
+		preview = _method(source, "preview_notice")
+		self.assertIn("has_permission", preview)
+		self.assertNotIn("sendmail", preview)
+
+	def test_form_script_shows_the_intro_and_does_not_save_it(self):
+		script = NOTICE_JS.read_text(encoding="utf-8")
+		self.assertIn("preview_notice", script)
+		self.assertIn("frm.set_intro", script)
+		self.assertIn('split("&")', script)
+		self.assertIn('"&amp;"', script)
+		self.assertIn('"&lt;"', script)
+		self.assertIn('"&gt;"', script)
+		self.assertIn('"<br>"', script)
+		self.assertNotIn("sendmail", script)
+		self.assertNotIn("set_value", script)
+
+
+class TestCustomerNoticeMailRules(unittest.TestCase):
+	def test_require_customer_email_strips_a_usable_address(self):
+		self.assertEqual(require_customer_email("  customer@example.com  "), "customer@example.com")
+
+	def test_require_customer_email_rejects_unusable_addresses(self):
+		for email_id in ("", "  ", None, "no-at-sign", "a b@example.com", "a@b\tc", "a@b\nc"):
+			with self.assertRaises(CustomerNoticeError) as raised:
+				require_customer_email(email_id)
+			self.assertEqual(str(raised.exception), NO_EMAIL)
+
+	def test_notice_mail_names_the_appointment_once(self):
+		subject, message = notice_mail("CN-2026-00001", "APT-1", "  ")
+		self.assertEqual(subject, "Customer Notice CN-2026-00001")
+		self.assertEqual(
+			message,
+			"Your service advisor recorded Customer Notice CN-2026-00001 for Service Appointment APT-1.",
+		)
+		self.assertEqual(message.count("APT-1"), 1)
+		self._assert_plain(subject + message)
+
+	def test_notice_mail_names_the_invoice_once(self):
+		subject, message = notice_mail("CN-2026-00002", None, "SINV-1")
+		self.assertEqual(subject, "Customer Notice CN-2026-00002")
+		self.assertEqual(
+			message,
+			"Your service advisor recorded Customer Notice CN-2026-00002 for Sales Invoice SINV-1.",
+		)
+		self.assertEqual(message.count("SINV-1"), 1)
+		self._assert_plain(subject + message)
+
+	def test_notice_mail_rejects_both_or_neither(self):
+		with self.assertRaises(CustomerNoticeError) as both:
+			notice_mail("CN-1", "APT-1", "SINV-1")
+		self.assertEqual(str(both.exception), ONE_EVENT)
+		with self.assertRaises(CustomerNoticeError) as neither:
+			notice_mail("CN-1", "  ", None)
+		self.assertEqual(str(neither.exception), NEED_EVENT)
+
+	def test_form_text_shows_a_usable_address(self):
+		text = _form()
+		self.assertIn("Customer: CUST-1", text)
+		self.assertIn("Address: customer@example.com", text)
+		self.assertIn("Subject: Customer Notice CN-2026-00001", text)
+		self.assertIn(
+			"Your service advisor recorded Customer Notice CN-2026-00001 for Service Appointment APT-1.",
+			text,
+		)
+		self.assertIn(QUEUE_LINE, text)
+		self.assertNotIn(EARLIER_MAIL, text)
+		self._assert_plain(text)
+
+	def test_form_text_shows_a_blank_address(self):
+		text = _form(customer_email="  ")
+		self.assertIn("Customer: CUST-1", text)
+		self.assertIn(NO_EMAIL, text)
+		self.assertNotIn("Address:", text)
+		self.assertIn(QUEUE_LINE, text)
+
+	def test_form_text_waits_for_the_notice_name(self):
+		text = _form(notice_name="")
+		self.assertIn(NAME_LATER, text)
+		self.assertNotIn("Subject:", text)
+		self.assertIn(QUEUE_LINE, text)
+
+	def test_form_text_for_a_cancelled_notice_keeps_the_event(self):
+		text = _form(notice_cancelled=True)
+		self.assertIn("Customer: CUST-1", text)
+		self.assertIn("Address: customer@example.com", text)
+		self.assertIn(QUEUE_LINE, text)
+		self.assertIn(EARLIER_MAIL, text)
+
+	def test_form_text_for_a_cancelled_appointment_is_the_rule_sentence(self):
+		text = _form(appointment_status="Cancelled", notice_cancelled=False)
+		self.assertEqual(text, "Service Appointment is cancelled.")
+
+	def test_form_text_for_a_cancelled_notice_and_a_cancelled_appointment(self):
+		text = _form(appointment_docstatus=2, notice_cancelled=True)
+		self.assertIn("Service Appointment is cancelled.", text)
+		self.assertIn(EARLIER_MAIL, text)
+		self.assertNotIn("Customer:", text)
+
+	def test_form_text_for_a_cancelled_invoice(self):
+		text = _form(
+			service_appointment=None,
+			appointment_found=False,
+			appointment_customer=None,
+			sales_invoice="SINV-1",
+			invoice_found=True,
+			invoice_docstatus=2,
+			invoice_customer="CUST-1",
+		)
+		self.assertEqual(text, "Sales Invoice is cancelled.")
+
+	def test_form_text_for_both_links_does_not_raise(self):
+		text = _form(
+			sales_invoice="SINV-1", invoice_found=True, invoice_docstatus=1, invoice_customer="CUST-9"
+		)
+		self.assertEqual(text, ONE_EVENT)
+
+	def test_form_text_for_neither_link_does_not_raise(self):
+		text = _form(service_appointment="", appointment_found=False, appointment_customer=None)
+		self.assertEqual(text, NEED_EVENT)
+
+	def test_form_text_for_a_missing_customer_does_not_raise(self):
+		text = _form(appointment_customer="")
+		self.assertEqual(text, "Service Appointment must name a Customer.")
+
+	def test_form_text_for_an_invoice_shows_that_event(self):
+		text = _form(
+			service_appointment=None,
+			appointment_found=False,
+			appointment_status=None,
+			appointment_customer=None,
+			sales_invoice="SINV-1",
+			invoice_found=True,
+			invoice_docstatus=1,
+			invoice_customer="CUST-2",
+			notice_name="CN-2026-00002",
+		)
+		self.assertIn("Customer: CUST-2", text)
+		self.assertIn("for Sales Invoice SINV-1.", text)
+
+	def _assert_plain(self, text):
+		lowered = text.lower()
+		for word in ("http", "plate", "amount", "portal"):
+			self.assertNotIn(word, lowered)
+
+
+def _form(**overrides):
+	values = {
+		"notice_name": "CN-2026-00001",
+		"service_appointment": "APT-1",
+		"appointment_found": True,
+		"appointment_docstatus": 0,
+		"appointment_status": "Scheduled",
+		"appointment_customer": "CUST-1",
+		"sales_invoice": None,
+		"invoice_found": False,
+		"invoice_docstatus": None,
+		"invoice_customer": None,
+		"customer_email": "customer@example.com",
+		"notice_cancelled": False,
+	}
+	values.update(overrides)
+	return notice_form_text(**values)

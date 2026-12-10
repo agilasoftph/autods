@@ -1,6 +1,6 @@
 # DocType dictionary
 
-**Assessed tree:** `origin/develop` at `b1dda31` (9 December 2026, Asia/Manila). Warranty Claim (ADR-031), Trade In (ADR-032, appraisal facts in ADR-035), Financing (ADR-033, lender in ADR-036), and Registration (ADR-034, fee and authority labels in ADR-037) were added on 10 December 2026 (Asia/Manila). Customer Notice (ADR-038) was added the same day.
+**Assessed tree:** `origin/develop` at `b1dda31` (9 December 2026, Asia/Manila). Warranty Claim (ADR-031), Trade In (ADR-032, appraisal facts in ADR-035), Financing (ADR-033, lender in ADR-036), and Registration (ADR-034, fee and authority labels in ADR-037) were added on 10 December 2026 (Asia/Manila). Customer Notice (ADR-038) was added the same day. ADR-039 queues its email and stores no address.
 
 **Method:** Every DocType JSON under `autods/`. 99 files. This catalog lists what is in the repository. It does not claim that a site has data in each table.
 
@@ -218,6 +218,7 @@ Links: vehicle_unit → Vehicle Unit; repair_order → Repair Order; sales_invoi
 ### Customer Notice
 - status: Draft / Submitted
 Links: service_appointment → Service Appointment; sales_invoice → Sales Invoice
+ADR-039 queues one email on submit. The address is not a field.
 
 ### Service Template Charges
 - service_item_type: Service / Spareparts / Overhead
