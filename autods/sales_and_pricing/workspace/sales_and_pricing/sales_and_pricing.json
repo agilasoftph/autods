@@ -1,0 +1,100 @@
+{
+ "app": "autods",
+ "charts": [],
+ "content": "[{\"id\":\"sap_h_tx\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Quick Access</b></span>\",\"col\":12}},{\"id\":\"sap_sc1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Insurance Company\",\"col\":4}},{\"id\":\"sap_sc2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Pricing Strategy\",\"col\":4}},{\"id\":\"sap_sc3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales and Pricing Settings\",\"col\":4}},{\"id\":\"sap_h_ms\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Masters and Setup</b></span>\",\"col\":12}},{\"id\":\"sap_c1\",\"type\":\"card\",\"data\":{\"card_name\":\"Masters\",\"col\":12}}]",
+ "creation": "2026-12-10 00:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "receipt",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Sales and Pricing",
+ "link_type": "DocType",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Masters",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Insurance Company",
+   "link_count": 0,
+   "link_to": "Insurance Company",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pricing Strategy",
+   "link_count": 0,
+   "link_to": "Pricing Strategy",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales and Pricing Settings",
+   "link_count": 0,
+   "link_to": "Sales and Pricing Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-10 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sales and Pricing",
+ "name": "Sales and Pricing",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 8.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Insurance Company",
+   "link_to": "Insurance Company",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Pricing Strategy",
+   "link_to": "Pricing Strategy",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Sales and Pricing Settings",
+   "link_to": "Sales and Pricing Settings",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "Sales and Pricing",
+ "type": "Workspace"
+}

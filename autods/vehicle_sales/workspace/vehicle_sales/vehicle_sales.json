@@ -1,7 +1,7 @@
 {
  "app": "autods",
  "charts": [],
- "content": "[{\"id\":\"Uv659-fRw3\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Vehicle Units\",\"col\":4}},{\"id\":\"ZoaHi4tqVj\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Available Vehicle Units\",\"col\":4}},{\"id\":\"UDboMyiLqZ\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Reserved Vehicle Units\",\"col\":4}},{\"id\":\"rFkLIe_53p\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Sold Vehicle Units\",\"col\":4}},{\"id\":\"LIlRSzWdbc\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Vehicle Units In Service\",\"col\":4}},{\"id\":\"mLMLEW92v9\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"tLYsC37xpm\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Quick Access</b></span>\",\"col\":12}},{\"id\":\"ExhVJhloLg\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Quotation\",\"col\":3}},{\"id\":\"spZIKU23UP\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Sales Order\",\"col\":3}},{\"id\":\"WaAICu4M4J\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Delivery\",\"col\":3}},{\"id\":\"MH2vMMm8RE\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Invoice\",\"col\":3}},{\"id\":\"M8XjzlM6KB\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"h1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Masters and Setup</b></span>\",\"col\":12}},{\"id\":\"c1\",\"type\":\"card\",\"data\":{\"card_name\":\"Vehicle Units\",\"col\":4}},{\"id\":\"38iQ6Vqfnr\",\"type\":\"card\",\"data\":{\"card_name\":\"Selling\",\"col\":4}},{\"id\":\"DHXvRPEZ-U\",\"type\":\"card\",\"data\":{\"card_name\":\"Stocks\",\"col\":4}},{\"id\":\"cCWw46u3ak\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"h3\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Reports</b></span>\",\"col\":12}},{\"id\":\"c3\",\"type\":\"card\",\"data\":{\"card_name\":\"Operational\",\"col\":4}},{\"id\":\"gZWo5Ygvzj\",\"type\":\"card\",\"data\":{\"card_name\":\"Cost Analysis\",\"col\":4}},{\"id\":\"h5x_BkoJEa\",\"type\":\"card\",\"data\":{\"card_name\":\"Analytics & Insights\",\"col\":4}}]",
+ "content": "[{\"id\":\"vs_nc1\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Vehicle Units\",\"col\":4}},{\"id\":\"vs_nc2\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Available Vehicle Units\",\"col\":4}},{\"id\":\"vs_nc3\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Reserved Vehicle Units\",\"col\":4}},{\"id\":\"vs_nc4\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Sold Vehicle Units\",\"col\":6}},{\"id\":\"vs_nc5\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Vehicle Units In Service\",\"col\":6}},{\"id\":\"vs_h_tx\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Transactions</b></span>\",\"col\":12}},{\"id\":\"vs_sc1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Quotation\",\"col\":4}},{\"id\":\"vs_sc2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Sales Order\",\"col\":4}},{\"id\":\"vs_sc3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Receiving\",\"col\":4}},{\"id\":\"vs_sc4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Delivery\",\"col\":6}},{\"id\":\"vs_sc5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Invoice\",\"col\":6}},{\"id\":\"vs_h_ms\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Masters and Setup</b></span>\",\"col\":12}},{\"id\":\"vs_c1\",\"type\":\"card\",\"data\":{\"card_name\":\"Vehicle Units\",\"col\":3}},{\"id\":\"vs_c2\",\"type\":\"card\",\"data\":{\"card_name\":\"Selling\",\"col\":3}},{\"id\":\"vs_c3\",\"type\":\"card\",\"data\":{\"card_name\":\"Stocks\",\"col\":3}},{\"id\":\"vs_c4\",\"type\":\"card\",\"data\":{\"card_name\":\"Settings\",\"col\":3}},{\"id\":\"vs_h_rp\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Reports</b></span>\",\"col\":12}},{\"id\":\"vs_c5\",\"type\":\"card\",\"data\":{\"card_name\":\"Operational\",\"col\":4}},{\"id\":\"vs_c6\",\"type\":\"card\",\"data\":{\"card_name\":\"Cost Analysis\",\"col\":4}},{\"id\":\"vs_c7\",\"type\":\"card\",\"data\":{\"card_name\":\"Analytics & Insights\",\"col\":4}}]",
  "creation": "2026-02-06 15:48:19.757224",
  "custom_blocks": [],
  "docstatus": 0,
@@ -333,6 +333,26 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Settings",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Vehicle Sales Settings",
+   "link_count": 0,
+   "link_to": "Vehicle Sales Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Operational",
    "link_count": 4,
    "link_type": "DocType",
@@ -561,6 +581,14 @@
    "doc_view": "List",
    "label": "Sales Invoice",
    "link_to": "Sales Invoice",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Vehicle Receiving",
+   "link_to": "Vehicle Receiving",
    "stats_filter": "[]",
    "type": "DocType"
   }
