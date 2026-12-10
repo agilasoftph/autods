@@ -133,9 +133,9 @@ Repair Order `insurance_company` is a Link to Customer, not to Insurance Company
 
 **Evidence:** The file is a self-contained page (title CElectro). Hooks do not register a website route for it. Service Appointment is the scheduling document inside the desk.
 
-**Built slice (ADR-038):** Customer Notice in Service. Fields are `service_appointment` and `sales_invoice`. Exactly one is set. The customer stays on that document. `status` is Draft then Submitted. Series `CN-.YYYY.-`. The notice does not send a message, does not route the portal, and does not post a ledger. `user_data_fields` stays the commented template.
+**Built slice (ADR-038, ADR-039):** Customer Notice in Service. Fields are `service_appointment` and `sales_invoice`. Exactly one is set. The customer stays on that document. `status` is Draft then Submitted. Series `CN-.YYYY.-`. Submit queues one email to `Customer.email_id`. The address is not a field. The notice does not route the portal and does not post a ledger. `user_data_fields` stays the commented template.
 
-**Still open:** sending the notice, a website route, and a portal session. Principal targets stay a later document. Workspace, desktop icon, and module desktop files are unchanged.
+**Still open:** a website route and a portal session. Principal targets stay a later document. No new module, so no new desktop icon or workspace. Customer Notice stays off the workspace JSON.
 
 **Class:** ENHANCE the slice. The mock file stays until a human decides to remove it.
 

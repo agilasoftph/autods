@@ -287,3 +287,23 @@ Service DocType **Customer Notice** (`autods/service/doctype/customer_notice`). 
 The controller does not send mail, enqueue a job, publish a realtime event, or insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. It does not route `customer_portal.html`. `hooks.py` is not edited.
 
 Still open: sending the notice, a website route, a portal session, and principal targets. A target quantity, an incentive, and a holdback are not fields.
+
+## ADR-039 — Send the Customer Notice
+
+Date: 10 December 2026 (Asia/Manila). ADR-038 records the notice and does not send it. This row is the send. The same row is in `docs/autods/DECISION_LOG.md`. A website route, a portal session, and principal targets stay out. No new Frappe module is created, so no desktop icon and no Module Workspace are added. Service already has its icon and workspace. Customer Notice stays off the workspace JSON.
+
+Submit queues one email with `frappe.sendmail`. `delayed=True` leaves delivery to the Email Queue. `add_unsubscribe_link=0`. The controller does not call `frappe.enqueue`. The recipient is `Customer.email_id` on the customer named by the Service Appointment or the Sales Invoice. The address, the customer, the subject, and the message are not stored. No new column.
+
+| Choice | What submit does |
+|---|---|
+| Address | Read at submit. Empty, no `@`, or any whitespace inside the address raises `Customer has no email address.` `before_submit` throws before the row is updated, so the saved notice stays Draft and no mail is queued. |
+| Subject | `Customer Notice {name}` |
+| Message | `Your service advisor recorded Customer Notice {name} for Service Appointment {name}.` or the same sentence for Sales Invoice. No amount, plate, or URL. |
+| Save | Does not send. |
+| Cancel | Does not send. Status returns to Draft. The appointment and the invoice are unchanged. The form says the earlier queued mail still stands. |
+
+The form script `customer_notice.js` calls `preview_notice` and shows the intro. The intro is not saved. `preview_notice` is whitelisted, is not guest, and checks read permission. A cancelled appointment or invoice keeps the existing rule sentence. A cancelled notice is a separate flag.
+
+The controller still does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. `customer_portal.html` stays unwired. `hooks.py` is not edited. `user_data_fields` stays the commented template. The Email permission flag stays 1. That menu is a different send from Submit.
+
+Still open: a website route, a portal session, and principal targets. A target quantity, an incentive, and a holdback are not fields.

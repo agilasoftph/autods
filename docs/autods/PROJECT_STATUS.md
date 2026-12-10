@@ -48,7 +48,7 @@ Phase 0 here is documentation. It is not UAT and not production readiness.
 | FNI Finance and insurance | Financing (ADR-033, ADR-036) links the order and a Financing Institution | Approval, condition, decline, and the policy | One Sales Invoice link. No down payment, proceeds, or amortization amount | Phase 2 slice started. The decision and the policy stay open. |
 | UVC Used / trade-in | Trade In (ADR-032, ADR-035) links the sale and a second unit, with odometer, condition, and encumbrance | The party choice, the incoming registration, and the transfer document | Sales Invoice link. No allowance amount on the trade-in | Phase 2 slice started. Those three facts stay open. |
 | OEM Principal | Vehicle Make | Targets as ERPNext postings | Make master | Phase 2. Not started. |
-| CEX Customer experience | Customer Notice (ADR-038) names one Service Appointment or one Sales Invoice. Static `customer_portal.html` stays unwired. | Sending the notice, then a portal after roles and `user_data_fields` | No amount. No website route. | Phase 3 slice started. Principal targets stay open. |
+| CEX Customer experience | Customer Notice (ADR-038, ADR-039) names one Service Appointment or one Sales Invoice and queues one email on submit. Static `customer_portal.html` stays unwired. | A website route, then a portal after roles and `user_data_fields` | No amount. The address is not stored. | Phase 3 slice started. The route, the portal session, and principal targets stay open. |
 | ADM Administration | Settings, series, company rows, dimensions | Branch, roles, privacy fields | Settings JSON and `setup.py`. Framework branch recorded as Frappe Cloud v16 | B-04, B-09 |
 
 ## Architecture decisions

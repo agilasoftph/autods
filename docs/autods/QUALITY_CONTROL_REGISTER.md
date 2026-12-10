@@ -176,3 +176,13 @@ ADR-038. Customer Notice names one Service Appointment or one Sales Invoice. The
 `python3 -m unittest autods.service.test_customer_notice`
 
 24 tests, 0 failures.
+
+## ADR-039 Send the Customer Notice
+
+Recorded 10 December 2026 (Asia/Manila).
+
+ADR-039. Submit queues one `frappe.sendmail` to `Customer.email_id`. The address is not stored. `delayed=True`. `add_unsubscribe_link=0`. No custom enqueue. Save and Cancel do not send. A cancelled event and a cancelled notice are separate sentences. The form intro is not saved. No new column, module, icon, or workspace. `customer_portal.html` stays unwired. The test reads the JSON, the controller, and the form script, and imports `customer_notice_rules`, which does not import Frappe.
+
+`python3 -m unittest autods.service.test_customer_notice`
+
+48 tests, 0 failures.
