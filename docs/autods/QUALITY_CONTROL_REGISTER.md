@@ -41,7 +41,7 @@ These are code-reading observations. They are not failed test cases. Severity is
 | QC-08 | Medium | Four patch modules are not in `patches.txt` | [MIGRATION_PLAN.md](MIGRATION_PLAN.md) | B-03 |
 | QC-09 | Low | Repair Order series prefix remains `GR` | `repair_order.json` naming series | Administration decision |
 | QC-10 | Low | Two documentation sets describe Phase 0 | `docs/autods/` is the cited set. `docs/project/DECISION_LOG.md` still holds ADR-001 through ADR-012. | ADR-P0R-010 |
-| QC-11 | Enhancement | Registration, portal. Warranty Claim is ADR-031. Trade In is ADR-032. Financing is ADR-033 | No DocTypes for the two that remain | Phases 2 and 3 |
+| QC-11 | Enhancement | Portal. Warranty Claim is ADR-031. Trade In is ADR-032. Financing is ADR-033. Registration is ADR-034 | No DocType for the portal | Phases 2 and 3 |
 
 ## Previous cycle
 
@@ -126,3 +126,13 @@ ADR-033. Financing links a Vehicle Sales Order that names a Vehicle Unit. Status
 `python3 -m unittest autods.vehicle_sales.test_financing`
 
 9 tests, 0 failures.
+
+## ADR-034 Registration slice
+
+Recorded 10 December 2026 (Asia/Manila).
+
+ADR-034. Registration links a Sold Vehicle Unit. Status is Draft, then Submitted. Cancel returns the registration to Draft and does not change the unit. A Sales Invoice link is the only money field. The registration stores no amount and inserts no ledger row. The test reads the DocType JSON and the controller, and imports `registration_rules`, which does not import Frappe.
+
+`python3 -m unittest autods.vehicle_sales.test_registration`
+
+18 tests, 0 failures.

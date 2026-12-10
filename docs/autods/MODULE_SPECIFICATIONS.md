@@ -22,7 +22,11 @@ Frappe module names stay AutoDS, Vehicle Sales, Service, Spareparts, and Sales a
 
 **Behavior in controllers:** Order submit reserves Available → Reserved. Delivery submit sets Sold. Billing status is recomputed from Sales Invoice.`vehicle_sales_order`.
 
-**Target, not built:** Quote saved with no unit. Discount approval. Commission. A registration record for LTO, OR, and CR. A profit report is described as a future script report over Sales Invoice and Vehicle Cost Ledger, and it does not exist as a report JSON today. Existing sales reports are Vehicle Sales Summary, Vehicle Sales Trend, and Vehicle Sales by Make Model.
+**Target, not built:** Quote saved with no unit. Discount approval. Commission. A profit report is described as a future script report over Sales Invoice and Vehicle Cost Ledger, and it does not exist as a report JSON today. Existing sales reports are Vehicle Sales Summary, Vehicle Sales Trend, and Vehicle Sales by Make Model.
+
+**Built slice (ADR-034):** Registration in Vehicle Sales. Fields are `vehicle_unit` (required; status must be Sold), `sales_invoice` (optional link; no amount on the registration), and `status` Draft then Submitted. Series `RG-.YYYY.-`. The registration does not copy the unit and does not post a ledger.
+
+**Still open:** filing date, who filed, receipt number, certificate number, paper release, and the fee line on the Sales Invoice. LTO, OR, and CR are not field labels.
 
 **Class:** ENHANCE.
 

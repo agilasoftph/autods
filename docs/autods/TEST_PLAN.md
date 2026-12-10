@@ -56,6 +56,7 @@ These are not written as tests in this pull request.
 | T-13 | Warranty Claim links a Sold Vehicle Unit and the same Repair Order. Status is Draft, then Submitted. The Sales Invoice is the only money link | Unit (`test_warranty_claim`) |
 | T-14 | Trade In links a Vehicle Sales Order and a different acquired Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice is the only money link | Unit (`test_trade_in`) |
 | T-15 | Financing links a Vehicle Sales Order that names a Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice is the only money link | Unit (`test_financing`) |
+| T-16 | Registration links a Sold Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice is the only money link | Unit (`test_registration`) |
 
 ## Site rule
 

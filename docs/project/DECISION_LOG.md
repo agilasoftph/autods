@@ -219,3 +219,19 @@ Vehicle Sales DocType **Financing** (`autods/vehicle_sales/doctype/financing`). 
 A linked Sales Invoice must still be open (`docstatus` 0 or 1). When that invoice has `vehicle_sales_order` or `vehicle_unit`, the value must match this order and the unit on the order. A missing or empty dimension does not block the link. Financing does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row.
 
 Still open: approval, condition, and decline; the lender party; the split of the customer's down payment and the financier's proceeds; the policy; amortization; registration.
+
+## ADR-034 — Registration field list
+
+Date: 10 December 2026 (Asia/Manila). The process note describes registration and does not name fields. This row is that list, for the smallest slice. ADR-033 left registration open. This row does not change ADR-033. ADR-030 still covers principal targets and the portal.
+
+Vehicle Sales DocType **Registration** (`autods/vehicle_sales/doctype/registration`). Series `RG-.YYYY.-`. System Manager and Sales User may create, submit, and cancel. No new role is created. The Vehicle Unit link is not unique.
+
+| Field | Choice |
+|---|---|
+| `vehicle_unit` | Link, required, to Vehicle Sales Vehicle Unit. Save requires status Sold. Plate, engine, chassis, `code`, and customer stay on the unit. Vehicle Sales Order is not a field on this document. |
+| `sales_invoice` | Link to Sales Invoice. Optional. This is the only money field. The registration has no Currency amount. |
+| `status` | Select `Draft` then `Submitted`. Default Draft. Not `allow_on_submit`. A draft cannot be labeled Submitted. Submit stores Submitted. Cancel stores Draft and does not change the unit. |
+
+A linked Sales Invoice must still be open (`docstatus` 0 or 1). When that invoice has `vehicle_unit`, the value must be this unit. A missing dimension field does not block the link. `vehicle_sales_order` on the invoice is not compared. The registration does not insert a Sales Invoice, a Journal Entry, a Payment Entry, a GL Entry, or a Vehicle Cost Ledger row.
+
+Still open: filing date, who filed, receipt number, certificate number, paper-release date, conduction sticker, chattel mortgage, compulsory cover, a financing link, a Vehicle Delivery Note link, and a Customer link. LTO, OR, and CR stay configuration and are not field labels.
