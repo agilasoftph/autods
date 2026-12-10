@@ -275,13 +275,15 @@ class RepairOrder(Document):
 	@frappe.whitelist()
 	def fetch_template_items(self, service_template=None):
 		"""Fetch charges and service inspections from Service Template (Actions → Load Service Template)."""
-		from autods.service.template_charges import apply_template_terms, charge_row_from_template
+		from autods.service.template_charges import (
+			apply_template_terms,
+			authorize_template_apply,
+			charge_row_from_template,
+		)
 
-		if not service_template:
-			frappe.throw(_("Please select a Service Template"))
-		template_name = service_template
+		template = authorize_template_apply(self, service_template)
+		template_name = template.name
 		try:
-			template = frappe.get_doc("Service Template", template_name)
 			self.service_template = template_name
 			apply_template_terms(self, template)
 			self.charges = []
@@ -319,7 +321,7 @@ class RepairOrder(Document):
 			ch = self.charges or []
 			frappe.msgprint(_("Items fetched from Service Template {0}").format(frappe.bold(template_name)))
 			if self.name:
-				self.save(ignore_permissions=True)
+				self.save()
 			return {
 				"service_items_count": len([r for r in ch if (r.service_item_type or "").strip() == "Service"]),
 				"spareparts_count": len([r for r in ch if (r.service_item_type or "").strip() == "Spareparts"]),
@@ -329,8 +331,8 @@ class RepairOrder(Document):
 				),
 				"doc": self.as_dict(),
 			}
-		except frappe.DoesNotExistError:
-			frappe.throw(_("Service Template {0} not found").format(frappe.bold(template_name)))
+		except frappe.PermissionError:
+			raise
 		except Exception as e:
 			frappe.log_error(f"Error fetching template items: {str(e)}", "Repair Order - Fetch Template")
 			frappe.throw(_("Error fetching items from template: {0}").format(str(e)))
@@ -582,34 +584,10 @@ def get_tax_rows_from_template(template):
 
 @frappe.whitelist()
 def fetch_template_items(doctype=None, name=None, service_template=None, doc=None):
-	if not doctype:
-		doctype = frappe.form_dict.get("doctype", "Repair Order")
-	if not name:
-		name = frappe.form_dict.get("name")
-	if not service_template:
-		service_template = frappe.form_dict.get("service_template")
-	if not doc:
-		doc = frappe.form_dict.get("doc")
+	from autods.service.template_charges import load_template_target
 
-	if doc:
-		if isinstance(doc, str):
-			try:
-				doc = frappe.parse_json(doc)
-			except Exception:
-				pass
-		if isinstance(doc, dict):
-			if doc.get("name"):
-				doc_obj = frappe.get_doc(doctype, doc["name"])
-			else:
-				doc_obj = frappe.new_doc(doctype)
-				doc_obj.update(doc)
-		else:
-			frappe.throw(_("Invalid document format"))
-	elif name:
-		doc_obj = frappe.get_doc(doctype, name)
-	else:
-		frappe.throw(_("Repair Order document is required"))
-
+	doc_obj = load_template_target("Repair Order", doctype=doctype, name=name, doc=doc)
+	service_template = service_template or frappe.form_dict.get("service_template")
 	result = doc_obj.fetch_template_items(service_template=service_template)
 	result["doc"] = doc_obj.as_dict()
 	return result
