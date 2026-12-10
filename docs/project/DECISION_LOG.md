@@ -260,3 +260,14 @@ Date: 10 December 2026 (Asia/Manila). ADR-033 left the lender, the split of down
 | Amortization | Not a field and not a child table. No term, rate, or installment amount. A schedule stays on the Sales Invoice payment schedule, or on an ERPNext loan tool if a later decision adopts one. This document does not start that ledger. |
 
 Financing still does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. Status stays Draft, then Submitted.
+
+## ADR-037 — Registration fee and authority names
+
+Date: 10 December 2026 (Asia/Manila). ADR-034 left a fee amount off the document and said LTO, OR, and CR are not field labels. This row closes both leftovers. Filing date, who filed, a country-neutral receipt number, a country-neutral certificate number, and paper release stay open. ADR-036 is unchanged.
+
+| Field | Choice |
+|---|---|
+| Fee | Not a field. A Currency amount would be a second ledger. The optional Sales Invoice remains the only money link. No second invoice, journal, or payment is added. |
+| LTO, OR, and CR | Not labels, not links, and not statuses. A link would need an authority master this document does not create. Status stays `Draft` then `Submitted`, so those names are not workflow values. They stay the Philippine configuration values of the authority, the receipt, and the certificate. |
+
+The registration still does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. No column is dropped.

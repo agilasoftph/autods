@@ -156,3 +156,13 @@ ADR-036. Financing requires a Financing Institution. Down payment, proceeds, and
 `python3 -m unittest autods.vehicle_sales.test_financing`
 
 10 tests, 0 failures.
+
+## ADR-037 Registration fee and authority names
+
+Recorded 10 December 2026 (Asia/Manila).
+
+ADR-037. Registration does not store a fee. LTO, OR, and CR are not labels, links, or statuses. A Sales Invoice link is the only money field. Status stays Draft, then Submitted. The test reads the DocType JSON and the controller, and imports `registration_rules`, which does not import Frappe.
+
+`python3 -m unittest autods.vehicle_sales.test_registration`
+
+19 tests, 0 failures.

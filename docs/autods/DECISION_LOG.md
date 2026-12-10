@@ -183,3 +183,7 @@ Date: 10 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_
 | `financing_institution` | Link, required, to Financing Institution. The lender. No balance on this link. |
 | Down payment and proceeds | Not fields. Both stay on the one optional Sales Invoice. |
 | Amortization | Not a field and not a child table. No term, rate, or installment amount. |
+
+## ADR-037 — Registration fee and authority names
+
+Date: 10 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. The fee is not a field. LTO, OR, and CR are not labels, links, or statuses. The optional Sales Invoice remains the only money link. Status stays Draft, then Submitted. Filing date, who filed, receipt number, certificate number, and paper release stay open.

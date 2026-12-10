@@ -39,7 +39,7 @@ Phase 0 here is documentation. It is not UAT and not production readiness.
 | Module | Current state | Target state | Completed work (in the repo, not this PR) | Remaining work |
 |---|---|---|---|---|
 | CRM | Lead, Opportunity, Customer, Prospect hooks and quote mappers | Activities such as test drive | Hooks and mappers present | Phase 2 processes. Not started. |
-| VSL Vehicle Sales | Quote through delivery, Sales Invoice, and Registration (ADR-034) | Unallocated quote, filing facts, profit | Sales Invoice link. No amount on the registration. | Phase 2 slice started. Filing facts stay open. B-12 stays for the unallocated quote. |
+| VSL Vehicle Sales | Quote through delivery, Sales Invoice, and Registration (ADR-034, ADR-037) | Unallocated quote, filing date, receipt, certificate, paper release, profit | Sales Invoice link. No fee column. No LTO, OR, or CR label. | Phase 2 slice started. Those filing facts stay open. B-12 stays for the unallocated quote. |
 | VIN Vehicle Inventory | Vehicle Sales Vehicle Unit plus a stub | One identity | Sales DocType and cost rollup | Stub stays until a rehearsed migrate |
 | VPR Procurement | Receiving, PO flag, optional journal | One inventory debit matched to the supplier invoice | Receiving controller | B-06 |
 | SVC Service | Appointment through gate pass and payer invoice | Shared status list, explicit parts issue | Workshop DocTypes and `repair_order_invoice.py` | B-07, B-11, QC-06 |

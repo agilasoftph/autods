@@ -24,9 +24,9 @@ Frappe module names stay AutoDS, Vehicle Sales, Service, Spareparts, and Sales a
 
 **Target, not built:** Quote saved with no unit. Discount approval. Commission. A profit report is described as a future script report over Sales Invoice and Vehicle Cost Ledger, and it does not exist as a report JSON today. Existing sales reports are Vehicle Sales Summary, Vehicle Sales Trend, and Vehicle Sales by Make Model.
 
-**Built slice (ADR-034):** Registration in Vehicle Sales. Fields are `vehicle_unit` (required; status must be Sold), `sales_invoice` (optional link; no amount on the registration), and `status` Draft then Submitted. Series `RG-.YYYY.-`. The registration does not copy the unit and does not post a ledger.
+**Built slice (ADR-034, ADR-037):** Registration in Vehicle Sales. Fields are `vehicle_unit` (required; status must be Sold), `sales_invoice` (optional link; no amount on the registration), and `status` Draft then Submitted. Series `RG-.YYYY.-`. The registration does not copy the unit and does not post a ledger. The fee is not a column. LTO, OR, and CR are not labels, not links, and not statuses.
 
-**Still open:** filing date, who filed, receipt number, certificate number, paper release, and the fee line on the Sales Invoice. LTO, OR, and CR are not field labels.
+**Still open:** filing date, who filed, receipt number, certificate number, and paper release. Those stay country-neutral facts. The fee line stays on the Sales Invoice.
 
 **Class:** ENHANCE.
 
