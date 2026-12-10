@@ -356,3 +356,17 @@ Date: 11 December 2026 (Asia/Manila). ADR-041 left a target quantity, an incenti
 | Holdback | Not a field. It stays on the Sales Invoice. |
 
 The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. Status stays Draft, then Submitted. No column is dropped.
+
+## ADR-043 — Financing decision and policy
+
+Date: 11 December 2026 (Asia/Manila). ADR-036 left approval, condition, decline, and the policy open. This row closes those four. The same row is in `docs/autods/DECISION_LOG.md`. The document status stays Draft, then Submitted. The lender's answer is a separate Select. The policy is a link to the existing Insurance master, which stays code and name. Neither field stores an amount. Down payment, proceeds, and amortization stay as ADR-036 left them, on the optional Sales Invoice. No new Frappe module is created, so no desktop icon and no Module Workspace are added. Vehicle Sales already has its 12-column workspace. Financing stays off that workspace JSON. `hooks.py` is not edited. Logo and favicon files are not edited.
+
+| Field | Choice |
+|---|---|
+| `decision` | Select. Optional. Blank, `Approval`, `Condition`, or `Decline`. Any other value is rejected. These are not Currency amounts and they are not values of `status`. Not `allow_on_submit`. Blank is allowed on draft and on submit. |
+| `policy` | Link to Insurance. Optional. When set, the Insurance row must exist. Code and name are not copied. The link stores no premium. A blank link is allowed. |
+| Amounts | Not fields. No premium, approval amount, condition amount, or decline amount. |
+
+The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row, and it does not change the Insurance row. No column is dropped.
+
+Still open: a chattel mortgage, a premium on this document, and any use of an ERPNext loan tool. Those stay off this record.
