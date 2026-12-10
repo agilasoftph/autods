@@ -64,3 +64,15 @@ Recorded 9 December 2026 (Asia/Manila) from the chair note in `docs/autods/counc
 ## Exit for Phase 0
 
 The documentation set is the Phase 0 deliverable. The open table above is that reading. The first-slice section records the later code for N-6, N-2, and N-7. Closing any other row still requires a later cycle that runs the relevant test and writes the command output into this file.
+
+## N-3 Repair Order status
+
+Recorded 10 December 2026 (Asia/Manila) from ADR-016. Offline test, no site. The test reads DocType JSON and report sources. It does not import Frappe.
+
+`python3 -m unittest autods.service.test_repair_order_status`
+
+6 tests, 0 failures.
+
+| Acceptance | Result |
+|---|---|
+| N-3, B-11, QC-02 | Repair Order status options are Draft, Submitted, Completed, Cancelled. Open Repair Orders keeps `docstatus in (0, 1)`, excludes Completed and Cancelled, and offers blank, Draft, and Submitted. Repair Orders by Status, Service Repair Order Summary, and Service Revenue Analysis offer that full list. Estimate options stay Draft, Submitted, Approved, Rejected, Converted to RO. No status column is dropped and no stored status is rewritten. |
