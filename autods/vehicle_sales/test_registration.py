@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Registration follows ADR-034 and ADR-037.
+"""Registration follows ADR-034, ADR-037, and ADR-044.
 
 This file reads the DocType JSON and the controller source, and it imports
 ``registration_rules``, which does not import Frappe. A bench that has already
@@ -11,6 +11,7 @@ loaded Frappe is left alone.
 import json
 import re
 import unittest
+from datetime import date, datetime
 from pathlib import Path
 
 from autods.vehicle_sales.registration_rules import (
@@ -50,6 +51,11 @@ def _registration(**overrides):
 		"vehicle_unit": "UNIT-1",
 		"unit_found": True,
 		"unit_status": "Sold",
+		"filing_date": None,
+		"filed_by": None,
+		"user_found": False,
+		"receipt_number": None,
+		"certificate_number": None,
 		"sales_invoice": None,
 		"invoice_found": False,
 		"invoice_docstatus": None,
@@ -140,10 +146,35 @@ class TestRegistrationDocument(unittest.TestCase):
 			"cr_no",
 			"official_receipt",
 			"certificate_of_registration",
+			"release_date",
+			"paper_release_date",
+			"conduction_sticker",
+			"chattel_mortgage",
+			"compulsory_cover",
+			"financing",
+			"vehicle_delivery_note",
+			"fee_amount",
 		):
 			self.assertNotIn(refused, fieldnames)
 		links = {field["options"] for field in meta["fields"] if field["fieldtype"] == "Link"}
-		self.assertEqual(links, {"Vehicle Unit", "Sales Invoice"})
+		self.assertEqual(links, {"Vehicle Unit", "Sales Invoice", "User"})
+		filing_date = _field(meta, "filing_date")
+		self.assertEqual(filing_date["fieldtype"], "Date")
+		self.assertEqual(filing_date["label"], "Filing Date")
+		self.assertFalse(filing_date.get("reqd"))
+		filed_by = _field(meta, "filed_by")
+		self.assertEqual(filed_by["fieldtype"], "Link")
+		self.assertEqual(filed_by["options"], "User")
+		self.assertEqual(filed_by["label"], "Filed By")
+		self.assertFalse(filed_by.get("reqd"))
+		receipt = _field(meta, "receipt_number")
+		self.assertEqual(receipt["fieldtype"], "Data")
+		self.assertEqual(receipt["label"], "Receipt Number")
+		self.assertFalse(receipt.get("reqd"))
+		certificate = _field(meta, "certificate_number")
+		self.assertEqual(certificate["fieldtype"], "Data")
+		self.assertEqual(certificate["label"], "Certificate Number")
+		self.assertFalse(certificate.get("reqd"))
 		self.assertEqual(_field(meta, "status")["options"], "Draft\nSubmitted")
 		self.assertNotIn("Currency", {field["fieldtype"] for field in meta["fields"]})
 		for field in meta["fields"]:
@@ -231,6 +262,49 @@ class TestRegistrationRules(unittest.TestCase):
 			),
 			DRAFT,
 		)
+
+	def test_filing_facts_are_optional(self):
+		self.assertEqual(_registration(), DRAFT)
+		self.assertEqual(
+			_registration(
+				filing_date="2026-12-11",
+				filed_by="admin@example.com",
+				user_found=True,
+				receipt_number="R-100",
+				certificate_number="C-200",
+				submitting=True,
+			),
+			SUBMITTED,
+		)
+		self.assertEqual(_registration(filing_date=""), DRAFT)
+		self.assertEqual(_registration(filing_date="   "), DRAFT)
+		self.assertEqual(_registration(filing_date=date(2026, 12, 11)), DRAFT)
+		self.assertEqual(_registration(filing_date=datetime(2026, 12, 11, 1, 2)), DRAFT)
+		self.assertEqual(_registration(filed_by=""), DRAFT)
+		self.assertEqual(_registration(filed_by="   "), DRAFT)
+		self.assertEqual(_registration(receipt_number=""), DRAFT)
+		self.assertEqual(_registration(certificate_number="  kept  "), DRAFT)
+
+	def test_filing_date_must_be_a_date(self):
+		for filing_date in ("2026-13-01", "11/12/2026", "20261211", "not-a-date", 20261211, True):
+			with self.assertRaises(RegistrationError) as raised:
+				_registration(filing_date=filing_date)
+			self.assertEqual(str(raised.exception), "Filing Date must be a date.")
+
+	def test_filed_by_must_name_a_user(self):
+		with self.assertRaises(RegistrationError) as raised:
+			_registration(filed_by="missing@example.com", user_found=False)
+		self.assertEqual(str(raised.exception), "Filed By was not found.")
+		with self.assertRaises(RegistrationError):
+			_registration(filed_by=1, user_found=True)
+
+	def test_receipt_and_certificate_numbers_are_text(self):
+		with self.assertRaises(RegistrationError) as raised:
+			_registration(receipt_number=100)
+		self.assertEqual(str(raised.exception), "Receipt Number must be text.")
+		with self.assertRaises(RegistrationError) as raised:
+			_registration(certificate_number=200)
+		self.assertEqual(str(raised.exception), "Certificate Number must be text.")
 
 	def test_draft_invoice_for_this_unit_stays_draft(self):
 		self.assertEqual(

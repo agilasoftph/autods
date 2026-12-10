@@ -4,9 +4,13 @@
  "creation": "2026-12-10 13:20:00",
  "doctype": "DocType",
  "engine": "InnoDB",
- "field_order": [
+  "field_order": [
   "naming_series",
   "vehicle_unit",
+  "filing_date",
+  "filed_by",
+  "receipt_number",
+  "certificate_number",
   "column_break_status",
   "status",
   "sales_invoice"
@@ -28,6 +32,31 @@
    "label": "Vehicle Unit",
    "options": "Vehicle Unit",
    "reqd": 1
+  },
+  {
+   "description": "The date the filing was made. Blank is allowed. This is not a fee.",
+   "fieldname": "filing_date",
+   "fieldtype": "Date",
+   "label": "Filing Date"
+  },
+  {
+   "description": "The user who filed. Blank is allowed.",
+   "fieldname": "filed_by",
+   "fieldtype": "Link",
+   "label": "Filed By",
+   "options": "User"
+  },
+  {
+   "description": "The receipt issued for this filing. The number is not a fee.",
+   "fieldname": "receipt_number",
+   "fieldtype": "Data",
+   "label": "Receipt Number"
+  },
+  {
+   "description": "The certificate or title for this unit. The number is not a fee.",
+   "fieldname": "certificate_number",
+   "fieldtype": "Data",
+   "label": "Certificate Number"
   },
   {
    "fieldname": "column_break_status",
@@ -55,7 +84,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-10 13:20:00",
+ "modified": "2026-12-11 06:20:00",
  "modified_by": "Administrator",
  "module": "Vehicle Sales",
  "name": "Registration",
@@ -91,7 +120,7 @@
   }
  ],
  "row_format": "Dynamic",
- "search_fields": "vehicle_unit, sales_invoice",
+ "search_fields": "vehicle_unit, receipt_number, certificate_number, sales_invoice",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []
