@@ -153,8 +153,9 @@ frappe.ui.form.on('Job Card', {
 	refresh: function(frm) {
 		update_work_details_total_hours(frm);
 		setup_job_card_close_actions(frm);
-		// Create Material Request (Material Issue) – references: Job Card, Repair Order
-		if (frm.doc.status !== 'Completed' && frm.doc.status !== 'Cancelled') {
+		// Create Material Request (Material Issue) – references: Job Card, Repair Order.
+		// A submitted card stays Completed; parts can still be requested from it.
+		if (frm.doc.docstatus !== 2 && frm.doc.status !== 'Cancelled') {
 			frm.add_custom_button(__('Create Material Request'), function() {
 				open_job_card_material_request_dialog(frm);
 			}, __("Actions"));

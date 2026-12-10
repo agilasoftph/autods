@@ -18,7 +18,7 @@ Vehicle Unit status options: Available, Reserved, Sold, In Service.
 
 Key doctypes: Vehicle Sales Quote, Vehicle Sales Order, Vehicle Unit, Vehicle Receiving, Vehicle Delivery Note, Vehicle Cost Ledger, Vehicle Variant.
 
-Current flow: `docs/project/BUSINESS_PROCESS_FLOWS.md`. `docs/vehicle-sales-quotation-to-delivery-flow.md` is an earlier design and is not the implementation.
+Current flow: `docs/autods/BUSINESS_PROCESS_FLOWS.md`. `docs/vehicle-sales-quotation-to-delivery-flow.md` is an earlier design and is not the implementation.
 
 ## Service
 

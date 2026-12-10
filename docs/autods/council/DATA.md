@@ -18,7 +18,7 @@ One DocType name, `Vehicle Unit`. Two JSON files. One table, `tabVehicle Unit`.
 | Identity on the form | Unique `code` (labeled serial or VIN). `plate_no`, `engine_number`, `chassis_number`. `status` Available, Reserved, Sold, In Service. `warehouse`, `customer`, `vehicle_receiving`, `vehicle_delivery_note`, `sales_invoice`. Hidden read-only `purchase_receipt` and `delivery_note` | `code`, description, image, Item, make, model, year, transmission, drive, fuel, body, a specifications editor. `variant` is Data |
 | `variant` | Link to Vehicle Variant | Data |
 
-`autods/modules.txt` lists AutoDS, then Vehicle Sales, Service, Spareparts, and Sales and Pricing. Both folders are inside the app, so a migrate imports both definitions of the same name. ADR-002 names the Vehicle Sales file as the record. ADR-003 leaves the stub on disk until the procedure in `docs/project/MIGRATION_PLAN.md` is run on a copy and approved. The stub's fields are a subset of the canonical list, except `variant` as Data rather than a Link.
+`autods/modules.txt` lists AutoDS, then Vehicle Sales, Service, Spareparts, and Sales and Pricing. Both folders are inside the app, so a migrate imports both definitions of the same name. ADR-002 names the Vehicle Sales file as the record. ADR-003 leaves the stub on disk until the procedure in `docs/autods/MIGRATION_PLAN.md` is run on a copy and approved. The stub's fields are a subset of the canonical list, except `variant` as Data rather than a Link.
 
 Vehicle Receiving creates the row the sale uses. On submit, when no unit is linked and `auto_create_vehicle_unit` is on, it inserts a Vehicle Unit whose `code` and `chassis_number` are the receiving chassis number, and sets status Available (`autods/vehicle_sales/doctype/vehicle_receiving/vehicle_receiving.py`).
 
@@ -47,11 +47,11 @@ ERPNext documents the workshop reaches:
 | ERPNext document | What the code does | What hits the books |
 |---|---|---|
 | Sales Invoice | `Repair Order.make_sales_invoice` returns a draft for one payer (Customer, Insurance, or Warranty) from Repair Order Charges. `update_stock` is forced to 0. It does not submit. It sets `repair_order` and `vehicle_unit` when those fields exist, and `custom_repair_bill_type` when that field exists. `repair_order` is added by `autods.patches.add_repair_order_accounting_dimension` (listed in `patches.txt`). `custom_repair_bill_type` is defined in the export `autods/autods/custom/sales_invoice.json`. `hooks.py` has no fixtures, and `setup.py` does not create that field | General ledger when a user submits the invoice. No stock ledger from this invoice |
-| Material Request | Job Card `create_material_request` and Spareparts Request `make_material_request` insert a draft of type Material Issue and return. They do not submit | Nothing. A Material Request does not post stock or the general ledger |
+| Material Request | Job Card `create_material_request` inserts one Material Issue and submits it when the caller has submit permission. Otherwise, and for Spareparts Request `make_material_request`, the document stays a draft | Nothing. A Material Request does not post stock or the general ledger |
 | Stock Entry | `overrides/material_request.make_stock_entry` maps a submitted Material Issue that points at a service Job Card onto a draft Stock Entry and keeps purpose Material Issue. It does not submit. `StockEntryOverride` skips the manufacturing Job Card checks for that card. On Stock Entry submit, the hook copies `repair_order` and `vehicle_unit` onto the entry and marks the Job Card spareparts row Issued | Stock ledger and the general ledger ERPNext creates for a Material Issue, when a user submits the Stock Entry |
 
 No workshop controller creates a Journal Entry, a Payment Entry, or a Purchase Invoice. Labor and parts revenue wait for the Sales Invoice submit. Parts cost waits for the Stock Entry submit. The Repair Order and Vehicle Unit accounting-dimension patches tag those documents after they exist. They do not post a journal by themselves.
 
 ## Left in place
 
-The stub folder stays. No second vehicle quantity is added. No posting rule is changed. Deleting the stub still requires the copy-site procedure in `docs/project/MIGRATION_PLAN.md`.
+The stub folder stays. No second vehicle quantity is added. No posting rule is changed. Deleting the stub still requires the copy-site procedure in `docs/autods/MIGRATION_PLAN.md`.

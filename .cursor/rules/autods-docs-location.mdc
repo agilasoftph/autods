@@ -5,10 +5,8 @@ alwaysApply: false
 
 # Documentation location
 
-`docs/project/` is the set cited by `AGENTS.md` and by `.cursor/rules/autods-architecture.mdc`. Follow that rule when they disagree with this file.
+`docs/autods/` is the set cited by `AGENTS.md` and by `.cursor/rules/autods-architecture.mdc`. ADR-P0R-010 in `docs/autods/DECISION_LOG.md` records the acceptance of backlog item B-01.
 
-`docs/autods/` is a Phase 0 reassessment of the same tree. Read it for the patch-list gap, the service-role gap, and the charge-table notes in `docs/autods/DECISION_LOG.md`.
-
-Do not retarget the always-apply architecture rule to `docs/autods/` unless `docs/autods/DECISION_LOG.md` records a human acceptance of backlog item B-01.
+ADR-001 through ADR-012 stay in `docs/project/DECISION_LOG.md`. Link that file. Do not move or delete it.
 
 Do not mark a feature complete from these docs. Completion is a quality-register row after a recorded test.

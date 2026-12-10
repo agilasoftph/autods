@@ -5,7 +5,7 @@
 **Tree:** `origin/develop` at `3abda7f` (pull request #136).  
 **Site:** Frappe Cloud v16. Frappe `version-16`. ERPNext `version-16`.
 
-This note is the chair’s record for the council folder. ADR-001 through ADR-012 in [docs/project/DECISION_LOG.md](../../project/DECISION_LOG.md) and ADR-P0R-001 through ADR-P0R-008 in [docs/autods/DECISION_LOG.md](../DECISION_LOG.md) stay in force. Later cycles add rows. They do not replace these.
+This note is the chair’s record for the council folder. ADR-001 through ADR-012 in [docs/project/DECISION_LOG.md](../../project/DECISION_LOG.md) and ADR-P0R-001 through ADR-P0R-010 in [docs/autods/DECISION_LOG.md](../DECISION_LOG.md) stay in force. Later cycles add rows. They do not replace these.
 
 ## Current decision
 
@@ -19,7 +19,7 @@ Three constraints bind every later pull request.
 
 Frappe modules stay AutoDS, Vehicle Sales, Service, Spareparts, and Sales and Pricing. The twelve product areas stay specifications inside those modules (ADR-004).
 
-**Citation.** `AGENTS.md` and `.cursor/rules/autods-architecture.mdc` cite `docs/project/`. `docs/autods/` is the independent reassessment from pull request #129. B-01 stays open. This note leaves `.cursor/rules/autods-architecture.mdc` and `.cursor/rules/autods-council.mdc` as they stand (ADR-P0R-001).
+**Citation.** `AGENTS.md` and `.cursor/rules/autods-architecture.mdc` cite `docs/autods/` (ADR-P0R-010). ADR-001 through ADR-012 stay in [docs/project/DECISION_LOG.md](../../project/DECISION_LOG.md). `.cursor/rules/autods-council.mdc` is unchanged.
 
 ## Pull requests 129–136
 
@@ -41,7 +41,7 @@ Pull requests #131 through #136 are the repairs the version-16 pin required. The
 ## Next approved cycle
 
 **Name:** Phase 1 core operations, first slice.  
-**Queue:** the next-cycle list in [docs/project/PROJECT_STATUS.md](../../project/PROJECT_STATUS.md), after N-9, read with the gates in [DEVELOPMENT_BACKLOG.md](../DEVELOPMENT_BACKLOG.md).
+**Queue:** the next-cycle list in [PROJECT_STATUS.md](../PROJECT_STATUS.md), read with the gates in [DEVELOPMENT_BACKLOG.md](../DEVELOPMENT_BACKLOG.md).
 
 N-9 / B-02 is already on `develop`. The slice that follows is the three items below, in this order. Each implementation pull request touches only its own surface. A feature is complete when its acceptance below is met and a row is written in [QUALITY_CONTROL_REGISTER.md](../QUALITY_CONTROL_REGISTER.md).
 
@@ -55,7 +55,6 @@ N-9 / B-02 is already on `develop`. The slice that follows is the three items be
 
 | ID | What a later row must contain before code |
 |---|---|
-| B-01 | One folder named as the set agents read. The always-apply rule changes only in a follow-up that the row allows. |
 | B-03 | A keep, drop, or already-applied line for each of the four patch modules absent from `autods/patches.txt`. |
 | B-04 | The site’s Service User and Service Manager, recorded by name. |
 | B-05, A-1 | The signed Vehicle Unit rehearsal in the migration plan. |
@@ -69,4 +68,4 @@ N-1, N-4, N-5, N-8, N-10, N-11, and N-12 stay on [docs/project/DEVELOPMENT_BACKL
 
 ## Council use
 
-Specialist notes in `docs/autods/council/` use this decision and this slice. Design that adds a second ledger, extends the stub, deletes the stub before the rehearsal, or points the always-apply rule at `docs/autods/` is outside the cycle. Where `docs/autods/` and `docs/project/` disagree, follow the code and [docs/project/DECISION_LOG.md](../../project/DECISION_LOG.md) until a human accepts B-01.
+Specialist notes in `docs/autods/council/` use this decision and this slice. Design that adds a second ledger, extends the stub, or deletes the stub before the rehearsal is outside the cycle. Living project documents are in `docs/autods/`. Where a later note disagrees with ADR-001 through ADR-012, follow the code and [docs/project/DECISION_LOG.md](../../project/DECISION_LOG.md).

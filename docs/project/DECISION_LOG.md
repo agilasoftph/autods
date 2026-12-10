@@ -101,3 +101,23 @@ These words stay where the code already uses them. They are not Repair Order hea
 | Pending, In Progress, Completed, Rejected | `map_si_status_to_ro` writes the quality-inspection row on the order, not `Repair Order.status`. |
 
 Alternative considered: leave the form as Draft, Submitted, Approved, Rejected, Converted to RO, and change only the report to that list. Rejected because the report is an open-order list and that Select has no closed value, and Converted to RO is written on the estimate. Another alternative was to adopt the report filter Draft, In Progress, Paint, Completed, Cancelled as the form. Rejected because In Progress and Paint are not values the order controller sets.
+
+## ADR-017 — Service User and Service Manager exist as Role records
+
+Date: 9 December 2026 (Asia/Manila). `autods.service.setup.ensure_service_roles` runs from `after_install` and `after_migrate`. It inserts a Role named Service Manager and a Role named Service User when that name is missing. An existing Role with the same name is left as the site saved it. The insert sets `role_name` only. Desk access and the other Role fields stay on the Frappe Role defaults. The function does not assign either role to a user.
+
+Permission rows, report role lists, and Custom DocPerm are unchanged. ADR-015 still decides who may set Repair Estimate to Approved: the caller must be Administrator or hold Service Manager or System Manager. The wider role matrix in `ROLE_PERMISSION_MATRIX.md` stays unapplied. Service Advisor, Technician, Parts User, and Warranty Officer are not created.
+
+General Repair Manager stays the allow-role on `autods/service/module_onboarding/service/service.json`. It is not a DocType permission and not a role the service controllers check, so this change does not create it.
+
+`hooks.fixtures` is not set. A fixture export would write whatever Role rows the site holds. These two records are created by the install path instead.
+
+Alternative considered: ship the roles as JSON under `autods/fixtures/`. Rejected because Frappe imports that folder on every migrate by deleting and reinserting the document, which would reset a site's later edits to the same Role. Another alternative was to add the roles to a Role Profile or to Administrator. Rejected because that grants the roles to users.
+
+## ADR-018 — Job Card submits its Material Request when permitted
+
+`JobCard.create_material_request` still creates one ERPNext Material Request of type Material Issue for the job's parts. After insert, it submits that request when the caller has Material Request submit permission. A caller without that permission keeps the draft and is told to submit it before issuing parts. Submitting the request does not create a Stock Entry and does not post a journal. Parts leave stock only when the Stock Entry from that request is submitted.
+
+ERPNext's Material Request submit calls `validate_incoming_material_demand` and `set_requested_qty` on the linked Job Card. Those manufacturing methods read the hidden `job_card_item` field. The service Job Card implements both as no-ops so a service request can be submitted. Legacy spareparts child rows stay. No column is dropped.
+
+Alternative considered: leave every request as a draft and only document the manual submit. Rejected because ERPNext 16 rejects that submit unless the Job Card accepts the manufacturing calls, so the documented step still failed. Another alternative was a second parts ledger on the Job Card. Rejected because stock stays on ERPNext.

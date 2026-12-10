@@ -64,7 +64,7 @@ Vehicle Sales Settings, Spareparts Settings, and Sales and Pricing Settings were
 
 6. **Repair Order status and legacy tables.** Repair Order status options include "Converted to RO", copied from the estimate. Reports such as Open Repair Orders filter `Completed` and `Cancelled`, which are not options. RO Customer Bill and RO Insurance Bill are still calculated. `make_sales_invoice` uses `charges` only. Legacy Services, Spareparts, and Overhead child DocTypes remain on disk.
 
-7. **Job Card parts issue stops at a draft Material Request.** `create_material_request` inserts and does not submit. The Stock Entry mapper requires a submitted request.
+7. **Job Card parts issue uses one Material Request.** `create_material_request` inserts one Material Issue. It submits that request when the user has Material Request submit permission, and leaves the draft when they do not. The Stock Entry mapper still requires a submitted request. Stock and the journal move only when that Stock Entry is submitted.
 
 8. **Insurance and financing are three unused shapes.** AutoDS Insurance, AutoDS Financing Institution, and Sales and Pricing Insurance Company are not the fields on the vehicle sale. Repair Order insurance and warranty parties are Customers filtered by `custom_is_insurance` and `custom_is_warranty`.
 

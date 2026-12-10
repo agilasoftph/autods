@@ -15,7 +15,7 @@
 | R-09 | Unregistered patches | Medium | Four modules on disk, absent from `patches.txt` | Do not append them during assessment. B-03. | Backend |
 | R-10 | CI does not pin Frappe or ERPNext | High | `ci.yml` `bench init` with no version ref. `pyproject.toml` comments 15.x. `patches.txt` comments v14. | Do not claim compatibility with a major version. B-02. | DevOps |
 | R-11 | Pricing Strategy table may not migrate | Medium | Table options `Pricing Rule` | Do not build a screen on it. B-08. | Finance |
-| R-12 | Two Phase 0 doc folders | Low | `docs/project/` is what the always-apply rule cites. `docs/autods/` is this assignment. | Agents follow the rule file until B-01. Where prose disagrees, the code wins. | Documentation |
+| R-12 | Two Phase 0 doc folders | Low | `docs/autods/` is the set the always-apply rule cites. ADR-001 through ADR-012 stay in `docs/project/DECISION_LOG.md`. | Follow `docs/autods/` for living documents. Link the decision log. Do not move it. Where a row disagrees with the code, the code wins. | Documentation |
 | R-13 | `ignore_permissions` on journals and auto-created units | Medium | Receiving, delivery, cost ledger | Posting rights are wider than the DocType permission row. Reviewed under B-06. | Security |
 | R-14 | Parallel repair amount tables | Medium | QC-05 | Invoice code stays on `charges`. Tables stay until B-07. | Finance |
 

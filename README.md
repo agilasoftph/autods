@@ -2,7 +2,7 @@
 
 An app for automotive dealers.
 
-Project assessment, architecture, and the development backlog live in [`docs/project/`](docs/project/PROJECT_STATUS.md). Start with `PROJECT_STATUS.md`. A second inspection of the same tree is in [`docs/autods/`](docs/autods/PROJECT_STATUS.md). Agent instructions are in `AGENTS.md`. The architecture rule still cites `docs/project/`.
+Project assessment, architecture, and the development backlog live in [`docs/autods/`](docs/autods/PROJECT_STATUS.md). Start with `PROJECT_STATUS.md`. ADR-001 through ADR-012 stay in [`docs/project/DECISION_LOG.md`](docs/project/DECISION_LOG.md). Agent instructions are in `AGENTS.md`. The architecture rule cites `docs/autods/`.
 
 ### Installation
 
