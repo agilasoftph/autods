@@ -7,6 +7,7 @@
  "field_order": [
   "naming_series",
   "vehicle_sales_order",
+  "financing_institution",
   "column_break_status",
   "status",
   "sales_invoice"
@@ -27,6 +28,16 @@
    "in_standard_filter": 1,
    "label": "Vehicle Sales Order",
    "options": "Vehicle Sales Order",
+   "reqd": 1
+  },
+  {
+   "description": "The lender. Down payment and proceeds stay on the Sales Invoice. This link stores no amount.",
+   "fieldname": "financing_institution",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Financing Institution",
+   "options": "Financing Institution",
    "reqd": 1
   },
   {
@@ -57,7 +68,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-10 13:20:00",
+ "modified": "2026-12-10 16:30:00",
  "modified_by": "Administrator",
  "module": "Vehicle Sales",
  "name": "Financing",
@@ -95,7 +106,7 @@
   }
  ],
  "row_format": "Dynamic",
- "search_fields": "vehicle_sales_order, sales_invoice",
+ "search_fields": "vehicle_sales_order, financing_institution, sales_invoice",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],

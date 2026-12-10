@@ -1,14 +1,15 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Trade In rules for ADR-032.
+"""Trade In rules for ADR-032 and ADR-035.
 
 This module does not import Frappe. The DocType controller loads the documents
-and passes the values in.
+and passes the values in. The allowance stays on the Sales Invoice.
 """
 
 DRAFT = "Draft"
 SUBMITTED = "Submitted"
+CONDITIONS = ("Good", "Fair", "Poor")
 
 
 class TradeInError(Exception):
@@ -27,6 +28,9 @@ def evaluate_trade_in(
 	invoice_docstatus,
 	invoice_vehicle_sales_order,
 	invoice_vehicle_unit,
+	odometer,
+	condition,
+	encumbered,
 	status,
 	docstatus,
 	submitting,
@@ -52,6 +56,9 @@ def evaluate_trade_in(
 		vehicle_sales_order,
 		sold_unit,
 	)
+	_check_odometer(odometer)
+	_check_condition(condition)
+	_check_encumbered(encumbered)
 	return _status(status, docstatus, submitting)
 
 
@@ -83,6 +90,28 @@ def _check_sales_invoice(
 		raise TradeInError("Sales Invoice must name the same Vehicle Sales Order.")
 	if (invoice_vehicle_unit or "").strip() and invoice_vehicle_unit.strip() != sold_unit:
 		raise TradeInError("Sales Invoice must name the Vehicle Unit on the sale.")
+
+
+def _check_odometer(value):
+	if value is None or value == "":
+		return
+	if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+		raise TradeInError("Odometer must be a whole number of zero or more.")
+
+
+def _check_condition(value):
+	if value is None:
+		return
+	if not isinstance(value, str) or value.strip() not in ("", *CONDITIONS):
+		raise TradeInError("Condition must be Good, Fair, or Poor.")
+
+
+def _check_encumbered(value):
+	if value in (None, "", 0, 1, False, True):
+		return
+	if isinstance(value, str) and value.strip() in ("0", "1"):
+		return
+	raise TradeInError("Encumbered must be checked or clear.")
 
 
 def _status(status, docstatus, submitting):

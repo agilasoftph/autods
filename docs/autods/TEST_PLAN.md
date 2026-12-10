@@ -54,9 +54,9 @@ These are not written as tests in this pull request.
 | T-11 | A user without Sales Invoice create cannot call repair `make_sales_invoice` | Integration |
 | T-12 | `add_cost_to_vehicle_serial` is denied for a user without the approved role, after B-10 | Integration |
 | T-13 | Warranty Claim links a Sold Vehicle Unit and the same Repair Order. Status is Draft, then Submitted. The Sales Invoice is the only money link | Unit (`test_warranty_claim`) |
-| T-14 | Trade In links a Vehicle Sales Order and a different acquired Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice is the only money link | Unit (`test_trade_in`) |
-| T-15 | Financing links a Vehicle Sales Order that names a Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice is the only money link | Unit (`test_financing`) |
-| T-16 | Registration links a Sold Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice is the only money link | Unit (`test_registration`) |
+| T-14 | Trade In links a Vehicle Sales Order and a different acquired Vehicle Unit. Odometer, condition, and encumbrance are optional and checked. Status is Draft, then Submitted. The Sales Invoice is the only money link. No allowance column | Unit (`test_trade_in`) |
+| T-15 | Financing links a Vehicle Sales Order that names a Vehicle Unit and a Financing Institution. Status is Draft, then Submitted. The Sales Invoice is the only money link. No down payment, proceeds, or amortization column | Unit (`test_financing`) |
+| T-16 | Registration links a Sold Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice is the only money link. No fee column. LTO, OR, and CR are not labels, links, or statuses | Unit (`test_registration`) |
 
 ## Site rule
 

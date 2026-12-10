@@ -1,11 +1,12 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Registration (ADR-034).
+"""Registration (ADR-034, ADR-037).
 
-The registration links a Sold Vehicle Unit. Money stays on the linked Sales
-Invoice. This controller does not create that invoice, a journal, a payment,
-a cost-ledger row, or change the unit.
+The registration links a Sold Vehicle Unit. Any fee stays on the linked Sales
+Invoice. LTO, OR, and CR are not labels, links, or statuses on this document.
+This controller does not create that invoice, a journal, a payment, a
+cost-ledger row, or change the unit.
 """
 
 import frappe

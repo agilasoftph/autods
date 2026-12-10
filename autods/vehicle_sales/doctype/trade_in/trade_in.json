@@ -8,6 +8,9 @@
   "naming_series",
   "vehicle_sales_order",
   "acquired_vehicle_unit",
+  "odometer",
+  "condition",
+  "encumbered",
   "column_break_status",
   "status",
   "sales_invoice"
@@ -41,6 +44,27 @@
    "reqd": 1
   },
   {
+   "description": "Reading on the acquired unit at appraisal. The delivery odometer is a different reading. Blank is allowed.",
+   "fieldname": "odometer",
+   "fieldtype": "Int",
+   "label": "Odometer",
+   "non_negative": 1
+  },
+  {
+   "description": "The appraiser's grade of the acquired unit. Blank is allowed.",
+   "fieldname": "condition",
+   "fieldtype": "Select",
+   "label": "Condition",
+   "options": "\nGood\nFair\nPoor"
+  },
+  {
+   "default": "0",
+   "description": "The incoming registration carries a security interest. This is not an amount.",
+   "fieldname": "encumbered",
+   "fieldtype": "Check",
+   "label": "Encumbered"
+  },
+  {
    "fieldname": "column_break_status",
    "fieldtype": "Column Break"
   },
@@ -66,7 +90,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-10 13:00:00",
+ "modified": "2026-12-10 16:15:00",
  "modified_by": "Administrator",
  "module": "Vehicle Sales",
  "name": "Trade In",

@@ -18,9 +18,9 @@ Implemented path:
 
 Cancel of the order releases Reserved to Available. Cancel of the delivery sets the unit to Reserved when the delivery link matches. It does not look for another submitted order before choosing Reserved. That behavior is in `_unlink_from_vehicle_unit`.
 
-Implemented slice (ADR-034): Registration links a Vehicle Unit whose status is Sold. Status is Draft, then Submitted. The Sales Invoice link is the fee. The registration does not post a ledger and does not copy the unit.
+Implemented slice (ADR-034, ADR-037): Registration links a Vehicle Unit whose status is Sold. Status is Draft, then Submitted. The Sales Invoice link is the fee. The registration does not store a fee amount, does not label LTO, OR, or CR, does not post a ledger, and does not copy the unit.
 
-**Target, no document:** test drive, unallocated quote, discount approval, commission, pre-delivery inspection as its own record, release authorization separate from the checklist. Filing date, receipt, certificate, and paper release stay off this slice.
+**Target, no document:** test drive, unallocated quote, discount approval, commission, pre-delivery inspection as its own record, release authorization separate from the checklist. Filing date, who filed, receipt, certificate, and paper release stay off this slice.
 
 ## Workshop
 
@@ -57,15 +57,15 @@ Implemented: a charge line with bill type Warranty, a Customer in the warranty f
 
 ## Finance and insurance at the sale
 
-Implemented slice: Financing (ADR-033) links a Vehicle Sales Order that names a Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice link is the money. The record does not post a ledger and does not store a down payment or proceeds.
+Implemented slice: Financing (ADR-033, ADR-036) links a Vehicle Sales Order that names a Vehicle Unit and a Financing Institution. Status is Draft, then Submitted. The Sales Invoice link is the money for both the down payment and the proceeds. The record does not post a ledger and does not store those amounts or an amortization schedule.
 
-**Target:** approval, a condition, or a decline; the lender party; the split between the customer's down payment and the financier's proceeds; the policy. Insurance Company in Sales and Pricing is not on the quote.
+**Target:** approval, a condition, or a decline, and the policy. Insurance Company in Sales and Pricing is not on the quote.
 
 ## Used vehicle and trade-in
 
-Implemented slice (ADR-032): Trade In links a Vehicle Sales Order that names the unit being sold, and a different acquired Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice link is the money. The trade-in does not post a ledger and does not create the unit.
+Implemented slice (ADR-032, ADR-035): Trade In links a Vehicle Sales Order that names the unit being sold, and a different acquired Vehicle Unit. Optional fields record the appraisal odometer, the condition, and whether the incoming registration is encumbered. Status is Draft, then Submitted. The Sales Invoice link is the allowance. The trade-in does not post a ledger, does not store an allowance amount, and does not create the unit.
 
-**Target:** odometer, condition, encumbrance, the party who sells the used unit, and the allowance line or journal.
+**Target:** the party who sells the used unit, the incoming registration, and the transfer document. The allowance line or journal stays on ERPNext.
 
 ## Principal
 

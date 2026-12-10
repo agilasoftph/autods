@@ -136,3 +136,33 @@ ADR-034. Registration links a Sold Vehicle Unit. Status is Draft, then Submitted
 `python3 -m unittest autods.vehicle_sales.test_registration`
 
 18 tests, 0 failures.
+
+## ADR-035 Trade In appraisal facts
+
+Recorded 10 December 2026 (Asia/Manila).
+
+ADR-035. Trade In stores an optional odometer, an optional condition, and an encumbered check. The allowance is not a column. A Sales Invoice link is the only money field. Supplier versus Customer stays open. The test reads the DocType JSON and the controller, and imports `trade_in_rules`, which does not import Frappe.
+
+`python3 -m unittest autods.vehicle_sales.test_trade_in`
+
+11 tests, 0 failures.
+
+## ADR-036 Financing lender
+
+Recorded 10 December 2026 (Asia/Manila).
+
+ADR-036. Financing requires a Financing Institution. Down payment, proceeds, and amortization are not columns. A Sales Invoice link is the only money field. The test reads the DocType JSON and the controller, and imports `financing_rules`, which does not import Frappe.
+
+`python3 -m unittest autods.vehicle_sales.test_financing`
+
+10 tests, 0 failures.
+
+## ADR-037 Registration fee and authority names
+
+Recorded 10 December 2026 (Asia/Manila).
+
+ADR-037. Registration does not store a fee. LTO, OR, and CR are not labels, links, or statuses. A Sales Invoice link is the only money field. Status stays Draft, then Submitted. The test reads the DocType JSON and the controller, and imports `registration_rules`, which does not import Frappe.
+
+`python3 -m unittest autods.vehicle_sales.test_registration`
+
+19 tests, 0 failures.
