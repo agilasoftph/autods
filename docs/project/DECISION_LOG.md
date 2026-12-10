@@ -101,3 +101,11 @@ These words stay where the code already uses them. They are not Repair Order hea
 | Pending, In Progress, Completed, Rejected | `map_si_status_to_ro` writes the quality-inspection row on the order, not `Repair Order.status`. |
 
 Alternative considered: leave the form as Draft, Submitted, Approved, Rejected, Converted to RO, and change only the report to that list. Rejected because the report is an open-order list and that Select has no closed value, and Converted to RO is written on the estimate. Another alternative was to adopt the report filter Draft, In Progress, Paint, Completed, Cancelled as the form. Rejected because In Progress and Paint are not values the order controller sets.
+
+## ADR-018 — Job Card submits its Material Request when permitted
+
+`JobCard.create_material_request` still creates one ERPNext Material Request of type Material Issue for the job's parts. After insert, it submits that request when the caller has Material Request submit permission. A caller without that permission keeps the draft and is told to submit it before issuing parts. Submitting the request does not create a Stock Entry and does not post a journal. Parts leave stock only when the Stock Entry from that request is submitted.
+
+ERPNext's Material Request submit calls `validate_incoming_material_demand` and `set_requested_qty` on the linked Job Card. Those manufacturing methods read the hidden `job_card_item` field. The service Job Card implements both as no-ops so a service request can be submitted. Legacy spareparts child rows stay. No column is dropped.
+
+Alternative considered: leave every request as a draft and only document the manual submit. Rejected because ERPNext 16 rejects that submit unless the Job Card accepts the manufacturing calls, so the documented step still failed. Another alternative was a second parts ledger on the Job Card. Rejected because stock stays on ERPNext.

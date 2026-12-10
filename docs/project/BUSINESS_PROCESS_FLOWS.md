@@ -55,7 +55,7 @@ Service Appointment
                   before_submit: entry Gate Pass required
                   |
                   +-> Job Cards from the plan (one per service charge)
-                  |         Material Request inserted as Draft
+                  |         Material Request submitted when the user may submit it, else left Draft
                   |         submitted Material Request -> Stock Entry Material Issue
                   |         Stock Entry submit marks the job-card part row Issued
                   |
