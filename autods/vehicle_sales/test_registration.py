@@ -15,8 +15,8 @@ from pathlib import Path
 
 from autods.vehicle_sales.registration_rules import (
 	DRAFT,
-	RegistrationError,
 	SUBMITTED,
+	RegistrationError,
 	evaluate_registration,
 )
 
