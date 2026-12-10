@@ -18,9 +18,9 @@ Implemented path:
 
 Cancel of the order releases Reserved to Available. Cancel of the delivery sets the unit to Reserved when the delivery link matches. It does not look for another submitted order before choosing Reserved. That behavior is in `_unlink_from_vehicle_unit`.
 
-Implemented slice (ADR-034): Registration links a Vehicle Unit whose status is Sold. Status is Draft, then Submitted. The Sales Invoice link is the fee. The registration does not post a ledger and does not copy the unit.
+Implemented slice (ADR-034, ADR-037): Registration links a Vehicle Unit whose status is Sold. Status is Draft, then Submitted. The Sales Invoice link is the fee. The registration does not store a fee amount, does not label LTO, OR, or CR, does not post a ledger, and does not copy the unit.
 
-**Target, no document:** test drive, unallocated quote, discount approval, commission, pre-delivery inspection as its own record, release authorization separate from the checklist. Filing date, receipt, certificate, and paper release stay off this slice.
+**Target, no document:** test drive, unallocated quote, discount approval, commission, pre-delivery inspection as its own record, release authorization separate from the checklist. Filing date, who filed, receipt, certificate, and paper release stay off this slice.
 
 ## Workshop
 
