@@ -1,0 +1,88 @@
+# Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
+# For license information, please see license.txt
+
+"""Financing rules for ADR-033.
+
+This module does not import Frappe. The DocType controller loads the documents
+and passes the values in.
+"""
+
+DRAFT = "Draft"
+SUBMITTED = "Submitted"
+
+
+class FinancingError(Exception):
+	"""A Financing record cannot be saved as given."""
+
+
+def evaluate_financing(
+	*,
+	vehicle_sales_order,
+	order_found,
+	order_vehicle_unit,
+	sales_invoice,
+	invoice_found,
+	invoice_docstatus,
+	invoice_vehicle_sales_order,
+	invoice_vehicle_unit,
+	status,
+	docstatus,
+	submitting,
+):
+	"""Return the status to store. Raise FinancingError when the record cannot be saved."""
+	vehicle_sales_order = _required(vehicle_sales_order, "Vehicle Sales Order")
+	if not order_found:
+		raise FinancingError("Vehicle Sales Order was not found.")
+	sold_unit = (order_vehicle_unit or "").strip()
+	if not sold_unit:
+		raise FinancingError("Vehicle Sales Order must name a Vehicle Unit.")
+	_check_sales_invoice(
+		sales_invoice,
+		invoice_found,
+		invoice_docstatus,
+		invoice_vehicle_sales_order,
+		invoice_vehicle_unit,
+		vehicle_sales_order,
+		sold_unit,
+	)
+	return _status(status, docstatus, submitting)
+
+
+def _required(value, label):
+	cleaned = (value or "").strip()
+	if not cleaned:
+		raise FinancingError(f"{label} is required.")
+	return cleaned
+
+
+def _check_sales_invoice(
+	sales_invoice,
+	invoice_found,
+	invoice_docstatus,
+	invoice_vehicle_sales_order,
+	invoice_vehicle_unit,
+	vehicle_sales_order,
+	sold_unit,
+):
+	if not (sales_invoice or "").strip():
+		return
+	if not invoice_found:
+		raise FinancingError("Sales Invoice was not found.")
+	if invoice_docstatus == 2:
+		raise FinancingError("Sales Invoice is cancelled.")
+	if (invoice_vehicle_sales_order or "").strip() and (
+		invoice_vehicle_sales_order.strip() != vehicle_sales_order
+	):
+		raise FinancingError("Sales Invoice must name the same Vehicle Sales Order.")
+	if (invoice_vehicle_unit or "").strip() and invoice_vehicle_unit.strip() != sold_unit:
+		raise FinancingError("Sales Invoice must name the Vehicle Unit on the order.")
+
+
+def _status(status, docstatus, submitting):
+	if submitting or docstatus == 1:
+		return SUBMITTED
+	if docstatus == 2:
+		return DRAFT
+	if (status or "").strip() in ("", DRAFT):
+		return DRAFT
+	raise FinancingError("A draft Financing stays Draft until it is submitted.")
