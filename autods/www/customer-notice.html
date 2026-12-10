@@ -1,0 +1,16 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Customer Notices") }}{% endblock %}
+
+{% block page_content %}
+<h1>{{ _("Customer Notices") }}</h1>
+{% if message %}
+<p>{{ message }}</p>
+{% else %}
+<ul>
+	{% for notice in notices %}
+	<li>{{ notice.line }}</li>
+	{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

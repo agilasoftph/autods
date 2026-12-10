@@ -19,6 +19,7 @@ from autods.service.customer_notice_rules import (
 	NAME_LATER,
 	NEED_EVENT,
 	NO_EMAIL,
+	NOT_A_PORTAL_USER,
 	ONE_EVENT,
 	QUEUE_LINE,
 	SUBMITTED,
@@ -27,6 +28,7 @@ from autods.service.customer_notice_rules import (
 	notice_form_text,
 	notice_mail,
 	require_customer_email,
+	visible_customer_notices,
 )
 
 SERVICE = Path(__file__).resolve().parent
@@ -36,6 +38,9 @@ NOTICE_PY = SERVICE / "doctype" / "customer_notice" / "customer_notice.py"
 NOTICE_JS = SERVICE / "doctype" / "customer_notice" / "customer_notice.js"
 RULES_PY = SERVICE / "customer_notice_rules.py"
 HOOKS_PY = APP / "hooks.py"
+WWW = APP / "www"
+PAGE_HTML = WWW / "customer-notice.html"
+PAGE_PY = WWW / "customer_notice.py"
 
 LAYOUT_FILES = (
 	APP / "service" / "workspace" / "service" / "service.json",
@@ -568,3 +573,231 @@ def _form(**overrides):
 	}
 	values.update(overrides)
 	return notice_form_text(**values)
+
+
+PORTAL_USER = "ada@example.com"
+
+
+def _portal_row(parent, user=PORTAL_USER, parenttype="Customer"):
+	return {"user": user, "parent": parent, "parenttype": parenttype}
+
+
+def _listed(name, docstatus=1, appointment=None, invoice=None):
+	return {
+		"name": name,
+		"docstatus": docstatus,
+		"service_appointment": appointment,
+		"sales_invoice": invoice,
+	}
+
+
+def _visible(user=PORTAL_USER, rows=None, notices=None, appointments=None, invoices=None, default_row=True):
+	if default_row and rows is None:
+		rows = [_portal_row("CUST-1")]
+	return visible_customer_notices(
+		user,
+		rows,
+		notices,
+		appointments or {},
+		invoices or {},
+	)
+
+
+class TestCustomerNoticePortal(unittest.TestCase):
+	def test_appointment_notice_uses_the_mail_sentence(self):
+		result = _visible(
+			notices=[_listed("CN-2026-00002", appointment="SA-000000001")],
+			appointments={"SA-000000001": "CUST-1"},
+		)
+		self.assertEqual(result["message"], "")
+		self.assertEqual(len(result["notices"]), 1)
+		_subject, line = notice_mail("CN-2026-00002", "SA-000000001", None)
+		self.assertEqual(result["notices"][0]["line"], line)
+		self.assertEqual(set(result["notices"][0]), {"name", "line"})
+		self._assert_private(result, "CUST-1")
+
+	def test_invoice_notice_uses_the_mail_sentence(self):
+		result = _visible(
+			notices=[_listed("CN-2026-00002", invoice="SINV-0001")],
+			invoices={"SINV-0001": "CUST-1"},
+		)
+		_subject, line = notice_mail("CN-2026-00002", None, "SINV-0001")
+		self.assertEqual(result["notices"][0]["line"], line)
+		self.assertEqual(set(result["notices"][0]), {"name", "line"})
+		self._assert_private(result, "CUST-1")
+
+	def test_two_customers_sort_notice_names_lexicographically(self):
+		result = _visible(
+			rows=[_portal_row("CUST-1"), _portal_row("CUST-10")],
+			notices=[
+				_listed("CN-2026-00010", appointment="SA-000000010"),
+				_listed("CN-2026-00002", appointment="SA-000000002"),
+			],
+			appointments={"SA-000000010": "CUST-10", "SA-000000002": "CUST-1"},
+		)
+		self.assertEqual(
+			[notice["name"] for notice in result["notices"]],
+			["CN-2026-00002", "CN-2026-00010"],
+		)
+		self._assert_private(result, "CUST-1", "CUST-10")
+
+	def test_repeated_rows_and_notice_names_stay_one_line(self):
+		result = _visible(
+			rows=[_portal_row("CUST-1"), _portal_row("CUST-1")],
+			notices=[
+				_listed("CN-2026-00002", appointment="SA-000000001"),
+				_listed("CN-2026-00002", appointment="SA-000000001"),
+			],
+			appointments={"SA-000000001": "CUST-1"},
+		)
+		self.assertEqual(len(result["notices"]), 1)
+
+	def test_draft_and_cancelled_notices_are_hidden(self):
+		for docstatus in (0, 2):
+			result = _visible(
+				notices=[_listed("CN-2026-00002", docstatus=docstatus, appointment="SA-000000001")],
+				appointments={"SA-000000001": "CUST-1"},
+			)
+			self.assertEqual(result["notices"], [])
+			self.assertEqual(result["message"], "")
+
+	def test_both_links_hide_the_other_customers_document(self):
+		result = _visible(
+			notices=[_listed("CN-2026-00002", appointment="SA-000000001", invoice="SINV-0001")],
+			appointments={"SA-000000001": "CUST-1"},
+			invoices={"SINV-0001": "CUST-10"},
+		)
+		self.assertEqual(result["notices"], [])
+		blob = str(result)
+		self.assertNotIn("SINV-0001", blob)
+		self.assertNotIn("SA-000000001", blob)
+		self.assertNotIn("CUST-10", blob)
+
+	def test_neither_link_is_hidden(self):
+		for appointment, invoice in ((None, None), ("  ", ""), ("", "  ")):
+			result = _visible(
+				notices=[_listed("CN-2026-00002", appointment=appointment, invoice=invoice)],
+			)
+			self.assertEqual(result["notices"], [])
+
+	def test_customer_prefix_does_not_match_a_longer_customer(self):
+		only_short = _visible(
+			rows=[_portal_row("CUST-1")],
+			notices=[_listed("CN-2026-00010", appointment="SA-000000010")],
+			appointments={"SA-000000010": "CUST-10"},
+		)
+		only_long = _visible(
+			rows=[_portal_row("CUST-10")],
+			notices=[_listed("CN-2026-00002", appointment="SA-000000002")],
+			appointments={"SA-000000002": "CUST-1"},
+		)
+		self.assertEqual(only_short["notices"], [])
+		self.assertEqual(only_long["notices"], [])
+		self.assertNotIn("CUST-10", str(only_short))
+		self.assertNotIn("CUST-1", str(only_long))
+
+	def test_missing_blank_and_blank_parent_do_not_match(self):
+		missing = _visible(
+			notices=[_listed("CN-2026-00002", appointment="SA-000000001")],
+			appointments={},
+		)
+		blank_customer = _visible(
+			notices=[_listed("CN-2026-00002", appointment="SA-000000001")],
+			appointments={"SA-000000001": "  "},
+		)
+		blank_parent = _visible(
+			rows=[_portal_row("  "), _portal_row("CUST-1")],
+			notices=[_listed("CN-2026-00002", invoice="SINV-0001")],
+			invoices={"SINV-0001": ""},
+		)
+		self.assertEqual(missing["notices"], [])
+		self.assertEqual(blank_customer["notices"], [])
+		self.assertEqual(blank_parent["notices"], [])
+		self.assertEqual(blank_parent["message"], "")
+
+	def test_supplier_row_is_not_a_customer_portal(self):
+		result = _visible(
+			rows=[_portal_row("CUST-1", parenttype="Supplier")],
+			notices=[_listed("CN-2026-00002", appointment="SA-000000001")],
+			appointments={"SA-000000001": "CUST-1"},
+		)
+		self.assertEqual(result["notices"], [])
+		self.assertEqual(result["message"], NOT_A_PORTAL_USER)
+
+	def test_another_users_row_is_hidden(self):
+		result = _visible(
+			rows=[_portal_row("CUST-1", user="other@example.com")],
+			notices=[_listed("CN-2026-00002", appointment="SA-000000001")],
+			appointments={"SA-000000001": "CUST-1"},
+		)
+		self.assertEqual(result["notices"], [])
+		self.assertEqual(result["message"], NOT_A_PORTAL_USER)
+
+	def test_no_portal_rows_use_the_login_sentence(self):
+		for rows in ([], None):
+			result = _visible(
+				rows=rows,
+				notices=[_listed("CN-2026-00002", appointment="SA-000000001")],
+				default_row=False,
+			)
+			self.assertEqual(result["message"], NOT_A_PORTAL_USER)
+			self.assertEqual(result["notices"], [])
+
+	def test_guest_and_blank_user_see_nothing(self):
+		rows = [_portal_row("CUST-1", user="Guest")]
+		notices = [_listed("CN-2026-00002", appointment="SA-000000001")]
+		appointments = {"SA-000000001": "CUST-1"}
+		for user in ("Guest", "", "  ", None):
+			result = _visible(user=user, rows=rows, notices=notices, appointments=appointments)
+			self.assertEqual(result["notices"], [])
+			self.assertEqual(result["message"], "")
+
+	def test_portal_user_with_no_notice_is_not_the_login_sentence(self):
+		result = _visible(notices=[])
+		self.assertEqual(result["message"], "")
+		self.assertEqual(result["notices"], [])
+
+	def test_page_redirects_guest_before_a_query(self):
+		source = PAGE_PY.read_text(encoding="utf-8")
+		html = PAGE_HTML.read_text(encoding="utf-8")
+		self.assertTrue(PAGE_HTML.is_file())
+		self.assertTrue(PAGE_PY.is_file())
+		self.assertFalse((WWW / "customer_notice.html").exists())
+		self.assertIn("no_cache = 1", source)
+		self.assertIn("sitemap = 0", source)
+		context = _method(source, "get_context")
+		redirect_at = context.index('frappe.redirect("/login?redirect-to=/customer-notice")')
+		self.assertLess(redirect_at, context.index("frappe.db"))
+		self.assertLess(context.index("if context.message"), context.index('"Customer Notice"'))
+		self.assertNotIn("session.user =", source)
+		self.assertIn("frappe.session.user", source)
+		self.assertNotIn("whitelist", source)
+		self.assertNotIn("form_dict", source)
+		self.assertNotIn("frappe.get_all", source)
+		self.assertNotIn(".sql", source)
+		for word in (
+			"customer_portal",
+			"email_id",
+			"grand_total",
+			"|safe",
+			"target_quantity",
+			"incentive",
+			"holdback",
+			"plate_no",
+		):
+			self.assertNotIn(word, source)
+			self.assertNotIn(word, html)
+		self.assertNotIn("plate", source)
+		self.assertIn("notice.line", html)
+		self.assertIn("{% else %}", html)
+		rules = RULES_PY.read_text(encoding="utf-8")
+		self.assertIn("def visible_customer_notices", rules)
+		self.assertNotIn("import frappe", rules)
+
+	def _assert_private(self, result, *customers):
+		blob = str(result)
+		lowered = blob.lower()
+		for word in ("http", "plate", "amount", "email", "grand_total"):
+			self.assertNotIn(word, lowered)
+		for customer in customers:
+			self.assertNotIn(customer, blob)

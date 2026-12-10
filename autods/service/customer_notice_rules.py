@@ -1,11 +1,12 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Customer Notice rules for ADR-038 and ADR-039.
+"""Customer Notice rules for ADR-038, ADR-039, and ADR-040.
 
-This module does not import Frappe. The DocType controller loads the documents
-and passes the values in. ADR-039 checks the address and builds the message.
-It does not send mail itself.
+This module does not import Frappe. The DocType controller and the website
+page load the documents and pass the values in. ADR-039 checks the address
+and builds the message. ADR-040 chooses which of those sentences a portal
+user may see. This module does not send mail itself.
 """
 
 DRAFT = "Draft"
@@ -17,6 +18,7 @@ EARLIER_MAIL = "The earlier queued mail still stands."
 NAME_LATER = "The subject and message use the notice name. They show here after the draft is saved."
 ONE_EVENT = "A Customer Notice names one Service Appointment or one Sales Invoice."
 NEED_EVENT = "A Customer Notice names a Service Appointment or a Sales Invoice."
+NOT_A_PORTAL_USER = "This login is not a portal user for a customer."
 
 
 class CustomerNoticeError(Exception):
@@ -196,3 +198,57 @@ def _status(status, docstatus, submitting):
 	if _clean(status) in ("", DRAFT):
 		return DRAFT
 	raise CustomerNoticeError("A draft Customer Notice stays Draft until it is submitted.")
+
+
+def visible_customer_notices(user, portal_rows, notices, appointment_customers, invoice_customers):
+	"""Return the portal message and the notice sentences for this login.
+
+	Guest and a blank user get no sentences, even if rows are passed in.
+	A signed-in user with no Customer portal parent gets ``NOT_A_PORTAL_USER``.
+	"""
+	customers = _portal_customers(user, portal_rows)
+	if not customers:
+		message = "" if _clean(user) in ("", "Guest") else NOT_A_PORTAL_USER
+		return {"message": message, "notices": []}
+	chosen = {}
+	for notice in notices or []:
+		if not isinstance(notice, dict) or notice.get("docstatus") != 1:
+			continue
+		name = _clean(notice.get("name"))
+		if not name or name in chosen:
+			continue
+		appointment = _clean(notice.get("service_appointment"))
+		invoice = _clean(notice.get("sales_invoice"))
+		if bool(appointment) == bool(invoice):
+			continue
+		if appointment:
+			customer = _clean((appointment_customers or {}).get(appointment))
+		else:
+			customer = _clean((invoice_customers or {}).get(invoice))
+		if not customer or customer not in customers:
+			continue
+		try:
+			_subject, line = notice_mail(name, appointment, invoice)
+		except CustomerNoticeError:
+			continue
+		chosen[name] = {"name": name, "line": line}
+	ordered = [chosen[name] for name in sorted(chosen)]
+	return {"message": "", "notices": ordered}
+
+
+def _portal_customers(user, rows):
+	cleaned = _clean(user)
+	if cleaned in ("", "Guest"):
+		return []
+	found = []
+	for row in rows or []:
+		if not isinstance(row, dict):
+			continue
+		if _clean(row.get("user")) != cleaned:
+			continue
+		if _clean(row.get("parenttype")) != "Customer":
+			continue
+		parent = _clean(row.get("parent"))
+		if parent and parent not in found:
+			found.append(parent)
+	return found

@@ -89,7 +89,7 @@ These names are boundaries for later specifications. They are not endpoints to c
 | Trade-in appraisal | No DocType |
 | Warranty claim submit | Bill type and invoice payer exist. No claim method. |
 | Financing application | Financing Institution is a two-field master with an empty test |
-| Customer portal session | Static HTML only. Customer Notice (ADR-038, ADR-039) is a desk document that queues one email. It is not a session. |
+| Customer portal session | ADR-040. `/customer-notice` is the logged-in website user who has a Portal User row on a Customer. Guest is redirected to login. The static HTML file stays unwired. |
 | Payment allocation from AutoDS | No Payment Entry hook |
 
 A later API review adds a method only with the DocType it reads, the permission it checks, and the ERPNext document it creates. Phase 0 adds none.
