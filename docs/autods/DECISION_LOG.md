@@ -187,3 +187,19 @@ Date: 10 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_
 ## ADR-037 — Registration fee and authority names
 
 Date: 10 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. The fee is not a field. LTO, OR, and CR are not labels, links, or statuses. The optional Sales Invoice remains the only money link. Status stays Draft, then Submitted. Filing date, who filed, receipt number, certificate number, and paper release stay open.
+
+## ADR-038 — Customer Notice field list
+
+Date: 10 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. Phase 3 starts here. The notice records one customer event. It does not open the portal, and it does not post money. ADR-021 stays: `user_data_fields` remains the commented template. Principal targets stay out. Workspace, desktop icon, and module desktop files stay as they are.
+
+Service DocType **Customer Notice** (`autods/service/doctype/customer_notice`). Series `CN-.YYYY.-`. System Manager, Service User, and Service Manager may create, submit, cancel, and amend. System Manager may also delete. No new role.
+
+| Field | Choice |
+|---|---|
+| `service_appointment` | Link to Service Appointment. The notice names this appointment or a Sales Invoice, not both. The appointment must exist, must not be cancelled, and must name a Customer. The customer is not copied. |
+| `sales_invoice` | Link to Sales Invoice. Used only when the appointment is blank. The only money field. No Currency amount. The invoice must exist, must still be open, and must name a Customer. |
+| `status` | Select `Draft` then `Submitted`. Default Draft. Read only. Not copied on amend. Not `allow_on_submit`. Submit stores Submitted. Cancel stores Draft. |
+
+The controller does not send mail or insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. `customer_portal.html` stays unwired. `hooks.py` is not edited.
+
+Still open: sending the notice, a website route, a portal session, and principal targets.

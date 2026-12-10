@@ -129,13 +129,15 @@ Repair Order `insurance_company` is a Link to Customer, not to Insurance Company
 
 ## CEX — customer experience
 
-**Home:** None in the desk. Static file `autods/public/customer_portal.html`.
+**Home:** Customer Notice in Service. Static file `autods/public/customer_portal.html` stays unwired.
 
 **Evidence:** The file is a self-contained page (title CElectro). Hooks do not register a website route for it. Service Appointment is the scheduling document inside the desk.
 
-**Target:** Notification and portal work starts from Service Appointment and Sales Invoice events. The HTML file is not the specification of that portal.
+**Built slice (ADR-038):** Customer Notice in Service. Fields are `service_appointment` and `sales_invoice`. Exactly one is set. The customer stays on that document. `status` is Draft then Submitted. Series `CN-.YYYY.-`. The notice does not send a message, does not route the portal, and does not post a ledger. `user_data_fields` stays the commented template.
 
-**Class:** CREATE.
+**Still open:** sending the notice, a website route, and a portal session. Principal targets stay a later document. Workspace, desktop icon, and module desktop files are unchanged.
+
+**Class:** ENHANCE the slice. The mock file stays until a human decides to remove it.
 
 ## ADM — administration
 
