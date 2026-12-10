@@ -21,7 +21,7 @@ Ordered for the next cycles. Priority is the Chairperson's. "Approval" means a h
 |---|---|---|---|
 | N-1 | Quote allowed without a Vehicle Unit, with a clear "unallocated" state | Sales | A quote saves with no unit. An order still requires one before reserve |
 | N-2 | Delivery cancel restores Available when no submitted order remains | Sales | Unit status after cancel matches the remaining submitted order |
-| N-3 | Repair Order status options match the reports, or the reports match the options | Service | Open Repair Orders no longer filters statuses the Select does not contain |
+| N-3 | Done. Repair Order status is Draft, Submitted, Completed, or Cancelled. Open Repair Orders offers blank, Draft, and Submitted | Service | Open Repair Orders no longer filters statuses the Select does not contain |
 | N-4 | Estimate Approved is set only by an explicit server method | Service | A user without the role cannot set Approved by editing the Select |
 | N-5 | Done. Job Card submits the Material Request when the user may submit it, and tells them to submit the draft when they may not | Parts | A submitted job card can issue parts without the hidden `job_card_item` manufacturing check |
 | N-6 | Stop using header totals from RO Customer Bill when the invoice uses charges | Finance | Customer, insurance, and warranty header totals equal the charge lines |

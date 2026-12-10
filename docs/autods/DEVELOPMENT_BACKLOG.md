@@ -35,7 +35,7 @@ Owner is the role in [AGENT_ROLES.md](AGENT_ROLES.md). Acceptance is the evidenc
 
 | ID | Task | Owner | Why it is gated | Acceptance |
 |---|---|---|---|---|
-| B-11 | One Repair Order status list | Service and QA | The Select and `open_repair_orders.py` disagree (Completed, Cancelled, In Progress, Paint versus Draft, Submitted, Approved, Rejected, Converted to RO). Changing either changes operations. | The approved list is written down. The form and the report are updated together in a later PR. |
+| B-11 | One Repair Order status list | Service and QA | ADR-016 names the list. The form and the repair-order status filters now use it. | The form options are Draft, Submitted, Completed, Cancelled. Open Repair Orders excludes Completed and Cancelled and offers blank, Draft, and Submitted. |
 | B-12 | Delivery cancel status rule | Backend | `_unlink_from_vehicle_unit` sets Reserved whenever the cancelled delivery is the one stored on the unit. | The rule is written: status follows the remaining submitted Vehicle Sales Order, or Reserved, or Available. The controller changes only after the rule is accepted. |
 
 ## Explicitly not on this backlog

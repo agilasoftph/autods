@@ -33,7 +33,7 @@ Implemented path:
 7. `create_material_request` inserts one Material Request and submits it when the caller may submit Material Request. Otherwise the draft stays.
 8. `make_sales_invoice` builds a draft Sales Invoice for one payer (`bill_type`, `bill_to`) from charges. Stock is not updated on that invoice (`repair_order_invoice.py` module docstring).
 
-**Target, no agreed status list yet:** a single lifecycle whose Select options match Open Repair Orders, Repair Orders by Status, and the form. Approval that cannot be typed into the status field by every user who can edit the document.
+Repair Order status is Draft, Submitted, Completed, or Cancelled. Open Repair Orders includes docstatus 0 and 1 and excludes Completed and Cancelled. Its filter is blank, Draft, and Submitted. Repair Orders by Status, Service Repair Order Summary, and Service Revenue Analysis offer that full list. Repair Estimate Approved is set only by the server method. The controller does not write Submitted, Completed, or Cancelled on the order.
 
 ## Parts
 
