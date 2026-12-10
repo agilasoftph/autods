@@ -45,7 +45,7 @@ Phase 0 here is documentation. It is not UAT and not production readiness.
 | SVC Service | Appointment through gate pass and payer invoice | Shared status list, explicit parts issue | Workshop DocTypes and `repair_order_invoice.py` | B-07, B-11, QC-06 |
 | PRT Parts | Compatibility engine, supersession master, ERPNext stock | Kits and reorder only if ERPNext is insufficient | Compatibility module and reports | No new DocType on this backlog |
 | WTY Warranty | Bill type and Customer flag. VINCheck shell. Warranty Claim slice (ADR-031) | Eligibility, approval, and recall on that claim | Payer invoice path. Claim links the sold unit, the repair order, and the Sales Invoice | Phase 2 slice started. The rest of the claim is open. |
-| FNI Finance and insurance | Four masters, weakly linked | Applications posted in ERPNext | DocTypes on disk | B-08. Applications not started. |
+| FNI Finance and insurance | Four masters, weakly linked. Financing slice (ADR-033) | Lender party, down payment, proceeds, and the policy | Financing links the Vehicle Sales Order and the Sales Invoice | Phase 2 slice started. The rest of the application is open. |
 | UVC Used / trade-in | Trade In slice (ADR-032) links the sale and a second unit | Acquisition facts and the party choice | Sales Invoice link. No amount on the trade-in | Phase 2 slice started. The rest is open. |
 | OEM Principal | Vehicle Make | Targets as ERPNext postings | Make master | Phase 2. Not started. |
 | CEX Customer experience | Static `customer_portal.html` | Notifications, then a portal | HTML file only | Phase 3. Not started. |

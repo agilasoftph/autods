@@ -95,9 +95,11 @@ Frappe module names stay AutoDS, Vehicle Sales, Service, Spareparts, and Sales a
 
 Repair Order `insurance_company` is a Link to Customer, not to Insurance Company.
 
-**Target:** One insurer master that points at Customer. Financing is an application that points at Vehicle Sales Order and Sales Invoice. Amortization, if required, uses ERPNext loan or payment schedule tools after a product decision. No amortization DocType exists, and this spec does not invent its fields.
+**Built slice (ADR-033):** Financing in Vehicle Sales. Fields are `vehicle_sales_order` (required; the order must name a Vehicle Unit, and that unit is not copied), `sales_invoice` (optional link; no amount on the record), and `status` Draft then Submitted. Series `FN-.YYYY.-`. The record does not post a ledger. Down payment and financier proceeds stay on the Sales Invoice.
 
-**Class:** REFACTOR the shells. CREATE applications in a later phase.
+**Still open:** approval, condition, and decline; the lender party; the split of down payment and proceeds; the policy; amortization. Financing Institution stays code and name. Amortization, if required, uses ERPNext loan or payment schedule tools after a product decision. No amortization DocType exists, and this spec does not invent its fields.
+
+**Class:** ENHANCE the slice. REFACTOR the shells. CREATE the rest when those fields are decided.
 
 ## UVC — used vehicle and trade-in
 

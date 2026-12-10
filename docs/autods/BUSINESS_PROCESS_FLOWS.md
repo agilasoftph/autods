@@ -55,7 +55,9 @@ Implemented: a charge line with bill type Warranty, a Customer in the warranty f
 
 ## Finance and insurance at the sale
 
-**Target entirely.** The quote and order have price, discount, and taxes. They have no finance-application status and no insurance-policy link. Insurance Company in Sales and Pricing is not on the quote.
+Implemented slice: Financing (ADR-033) links a Vehicle Sales Order that names a Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice link is the money. The record does not post a ledger and does not store a down payment or proceeds.
+
+**Target:** approval, a condition, or a decline; the lender party; the split between the customer's down payment and the financier's proceeds; the policy. Insurance Company in Sales and Pricing is not on the quote.
 
 ## Used vehicle and trade-in
 

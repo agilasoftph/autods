@@ -203,3 +203,19 @@ Vehicle Sales DocType **Trade In** (`autods/vehicle_sales/doctype/trade_in`). Se
 A linked Sales Invoice must still be open (`docstatus` 0 or 1). When that invoice has `vehicle_sales_order`, it must be this order. When it has `vehicle_unit`, it must be the unit on the order, the unit being sold. A missing dimension field does not block the link. The trade-in does not insert a Sales Invoice line, a Journal Entry, a Payment Entry, a GL Entry, or a Vehicle Cost Ledger row.
 
 Supplier versus Customer for the person selling the used unit stays open. Odometer, condition, encumbrance, the incoming registration, and the transfer document stay open. The allowance amount stays on the Sales Invoice until a later decision adds the line or a journal. Company stays on the order and the invoice.
+
+## ADR-033 — Financing field list
+
+Date: 10 December 2026 (Asia/Manila). The roadmap had no field list for a financing application. This row is that list, for the smallest slice. ADR-032 is the Trade In field list already on develop. This row does not change it. ADR-030 kept a financing DocType out of that earlier cycle. Registration, the insurance policy link, principal targets, and the portal stay out. ADR-031 stays the Warranty Claim list.
+
+Vehicle Sales DocType **Financing** (`autods/vehicle_sales/doctype/financing`). Series `FN-.YYYY.-`. System Manager and Sales User may create, submit, cancel, and amend. System Manager may also delete. No new role. Financing Institution stays the code-and-name master and is not a field here.
+
+| Field | Choice |
+|---|---|
+| `vehicle_sales_order` | Link, required, to Vehicle Sales Order. The order must be found and must name a Vehicle Unit. That unit is not copied. The order's docstatus is not a gate. The unit is not required to be Sold. |
+| `sales_invoice` | Link to Sales Invoice. Optional. This is the only money field. Financing has no Currency amount. |
+| `status` | Select `Draft` then `Submitted`. Default Draft. Read only. Not copied on amend. Not `allow_on_submit`. A draft cannot be labeled Submitted. Submit stores Submitted. Cancel stores Draft and does not change the order or the unit. |
+
+A linked Sales Invoice must still be open (`docstatus` 0 or 1). When that invoice has `vehicle_sales_order` or `vehicle_unit`, the value must match this order and the unit on the order. A missing or empty dimension does not block the link. Financing does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row.
+
+Still open: approval, condition, and decline; the lender party; the split of the customer's down payment and the financier's proceeds; the policy; amortization; registration.

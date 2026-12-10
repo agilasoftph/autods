@@ -55,6 +55,7 @@ These are not written as tests in this pull request.
 | T-12 | `add_cost_to_vehicle_serial` is denied for a user without the approved role, after B-10 | Integration |
 | T-13 | Warranty Claim links a Sold Vehicle Unit and the same Repair Order. Status is Draft, then Submitted. The Sales Invoice is the only money link | Unit (`test_warranty_claim`) |
 | T-14 | Trade In links a Vehicle Sales Order and a different acquired Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice is the only money link | Unit (`test_trade_in`) |
+| T-15 | Financing links a Vehicle Sales Order that names a Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice is the only money link | Unit (`test_financing`) |
 
 ## Site rule
 
