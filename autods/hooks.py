@@ -113,11 +113,17 @@ doctype_js = {
 # ------------
 
 # before_install = "autods.install.before_install"
-after_install = "autods.vehicle_sales.setup.after_install"
+after_install = [
+	"autods.vehicle_sales.setup.after_install",
+	"autods.service.setup.ensure_service_roles",
+]
 
 # Migration
 # ---------
-after_migrate = "autods.vehicle_sales.setup.after_migrate"
+after_migrate = [
+	"autods.vehicle_sales.setup.after_migrate",
+	"autods.service.setup.ensure_service_roles",
+]
 
 # Uninstallation
 # ------------

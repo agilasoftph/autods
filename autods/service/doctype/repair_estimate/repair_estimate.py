@@ -13,8 +13,8 @@ from autods.service.charge_service_row import (
 )
 from autods.service.service_appointment_utils import get_expected_completion_datetime
 
-# Service Manager is the dealership approver when that role exists on the site.
-# System Manager is the role this DocType already grants. No new Role record is added.
+# Service Manager and System Manager may approve. The Service Manager record
+# is created on install. This check still requires the caller to hold the role.
 ESTIMATE_APPROVER_ROLES = frozenset({"Service Manager", "System Manager"})
 
 
