@@ -1,0 +1,78 @@
+# Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
+# For license information, please see license.txt
+
+"""Warranty Claim (ADR-031).
+
+The claim links a sold Vehicle Unit and a Repair Order. Money stays on the
+linked Sales Invoice. This controller does not create that invoice, a journal,
+a payment, or a cost-ledger row.
+"""
+
+import frappe
+from frappe import _
+from frappe.model.document import Document
+
+from autods.service.warranty_claim_rules import DRAFT, WarrantyClaimError, evaluate_warranty_claim
+
+
+class WarrantyClaim(Document):
+	def validate(self):
+		self.status = self._evaluate(submitting=False)
+
+	def before_submit(self):
+		self.status = self._evaluate(submitting=True)
+
+	def on_cancel(self):
+		self.status = DRAFT
+		self.db_set("status", self.status)
+
+	def _evaluate(self, submitting):
+		try:
+			return evaluate_warranty_claim(
+				vehicle_unit=self.vehicle_unit,
+				vehicle_found=self._exists("Vehicle Unit", self.vehicle_unit),
+				vehicle_status=self._value("Vehicle Unit", self.vehicle_unit, "status"),
+				repair_order=self.repair_order,
+				repair_found=self._exists("Repair Order", self.repair_order),
+				repair_vehicle_unit=self._value("Repair Order", self.repair_order, "vehicle_unit"),
+				sales_invoice=self.sales_invoice,
+				**self._invoice_facts(),
+				status=self.status,
+				docstatus=self.docstatus,
+				submitting=submitting,
+			)
+		except WarrantyClaimError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _exists(self, doctype, name):
+		return bool(name) and bool(frappe.db.exists(doctype, name))
+
+	def _value(self, doctype, name, fieldname):
+		if not name:
+			return None
+		return frappe.db.get_value(doctype, name, fieldname)
+
+	def _invoice_facts(self):
+		empty = {
+			"invoice_found": False,
+			"invoice_docstatus": None,
+			"invoice_vehicle_unit": None,
+			"invoice_repair_order": None,
+		}
+		if not self.sales_invoice:
+			return empty
+		meta = frappe.get_meta("Sales Invoice")
+		fields = ["docstatus"]
+		if meta.has_field("vehicle_unit"):
+			fields.append("vehicle_unit")
+		if meta.has_field("repair_order"):
+			fields.append("repair_order")
+		row = frappe.db.get_value("Sales Invoice", self.sales_invoice, fields, as_dict=True)
+		if not row:
+			return empty
+		return {
+			"invoice_found": True,
+			"invoice_docstatus": row.get("docstatus"),
+			"invoice_vehicle_unit": row.get("vehicle_unit"),
+			"invoice_repair_order": row.get("repair_order"),
+		}

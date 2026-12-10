@@ -1,8 +1,8 @@
 # DocType dictionary
 
-**Assessed tree:** `origin/develop` at `b1dda31` (9 December 2026, Asia/Manila).
+**Assessed tree:** `origin/develop` at `b1dda31` (9 December 2026, Asia/Manila). Warranty Claim was added on 10 December 2026 (Asia/Manila) under ADR-031.
 
-**Method:** Every DocType JSON under `autods/`. 95 files. This catalog lists what is in the repository. It does not claim that a site has data in each table.
+**Method:** Every DocType JSON under `autods/`. 96 files. This catalog lists what is in the repository. It does not claim that a site has data in each table.
 
 Two files share the name Vehicle Unit. The operational document is `autods/vehicle_sales/doctype/vehicle_unit` (40 fields, status Available / Reserved / Sold / In Service). The stub is `autods/autods/doctype/vehicle_unit` (16 fields, controller is `pass`).
 
@@ -12,12 +12,12 @@ Child tables have no permission rows. `issingle` is the Frappe single-document f
 ## Counts
 | Measure | Count |
 |---|---|
-| DocTypes | 95 |
-| Main | 48 |
+| DocTypes | 96 |
+| Main | 49 |
 | Child | 43 |
 | Single | 4 |
-| Submittable | 10 |
-| Module Service | 49 |
+| Submittable | 11 |
+| Module Service | 50 |
 | Module Vehicle Sales | 22 |
 | Module AutoDS | 17 |
 | Module Sales and Pricing | 4 |
@@ -96,6 +96,7 @@ Child tables have no permission rows. `issingle` is the Frappe single-document f
 | Service | Technician Skill | Child | No | `—` | — | 2 | `autods/service/doctype/technician_skill/technician_skill.json` |
 | Service | Technician Skills Group | Main | No | `field:skill_group_name` | System Manager | 3 | `autods/service/doctype/technician_skills_group/technician_skills_group.json` |
 | Service | Work Area | Main | No | `field:work_area_name` | System Manager | 6 | `autods/service/doctype/work_area/work_area.json` |
+| Service | Warranty Claim | Main | Yes | `naming_series:` | System Manager | 6 | `autods/service/doctype/warranty_claim/warranty_claim.json` |
 | Spareparts | Parts Compatibility | Main | No | `naming_series:` | System Manager | 15 | `autods/spareparts/doctype/parts_compatibility/parts_compatibility.json` |
 | Spareparts | Parts Supersession | Main | No | `naming_series:` | System Manager | 10 | `autods/spareparts/doctype/parts_supersession/parts_supersession.json` |
 | Spareparts | Spareparts Settings | Single | No | `—` | System Manager | 10 | `autods/spareparts/doctype/spareparts_settings/spareparts_settings.json` |
@@ -206,6 +207,10 @@ Links: customer → Customer; vehicle_unit → Vehicle Unit; repair_order → Re
 - status: Draft / Pending / In Progress / Completed / Rejected
 Links: repair_order → Repair Order; inspection_items → Service Inspection Item
 
+### Warranty Claim
+- status: Draft / Submitted
+Links: vehicle_unit → Vehicle Unit; repair_order → Repair Order; sales_invoice → Sales Invoice
+
 ### Service Template Charges
 - service_item_type: Service / Spareparts / Overhead
 - bill_type: Customer / Insurance / Warranty
@@ -258,6 +263,7 @@ Links: item → Item; warehouse → Warehouse; sales_invoice → Sales Invoice; 
 | Repair Order | GR.######### |
 | Service Appointment | SA-.######### |
 | Service Inspection | SI.######### |
+| Warranty Claim | WC-.YYYY.- |
 | ShopFloor Schedule | SFS.######### |
 | Spareparts Request | SPR.######### |
 | Parts Compatibility | PC.######### |

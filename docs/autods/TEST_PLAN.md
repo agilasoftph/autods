@@ -53,6 +53,7 @@ These are not written as tests in this pull request.
 | T-10 | `get_compatible_parts` respects make, model, and year | Already sketched in `test_compatibility.py`. Re-run on the pinned stack |
 | T-11 | A user without Sales Invoice create cannot call repair `make_sales_invoice` | Integration |
 | T-12 | `add_cost_to_vehicle_serial` is denied for a user without the approved role, after B-10 | Integration |
+| T-13 | Warranty Claim links a Sold Vehicle Unit and the same Repair Order. Status is Draft, then Submitted. The Sales Invoice is the only money link | Unit (`test_warranty_claim`) |
 
 ## Site rule
 

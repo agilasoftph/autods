@@ -169,3 +169,20 @@ Date: 10 December 2026 (Asia/Manila). On Vehicle Delivery Note cancel, the unit 
 ## ADR-030 — No Phase 2 or Phase 3 DocType in this cycle
 
 Date: 10 December 2026 (Asia/Manila). This cycle adds no test-drive, registration, warranty-claim, financing-application, trade-in, principal-target, or portal DocType. `customer_portal.html` stays unwired. Service BOM's vehicle field stays a link to Item. Vehicle Item stays. No branch field is added. ADR-012 stays in force.
+
+## ADR-031 — Warranty Claim field list
+
+Date: 10 December 2026 (Asia/Manila). The roadmap had no field list for a warranty claim. This row is that list, for the smallest slice. ADR-030 still covers trade-in, financing, registration, principal targets, and the portal.
+
+Service DocType **Warranty Claim** (`autods/service/doctype/warranty_claim`). Series `WC-.YYYY.-`. System Manager may create, submit, and cancel. Warranty Officer is not created. ADR-025 stays.
+
+| Field | Choice |
+|---|---|
+| `vehicle_unit` | Link, required, to Vehicle Sales Vehicle Unit. Save requires status Sold. Plate, engine, chassis, and `code` stay on the unit. |
+| `repair_order` | Link, required, to Repair Order. The order must name the same Vehicle Unit. |
+| `sales_invoice` | Link to Sales Invoice. Optional. This is the only money field. The claim has no Currency amount. |
+| `status` | Select `Draft` then `Submitted`. Default Draft. Not `allow_on_submit`. A draft cannot be labeled Submitted. Submit stores Submitted. Cancel stores Draft and does not change the unit. |
+
+A linked Sales Invoice must still be open (`docstatus` 0 or 1). When that invoice has `vehicle_unit` or `repair_order`, the value must match the claim. A missing dimension field does not block the link. The claim does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. Warranty billing stays Repair Order `make_sales_invoice`.
+
+Still open on this document: eligibility, coverage, campaign, partial approval, failed-part return, and a recall population. VINCheck stays a shell.

@@ -44,7 +44,7 @@ Phase 0 here is documentation. It is not UAT and not production readiness.
 | VPR Procurement | Receiving, PO flag, optional journal | One inventory debit matched to the supplier invoice | Receiving controller | B-06 |
 | SVC Service | Appointment through gate pass and payer invoice | Shared status list, explicit parts issue | Workshop DocTypes and `repair_order_invoice.py` | B-07, B-11, QC-06 |
 | PRT Parts | Compatibility engine, supersession master, ERPNext stock | Kits and reorder only if ERPNext is insufficient | Compatibility module and reports | No new DocType on this backlog |
-| WTY Warranty | Bill type and Customer flag. VINCheck shell | A claim tied to the repair and the invoice | Payer invoice path | Phase 2. Not started. |
+| WTY Warranty | Bill type and Customer flag. VINCheck shell. Warranty Claim slice (ADR-031) | Eligibility, approval, and recall on that claim | Payer invoice path. Claim links the sold unit, the repair order, and the Sales Invoice | Phase 2 slice started. The rest of the claim is open. |
 | FNI Finance and insurance | Four masters, weakly linked | Applications posted in ERPNext | DocTypes on disk | B-08. Applications not started. |
 | UVC Used / trade-in | No DocType | Same Vehicle Unit plus acquisition facts | — | Phase 2. Not started. |
 | OEM Principal | Vehicle Make | Targets as ERPNext postings | Make master | Phase 2. Not started. |

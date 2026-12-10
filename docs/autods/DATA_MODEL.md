@@ -31,6 +31,7 @@ Receiving assigns `Vehicle Unit.code` from `chassis_number` when it creates the 
 | ShopFloor Schedule | Yes | — | Link | — |
 | Parts Compatibility | No | — | Matched by make, model, variant, not by unit id | Item (`part`) |
 | Parts Supersession | No | — | — | Item to Item |
+| Warranty Claim | Yes | — (company stays on the Repair Order and the Sales Invoice) | Required, and the unit must be Sold | The Sales Invoice, when linked |
 
 Service Appointment’s company field was not in the field list read for this assessment. Company on the repair documents is present.
 
@@ -83,6 +84,6 @@ Accounting dimension patches (registered) add Vehicle Unit and Repair Order so E
 ## Target model (not applied)
 
 - One Vehicle Unit definition.
-- Registration, trade-in facts, and warranty claim as new documents only after their processes are approved. They reference Vehicle Unit and Customer. They do not copy the unit’s identity columns into a second master.
+- Warranty Claim is the ADR-031 document. It references Vehicle Unit, Repair Order, and Sales Invoice, and it does not copy the unit’s identity columns. Registration and trade-in facts are still new documents only after their processes are approved. They follow the same identity rule.
 - Branch as a Link to ERPNext Branch on the operational headers.
 - Personal identifiers (plate, engine, chassis, contact mobile, contact email) listed for the privacy hook. The list is a backlog item, not an edited `hooks.py`.

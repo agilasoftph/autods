@@ -74,9 +74,11 @@ Frappe module names stay AutoDS, Vehicle Sales, Service, Spareparts, and Sales a
 
 **Evidence:** Repair Order header field `warranty` links to Customer. `make_sales_invoice` can build a warranty payer invoice from charges. VINCheck (`autods/autods/doctype/vincheck`) stores a notice message and has no recall campaign parent.
 
-**Target:** A warranty claim document that references Repair Order, Vehicle Unit, and Sales Invoice, with recovery posted in ERPNext. Not designed as fields in this phase, and not created.
+**Built slice (ADR-031):** Warranty Claim in Service. Fields are `vehicle_unit` (required, unit status Sold), `repair_order` (required, same unit), `sales_invoice` (optional link; no amount on the claim), and `status` Draft then Submitted. Series `WC-.YYYY.-`. The claim does not post a ledger. Warranty billing is still the Repair Order Sales Invoice.
 
-**Class:** CREATE.
+**Still open:** eligibility, coverage, campaign, partial approval, failed-part return, and recall. VINCheck stays a shell.
+
+**Class:** ENHANCE the slice. CREATE the rest when those fields are decided.
 
 ## FNI — finance and insurance
 
