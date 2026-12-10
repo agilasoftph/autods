@@ -59,6 +59,7 @@ These are not written as tests in this pull request.
 | T-16 | Registration links a Sold Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice is the only money link. No fee column. LTO, OR, and CR are not labels, links, or statuses | Unit (`test_registration`) |
 | T-17 | Customer Notice names one Service Appointment or one Sales Invoice. Status is Draft, then Submitted. Submit queues one email to `Customer.email_id` and does not store the address. The invoice is the only money link. No customer column or amount | Unit (`test_customer_notice`) |
 | T-18 | `/customer-notice` is a Portal User session. Guest is redirected before a query. The page lists only that user's submitted notices, as the email sentence. No amount, plate, or address | Unit (`test_customer_notice`) |
+| T-19 | Principal Target links a Vehicle Make. Status is Draft, then Submitted. The Sales Invoice is the only money link. No quantity, incentive, or holdback column | Unit (`test_principal_target`) |
 
 ## Site rule
 

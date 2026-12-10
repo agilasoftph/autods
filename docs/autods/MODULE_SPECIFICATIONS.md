@@ -119,13 +119,15 @@ Repair Order `insurance_company` is a Link to Customer, not to Insurance Company
 
 ## OEM — principal
 
-**Home:** Vehicle Make (`autods/vehicle_sales/doctype/vehicle_make`), autoname `field:code`.
+**Home:** Vehicle Make (`autods/vehicle_sales/doctype/vehicle_make`), autoname `field:code`. Principal Target is a Vehicle Sales document.
 
-**Evidence:** Make is linked from the unit, the quote, the order, the delivery, and parts compatibility. No target quantity, incentive, or holdback document.
+**Evidence:** Make is linked from the unit, the quote, the order, the delivery, and parts compatibility.
 
-**Target:** Commercial programs post through ERPNext. Vehicle Make stays the brand key across companies.
+**Built slice (ADR-041):** Principal Target links a Vehicle Make and an optional Sales Invoice. Status is Draft then Submitted. Series `PT-.YYYY.-`. No quantity, incentive, or holdback column. The invoice is the only money link. Vehicle Make stays the brand key. No new module.
 
-**Class:** RETAIN the master. CREATE programs later.
+**Still open:** a target quantity, an incentive, and a holdback. Incentive and holdback stay on the Sales Invoice.
+
+**Class:** ENHANCE the slice. RETAIN the make master.
 
 ## CEX — customer experience
 

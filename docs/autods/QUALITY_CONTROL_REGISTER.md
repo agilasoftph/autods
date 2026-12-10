@@ -196,3 +196,13 @@ ADR-040. `/customer-notice` is the portal session: a logged-in website user with
 `python3 -m unittest autods.service.test_customer_notice`
 
 63 tests, 0 failures.
+
+## ADR-041 Principal Target slice
+
+Recorded 10 December 2026 (Asia/Manila).
+
+ADR-041. Principal Target names one Vehicle Make. Status is Draft, then Submitted. A Sales Invoice link is the only money field. Quantity, incentive, and holdback are not fields. No new module, icon, or workspace. The test reads the DocType JSON and the controller, and imports `principal_target_rules`, which does not import Frappe.
+
+`python3 -m unittest autods.vehicle_sales.test_principal_target`
+
+16 tests, 0 failures.

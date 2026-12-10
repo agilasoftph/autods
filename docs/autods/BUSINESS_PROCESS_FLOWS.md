@@ -69,7 +69,7 @@ Implemented slice (ADR-032, ADR-035): Trade In links a Vehicle Sales Order that 
 
 ## Principal
 
-**Target entirely** beyond maintaining Vehicle Make and using it on the unit and on compatibility.
+Implemented slice (ADR-041): Principal Target names one Vehicle Make. Status is Draft, then Submitted. An optional Sales Invoice is the only money link. Quantity, incentive, and holdback are not fields. Vehicle Make stays the brand key.
 
 ## Customer channel
 
@@ -77,7 +77,7 @@ Implemented scheduling is the desk Service Appointment. The static HTML file is 
 
 Implemented slice (ADR-038, ADR-039, ADR-040): Customer Notice names one Service Appointment or one Sales Invoice. The customer stays on that document. Status is Draft, then Submitted. Submit queues one email to that customer's address and does not store it. `/customer-notice` shows that sentence to a Portal User. The notice does not post a ledger. `customer_portal.html` stays unwired.
 
-**Target:** principal targets, when a field list exists. `user_data_fields` stays the commented template.
+**Target:** `user_data_fields` stays the commented template. Principal Target is ADR-041.
 
 ## Administration
 

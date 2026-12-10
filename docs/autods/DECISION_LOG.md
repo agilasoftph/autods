@@ -225,3 +225,20 @@ The portal session is the logged-in website user who has a Portal User row on a 
 A signed-in user with no such row sees “This login is not a portal user for a customer.” and no notices. A portal user sees submitted Customer Notices, one sentence each, from `notice_mail`. The notice must name one Service Appointment or one Sales Invoice, and that document’s customer must be one of the user’s Portal User parents. Drafts, cancelled notices, and any other customer stay off the page. No amount, plate, or address is shown.
 
 Still open: principal targets. No target quantity, incentive, or holdback.
+
+## ADR-041 — Principal Target field list
+
+Date: 10 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. The roadmap had no field list. This row is the smallest list. Quantity, incentive, and holdback are not fields. An incentive or a holdback on this document would be a second ledger. Any money stays on the optional Sales Invoice.
+
+Vehicle Sales DocType **Principal Target** (`autods/vehicle_sales/doctype/principal_target`). Series `PT-.YYYY.-`. System Manager and Sales User may create, submit, cancel, and amend. System Manager may also delete. No new role. No new module, so no desktop icon and no Module Workspace. Vehicle Sales already has its icon and workspace. The target stays off that workspace JSON.
+
+| Field | Choice |
+|---|---|
+| `vehicle_make` | Link, required, to Vehicle Make. The principal. The make must exist. Its code and description are not copied. |
+| `sales_invoice` | Link to Sales Invoice. Optional. The only money field. No Currency amount. When set, the invoice must exist and must not be cancelled. |
+| `status` | Select `Draft` then `Submitted`. Default Draft. Read only. Not copied on amend. Not `allow_on_submit`. Submit stores Submitted. Cancel stores Draft and does not change the make. |
+| Quantity, incentive, and holdback | Not fields. |
+
+The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. `hooks.py` is not edited.
+
+Still open: a target quantity, an incentive, and a holdback. Those wait for their own decision. The money ones stay on the Sales Invoice.

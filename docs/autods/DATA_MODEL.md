@@ -81,7 +81,7 @@ Accounting dimension patches (registered) add Vehicle Unit and Repair Order so E
 ## Multi-company, brand, branch, warehouse
 
 - **Company:** link on the vehicle transactions and on Repair Order. Defaults in Vehicle Sales Company Settings, one row per company.
-- **Brand:** Vehicle Make. There is no separate Brand DocType in this app.
+- **Brand:** Vehicle Make. There is no separate Brand DocType in this app. Principal Target (ADR-041) links that make and an optional Sales Invoice. It does not copy the make's code and it stores no quantity, incentive, or holdback.
 - **Branch:** no field with that role was found on the vehicle sale documents.
 - **Warehouse:** Vehicle Unit.warehouse, Vehicle Receiving.warehouse, charge-line warehouse, Service Settings.default_warehouse, company default vehicle warehouse.
 
