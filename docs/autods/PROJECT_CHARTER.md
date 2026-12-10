@@ -56,7 +56,7 @@ Phases:
 |---|---|---|
 | 0 | Assessment and architecture | This folder. Prior notes also exist in `docs/project/` from commit `b1dda31`. |
 | 1 | Core operations: sale, unit, receiving, workshop invoice, parts issue | Specified. Not started by this pull request. |
-| 2 | Complete operations: warranty claim, finance application, trade-in, principal, registration | Warranty Claim is ADR-031. Trade In is ADR-032 and ADR-035. Financing is ADR-033. Registration is ADR-034. Principal still has no DocType. |
+| 2 | Complete operations: warranty claim, finance application, trade-in, principal, registration | Warranty Claim is ADR-031. Trade In is ADR-032 and ADR-035. Financing is ADR-033 and ADR-036. Registration is ADR-034. Principal still has no DocType. |
 | 3 | Digital: notifications and a customer channel | A static HTML file exists. No routed portal was found. |
 | 4 | Intelligent: decode, suggest, forecast | VINCheck is a field shell. No model or job was found. |
 

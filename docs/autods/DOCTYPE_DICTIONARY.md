@@ -1,6 +1,6 @@
 # DocType dictionary
 
-**Assessed tree:** `origin/develop` at `b1dda31` (9 December 2026, Asia/Manila). Warranty Claim (ADR-031), Trade In (ADR-032, appraisal facts in ADR-035), Financing (ADR-033), and Registration (ADR-034) were added on 10 December 2026 (Asia/Manila).
+**Assessed tree:** `origin/develop` at `b1dda31` (9 December 2026, Asia/Manila). Warranty Claim (ADR-031), Trade In (ADR-032, appraisal facts in ADR-035), Financing (ADR-033, lender in ADR-036), and Registration (ADR-034) were added on 10 December 2026 (Asia/Manila).
 
 **Method:** Every DocType JSON under `autods/`. 99 files. This catalog lists what is in the repository. It does not claim that a site has data in each table.
 
@@ -102,7 +102,7 @@ Child tables have no permission rows. `issingle` is the Frappe single-document f
 | Spareparts | Spareparts Settings | Single | No | `—` | System Manager | 10 | `autods/spareparts/doctype/spareparts_settings/spareparts_settings.json` |
 | Vehicle Sales | Compatible Vehicle Models | Child | No | `—` | — | 3 | `autods/vehicle_sales/doctype/compatible_vehicle_models/compatible_vehicle_models.json` |
 | Vehicle Sales | Delivery Checklist Item | Main | No | `field:code` | System Manager | 3 | `autods/vehicle_sales/doctype/delivery_checklist_item/delivery_checklist_item.json` |
-| Vehicle Sales | Financing | Main | Yes | `naming_series:` | Sales User, System Manager | 5 | `autods/vehicle_sales/doctype/financing/financing.json` |
+| Vehicle Sales | Financing | Main | Yes | `naming_series:` | Sales User, System Manager | 6 | `autods/vehicle_sales/doctype/financing/financing.json` |
 | Vehicle Sales | Edition Features | Child | No | `—` | — | 2 | `autods/vehicle_sales/doctype/edition_features/edition_features.json` |
 | Vehicle Sales | Registration | Main | Yes | `naming_series:` | Sales User, System Manager | 5 | `autods/vehicle_sales/doctype/registration/registration.json` |
 | Vehicle Sales | Trade In | Main | Yes | `naming_series:` | Sales User, System Manager | 9 | `autods/vehicle_sales/doctype/trade_in/trade_in.json` |
@@ -233,7 +233,7 @@ Links: original_part → Item; superseded_part → Item
 
 ### Financing
 - status: Draft / Submitted
-Links: vehicle_sales_order → Vehicle Sales Order; sales_invoice → Sales Invoice
+Links: vehicle_sales_order → Vehicle Sales Order; financing_institution → Financing Institution; sales_invoice → Sales Invoice
 
 ### Vehicle Cost Ledger
 - cost_type: Base / Freight / Landed Cost / Accessory / Installation / Adjustment / COGS / Opening

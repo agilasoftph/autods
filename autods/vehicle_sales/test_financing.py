@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Financing follows ADR-033.
+"""Financing follows ADR-033 and ADR-036.
 
 This file reads the DocType JSON and the controller source, and it imports
 ``financing_rules``, which does not import Frappe. A bench that has already
@@ -40,8 +40,11 @@ COPIED = (
 	"chassis_number",
 	"code",
 	"grand_total",
-	"financing_institution",
 	"lender",
+	"down_payment",
+	"proceeds",
+	"amortization",
+	"term",
 	"rate",
 	"registration",
 )
@@ -60,6 +63,8 @@ def _financing(**overrides):
 		"vehicle_sales_order": "VSO-1",
 		"order_found": True,
 		"order_vehicle_unit": "UNIT-1",
+		"financing_institution": "FI-1",
+		"institution_found": True,
 		"sales_invoice": None,
 		"invoice_found": False,
 		"invoice_docstatus": None,
@@ -94,6 +99,10 @@ class TestFinancingDocument(unittest.TestCase):
 		self.assertEqual(status.get("no_copy"), 1)
 		self.assertFalse(status.get("allow_on_submit"))
 		self.assertEqual(_field(meta, "naming_series")["options"], "FN-.YYYY.-")
+		lender = _field(meta, "financing_institution")
+		self.assertEqual(lender["options"], "Financing Institution")
+		self.assertEqual(lender["fieldtype"], "Link")
+		self.assertEqual(lender["reqd"], 1)
 
 	def test_record_does_not_copy_identity_or_store_money(self):
 		meta = _meta()
@@ -106,6 +115,7 @@ class TestFinancingDocument(unittest.TestCase):
 		for word in MONEY_WORDS:
 			self.assertNotIn(word, source)
 		self.assertIn("evaluate_financing", source)
+		self.assertIn("financing_institution", source)
 		self.assertIn('db_set("status"', source)
 		self.assertNotIn("set_value", source)
 		rules = RULES_PY.read_text(encoding="utf-8")
@@ -144,6 +154,17 @@ class TestFinancingRules(unittest.TestCase):
 		self.assertEqual(_financing(submitting=True), SUBMITTED)
 		self.assertEqual(_financing(docstatus=1, status=DRAFT), SUBMITTED)
 		self.assertEqual(_financing(docstatus=2, status=SUBMITTED), DRAFT)
+
+	def test_lender_is_required_and_must_exist(self):
+		with self.assertRaises(FinancingError):
+			_financing(financing_institution="")
+		with self.assertRaises(FinancingError):
+			_financing(financing_institution="   ")
+		with self.assertRaises(FinancingError):
+			_financing(financing_institution=None)
+		with self.assertRaises(FinancingError):
+			_financing(institution_found=False)
+		self.assertEqual(_financing(submitting=True), SUBMITTED)
 
 	def test_order_must_exist_and_name_a_unit(self):
 		with self.assertRaises(FinancingError):

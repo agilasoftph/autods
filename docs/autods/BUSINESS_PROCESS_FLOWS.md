@@ -57,9 +57,9 @@ Implemented: a charge line with bill type Warranty, a Customer in the warranty f
 
 ## Finance and insurance at the sale
 
-Implemented slice: Financing (ADR-033) links a Vehicle Sales Order that names a Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice link is the money. The record does not post a ledger and does not store a down payment or proceeds.
+Implemented slice: Financing (ADR-033, ADR-036) links a Vehicle Sales Order that names a Vehicle Unit and a Financing Institution. Status is Draft, then Submitted. The Sales Invoice link is the money for both the down payment and the proceeds. The record does not post a ledger and does not store those amounts or an amortization schedule.
 
-**Target:** approval, a condition, or a decline; the lender party; the split between the customer's down payment and the financier's proceeds; the policy. Insurance Company in Sales and Pricing is not on the quote.
+**Target:** approval, a condition, or a decline, and the policy. Insurance Company in Sales and Pricing is not on the quote.
 
 ## Used vehicle and trade-in
 

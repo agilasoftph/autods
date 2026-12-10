@@ -146,3 +146,13 @@ ADR-035. Trade In stores an optional odometer, an optional condition, and an enc
 `python3 -m unittest autods.vehicle_sales.test_trade_in`
 
 11 tests, 0 failures.
+
+## ADR-036 Financing lender
+
+Recorded 10 December 2026 (Asia/Manila).
+
+ADR-036. Financing requires a Financing Institution. Down payment, proceeds, and amortization are not columns. A Sales Invoice link is the only money field. The test reads the DocType JSON and the controller, and imports `financing_rules`, which does not import Frappe.
+
+`python3 -m unittest autods.vehicle_sales.test_financing`
+
+10 tests, 0 failures.

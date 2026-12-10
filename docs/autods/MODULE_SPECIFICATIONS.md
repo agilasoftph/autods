@@ -99,9 +99,9 @@ Frappe module names stay AutoDS, Vehicle Sales, Service, Spareparts, and Sales a
 
 Repair Order `insurance_company` is a Link to Customer, not to Insurance Company.
 
-**Built slice (ADR-033):** Financing in Vehicle Sales. Fields are `vehicle_sales_order` (required; the order must name a Vehicle Unit, and that unit is not copied), `sales_invoice` (optional link; no amount on the record), and `status` Draft then Submitted. Series `FN-.YYYY.-`. The record does not post a ledger. Down payment and financier proceeds stay on the Sales Invoice.
+**Built slice (ADR-033, ADR-036):** Financing in Vehicle Sales. Fields are `vehicle_sales_order` (required; the order must name a Vehicle Unit, and that unit is not copied), `financing_institution` (required link to the code-and-name lender master), `sales_invoice` (optional link; no amount on the record), and `status` Draft then Submitted. Series `FN-.YYYY.-`. The record does not post a ledger. Down payment and financier proceeds stay on that one Sales Invoice. There is no second invoice link, no amortization table, and no term, rate, or installment amount.
 
-**Still open:** approval, condition, and decline; the lender party; the split of down payment and proceeds; the policy; amortization. Financing Institution stays code and name. Amortization, if required, uses ERPNext loan or payment schedule tools after a product decision. No amortization DocType exists, and this spec does not invent its fields.
+**Still open:** approval, condition, and decline; the policy. Financing Institution stays code and name. Amortization, if a later decision needs a schedule, uses the Sales Invoice payment schedule or an ERPNext loan tool. This document does not invent that ledger.
 
 **Class:** ENHANCE the slice. REFACTOR the shells. CREATE the rest when those fields are decided.
 

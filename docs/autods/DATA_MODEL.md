@@ -33,7 +33,7 @@ Receiving assigns `Vehicle Unit.code` from `chassis_number` when it creates the 
 | Parts Supersession | No | — | — | Item to Item |
 | Warranty Claim | Yes | — (company stays on the Repair Order and the Sales Invoice) | Required, and the unit must be Sold | The Sales Invoice, when linked |
 | Trade In | Yes | — (company stays on the order and the Sales Invoice) | The order names the sold unit. `acquired_vehicle_unit` is a different unit. Optional odometer, condition, and encumbered flag. No allowance amount | The Sales Invoice, when linked. No Supplier or Customer on the trade-in |
-| Financing | Yes | — (company stays on the Vehicle Sales Order and the Sales Invoice) | The order must name one. The unit is not copied. | The Sales Invoice, when linked |
+| Financing | Yes | — (company stays on the Vehicle Sales Order and the Sales Invoice) | The order must name one. The unit is not copied. `financing_institution` is required. | The Sales Invoice, when linked. No down payment, proceeds, or amortization amount |
 | Registration | Yes | — (company stays on the unit and the Sales Invoice) | Required, and the unit must be Sold | The Sales Invoice, when linked. No Customer on the registration. |
 
 Service Appointment’s company field was not in the field list read for this assessment. Company on the repair documents is present.
@@ -87,6 +87,6 @@ Accounting dimension patches (registered) add Vehicle Unit and Repair Order so E
 ## Target model (not applied)
 
 - One Vehicle Unit definition.
-- Warranty Claim is the ADR-031 document. Trade In is the ADR-032 document, extended by ADR-035 with odometer, condition, and encumbrance. It references Vehicle Sales Order, a second Vehicle Unit, and Sales Invoice, and it does not copy the unit’s identity columns or store an allowance. Financing is the ADR-033 document. It references Vehicle Sales Order and Sales Invoice, and it does not copy the unit. Registration is the ADR-034 document. It references Vehicle Unit and Sales Invoice and does not copy the unit’s identity columns.
+- Warranty Claim is the ADR-031 document. Trade In is the ADR-032 document, extended by ADR-035 with odometer, condition, and encumbrance. It references Vehicle Sales Order, a second Vehicle Unit, and Sales Invoice, and it does not copy the unit’s identity columns or store an allowance. Financing is the ADR-033 document, extended by ADR-036 with a required Financing Institution link. It references Vehicle Sales Order and Sales Invoice, and it does not copy the unit or store down payment, proceeds, or amortization. Registration is the ADR-034 document. It references Vehicle Unit and Sales Invoice and does not copy the unit’s identity columns.
 - Branch as a Link to ERPNext Branch on the operational headers.
 - Personal identifiers (plate, engine, chassis, contact mobile, contact email) listed for the privacy hook. The list is a backlog item, not an edited `hooks.py`.
