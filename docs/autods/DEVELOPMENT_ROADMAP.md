@@ -54,7 +54,7 @@ Phase 1 does not add warranty claims, portals, or trade-in.
 
 Aim: the rest of the dealer’s operational day, still on ERPNext postings.
 
-Candidates, not specified as fields yet: warranty claim, financing application, insurance policy link on the sale, trade-in on the same Vehicle Unit, principal targets, registration (LTO, OR, CR). Each starts at stage 1. None of these DocTypes exist.
+Warranty Claim fields are ADR-031 in `docs/project/DECISION_LOG.md`: a Service document linked to a Sold Vehicle Unit, a Repair Order, and a Sales Invoice, with status Draft then Submitted. Still without a field list: financing application, insurance policy link on the sale, trade-in, principal targets, and registration (LTO, OR, CR). Those still start at stage 1.
 
 ## Phase 3 — digital
 

@@ -49,9 +49,9 @@ Implemented path:
 
 ## Warranty billing versus warranty claim
 
-Implemented: a charge line with bill type Warranty, a Customer in the warranty field, and a Sales Invoice for that payer.
+Implemented: a charge line with bill type Warranty, a Customer in the warranty field, and a Sales Invoice for that payer. Warranty Claim (ADR-031) links a Sold Vehicle Unit and a Repair Order. Status is Draft, then Submitted. The Sales Invoice link is the money. The claim does not post a ledger.
 
-**Target:** claim submission, OEM approval, and reimbursement. VINCheck’s notice fields are a shell, not this process.
+**Target:** OEM approval, partial acceptance, failed-part return, and reimbursement matching. VINCheck’s notice fields are a shell, not this process.
 
 ## Finance and insurance at the sale
 
