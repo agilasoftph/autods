@@ -1,0 +1,158 @@
+# Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
+# For license information, please see license.txt
+
+"""Trade In follows ADR-032.
+
+This file reads the DocType JSON and the controller source, and it imports
+``trade_in_rules``, which does not import Frappe. A bench that has already
+loaded Frappe is left alone.
+"""
+
+import json
+import unittest
+from pathlib import Path
+
+from autods.vehicle_sales.trade_in_rules import DRAFT, SUBMITTED, TradeInError, evaluate_trade_in
+
+SALES = Path(__file__).resolve().parent
+TRADE_JSON = SALES / "doctype" / "trade_in" / "trade_in.json"
+TRADE_PY = SALES / "doctype" / "trade_in" / "trade_in.py"
+RULES_PY = SALES / "trade_in_rules.py"
+
+MONEY_WORDS = (
+	"GL Entry",
+	"Journal Entry",
+	"Payment Entry",
+	"Vehicle Cost Ledger",
+	"grand_total",
+)
+
+
+def _meta():
+	return json.loads(TRADE_JSON.read_text(encoding="utf-8"))
+
+
+def _field(meta, fieldname):
+	return next(field for field in meta["fields"] if field["fieldname"] == fieldname)
+
+
+def _trade(**overrides):
+	values = {
+		"vehicle_sales_order": "VSO-1",
+		"order_found": True,
+		"order_vehicle_unit": "NEW-1",
+		"acquired_vehicle_unit": "USED-1",
+		"acquired_found": True,
+		"sales_invoice": None,
+		"invoice_found": False,
+		"invoice_docstatus": None,
+		"invoice_vehicle_sales_order": None,
+		"invoice_vehicle_unit": None,
+		"status": DRAFT,
+		"docstatus": 0,
+		"submitting": False,
+	}
+	values.update(overrides)
+	return evaluate_trade_in(**values)
+
+
+class TestTradeInDocument(unittest.TestCase):
+	def test_doctype_links_the_sale_the_acquired_unit_and_the_sales_invoice(self):
+		meta = _meta()
+		self.assertEqual(meta["name"], "Trade In")
+		self.assertEqual(meta["module"], "Vehicle Sales")
+		self.assertEqual(meta["is_submittable"], 1)
+		self.assertEqual(_field(meta, "vehicle_sales_order")["options"], "Vehicle Sales Order")
+		self.assertEqual(_field(meta, "vehicle_sales_order")["reqd"], 1)
+		self.assertEqual(_field(meta, "acquired_vehicle_unit")["options"], "Vehicle Unit")
+		self.assertEqual(_field(meta, "acquired_vehicle_unit")["reqd"], 1)
+		self.assertEqual(_field(meta, "sales_invoice")["options"], "Sales Invoice")
+		status = _field(meta, "status")
+		self.assertEqual(status["options"], "Draft\nSubmitted")
+		self.assertEqual(status.get("default"), "Draft")
+		self.assertFalse(status.get("allow_on_submit"))
+		self.assertEqual(_field(meta, "naming_series")["options"], "TI-.YYYY.-")
+
+	def test_trade_in_does_not_copy_identity_or_store_money(self):
+		meta = _meta()
+		fieldnames = {field["fieldname"] for field in meta["fields"]}
+		fieldtypes = {field["fieldtype"] for field in meta["fields"]}
+		for copied in ("plate_no", "engine_number", "chassis_number", "code", "grand_total", "allowance"):
+			self.assertNotIn(copied, fieldnames)
+		self.assertNotIn("Currency", fieldtypes)
+		source = TRADE_PY.read_text(encoding="utf-8")
+		for word in MONEY_WORDS:
+			self.assertNotIn(word, source)
+		self.assertNotIn("insert(", source)
+		self.assertIn("evaluate_trade_in", source)
+		self.assertNotIn("sys.modules", RULES_PY.read_text(encoding="utf-8"))
+
+	def test_permissions_are_system_manager_and_sales_user(self):
+		roles = [row["role"] for row in _meta()["permissions"]]
+		self.assertEqual(roles, ["System Manager", "Sales User"])
+		for row in _meta()["permissions"]:
+			self.assertEqual(row["submit"], 1)
+			self.assertEqual(row["cancel"], 1)
+
+
+class TestTradeInRules(unittest.TestCase):
+	def test_draft_links_a_sale_and_a_different_acquired_unit(self):
+		self.assertEqual(_trade(), DRAFT)
+
+	def test_empty_status_becomes_draft(self):
+		self.assertEqual(_trade(status=""), DRAFT)
+		self.assertEqual(_trade(status=None), DRAFT)
+
+	def test_draft_cannot_be_labeled_submitted(self):
+		with self.assertRaises(TradeInError):
+			_trade(status=SUBMITTED)
+
+	def test_submit_sets_submitted_and_cancel_returns_to_draft(self):
+		self.assertEqual(_trade(submitting=True), SUBMITTED)
+		self.assertEqual(_trade(docstatus=1, status=DRAFT), SUBMITTED)
+		self.assertEqual(_trade(docstatus=2, status=SUBMITTED), DRAFT)
+
+	def test_sale_must_exist_and_name_the_unit_being_sold(self):
+		with self.assertRaises(TradeInError):
+			_trade(order_found=False)
+		with self.assertRaises(TradeInError):
+			_trade(order_vehicle_unit="")
+		with self.assertRaises(TradeInError):
+			_trade(vehicle_sales_order="")
+
+	def test_acquired_unit_must_exist_and_differ_from_the_sale(self):
+		with self.assertRaises(TradeInError):
+			_trade(acquired_found=False)
+		with self.assertRaises(TradeInError):
+			_trade(acquired_vehicle_unit="NEW-1")
+
+	def test_sales_invoice_must_match_the_sale_when_those_fields_are_set(self):
+		self.assertEqual(
+			_trade(
+				sales_invoice="SINV-1",
+				invoice_found=True,
+				invoice_docstatus=1,
+				invoice_vehicle_sales_order="VSO-1",
+				invoice_vehicle_unit="NEW-1",
+			),
+			DRAFT,
+		)
+		self.assertEqual(_trade(sales_invoice="SINV-1", invoice_found=True, invoice_docstatus=0), DRAFT)
+		with self.assertRaises(TradeInError):
+			_trade(sales_invoice="SINV-1", invoice_found=False)
+		with self.assertRaises(TradeInError):
+			_trade(sales_invoice="SINV-1", invoice_found=True, invoice_docstatus=2)
+		with self.assertRaises(TradeInError):
+			_trade(
+				sales_invoice="SINV-1",
+				invoice_found=True,
+				invoice_docstatus=1,
+				invoice_vehicle_sales_order="VSO-2",
+			)
+		with self.assertRaises(TradeInError):
+			_trade(
+				sales_invoice="SINV-1",
+				invoice_found=True,
+				invoice_docstatus=1,
+				invoice_vehicle_unit="USED-1",
+			)

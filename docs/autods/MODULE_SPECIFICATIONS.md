@@ -103,11 +103,13 @@ Repair Order `insurance_company` is a Link to Customer, not to Insurance Company
 
 **Home:** Intended on Vehicle Unit, inside Vehicle Sales.
 
-**Evidence:** No appraisal, odometer-at-acquisition, or trade-in allowance DocType. Vehicle Unit already has purchase date, purchase price, and status.
+**Evidence:** Vehicle Unit already has purchase date, purchase price, and status.
 
-**Target:** Extra facts on the same unit, or a child table, specified when the buying process is written. Phase 0 does not add fields.
+**Built slice (ADR-032):** Trade In in Vehicle Sales. Fields are `vehicle_sales_order` (required; the order names the unit being sold), `acquired_vehicle_unit` (required; a different Vehicle Unit), `sales_invoice` (optional link; no amount on the trade-in), and `status` Draft then Submitted. Series `TI-.YYYY.-`. The trade-in does not create the unit and does not post a ledger.
 
-**Class:** CREATE.
+**Still open:** Supplier versus Customer, odometer, condition, encumbrance, the incoming registration, the transfer document, and the allowance line or journal.
+
+**Class:** ENHANCE the slice. CREATE the rest when those fields are decided.
 
 ## OEM — principal
 

@@ -46,7 +46,7 @@ Phase 0 here is documentation. It is not UAT and not production readiness.
 | PRT Parts | Compatibility engine, supersession master, ERPNext stock | Kits and reorder only if ERPNext is insufficient | Compatibility module and reports | No new DocType on this backlog |
 | WTY Warranty | Bill type and Customer flag. VINCheck shell. Warranty Claim slice (ADR-031) | Eligibility, approval, and recall on that claim | Payer invoice path. Claim links the sold unit, the repair order, and the Sales Invoice | Phase 2 slice started. The rest of the claim is open. |
 | FNI Finance and insurance | Four masters, weakly linked | Applications posted in ERPNext | DocTypes on disk | B-08. Applications not started. |
-| UVC Used / trade-in | No DocType | Same Vehicle Unit plus acquisition facts | — | Phase 2. Not started. |
+| UVC Used / trade-in | Trade In slice (ADR-032) links the sale and a second unit | Acquisition facts and the party choice | Sales Invoice link. No amount on the trade-in | Phase 2 slice started. The rest is open. |
 | OEM Principal | Vehicle Make | Targets as ERPNext postings | Make master | Phase 2. Not started. |
 | CEX Customer experience | Static `customer_portal.html` | Notifications, then a portal | HTML file only | Phase 3. Not started. |
 | ADM Administration | Settings, series, company rows, dimensions | Branch, roles, privacy fields | Settings JSON and `setup.py`. Framework branch recorded as Frappe Cloud v16 | B-04, B-09 |

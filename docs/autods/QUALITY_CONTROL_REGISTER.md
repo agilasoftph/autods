@@ -41,7 +41,7 @@ These are code-reading observations. They are not failed test cases. Severity is
 | QC-08 | Medium | Four patch modules are not in `patches.txt` | [MIGRATION_PLAN.md](MIGRATION_PLAN.md) | B-03 |
 | QC-09 | Low | Repair Order series prefix remains `GR` | `repair_order.json` naming series | Administration decision |
 | QC-10 | Low | Two documentation sets describe Phase 0 | `docs/autods/` is the cited set. `docs/project/DECISION_LOG.md` still holds ADR-001 through ADR-012. | ADR-P0R-010 |
-| QC-11 | Enhancement | Trade-in, financing application, registration, portal. Warranty Claim slice is ADR-031 | No DocTypes for the four that remain | Phases 2 and 3 |
+| QC-11 | Enhancement | Financing application, registration, portal. Warranty Claim is ADR-031. Trade In is ADR-032 | No DocTypes for the three that remain | Phases 2 and 3 |
 
 ## Previous cycle
 
@@ -104,5 +104,15 @@ Recorded 10 December 2026 (Asia/Manila).
 ADR-031. Warranty Claim links a Sold Vehicle Unit and a Repair Order that names that unit. Status is Draft, then Submitted. Cancel returns the claim to Draft. A Sales Invoice link is the only money field. The claim stores no amount and inserts no ledger row. The test reads the DocType JSON and the controller, and imports `warranty_claim_rules`, which does not import Frappe.
 
 `python3 -m unittest autods.service.test_warranty_claim`
+
+10 tests, 0 failures.
+
+## ADR-032 Trade In slice
+
+Recorded 10 December 2026 (Asia/Manila).
+
+ADR-032. Trade In links a Vehicle Sales Order that names the unit being sold and a different acquired Vehicle Unit. Status is Draft, then Submitted. Cancel returns the trade-in to Draft. A Sales Invoice link is the only money field. The trade-in stores no amount and inserts no ledger row. The test reads the DocType JSON and the controller, and imports `trade_in_rules`, which does not import Frappe.
+
+`python3 -m unittest autods.vehicle_sales.test_trade_in`
 
 10 tests, 0 failures.
