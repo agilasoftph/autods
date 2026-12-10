@@ -1,6 +1,6 @@
 # Migration plan
 
-No patch is added, removed, or executed by this assessment. The plan records what migrate already does and what must be rehearsed on a copy before any destructive step.
+The plan records what migrate already does and what must be rehearsed on a copy before any destructive step. The four unregistered patch modules named below were removed. `patches.txt` was not rewritten. No column was dropped.
 
 ## What migrate runs today
 
@@ -35,20 +35,18 @@ No patch is added, removed, or executed by this assessment. The plan records wha
 
 `after_migrate` calls `autods.vehicle_sales.setup.after_migrate`, which installs custom fields and vehicle sales defaults. The comment in `patches.txt` points at the Frappe v14 migration document. The app’s Frappe version is unpinned.
 
-## Patch modules present and not registered
+## Patch modules that were not registered
 
-These files exist and are not named in `patches.txt`. A normal migrate does not run them.
+These four modules were on disk and were never named in `patches.txt`, so migrate never ran them. Nothing imported them. They are not migrations the current tree still needs, so the files were removed. `patches.txt` is unchanged. Removing the files does not drop a database column.
 
-| Module | What `execute()` does |
+| Module | Why it was removed |
 |---|---|
-| `autods.patches.add_repair_order_to_stock_entry` | Adds Custom Field `Stock Entry.repair_order` if missing |
-| `autods.patches.add_spareparts_request_to_material_request` | Adds `repair_order` on Material Request and Stock Entry if missing |
-| `autods.patches.add_vehicle_unit_to_delivery_note_and_sales_invoice` | Adds `custom_vehicle_sales` and a vehicle unit link on Delivery Note and Sales Invoice if missing |
-| `autods.patches.migrate_body_repair_order_to_repair_order` | Copies `body_repair_order` into `repair_order` on body-repair DocTypes that are not in the current module list |
+| `add_repair_order_to_stock_entry` | Inserted Custom Field `Stock Entry.repair_order` when missing. The registered patch `add_repair_order_accounting_dimension` creates that link on Stock Entry. |
+| `add_spareparts_request_to_material_request` | Inserted `repair_order` on Material Request and Stock Entry. Stock Entry is covered by the accounting dimension. Job Card assigns `material_request.repair_order`; that value is stored only when the field is already on the document. The file name does not match the fields it added. |
+| `add_vehicle_unit_to_delivery_note_and_sales_invoice` | Inserted `custom_vehicle_sales` and `custom_vehicle_unit` on Delivery Note and Sales Invoice. `setup.py` creates Sales Invoice `custom_vehicle_sales` and `vehicle_unit`, which `si_integration.py` reads. No controller reads `custom_vehicle_unit`. The Delivery Note and Sales Invoice exports under `autods/autods/custom/` do not set `sync_on_migrate`. |
+| `migrate_body_repair_order_to_repair_order` | Copied `body_repair_order` into `repair_order` on Body Repair Job Card, Body Repair Outsourcing, Body Repair Spareparts Request, and Body Panel Transfer. Those DocTypes are not in the app. Registered patches already remove the Body Repair module. |
 
-The Stock Entry override copies `repair_order` with `getattr`, so a missing field does not by itself crash the attribute read. The field still will not persist if the Custom Field was never created. Registering these modules changes the next migrate. That registration is backlog item B-03 and needs a human decision. This pull request does not edit `patches.txt`.
-
-`setup.py` already creates Sales Invoice vehicle links. The unregistered Delivery Note patch overlaps the exported custom JSON in `autods/autods/custom/delivery_note.json`. Which writer wins on a given site was not observed.
+The Stock Entry override still reads `repair_order` with `getattr`. The accounting dimension is what creates that field on migrate.
 
 ## Stub Vehicle Unit
 
