@@ -370,3 +370,18 @@ Date: 11 December 2026 (Asia/Manila). ADR-036 left approval, condition, decline,
 The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row, and it does not change the Insurance row. No column is dropped.
 
 Still open: a chattel mortgage, a premium on this document, and any use of an ERPNext loan tool. Those stay off this record.
+
+## ADR-044 — Registration filing facts
+
+Date: 11 December 2026 (Asia/Manila). ADR-037 left the filing date, who filed, a country-neutral receipt number, a country-neutral certificate number, and paper release open. This row closes the first four. Paper release stays open. The same row is in `docs/autods/DECISION_LOG.md`. The fee stays off the document. LTO, OR, and CR stay off the labels, the links, and the statuses. The optional Sales Invoice remains the only money link. No new Frappe module is created, so no desktop icon and no Module Workspace are added. Vehicle Sales already has its 12-column workspace. Registration stays off that workspace JSON. `hooks.py` is not edited. Logo and favicon files are not edited.
+
+| Field | Choice |
+|---|---|
+| `filing_date` | Date. Optional. Blank is allowed on draft and on submit. A value must be a date (`YYYY-MM-DD`). It is not a fee and it is not copied onto the unit. |
+| `filed_by` | Link to User. Optional. When set, the user must exist. Blank is allowed. The user's name is not copied. |
+| `receipt_number` | Data. Optional. Text. Blank is allowed. The label is Receipt Number. It is not a fee. |
+| `certificate_number` | Data. Optional. Text. Blank is allowed. The label is Certificate Number. It is not a fee. |
+| Fee | Not a field. ADR-037 stands. |
+| LTO, OR, and CR | Not labels, not links, and not statuses. ADR-037 stands. |
+
+Paper release, a conduction sticker, a chattel mortgage, compulsory cover, a financing link, a Vehicle Delivery Note link, and a Customer link are not fields. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. Status stays Draft, then Submitted. No column is dropped.

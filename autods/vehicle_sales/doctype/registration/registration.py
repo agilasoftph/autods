@@ -1,12 +1,13 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Registration (ADR-034, ADR-037).
+"""Registration (ADR-034, ADR-037, ADR-044).
 
-The registration links a Sold Vehicle Unit. Any fee stays on the linked Sales
-Invoice. LTO, OR, and CR are not labels, links, or statuses on this document.
-This controller does not create that invoice, a journal, a payment, a
-cost-ledger row, or change the unit.
+The registration links a Sold Vehicle Unit and the filing facts: the date,
+the user who filed, the receipt number, and the certificate number. Any fee
+stays on the linked Sales Invoice. Authority names are not labels on this
+document. This controller does not create that invoice, a journal, a payment,
+a cost-ledger row, or change the unit.
 """
 
 import frappe
@@ -33,6 +34,11 @@ class Registration(Document):
 				vehicle_unit=self.vehicle_unit,
 				unit_found=self._exists("Vehicle Unit", self.vehicle_unit),
 				unit_status=self._value("Vehicle Unit", self.vehicle_unit, "status"),
+				filing_date=self.filing_date,
+				filed_by=self.filed_by,
+				user_found=self._exists("User", self.filed_by),
+				receipt_number=self.receipt_number,
+				certificate_number=self.certificate_number,
 				sales_invoice=self.sales_invoice,
 				**self._invoice_facts(),
 				status=self.status,
