@@ -4,7 +4,7 @@ app_publisher = "Agilasoft Technologies Inc."
 app_description = "An app for automotive dealers."
 app_email = "info@agilasoft.com"
 app_license = "mit"
-app_logo_url = "/assets/autods/images/autods-logo.svg"
+app_logo_url = "/assets/autods/images/autods-logo.png"
 # Opens the Vehicle Sales workspace, which is the first icon on the AutoDS dock.
 app_home = "/desk/vehicle-sales"
 
@@ -23,6 +23,13 @@ add_to_apps_screen = [
 		"sequence_id": 3,
 	}
 ]
+
+# Frappe v16 applies these on install when this app owns the keys. The last
+# installed app that sets a key supplies the website favicon and the splash.
+website_context = {
+	"favicon": "/assets/autods/images/autods-favicon.png",
+	"splash_image": app_logo_url,
+}
 
 # Includes in <head>
 # ------------------

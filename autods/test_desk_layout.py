@@ -47,6 +47,20 @@ class TestDeskLayout(unittest.TestCase):
 		self.assertIn('app_home = "/desk/vehicle-sales"', hooks)
 		self.assertNotIn("autods.api.permission.has_app_permission", hooks)
 
+	def test_installed_brand_is_the_mark(self):
+		logo = (APP / "public/images/autods-logo.png").read_bytes()
+		favicon = (APP / "public/images/autods-favicon.png").read_bytes()
+		self.assertEqual(logo, favicon)
+		self.assertTrue(logo.startswith(b"\x89PNG\r\n\x1a\n"))
+		hooks = (APP / "hooks.py").read_text()
+		self.assertIn('app_logo_url = "/assets/autods/images/autods-logo.png"', hooks)
+		self.assertIn('"favicon": "/assets/autods/images/autods-favicon.png"', hooks)
+		self.assertIn('"splash_image": app_logo_url', hooks)
+		self.assertNotIn("autods-logo.svg", hooks)
+		self.assertFalse((APP / "public/images/autods-logo.svg").exists())
+		icon = _load(APP / "desktop_icon/autods.json")
+		self.assertEqual(icon["logo_url"], "/assets/autods/images/autods-logo.png")
+
 	def test_dock_icons_match_sidebars(self):
 		dock = _load(APP / "dock/autods/autods.json")
 		self.assertEqual(dock["doctype"], "Dock")
