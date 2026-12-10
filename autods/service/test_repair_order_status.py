@@ -11,7 +11,6 @@ import json
 import unittest
 from pathlib import Path
 
-
 SERVICE = Path(__file__).resolve().parent
 RO_OPTIONS = "Draft\nSubmitted\nCompleted\nCancelled"
 ESTIMATE_OPTIONS = "Draft\nSubmitted\nApproved\nRejected\nConverted to RO"
@@ -38,9 +37,9 @@ class TestRepairOrderStatusList(unittest.TestCase):
 		estimate = (SERVICE / "doctype" / "repair_estimate" / "repair_estimate.py").read_text(
 			encoding="utf-8"
 		)
-		appointment = (
-			SERVICE / "doctype" / "service_appointment" / "service_appointment.py"
-		).read_text(encoding="utf-8")
+		appointment = (SERVICE / "doctype" / "service_appointment" / "service_appointment.py").read_text(
+			encoding="utf-8"
+		)
 		self.assertIn('ro.status = "Draft"', estimate)
 		self.assertIn('ro.status = "Draft"', appointment)
 
