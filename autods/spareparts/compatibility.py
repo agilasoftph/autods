@@ -44,10 +44,28 @@ def get_vehicle_specs(vehicle_unit: str) -> dict:
 	}
 
 
+def check_compatibility_read():
+	if not frappe.has_permission("Parts Compatibility", "read"):
+		frappe.throw(_("Not permitted to read Parts Compatibility"), frappe.PermissionError)
+
+
+def get_permitted_vehicle_specs(vehicle_unit: str) -> dict:
+	"""Specs of a Vehicle Unit the session user may read, taken from the checked document."""
+	doc = frappe.get_doc("Vehicle Unit", vehicle_unit)
+	doc.check_permission("read")
+	return {
+		"make": doc.make,
+		"model": doc.model,
+		"variant": doc.variant,
+		"year": doc.year_model,
+		"transmission_type": doc.transmission_type,
+	}
+
+
 def get_vehicle_specs_from_filters(filters: dict | None) -> dict | None:
 	filters = dict(filters or {})
 	if filters.get("vehicle_unit"):
-		return get_vehicle_specs(filters["vehicle_unit"])
+		return get_permitted_vehicle_specs(filters["vehicle_unit"])
 
 	specs = {key: None for key in VEHICLE_SPEC_FIELDS}
 	has_spec = False
@@ -145,9 +163,10 @@ def get_compatible_parts_sql(specs: dict) -> tuple[str, dict]:
 
 @frappe.whitelist()
 def get_compatible_parts(vehicle_unit=None, **filters):
+	check_compatibility_read()
 	specs = None
 	if vehicle_unit:
-		specs = get_vehicle_specs(vehicle_unit)
+		specs = get_permitted_vehicle_specs(vehicle_unit)
 	else:
 		specs = get_vehicle_specs_from_filters(filters)
 
@@ -181,9 +200,10 @@ def get_compatible_parts(vehicle_unit=None, **filters):
 
 @frappe.whitelist()
 def is_part_compatible(part, vehicle_unit=None, **filters):
+	check_compatibility_read()
 	specs = None
 	if vehicle_unit:
-		specs = get_vehicle_specs(vehicle_unit)
+		specs = get_permitted_vehicle_specs(vehicle_unit)
 	else:
 		specs = get_vehicle_specs_from_filters(filters)
 
@@ -212,7 +232,7 @@ def resolve_specs_for_link_query(filters: dict) -> dict | None:
 	"""Resolve vehicle specs for spareparts item link query; requires vehicle_unit or vehicle_model."""
 	filters = dict(filters or {})
 	if filters.get("vehicle_unit"):
-		return get_vehicle_specs(filters["vehicle_unit"])
+		return get_permitted_vehicle_specs(filters["vehicle_unit"])
 
 	specs = get_vehicle_specs_from_filters(filters)
 	if specs and specs.get("model"):

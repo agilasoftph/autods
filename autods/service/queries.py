@@ -6,10 +6,16 @@
 import json
 
 import frappe
-from frappe import scrub
+from frappe import _, scrub
 from frappe.desk.reportview import get_filters_cond, get_match_cond
 from frappe.desk.search import validate_and_sanitize_search_inputs
 from frappe.utils.data import nowdate
+
+
+def _require_search_permission(doctype):
+	# The caller-supplied doctype only has to exist; authorize the table actually queried.
+	if not frappe.has_permission(doctype, "select"):
+		frappe.throw(_("Not permitted to search {0}").format(_(doctype)), frappe.PermissionError)
 
 
 def _repair_type_flag_for_service_type(service_type):
@@ -32,6 +38,7 @@ def _repair_type_flag_for_service_type(service_type):
 def repair_type_link_query(doctype, txt, searchfield, start, page_len, filters, as_dict=False):
 	"""Repair Type search scoped by the selected Service Type category."""
 	doctype = "Repair Type"
+	_require_search_permission(doctype)
 
 	if isinstance(filters, str):
 		filters = json.loads(filters) if filters else {}
@@ -92,6 +99,7 @@ def charges_item_link_query(doctype, txt, searchfield, start, page_len, filters,
 	in ``search_link`` (see ``apply_list_filters`` / ``operator.lower()``).
 	"""
 	doctype = "Item"
+	_require_search_permission(doctype)
 	conditions = []
 
 	if isinstance(filters, str):
@@ -208,12 +216,15 @@ def charges_item_link_query(doctype, txt, searchfield, start, page_len, filters,
 def spareparts_item_link_query(doctype, txt, searchfield, start, page_len, filters, as_dict=False):
 	"""Item link search for spareparts charge lines: Parts Compatibility rules for vehicle specs."""
 	from autods.spareparts.compatibility import (
+		check_compatibility_read,
 		get_compatibility_match_condition,
 		get_compatibility_bind_values,
 		resolve_specs_for_link_query,
 	)
 
 	doctype = "Item"
+	_require_search_permission(doctype)
+	check_compatibility_read()
 	conditions = []
 
 	if isinstance(filters, str):
