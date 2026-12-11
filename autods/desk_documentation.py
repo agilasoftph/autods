@@ -47,6 +47,10 @@ PURPOSES = {
 	),
 	"Job Card": "Work from a repair order: the technician, the work area, and the hours.",
 	"Parts Compatibility": "Which part fits a vehicle. The quantity on hand stays on the Item.",
+	"Parts Demand Suggestion": (
+		"Records a suggested quantity for one Item. "
+		"The quantity is a count. The quantity on hand stays on the Item."
+	),
 	"Parts Supersession": "Which part replaces another. The quantity on hand stays on the Item.",
 	"Pre-Delivery Inspection": (
 		"The inspection a salesperson fills before delivery. "

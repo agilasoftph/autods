@@ -544,3 +544,20 @@ Vehicle Sales DocType **VIN Decode** (`autods/vehicle_sales/doctype/vin_decode`)
 The form shows the three texts when the unit is chosen. The controller writes them again on save and on submit. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row. It does not read VINCheck.
 
 Still open: parts demand from compatibility, and workshop load from ShopFloor Schedule.
+
+## ADR-053 — Parts Demand Suggestion field list
+
+Date: 12 December 2026 (Asia/Manila). The desk names one Item and records a suggested quantity. The quantity is an Int. It is a count. No Currency. The same row is in `docs/autods/DECISION_LOG.md`. No new Frappe module is created, so no desktop icon is added. Spareparts already has its workspace. This row adds one shortcut, Parts Demand Suggestion, at col 3 after Sales Invoice. `hooks.py` is not edited. No column is dropped. Workshop load stays out of this row. Parts Compatibility is not read.
+
+Spareparts DocType **Parts Demand Suggestion** (`autods/spareparts/doctype/parts_demand_suggestion`). Series `PDS-.YYYY.-`. System Manager and Stock Manager may create, submit, cancel, and amend. System Manager may also delete. No new role.
+
+| Field | Choice |
+|---|---|
+| `item` | Link to Item. Required. The Item must exist. The item code and name are not copied. The controller does not write the Item. Not `allow_on_submit`. |
+| `suggested_quantity` | Int. Label Suggested Quantity. Required. `non_negative`. Zero or more. Blank is rejected. A negative number is rejected. Not an amount. Not `allow_on_submit`. |
+| `status` | Select `Draft` then `Submitted`. Default Draft. Read only. Not copied on amend. Not `allow_on_submit`. Save stores Draft. Submit stores Submitted. Cancel stores Draft and does not change the Item or the quantity. A draft cannot be labeled Submitted. |
+| Amounts | Not fields. No Sales Invoice link. No Material Request. No Stock Entry. |
+
+The controller writes the Item and the count again on save and on submit. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row.
+
+Workshop load stays open.
