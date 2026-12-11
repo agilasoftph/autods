@@ -4,6 +4,7 @@
  "autoname": "format:BOO-{vehicle_item}-{####}",
  "creation": "2025-08-16 06:34:57.706233",
  "doctype": "DocType",
+ "documentation": "/autods-docs/service-boo",
  "engine": "InnoDB",
  "field_order": [
   "vehicle_item",

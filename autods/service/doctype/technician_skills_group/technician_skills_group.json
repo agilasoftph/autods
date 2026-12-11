@@ -4,6 +4,7 @@
  "autoname": "field:skill_group_name",
  "creation": "2025-01-01 00:00:00",
  "doctype": "DocType",
+ "documentation": "/autods-docs/technician-skills-group",
  "engine": "InnoDB",
  "field_order": [
   "skill_group_name",

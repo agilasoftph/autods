@@ -5,6 +5,7 @@
  "autoname": "naming_series:",
  "creation": "2026-06-13 00:00:00.000000",
  "doctype": "DocType",
+ "documentation": "/autods-docs/vehicle-delivery-note",
  "engine": "InnoDB",
  "field_order": [
   "header_section",

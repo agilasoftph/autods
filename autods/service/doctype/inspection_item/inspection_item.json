@@ -5,6 +5,7 @@
  "creation": "2025-06-04 12:19:23.709464",
  "default_view": "List",
  "doctype": "DocType",
+ "documentation": "/autods-docs/inspection-item",
  "engine": "InnoDB",
  "field_order": [
   "code",

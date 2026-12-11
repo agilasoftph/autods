@@ -4,6 +4,7 @@
  "autoname": "hash",
  "creation": "2026-04-13 00:00:00",
  "doctype": "DocType",
+ "documentation": "/autods-docs/employee-service-skill",
  "engine": "InnoDB",
  "field_order": [
   "employee",

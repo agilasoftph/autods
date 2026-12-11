@@ -4,6 +4,7 @@
  "autoname": "field:strategy_code",
  "creation": "2025-01-01 00:00:00.000000",
  "doctype": "DocType",
+ "documentation": "/autods-docs/pricing-strategy",
  "engine": "InnoDB",
  "field_order": [
   "strategy_code",

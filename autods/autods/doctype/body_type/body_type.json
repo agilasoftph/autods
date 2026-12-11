@@ -3,6 +3,7 @@
  "allow_rename": 1,
  "creation": "2025-06-03 21:54:53.298853",
  "doctype": "DocType",
+ "documentation": "/autods-docs/body-type",
  "engine": "InnoDB",
  "field_order": [
   "code",

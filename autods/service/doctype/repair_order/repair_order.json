@@ -5,6 +5,7 @@
  "creation": "2025-06-04 10:11:29.253755",
  "default_view": "List",
  "doctype": "DocType",
+ "documentation": "/autods-docs/repair-order",
  "engine": "InnoDB",
  "field_order": [
   "dashboard_tab",

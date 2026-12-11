@@ -3,6 +3,7 @@
  "allow_rename": 1,
  "creation": "2025-06-05 00:18:08.200606",
  "doctype": "DocType",
+ "documentation": "/autods-docs/ro-legacy-service-row",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [

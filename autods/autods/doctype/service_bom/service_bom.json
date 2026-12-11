@@ -4,6 +4,7 @@
  "autoname": "format:BOM-{vehicle_item}-{######}",
  "creation": "2025-08-13 11:13:23.873056",
  "doctype": "DocType",
+ "documentation": "/autods-docs/service-bom",
  "engine": "InnoDB",
  "field_order": [
   "vehicle_item",

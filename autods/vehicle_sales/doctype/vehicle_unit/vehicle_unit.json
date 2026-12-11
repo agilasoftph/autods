@@ -4,6 +4,7 @@
  "autoname": "field:code",
  "creation": "2025-01-01 00:00:00",
  "doctype": "DocType",
+ "documentation": "/autods-docs/vehicle-unit",
  "engine": "InnoDB",
  "field_order": [
   "code",

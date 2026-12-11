@@ -5,6 +5,7 @@
  "creation": "2026-01-30 00:00:00",
  "default_view": "List",
  "doctype": "DocType",
+ "documentation": "/autods-docs/repair-estimate",
  "engine": "InnoDB",
  "field_order": [
   "dashboard_tab",

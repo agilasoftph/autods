@@ -3,6 +3,7 @@
  "allow_rename": 1,
  "creation": "2025-08-14 22:28:42.412397",
  "doctype": "DocType",
+ "documentation": "/autods-docs/service-job-card-operation",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [

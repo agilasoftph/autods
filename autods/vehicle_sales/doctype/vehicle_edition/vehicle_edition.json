@@ -4,6 +4,7 @@
  "autoname": "field:edition_code",
  "creation": "2025-01-01 00:00:00.000000",
  "doctype": "DocType",
+ "documentation": "/autods-docs/vehicle-edition",
  "engine": "InnoDB",
  "field_order": [
   "edition_code",

@@ -3,6 +3,7 @@
  "allow_rename": 1,
  "creation": "2025-08-16 13:28:38.031502",
  "doctype": "DocType",
+ "documentation": "/autods-docs/vincheck",
  "engine": "InnoDB",
  "field_order": [
   "vin",

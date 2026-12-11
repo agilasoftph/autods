@@ -3,6 +3,7 @@
  "allow_rename": 1,
  "creation": "2025-06-03 22:23:52.883821",
  "doctype": "DocType",
+ "documentation": "/autods-docs/financing-institution",
  "engine": "InnoDB",
  "field_order": [
   "code",

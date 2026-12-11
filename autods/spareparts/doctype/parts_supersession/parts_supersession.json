@@ -4,6 +4,7 @@
  "autoname": "naming_series:",
  "creation": "2025-01-01 00:00:00.000000",
  "doctype": "DocType",
+ "documentation": "/autods-docs/parts-supersession",
  "engine": "InnoDB",
  "field_order": [
   "naming_series",

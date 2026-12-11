@@ -3,6 +3,7 @@
  "allow_rename": 1,
  "creation": "2026-06-29 00:00:00",
  "doctype": "DocType",
+ "documentation": "/autods-docs/service-template-charges",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
