@@ -15,7 +15,9 @@ def get_expected_completion_datetime(service_appointment):
 		return None
 
 	if isinstance(service_appointment, str):
-		sa = frappe.get_cached_doc("Service Appointment", service_appointment)
+		# Read the time from the same document the permission check ran on.
+		sa = frappe.get_doc("Service Appointment", service_appointment)
+		sa.check_permission("read")
 	else:
 		sa = service_appointment
 
