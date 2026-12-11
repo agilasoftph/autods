@@ -3,6 +3,7 @@
  "allow_rename": 1,
  "creation": "2025-06-04 12:33:43.793240",
  "doctype": "DocType",
+ "documentation": "/autods-docs/inspection-item-category",
  "engine": "InnoDB",
  "field_order": [
   "section_break_g7ve"

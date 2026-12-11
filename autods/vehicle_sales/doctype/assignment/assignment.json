@@ -3,6 +3,7 @@
  "autoname": "naming_series:",
  "creation": "2026-12-11 16:50:00",
  "doctype": "DocType",
+ "documentation": "/autods-docs/assignment",
  "engine": "InnoDB",
  "field_order": [
   "naming_series",

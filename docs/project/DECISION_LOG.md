@@ -517,3 +517,11 @@ Vehicle Sales DocType **Test Drive** (`autods/vehicle_sales/doctype/test_drive`)
 The form script clears `prospect_name` when a Customer is set, and clears `customer` when a prospect name is typed. It does not read the Customer, the unit, or the User. The controller overwrites the unit, the party, the User, and the start on save and on submit. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row.
 
 Still open: an end time, a return odometer, and blocking another sale of the unit while the drive is out.
+
+## ADR-051 — Desk documentation link
+
+Date: 11 December 2026 (Asia/Manila). The same row is in `docs/autods/DECISION_LOG.md`. Every AutoDS DocType sets `documentation` to `/autods-docs/<slug>`. Frappe version-16 reads that property. The form Menu and the list Menu show an item labeled Documentation, and it opens the page. Any desk user who can open the form or the list can use it. On a new unsaved document, Frappe hides the form Menu. The list Menu still shows the item.
+
+The pages are markdown in `autods/www/autods-docs/`. Each page lists the fields on that DocType. The pages do not state a price, a rate, a tax, or a balance. Money stays on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents.
+
+No new DocType, role, module, or workspace shortcut. `hooks.py` is not edited. No column is dropped. The legacy Vehicle Unit file is not given new fields. Both Vehicle Unit JSON files point at `/autods-docs/vehicle-unit`. That page describes the Vehicle Sales form and lists the legacy file's fields under a separate heading. Child tables get the same property and their own page.

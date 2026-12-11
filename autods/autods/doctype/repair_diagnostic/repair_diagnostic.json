@@ -4,6 +4,7 @@
  "autoname": "field:code",
  "creation": "2025-06-04 10:24:21.442784",
  "doctype": "DocType",
+ "documentation": "/autods-docs/repair-diagnostic",
  "engine": "InnoDB",
  "field_order": [
   "code",

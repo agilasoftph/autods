@@ -3,6 +3,7 @@
  "allow_rename": 1,
  "creation": "2025-06-03 22:21:48.344778",
  "doctype": "DocType",
+ "documentation": "/autods-docs/insurance",
  "engine": "InnoDB",
  "field_order": [
   "code",

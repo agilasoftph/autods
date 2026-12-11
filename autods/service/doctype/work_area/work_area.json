@@ -5,6 +5,7 @@
  "autoname": "field:work_area_name",
  "creation": "2025-01-01 00:00:00",
  "doctype": "DocType",
+ "documentation": "/autods-docs/work-area",
  "engine": "InnoDB",
  "field_order": [
   "work_area_name",

@@ -4,6 +4,7 @@
  "autoname": "field:code",
  "creation": "2025-06-03 21:14:40.590259",
  "doctype": "DocType",
+ "documentation": "/autods-docs/drive-type",
  "engine": "InnoDB",
  "field_order": [
   "code",

@@ -5,6 +5,7 @@
  "autoname": "field:code",
  "creation": "2025-05-23 17:01:46.362507",
  "doctype": "DocType",
+ "documentation": "/autods-docs/technician-group",
  "engine": "InnoDB",
  "field_order": [
   "code",

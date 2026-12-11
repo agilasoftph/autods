@@ -5,6 +5,7 @@
  "autoname": "field:accessory_code",
  "creation": "2025-01-01 00:00:00",
  "doctype": "DocType",
+ "documentation": "/autods-docs/vehicle-accessory",
  "engine": "InnoDB",
  "field_order": [
   "accessory_code",

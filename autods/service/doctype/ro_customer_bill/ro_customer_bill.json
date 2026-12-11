@@ -3,6 +3,7 @@
  "allow_rename": 1,
  "creation": "2025-06-07 17:42:02.095449",
  "doctype": "DocType",
+ "documentation": "/autods-docs/ro-customer-bill",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [

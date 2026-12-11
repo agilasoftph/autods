@@ -5,6 +5,7 @@
  "creation": "2026-04-08 00:00:00",
  "default_view": "List",
  "doctype": "DocType",
+ "documentation": "/autods-docs/concern-category",
  "engine": "InnoDB",
  "field_order": [
   "code",

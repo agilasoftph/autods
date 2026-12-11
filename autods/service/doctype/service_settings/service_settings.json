@@ -3,6 +3,7 @@
  "allow_rename": 1,
  "creation": "2025-05-23 11:13:43.904114",
  "doctype": "DocType",
+ "documentation": "/autods-docs/service-settings",
  "engine": "InnoDB",
  "field_order": [
   "default_warehouse",

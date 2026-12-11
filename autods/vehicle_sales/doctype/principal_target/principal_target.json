@@ -3,6 +3,7 @@
  "autoname": "naming_series:",
  "creation": "2026-12-10 20:21:00",
  "doctype": "DocType",
+ "documentation": "/autods-docs/principal-target",
  "engine": "InnoDB",
   "field_order": [
   "naming_series",

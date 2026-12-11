@@ -5,6 +5,7 @@
  "autoname": "field:company_code",
  "creation": "2025-01-01 00:00:00",
  "doctype": "DocType",
+ "documentation": "/autods-docs/insurance-company",
  "engine": "InnoDB",
  "field_order": [
   "company_code",

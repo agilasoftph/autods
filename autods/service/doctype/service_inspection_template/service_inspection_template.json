@@ -5,6 +5,7 @@
  "creation": "2026-01-25 00:00:00.000000",
  "default_view": "List",
  "doctype": "DocType",
+ "documentation": "/autods-docs/service-inspection-template",
  "engine": "InnoDB",
  "field_order": [
   "template_name",
