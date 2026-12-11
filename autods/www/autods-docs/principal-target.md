@@ -6,16 +6,33 @@ no_cache: 1
 
 # Principal Target
 
-Records a unit quantity for a vehicle make. The Sales Invoice link is where principal money is invoiced.
+Records a unit quantity for a vehicle make.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The Sales Invoice link is where principal money is invoiced.
 
-## Fields
+## Prerequisites
 
-- **Series** (required). Choices: PT-.YYYY.-.
-- **Vehicle Make** (required). Link to Vehicle Make. The principal. The make's code is not copied. Any money stays on the Sales Invoice.
-- **Quantity**. Whole number. Units in the target. Blank is allowed. Incentive and holdback stay on the Sales Invoice.
-- **Status** (read only). Choices: Draft, Submitted.
-- **Sales Invoice**. Link to Sales Invoice. Principal money stays on this Sales Invoice. This record stores no amount and posts no ledger.
+- [Vehicle Make](/autods-docs/vehicle-make)
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Principal Target
+
+1. Open the Principal Target list.
+2. Add Principal Target.
+3. Fill the form.
+4. Save.
+5. Submit.
+
+Series is required. It is PT-.YYYY.-.
+
+Vehicle Make is required. The principal. The make's code is not copied. Any money stays on the Sales Invoice.
+
+Quantity. Units in the target. Blank is allowed. Incentive and holdback stay on the Sales Invoice.
+
+Status is read only. It is Draft and Submitted.
+
+Sales Invoice. Principal money stays on this Sales Invoice. This record stores no amount and posts no ledger.
+
+## Related
+
+- Sales Invoice
+- [AutoDS documentation index](/autods-docs)

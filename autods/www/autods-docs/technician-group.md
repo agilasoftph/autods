@@ -6,13 +6,25 @@ no_cache: 1
 
 # Technician Group
 
-Technician Group is a form in Service.
+Technician Group is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Technician Group list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Code**. Text.
-- **Description**. Text.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Technician Group
+
+1. Open the Technician Group list.
+2. Add Technician Group.
+3. Fill the form.
+4. Save.
+
+Code is filled on this form.
+
+Description is filled on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

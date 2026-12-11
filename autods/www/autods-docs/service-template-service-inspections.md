@@ -6,13 +6,26 @@ no_cache: 1
 
 # Service Template Service Inspections
 
-Service Template Service Inspections is a table on Service Template.
+Service Template Service Inspections is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Service Template Service Inspections list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Inspection Name** (required). Text.
-- **Service Inspection Template**. Link to Service Inspection Template.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open Service Template.
+2. Add a row in Service Inspections on Service Template.
+3. Fill the row.
+4. Save Service Template.
+
+Inspection Name is required. It is filled on this form.
+
+Service Inspection Template names [Service Inspection Template](/autods-docs/service-inspection-template).
+
+## Related
+
+- [Service Template](/autods-docs/service-template)
+- [AutoDS documentation index](/autods-docs)

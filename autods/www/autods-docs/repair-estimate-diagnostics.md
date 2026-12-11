@@ -6,15 +6,30 @@ no_cache: 1
 
 # Repair Estimate Diagnostics
 
-Repair Estimate Diagnostics is a table on Repair Estimate.
+Repair Estimate Diagnostics is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Repair Estimate Diagnostics list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Customer Concern**. Text.
-- **Concern Code**. Link to Repair Concern.
-- **Diagnostic**. Link to Repair Diagnostic.
-- **Notes**. Text.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open Repair Estimate.
+2. Add a row in Diagnostics on Repair Estimate.
+3. Fill the row.
+4. Save Repair Estimate.
+
+Customer Concern is filled on this form.
+
+Concern Code names [Repair Concern](/autods-docs/repair-concern).
+
+Diagnostic names [Repair Diagnostic](/autods-docs/repair-diagnostic).
+
+Notes is filled on this form.
+
+## Related
+
+- [Repair Estimate](/autods-docs/repair-estimate)
+- [AutoDS documentation index](/autods-docs)

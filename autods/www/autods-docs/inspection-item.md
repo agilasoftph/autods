@@ -6,16 +6,31 @@ no_cache: 1
 
 # Inspection Item
 
-Inspection Item is a form in Service.
+Inspection Item is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Inspection Item list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Code** (required). Text.
-- **Description**. Text.
-- **Type**. Choices: Pre-Repair, Pre-Delivery, Diagnostic, Safety, Preventive, Incoming, Quality Control, Release, Warranty Claim, Insurance.
-- **Is General Repair**. Checkbox.
-- **Is Body Repair**. Checkbox.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Inspection Item
+
+1. Open the Inspection Item list.
+2. Add Inspection Item.
+3. Fill the form.
+4. Save.
+
+Code is required. It is filled on this form.
+
+Description is filled on this form.
+
+Type is Pre-Repair, Pre-Delivery, Diagnostic, Safety, Preventive, Incoming, Quality Control, Release, Warranty Claim, and Insurance.
+
+Is General Repair is a tick on this form.
+
+Is Body Repair is a tick on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

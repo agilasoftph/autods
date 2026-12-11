@@ -6,16 +6,31 @@ no_cache: 1
 
 # VINCheck
 
-A stored VIN lookup. The vehicle in stock is Vehicle Unit.
+A stored VIN lookup.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The vehicle in stock is Vehicle Unit.
 
-## Fields
+## Prerequisites
 
-- **VIN**. Text.
-- **Make**. Text.
-- **Model**. Text.
-- **Notice Code**. Text.
-- **Notice Message**. Text.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create VINCheck
+
+1. Open the VINCheck list.
+2. Add VINCheck.
+3. Fill the form.
+4. Save.
+
+VIN is filled on this form.
+
+Make is filled on this form.
+
+Model is filled on this form.
+
+Notice Code is filled on this form.
+
+Notice Message is filled on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

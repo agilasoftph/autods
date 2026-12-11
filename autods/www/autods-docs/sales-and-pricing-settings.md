@@ -6,24 +6,46 @@ no_cache: 1
 
 # Sales and Pricing Settings
 
-Sales and Pricing Settings is the single settings record for Sales and Pricing.
+Sales and Pricing Settings is a Sales and Pricing form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+## Prerequisites
 
-## Fields
+None.
 
-- **Default Price List**. Link to Price List.
-- **Default Currency**. Link to Currency.
-- **Default Quotation Validity (days)**. Whole number.
-- **Auto-apply Pricing Rules**. Checkbox.
-- **Require Pricing Rule Approval**. Checkbox.
-- **Default Insurance Company**. Link to Insurance Company.
-- **Enable Promotional Pricing**. Checkbox.
-- **Enable Customer Pricing Agreements**. Checkbox.
-- **Naming Series for Sales Quotation**. Choices: SQ.#########.
-- **Naming Series for Insurance Policy**. Choices: POL.#########.
-- **Naming Series for Insurance Claim**. Choices: CLM.#########.
-- **Naming Series for Promotional Pricing**. Choices: PROMO.#########.
-- **Naming Series for Customer Pricing Agreement**. Choices: CPA.#########.
+## How to open Sales and Pricing Settings
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+1. Open Sales and Pricing Settings.
+2. Fill the form.
+3. Save.
+
+Default Price List names Price List.
+
+Default Currency names Currency.
+
+Default Quotation Validity (days) is filled on this form.
+
+Auto-apply Pricing Rules is a tick on this form.
+
+Require Pricing Rule Approval is a tick on this form.
+
+Default Insurance Company names [Insurance Company](/autods-docs/insurance-company).
+
+Enable Promotional Pricing is a tick on this form.
+
+Enable Customer Pricing Agreements is a tick on this form.
+
+## Naming Series
+
+Naming Series for Sales Quotation is SQ.#########.
+
+Naming Series for Insurance Policy is POL.#########.
+
+Naming Series for Insurance Claim is CLM.#########.
+
+Naming Series for Promotional Pricing is PROMO.#########.
+
+Naming Series for Customer Pricing Agreement is CPA.#########.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

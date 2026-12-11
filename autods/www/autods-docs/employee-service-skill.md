@@ -6,13 +6,25 @@ no_cache: 1
 
 # Employee Service Skill
 
-Employee Service Skill is a form in Service.
+Employee Service Skill is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Employee Service Skill list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Employee** (required). Link to Employee.
-- **Skill Name** (required). Text.
+- Employee
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Employee Service Skill
+
+1. Open the Employee Service Skill list.
+2. Add Employee Service Skill.
+3. Fill the form.
+4. Save.
+
+Employee is required. It names Employee.
+
+Skill Name is required. It is filled on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

@@ -6,23 +6,47 @@ no_cache: 1
 
 # Vehicle Item
 
-The model line and its ERPNext Item. The vehicle in stock is Vehicle Unit.
+The model line and its ERPNext Item.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The vehicle in stock is Vehicle Unit.
 
-## Fields
+## Prerequisites
 
-- **Code**. Text.
-- **Description**. Text.
-- **Model**. Link to Vehicle Model.
-- **Make**. Link to Vehicle Make.
-- **Variant**. Text.
-- **Year Model**. Text.
-- **Transmission Type**. Link to Transmission Type.
-- **Drive Type**. Link to Drive Type.
-- **Fuel Type**. Link to Fuel Type.
-- **Item**. Link to Item.
-- **text_editor_wvug**. Text.
-- **Body Type**. Link to Body Type.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Vehicle Item
+
+1. Open the Vehicle Item list.
+2. Add Vehicle Item.
+3. Fill the form.
+4. Save.
+
+Code is filled on this form.
+
+Description is filled on this form.
+
+Item names Item.
+
+Model names [Vehicle Model](/autods-docs/vehicle-model).
+
+Make names [Vehicle Make](/autods-docs/vehicle-make).
+
+Variant is filled on this form.
+
+Year Model is filled on this form.
+
+Transmission Type names [Transmission Type](/autods-docs/transmission-type).
+
+Drive Type names [Drive Type](/autods-docs/drive-type).
+
+Fuel Type names [Fuel Type](/autods-docs/fuel-type).
+
+Body Type names [Body Type](/autods-docs/body-type).
+
+## Specifications
+
+Specifications (text_editor_wvug) is filled on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

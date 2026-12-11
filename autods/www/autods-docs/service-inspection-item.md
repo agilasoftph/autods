@@ -6,20 +6,40 @@ no_cache: 1
 
 # Service Inspection Item
 
-Service Inspection Item is a table on Service Inspection.
+Service Inspection Item is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Service Inspection Item list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Item Code**. Link to Inspection Item.
-- **Item Name**. Text.
-- **Specification**. Text.
-- **Expected Value**. Text.
-- **Actual Value**. Text.
-- **UOM**. Link to UOM.
-- **Result**. Choices: Pass, Fail, Pending, N/A.
-- **Is Mandatory**. Checkbox.
-- **Remarks**. Text.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open Service Inspection.
+2. Add a row in Inspection Items on Service Inspection.
+3. Fill the row.
+4. Save Service Inspection.
+
+Item Code names [Inspection Item](/autods-docs/inspection-item).
+
+Item Name is filled on this form.
+
+Specification is filled on this form.
+
+Expected Value is filled on this form.
+
+Actual Value is filled on this form.
+
+UOM names UOM.
+
+Result is Pass, Fail, Pending, and N/A.
+
+Is Mandatory is a tick on this form.
+
+Remarks is filled on this form.
+
+## Related
+
+- [Service Inspection](/autods-docs/service-inspection)
+- [AutoDS documentation index](/autods-docs)

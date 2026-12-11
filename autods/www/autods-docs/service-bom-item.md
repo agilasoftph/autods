@@ -6,15 +6,30 @@ no_cache: 1
 
 # Service BOM Item
 
-Service BOM Item is a table on Service BOM.
+Service BOM Item is an AutoDS form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Service BOM Item list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **UOM**. Link to UOM.
-- **Quantity**. Number.
-- **Item Name** (read only). Text.
-- **Item** (required). Link to Item.
+- Item
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open Service BOM.
+2. Add a row in the table on Service BOM.
+3. Fill the row.
+4. Save Service BOM.
+
+Item is required. It names Item.
+
+Item Name is read only. It is filled on this form.
+
+UOM names UOM.
+
+Quantity is filled on this form.
+
+## Related
+
+- [Service BOM](/autods-docs/service-bom)
+- [AutoDS documentation index](/autods-docs)

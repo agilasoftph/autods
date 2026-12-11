@@ -6,24 +6,58 @@ no_cache: 1
 
 # Service Inspection
 
-The inspection the workshop fills. The salesperson's inspection before delivery is Pre-Delivery Inspection.
+The inspection the workshop fills.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The salesperson's inspection before delivery is Pre-Delivery Inspection.
 
-## Fields
+## Prerequisites
 
-- **Naming Series**. Choices: SI.#########.
-- **Inspection Name** (required). Text.
-- **Inspection Type**. Choices: Pre-Repair, Pre-Delivery, Diagnostic, Safety, Preventive, Incoming, Quality Control, Release, Warranty Claim, Insurance, Post-Repair.
-- **Status**. Choices: Draft, Pending, In Progress, Completed, Rejected.
-- **Repair Order**. Link to Repair Order.
-- **Inspection Date**. Date.
-- **Inspected By**. Link to Employee.
-- **Service Inspection Template**. Link to Service Inspection Template.
-- **Inspection Items**. Table of [Service Inspection Item](/autods-docs/service-inspection-item).
-- **Background Image**. Image file.
-- **Overall Result**. Choices: Pass, Fail, Conditional Pass, Pending.
-- **Remarks**. Text.
-- **Attachments**. File.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Service Inspection
+
+1. Open the Service Inspection list.
+2. Add Service Inspection.
+3. Fill the form.
+4. Save.
+
+Naming Series is SI.#########.
+
+Inspection Name is required. It is filled on this form.
+
+Inspection Type is Pre-Repair, Pre-Delivery, Diagnostic, Safety, Preventive, Incoming, Quality Control, Release, Warranty Claim, Insurance, and Post-Repair.
+
+Status is Draft, Pending, In Progress, Completed, and Rejected.
+
+Repair Order names [Repair Order](/autods-docs/repair-order).
+
+Inspection Date is filled on this form.
+
+Inspected By names Employee.
+
+## Template
+
+Service Inspection Template names [Service Inspection Template](/autods-docs/service-inspection-template).
+
+## Inspection Items
+
+Inspection Items names [Service Inspection Item](/autods-docs/service-inspection-item).
+
+## Background Image
+
+Background Image is a file on this form.
+
+## Results
+
+Overall Result is Pass, Fail, Conditional Pass, and Pending.
+
+Remarks is filled on this form.
+
+## Attachments
+
+Attachments is a file on this form.
+
+## Related
+
+- [Service Inspection Item](/autods-docs/service-inspection-item)
+- [AutoDS documentation index](/autods-docs)

@@ -6,13 +6,25 @@ no_cache: 1
 
 # Body Type
 
-Body Type is a form in AutoDS.
+Body Type is an AutoDS form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Body Type list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Code**. Text.
-- **Description**. Text.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Body Type
+
+1. Open the Body Type list.
+2. Add Body Type.
+3. Fill the form.
+4. Save.
+
+Code is filled on this form.
+
+Description is filled on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

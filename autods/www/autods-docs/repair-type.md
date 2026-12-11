@@ -6,15 +6,29 @@ no_cache: 1
 
 # Repair Type
 
-Repair Type is a form in AutoDS.
+Repair Type is an AutoDS form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Repair Type list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Code**. Text.
-- **Description**. Text.
-- **Is General Repair**. Checkbox.
-- **Is Body Repair**. Checkbox.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Repair Type
+
+1. Open the Repair Type list.
+2. Add Repair Type.
+3. Fill the form.
+4. Save.
+
+Code is filled on this form.
+
+Description is filled on this form.
+
+Is General Repair is a tick on this form.
+
+Is Body Repair is a tick on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

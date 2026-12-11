@@ -6,25 +6,53 @@ no_cache: 1
 
 # Vehicle Cost Ledger
 
-The automotive cost subledger for one unit. The row names its voucher. General ledger posting stays on the Journal Entry and the other ERPNext documents.
+The automotive cost subledger for one unit.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The row names its voucher. General ledger posting stays on the Journal Entry and the other ERPNext documents.
 
-## Fields
+## Prerequisites
 
-- **Naming Series** (required). Choices: VCL-.YYYY.-.
-- **Vehicle Unit** (required). Link to Vehicle Unit.
-- **Company** (required). Link to Company.
-- **Posting Date** (required). Date.
-- **Voucher Type** (required). Choices: Vehicle Receiving, Vehicle Delivery Note, Job Card, Stock Entry, Purchase Invoice, Sales Invoice, Manual.
-- **Voucher No**. Dynamic link. The document type is taken from Voucher Type.
-- **Cost Type** (required). Choices: Base, Freight, Landed Cost, Accessory, Installation, Adjustment, COGS, Opening.
-- **Amount** (required). Currency. Positive for additions to the vehicle's inventory cost. Negative (or COGS) reduces it.
-- **GL Account**. Link to Account.
-- **Cost Center**. Link to Cost Center.
-- **Journal Entry** (read only). Link to Journal Entry.
-- **Is Opening Entry**. Checkbox.
-- **Remarks**. Text.
-- **Amended From** (read only). Link to Vehicle Cost Ledger.
+- [Vehicle Unit](/autods-docs/vehicle-unit)
+- Company
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Vehicle Cost Ledger
+
+1. Open the Vehicle Cost Ledger list.
+2. Add Vehicle Cost Ledger.
+3. Fill the form.
+4. Save.
+5. Submit.
+
+Naming Series is required. It is VCL-.YYYY.-.
+
+Vehicle Unit is required. It names [Vehicle Unit](/autods-docs/vehicle-unit).
+
+Company is required. It names Company.
+
+Posting Date is required. It is filled on this form.
+
+Voucher Type is required. It is Vehicle Receiving, Vehicle Delivery Note, Job Card, Stock Entry, Purchase Invoice, Sales Invoice, and Manual.
+
+Voucher No follows Voucher Type, the field that holds the document type.
+
+Cost Type is required. It is Base, Freight, Landed Cost, Accessory, Installation, Adjustment, COGS, and Opening.
+
+## Amount and Account
+
+Amount is required. Positive for additions to the vehicle's inventory cost. Negative (or COGS) reduces it.
+
+GL Account names Account.
+
+Cost Center names Cost Center.
+
+Journal Entry is read only. It names Journal Entry.
+
+Is Opening Entry is a tick on this form.
+
+Remarks is filled on this form.
+
+Amended From is read only. It names [Vehicle Cost Ledger](/autods-docs/vehicle-cost-ledger).
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

@@ -6,22 +6,47 @@ no_cache: 1
 
 # Parts Compatibility
 
-Which part fits a vehicle. The quantity on hand stays on the Item.
+Which part fits a vehicle.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The quantity on hand stays on the Item.
 
-## Fields
+## Prerequisites
 
-- **Naming Series**. Choices: PC.#########.
-- **Part** (required). Link to Item.
-- **Applies to All Vehicles**. Checkbox.
-- **Is Active**. Checkbox.
-- **Vehicle Make**. Link to Vehicle Make.
-- **Vehicle Model**. Link to Vehicle Model.
-- **Vehicle Variant**. Link to Vehicle Variant.
-- **Transmission Type**. Link to Transmission Type.
-- **Year From**. Whole number.
-- **Year To**. Whole number.
-- **Notes**. Text.
+- Item
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Parts Compatibility
+
+1. Open the Parts Compatibility list.
+2. Add Parts Compatibility.
+3. Fill the form.
+4. Save.
+
+Naming Series is PC.#########.
+
+Part is required. It names Item.
+
+Applies to All Vehicles is a tick on this form.
+
+Is Active is a tick on this form.
+
+## Vehicle Scope
+
+Vehicle Make names [Vehicle Make](/autods-docs/vehicle-make).
+
+Vehicle Model names [Vehicle Model](/autods-docs/vehicle-model).
+
+Vehicle Variant names [Vehicle Variant](/autods-docs/vehicle-variant).
+
+Transmission Type names [Transmission Type](/autods-docs/transmission-type).
+
+Year From is filled on this form.
+
+Year To is filled on this form.
+
+## Notes
+
+Notes is filled on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

@@ -6,14 +6,28 @@ no_cache: 1
 
 # Compatible Vehicle Models
 
-Compatible Vehicle Models is a table on Vehicle Accessory.
+Compatible Vehicle Models is a Vehicle Sales form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Compatible Vehicle Models list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Vehicle Make**. Link to Vehicle Make.
-- **Vehicle Model**. Link to Vehicle Model.
-- **Vehicle Variant**. Link to Vehicle Variant.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open Vehicle Accessory.
+2. Add a row in Compatible Models on Vehicle Accessory.
+3. Fill the row.
+4. Save Vehicle Accessory.
+
+Vehicle Make names [Vehicle Make](/autods-docs/vehicle-make).
+
+Vehicle Model names [Vehicle Model](/autods-docs/vehicle-model).
+
+Vehicle Variant names [Vehicle Variant](/autods-docs/vehicle-variant).
+
+## Related
+
+- [Vehicle Accessory](/autods-docs/vehicle-accessory)
+- [AutoDS documentation index](/autods-docs)

@@ -6,15 +6,30 @@ no_cache: 1
 
 # Insurance Types Offered
 
-Insurance Types Offered is a table on Insurance Company.
+Insurance Types Offered is a Sales and Pricing form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Insurance Types Offered list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Insurance Type**. Choices: Comprehensive, Third Party, Collision, Theft, Fire, Other.
-- **Coverage Description**. Text.
-- **Default Coverage Amount**. Currency.
-- **Default Premium Rate**. Percent.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open Insurance Company.
+2. Add a row in Insurance Types Offered on Insurance Company.
+3. Fill the row.
+4. Save Insurance Company.
+
+Insurance Type is Comprehensive, Third Party, Collision, Theft, Fire, and Other.
+
+Coverage Description is filled on this form.
+
+Default Coverage Amount is filled on this form.
+
+Default Premium Rate is filled on this form.
+
+## Related
+
+- [Insurance Company](/autods-docs/insurance-company)
+- [AutoDS documentation index](/autods-docs)

@@ -6,21 +6,41 @@ no_cache: 1
 
 # Pricing Strategy
 
-Names a pricing approach. Its rules are Pricing Rule records. Amounts stay on that ERPNext document.
+Names a pricing approach.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+Its rules are Pricing Rule records. Amounts stay on that ERPNext document.
 
-## Fields
+## Prerequisites
 
-- **Strategy Code**. Text.
-- **Strategy Name**. Text.
-- **Description**. Text.
-- **Strategy Type**. Choices: Standard, Promotional, Volume, Customer-Specific, Seasonal.
-- **Valid From**. Date.
-- **Valid To**. Date.
-- **Priority**. Whole number.
-- **Applicable To**. Choices: Vehicles, Parts, Services, All.
-- **Pricing Rules**. Table of Pricing Rule.
-- **Status**. Choices: Active, Inactive.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Pricing Strategy
+
+1. Open the Pricing Strategy list.
+2. Add Pricing Strategy.
+3. Fill the form.
+4. Save.
+
+Strategy Code is filled on this form.
+
+Strategy Name is filled on this form.
+
+Description is filled on this form.
+
+Strategy Type is Standard, Promotional, Volume, Customer-Specific, and Seasonal.
+
+Valid From is filled on this form.
+
+Valid To is filled on this form.
+
+Priority is filled on this form.
+
+Applicable To is Vehicles, Parts, Services, and All.
+
+Pricing Rules names Pricing Rule.
+
+Status is Active and Inactive.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

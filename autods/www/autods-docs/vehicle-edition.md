@@ -6,19 +6,38 @@ no_cache: 1
 
 # Vehicle Edition
 
-Vehicle Edition is a form in Vehicle Sales.
+Vehicle Edition is a Vehicle Sales form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Vehicle Edition list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Edition Code**. Text.
-- **Edition Name**. Text.
-- **Variant**. Link to Vehicle Variant.
-- **Description**. Text.
-- **Edition Year**. Whole number.
-- **Price Premium**. Currency.
-- **Features**. Table of [Edition Features](/autods-docs/edition-features).
-- **Image**. Image file.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Vehicle Edition
+
+1. Open the Vehicle Edition list.
+2. Add Vehicle Edition.
+3. Fill the form.
+4. Save.
+
+Edition Code is filled on this form.
+
+Edition Name is filled on this form.
+
+Variant names [Vehicle Variant](/autods-docs/vehicle-variant).
+
+Description is filled on this form.
+
+Edition Year is filled on this form.
+
+Price Premium is filled on this form.
+
+Features names [Edition Features](/autods-docs/edition-features).
+
+Image is a file on this form.
+
+## Related
+
+- [Edition Features](/autods-docs/edition-features)
+- [AutoDS documentation index](/autods-docs)

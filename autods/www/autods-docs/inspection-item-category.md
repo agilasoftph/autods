@@ -6,12 +6,21 @@ no_cache: 1
 
 # Inspection Item Category
 
-Inspection Item Category is a form in AutoDS.
+Inspection Item Category is an AutoDS form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Inspection Item Category list to add or update the record.
 
-## Fields
+## Prerequisites
 
-The name is the record. There are no other fields.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Inspection Item Category
+
+1. Open the Inspection Item Category list.
+2. Add Inspection Item Category.
+3. Fill the form.
+4. Save.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)
