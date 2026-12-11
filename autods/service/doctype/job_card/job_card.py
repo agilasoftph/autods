@@ -45,12 +45,16 @@ class JobCard(Document):
 
 	def populate_spareparts_from_charges(self, ro=None):
 		"""Copy Repair Order sparepart charge lines into spareparts_requests."""
-		if not self.repair_order:
+		if ro is None:
+			if self.spareparts_requests:
+				return
+			ro = _readable_repair_order_for_job_card(self, throw=False)
+			if ro is None:
+				return
+		elif not self.repair_order:
 			return
 		if self.spareparts_requests:
 			return
-		if ro is None:
-			ro = frappe.get_doc("Repair Order", self.repair_order)
 		service_charge_row = (self.service_charge_row or "").strip() or None
 		for charge_row in sparepart_rows_for_material_request(ro, service_charge_row, None):
 			row = charge_row_to_jc_spareparts_request_row(charge_row, self.technician)
@@ -197,7 +201,8 @@ class JobCard(Document):
 	@frappe.whitelist()
 	def get_material_request_candidates(self):
 		"""Spareparts lines for MR: scoped to this Job Card's service line when possible, else full RO list."""
-		if not self.repair_order:
+		ro = _readable_repair_order_for_job_card(self)
+		if ro is None:
 			return {
 				"mode": "none",
 				"lines": [],
@@ -210,7 +215,6 @@ class JobCard(Document):
 			"Add a spareparts row without a Material Request to create another."
 		)
 
-		ro = frappe.get_doc("Repair Order", self.repair_order)
 		all_spare = sparepart_rows_for_material_request(ro, None, None)
 		all_payload = _filter_material_request_payloads(
 			_material_request_line_payloads(ro, all_spare), self
@@ -298,10 +302,10 @@ class JobCard(Document):
 		"""
 		if not self.name:
 			frappe.throw(_("Please save the Job Card first"))
-		if not self.repair_order:
+		ro = _readable_repair_order_for_job_card(self)
+		if ro is None:
 			frappe.throw(_("Repair Order is required to create a Material Request"))
 
-		ro = frappe.get_doc("Repair Order", self.repair_order)
 		ro_names, _jc_row_names = _split_charge_row_names(charge_row_names)
 
 		if charge_row_names is not None and charge_row_names != "":
@@ -335,7 +339,7 @@ class JobCard(Document):
 			)
 
 		material_request = _create_material_request_from_repair_order(
-			repair_order=self.repair_order,
+			repair_order=ro.name,
 			job_card=self.name,
 			items=items,
 		)
@@ -416,6 +420,48 @@ class JobCard(Document):
 
 		frappe.msgprint(_("Job Card {0} submitted and closed.").format(frappe.bold(self.name)))
 		return {"doctype": self.doctype, "name": self.name, "docstatus": self.docstatus}
+
+
+def _readable_repair_order_for_job_card(job_card_doc, throw=True):
+	"""Load the Job Card's Repair Order once and return it only when the caller may read it.
+
+	A saved Job Card uses the Repair Order stored in the database, not the one on the
+	posted document. Callers must act on the returned document and its ``name``, never
+	on ``job_card_doc.repair_order`` again.
+	"""
+	posted_repair_order = job_card_doc.repair_order
+	job_card_name = getattr(job_card_doc, "name", None)
+
+	if job_card_name and frappe.db.exists("Job Card", job_card_name):
+		if not frappe.has_permission("Job Card", "read", job_card_name):
+			return _deny_repair_order_access(throw)
+		repair_order = frappe.db.get_value("Job Card", job_card_name, "repair_order")
+		if (posted_repair_order or None) != (repair_order or None):
+			if not throw:
+				return None
+			frappe.throw(
+				_("Save the Job Card before using its Repair Order."),
+				frappe.PermissionError,
+			)
+	else:
+		repair_order = posted_repair_order
+
+	if not repair_order:
+		return None
+
+	ro = frappe.get_doc("Repair Order", repair_order)
+	if ro.name != repair_order or not frappe.has_permission("Repair Order", "read", ro):
+		return _deny_repair_order_access(throw)
+	return ro
+
+
+def _deny_repair_order_access(throw):
+	if throw:
+		frappe.throw(
+			_("You do not have permission to read the Repair Order on this Job Card."),
+			frappe.PermissionError,
+		)
+	return None
 
 
 def resolve_sparepart_charge_rows(ro, service_charge_row, charge_row_names=None):
