@@ -406,3 +406,16 @@ Date: 12 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_
 Series `PDS-.YYYY.-`. System Manager and Stock Manager. No new role. The controller writes the Item and the count again on save. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row.
 
 Workshop load stays open.
+
+## ADR-054 — Workshop Load Suggestion field list
+
+Date: 12 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. The desk names one date and records a suggested job count. The count is an Int. It is a number of jobs. No Currency. No new module. One shortcut is added on the Service workspace, col 3, after Sales Invoice. `hooks.py` is not edited. No column is dropped. ShopFloor Schedule is not read.
+
+| Field | Choice |
+|---|---|
+| `load_date` | Date. Label Date. Required. A calendar day. Blank is rejected. A value that is not a date is rejected. |
+| `suggested_job_count` | Int. Label Suggested Job Count. Required. Zero or more. Blank is rejected. A negative number is rejected. Not an amount. |
+| `status` | Draft, then Submitted. Cancel returns Draft and does not change the date or the count. |
+| Amounts | Not fields. No Sales Invoice link. No Job Card. |
+
+Series `WLS-.YYYY.-`. System Manager, Service User, and Service Manager. No new role. The controller writes the date and the count again on save. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row.

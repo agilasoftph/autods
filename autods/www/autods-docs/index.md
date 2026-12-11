@@ -118,6 +118,7 @@ On a saved document, open Menu and choose Documentation. The same item is on the
 - [Technician Skills Group](/autods-docs/technician-skills-group)
 - [Warranty Claim](/autods-docs/warranty-claim)
 - [Work Area](/autods-docs/work-area)
+- [Workshop Load Suggestion](/autods-docs/workshop-load-suggestion)
 
 ## Spareparts
 
