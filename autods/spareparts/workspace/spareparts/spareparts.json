@@ -1,7 +1,7 @@
 {
  "app": "autods",
  "charts": [],
- "content": "[{\"id\":\"sp_nc1\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Parts Compatibility\",\"col\":4}},{\"id\":\"sp_nc2\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Parts Supersessions\",\"col\":4}},{\"id\":\"sp_nc3\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Active Supersessions\",\"col\":4}},{\"id\":\"sp_nc4\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Two-Way Supersessions\",\"col\":6}},{\"id\":\"sp_nc5\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Direct Replacement Supersessions\",\"col\":6}},{\"id\":\"sp_h_tx\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Quick Access</b></span>\",\"col\":12}},{\"id\":\"sp_sc1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Parts Compatibility\",\"col\":3}},{\"id\":\"sp_sc2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Parts Supersession\",\"col\":3}},{\"id\":\"sp_sc3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Material Request\",\"col\":3}},{\"id\":\"sp_sc4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Invoice\",\"col\":3}},{\"id\":\"sp_h_ms\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Masters and Setup</b></span>\",\"col\":12}},{\"id\":\"sp_c1\",\"type\":\"card\",\"data\":{\"card_name\":\"Parts & Compatibility\",\"col\":3}},{\"id\":\"sp_c2\",\"type\":\"card\",\"data\":{\"card_name\":\"Inventory & Stock\",\"col\":3}},{\"id\":\"sp_c3\",\"type\":\"card\",\"data\":{\"card_name\":\"Sales\",\"col\":3}},{\"id\":\"sp_c4\",\"type\":\"card\",\"data\":{\"card_name\":\"Settings\",\"col\":3}},{\"id\":\"sp_h_rp\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Reports & Analytics</b></span>\",\"col\":12}},{\"id\":\"sp_c5\",\"type\":\"card\",\"data\":{\"card_name\":\"Operational Reports\",\"col\":4}},{\"id\":\"sp_c6\",\"type\":\"card\",\"data\":{\"card_name\":\"Cost Analysis Reports\",\"col\":4}},{\"id\":\"sp_c7\",\"type\":\"card\",\"data\":{\"card_name\":\"Analytics & Insights\",\"col\":4}}]",
+ "content": "[{\"id\":\"sp_nc1\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Parts Compatibility\",\"col\":4}},{\"id\":\"sp_nc2\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Total Parts Supersessions\",\"col\":4}},{\"id\":\"sp_nc3\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Active Supersessions\",\"col\":4}},{\"id\":\"sp_nc4\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Two-Way Supersessions\",\"col\":6}},{\"id\":\"sp_nc5\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Direct Replacement Supersessions\",\"col\":6}},{\"id\":\"sp_h_tx\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Quick Access</b></span>\",\"col\":12}},{\"id\":\"sp_sc1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Parts Compatibility\",\"col\":3}},{\"id\":\"sp_sc2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Parts Supersession\",\"col\":3}},{\"id\":\"sp_sc3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Material Request\",\"col\":3}},{\"id\":\"sp_sc4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Invoice\",\"col\":3}},{\"id\":\"sp_sc5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Parts Demand Suggestion\",\"col\":3}},{\"id\":\"sp_h_ms\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Masters and Setup</b></span>\",\"col\":12}},{\"id\":\"sp_c1\",\"type\":\"card\",\"data\":{\"card_name\":\"Parts & Compatibility\",\"col\":3}},{\"id\":\"sp_c2\",\"type\":\"card\",\"data\":{\"card_name\":\"Inventory & Stock\",\"col\":3}},{\"id\":\"sp_c3\",\"type\":\"card\",\"data\":{\"card_name\":\"Sales\",\"col\":3}},{\"id\":\"sp_c4\",\"type\":\"card\",\"data\":{\"card_name\":\"Settings\",\"col\":3}},{\"id\":\"sp_h_rp\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Reports & Analytics</b></span>\",\"col\":12}},{\"id\":\"sp_c5\",\"type\":\"card\",\"data\":{\"card_name\":\"Operational Reports\",\"col\":4}},{\"id\":\"sp_c6\",\"type\":\"card\",\"data\":{\"card_name\":\"Cost Analysis Reports\",\"col\":4}},{\"id\":\"sp_c7\",\"type\":\"card\",\"data\":{\"card_name\":\"Analytics & Insights\",\"col\":4}}]",
  "creation": "2026-02-06 00:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -404,6 +404,14 @@
    "doc_view": "List",
    "label": "Sales Invoice",
    "link_to": "Sales Invoice",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Parts Demand Suggestion",
+   "link_to": "Parts Demand Suggestion",
    "stats_filter": "[]",
    "type": "DocType"
   }

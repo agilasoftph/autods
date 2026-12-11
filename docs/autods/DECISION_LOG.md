@@ -391,3 +391,18 @@ Date: 12 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_
 Series `VIN-.YYYY.-`. System Manager and Sales User. No new role. The form shows the three texts when the unit is chosen. The controller writes them again on save. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row. It does not read VINCheck.
 
 Still open: parts demand from compatibility, and workshop load from ShopFloor Schedule.
+
+## ADR-053 — Parts Demand Suggestion field list
+
+Date: 12 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. The desk names one Item and records a suggested quantity. The quantity is an Int. It is a count. No Currency. No new module. One shortcut is added on the Spareparts workspace, col 3, after Sales Invoice. `hooks.py` is not edited. No column is dropped. Workshop load stays out of this row. Parts Compatibility is not read.
+
+| Field | Choice |
+|---|---|
+| `item` | Link to Item. Required. The Item must exist. The item code and name are not copied. The controller does not write the Item. |
+| `suggested_quantity` | Int. Label Suggested Quantity. Required. Zero or more. Blank is rejected. A negative number is rejected. Not an amount. |
+| `status` | Draft, then Submitted. Cancel returns Draft and does not change the Item or the quantity. |
+| Amounts | Not fields. No Sales Invoice link. No Material Request. No Stock Entry. |
+
+Series `PDS-.YYYY.-`. System Manager and Stock Manager. No new role. The controller writes the Item and the count again on save. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row.
+
+Workshop load stays open.

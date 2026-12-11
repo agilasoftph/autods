@@ -122,6 +122,7 @@ On a saved document, open Menu and choose Documentation. The same item is on the
 ## Spareparts
 
 - [Parts Compatibility](/autods-docs/parts-compatibility)
+- [Parts Demand Suggestion](/autods-docs/parts-demand-suggestion)
 - [Parts Supersession](/autods-docs/parts-supersession)
 - [Spareparts Settings](/autods-docs/spareparts-settings) (settings)
 
