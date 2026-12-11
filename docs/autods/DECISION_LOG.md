@@ -307,3 +307,17 @@ Date: 11 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_
 | Amounts | Not fields. The discount stays on the quote, the order, and the Sales Invoice. |
 
 `show_title_field_in_link` is set on Vehicle Unit so the link shows the plate. No Vehicle Unit field is added. The form shows the name and the unit when the deal is chosen. The controller writes them again on save. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row.
+
+## ADR-047 — Pre-Delivery Inspection field list
+
+Date: 11 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. Vehicle Sales owns the unit at handover. Service Inspection stays the workshop inspection. The delivery checklist, odometer reading, and gate pass stay on Vehicle Delivery Note. This document is filled before that delivery. Series `PDI-.YYYY.-`. System Manager and Sales User. No new role. No new module. One shortcut is added on the Vehicle Sales workspace, col 4, beside Discount Approval. `hooks.py` is not edited. No column is dropped. No Currency, percent, or amount.
+
+| Field | Choice |
+|---|---|
+| `vehicle_sales_order` | Link. Required. The order must exist. A cancelled order is rejected. |
+| `customer_name` | Data. Read only. The controller copies it from the order. Blank stays blank. |
+| `vehicle_unit` | Link to Vehicle Unit. Read only. The controller copies it from the order. The order must name a unit, and that unit must exist. Plate, chassis, engine, and code are not copied. |
+| `status` | Draft, then Submitted. Cancel returns Draft and does not change the order or the unit. |
+| Amounts | Not fields. No Sales Invoice link. |
+
+The form shows the name and the unit when the order is chosen. The controller writes them again on save. This document does not link the Vehicle Delivery Note. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row, and it does not create a delivery note.
