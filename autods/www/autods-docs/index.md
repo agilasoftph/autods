@@ -44,6 +44,7 @@ On a saved document, open Menu and choose Documentation. The same item is on the
 - [Release Authorization](/autods-docs/release-authorization)
 - [Test Drive](/autods-docs/test-drive)
 - [Trade In](/autods-docs/trade-in)
+- [VIN Decode](/autods-docs/vin-decode)
 - [Vehicle Accessory](/autods-docs/vehicle-accessory)
 - [Vehicle Cost Ledger](/autods-docs/vehicle-cost-ledger)
 - [Vehicle Delivery Checklist](/autods-docs/vehicle-delivery-checklist) — row on Vehicle Delivery Note
