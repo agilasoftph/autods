@@ -8,21 +8,44 @@ no_cache: 1
 
 A row on the workshop schedule.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the ShopFloor Schedule list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Naming Series**. Choices: SFS.#########.
-- **Work Area** (required). Link to Work Area.
-- **Scheduled Date** (required). Date.
-- **Scheduled Start Time** (required). Time.
-- **Scheduled End Time** (required). Time.
-- **Job Card**. Link to Job Card.
-- **Repair Order**. Link to Repair Order.
-- **Vehicle Unit**. Link to Vehicle Unit.
-- **Plate No**. Text.
-- **Status**. Choices: Scheduled, In Progress, Completed, Cancelled.
-- **Technician**. Link to Employee.
-- **Notes**. Text.
+- [Work Area](/autods-docs/work-area)
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create ShopFloor Schedule
+
+1. Open the ShopFloor Schedule list.
+2. Add ShopFloor Schedule.
+3. Fill the form.
+4. Save.
+5. Submit.
+
+Naming Series is SFS.#########.
+
+Work Area is required. It names [Work Area](/autods-docs/work-area).
+
+Scheduled Date is required. It is filled on this form.
+
+Scheduled Start Time is required. It is filled on this form.
+
+Scheduled End Time is required. It is filled on this form.
+
+Job Card names [Job Card](/autods-docs/job-card).
+
+Repair Order names [Repair Order](/autods-docs/repair-order).
+
+Vehicle Unit names [Vehicle Unit](/autods-docs/vehicle-unit).
+
+Plate No is filled on this form.
+
+Status is Scheduled, In Progress, Completed, and Cancelled.
+
+Technician names Employee.
+
+Notes is filled on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

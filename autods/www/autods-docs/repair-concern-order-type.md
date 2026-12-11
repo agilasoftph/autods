@@ -6,12 +6,23 @@ no_cache: 1
 
 # Repair Concern Order Type
 
-Repair Concern Order Type is a child table.
+Repair Concern Order Type is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Repair Concern Order Type list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Service Type**. Link to Service Type.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open the parent form.
+2. Add a row in the table.
+3. Fill the row.
+4. Save the parent.
+
+Service Type names [Service Type](/autods-docs/service-type).
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

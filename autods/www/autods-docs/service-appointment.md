@@ -8,30 +8,76 @@ no_cache: 1
 
 A booked workshop visit.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Service Appointment list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Naming Series**. Choices: SA-.#########.
-- **Appointment Date** (required). Date.
-- **Start Time** (required). Time.
-- **End Time** (required). Time.
-- **Status**. Choices: Scheduled, Confirmed, In Progress, Completed, No-show, Cancelled.
-- **Service Advisor**. Link to Employee.
-- **Customer** (required). Link to Customer.
-- **Vehicle Unit**. Link to Vehicle Unit.
-- **Plate No** (read only). Text.
-- **Vehicle ID No** (read only). Text.
-- **Subject / Description**. Text.
-- **Service Type**. Link to Service Type.
-- **Repair Type**. Link to Repair Type.
-- **Contact Person**. Text.
-- **Contact Mobile**. Text.
-- **Repair Estimate** (read only). Link to Repair Estimate.
-- **Repair Order**. Link to Repair Order.
-- **Notes**. Text.
-- **Cancellation Reason**. Text.
-- **Dashboard**. Shown on the form.
-- **Expected Completion Date** (required). Date.
+- Customer
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Service Appointment
+
+1. Open the Service Appointment list.
+2. Add Service Appointment.
+3. Fill the form.
+4. Save.
+5. Submit.
+
+## Dashboard
+
+Dashboard (dashboard_html) is shown on the form.
+
+## Details
+
+### Details
+
+Naming Series is SA-.#########.
+
+Customer is required. It names Customer.
+
+Vehicle Unit names [Vehicle Unit](/autods-docs/vehicle-unit).
+
+Subject / Description is filled on this form.
+
+Appointment Date is required. It is filled on this form.
+
+Expected Completion Date is required. It is filled on this form.
+
+Start Time is required. It is filled on this form.
+
+End Time is required. It is filled on this form.
+
+Service Advisor names Employee.
+
+Status is Scheduled, Confirmed, In Progress, Completed, No-show, and Cancelled.
+
+### Vehicle Unit Details
+
+Plate No is read only. It is filled on this form.
+
+Vehicle ID No is read only. It is filled on this form.
+
+### Service Info
+
+Service Type names [Service Type](/autods-docs/service-type).
+
+Repair Type names [Repair Type](/autods-docs/repair-type).
+
+Contact Person is filled on this form.
+
+Contact Mobile is filled on this form.
+
+### Links
+
+Repair Estimate is read only. It names [Repair Estimate](/autods-docs/repair-estimate).
+
+Repair Order names [Repair Order](/autods-docs/repair-order).
+
+### Other
+
+Notes is filled on this form.
+
+Cancellation Reason is filled on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

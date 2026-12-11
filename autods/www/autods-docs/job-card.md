@@ -8,32 +8,78 @@ no_cache: 1
 
 Work from a repair order: the technician, the work area, and the hours.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Job Card list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Dashboard**. Shown on the form.
-- **Naming Series**. Choices: JC.#########.
-- **Repair Order**. Link to Repair Order.
-- **Customer**. Link to Customer.
-- **Vehicle Unit**. Link to Vehicle Unit.
-- **Plate No**. Text.
-- **Repair Date**. Date.
-- **Expected Completion Date**. Date and time. Shop local time (system timezone)
-- **Actual Completion Date** (read only). Date and time.
-- **Status**. Choices: Open, Work In Progress, On Hold, Completed, Cancelled.
-- **Work Area**. Link to Work Area.
-- **Technician**. Link to Employee.
-- **Required Skills Group**. Link to Technician Skills Group.
-- **Repair Type**. Link to Repair Type.
-- **Repair Order charge row** (read only, hidden). Text.
-- **Planning summary** (read only). Text.
-- **Work Details**. Table of [Job Card Work Detail](/autods-docs/job-card-work-detail).
-- **Total Hours Spent** (read only). Number.
-- **Spareparts Requests**. Table of [Job Card Spareparts Request](/autods-docs/job-card-spareparts-request).
-- **Start Time**. Date and time.
-- **End Time**. Date and time.
-- **Total Hours** (read only). Number.
-- **Notes**. Text.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Job Card
+
+1. Open the Job Card list.
+2. Add Job Card.
+3. Fill the form.
+4. Save.
+5. Submit.
+
+## Dashboard
+
+Dashboard (dashboard_html) is shown on the form.
+
+## Details
+
+Naming Series is JC.#########.
+
+Repair Order names [Repair Order](/autods-docs/repair-order).
+
+Customer names Customer.
+
+Vehicle Unit names [Vehicle Unit](/autods-docs/vehicle-unit).
+
+Plate No is filled on this form.
+
+Repair Date is filled on this form.
+
+Expected Completion Date. Shop local time (system timezone).
+
+Actual Completion Date is read only. It is filled on this form.
+
+Status is Open, Work In Progress, On Hold, Completed, and Cancelled.
+
+Work Area names [Work Area](/autods-docs/work-area).
+
+Technician names Employee.
+
+Required Skills Group names [Technician Skills Group](/autods-docs/technician-skills-group).
+
+Repair Type names [Repair Type](/autods-docs/repair-type).
+
+Repair Order charge row is read only. It is not shown on the form.
+
+Planning summary is read only. It is filled on this form.
+
+## Work Details
+
+Work Details names [Job Card Work Detail](/autods-docs/job-card-work-detail).
+
+Total Hours Spent is read only. It is filled on this form.
+
+## Spareparts Requests
+
+Spareparts Requests names [Job Card Spareparts Request](/autods-docs/job-card-spareparts-request).
+
+## Time Tracking
+
+Start Time is filled on this form.
+
+End Time is filled on this form.
+
+Total Hours is read only. It is filled on this form.
+
+Notes is filled on this form.
+
+## Related
+
+- [Job Card Work Detail](/autods-docs/job-card-work-detail)
+- [Job Card Spareparts Request](/autods-docs/job-card-spareparts-request)
+- [AutoDS documentation index](/autods-docs)

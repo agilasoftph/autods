@@ -6,13 +6,26 @@ no_cache: 1
 
 # Technician Skill
 
-Technician Skill is a table on Technician Skills Group.
+Technician Skill is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Technician Skill list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Skill Name** (required). Text.
-- **Proficiency Level**. Choices: Beginner, Intermediate, Advanced, Expert.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open Technician Skills Group.
+2. Add a row in Skills on Technician Skills Group.
+3. Fill the row.
+4. Save Technician Skills Group.
+
+Skill Name is required. It is filled on this form.
+
+Proficiency Level is Beginner, Intermediate, Advanced, and Expert.
+
+## Related
+
+- [Technician Skills Group](/autods-docs/technician-skills-group)
+- [AutoDS documentation index](/autods-docs)

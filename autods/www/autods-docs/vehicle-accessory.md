@@ -6,19 +6,38 @@ no_cache: 1
 
 # Vehicle Accessory
 
-Vehicle Accessory is a form in Vehicle Sales.
+Vehicle Accessory is a Vehicle Sales form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Vehicle Accessory list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Accessory Code**. Text.
-- **Accessory Name**. Text.
-- **Item**. Link to Item.
-- **Category**. Choices: Interior, Exterior, Performance, Safety, Other.
-- **Compatible Models**. Table of [Compatible Vehicle Models](/autods-docs/compatible-vehicle-models).
-- **Default Price**. Currency.
-- **Installation Cost**. Currency.
-- **Image**. Image file.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Vehicle Accessory
+
+1. Open the Vehicle Accessory list.
+2. Add Vehicle Accessory.
+3. Fill the form.
+4. Save.
+
+Accessory Code is filled on this form.
+
+Accessory Name is filled on this form.
+
+Item names Item.
+
+Category is Interior, Exterior, Performance, Safety, and Other.
+
+Compatible Models names [Compatible Vehicle Models](/autods-docs/compatible-vehicle-models).
+
+Default Price is filled on this form.
+
+Installation Cost is filled on this form.
+
+Image is a file on this form.
+
+## Related
+
+- [Compatible Vehicle Models](/autods-docs/compatible-vehicle-models)
+- [AutoDS documentation index](/autods-docs)

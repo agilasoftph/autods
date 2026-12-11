@@ -6,17 +6,33 @@ no_cache: 1
 
 # Repair Concern
 
-Repair Concern is a form in Service.
+Repair Concern is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Repair Concern list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Code**. Text.
-- **Description**. Text.
-- **Icon**. Icon.
-- **Diagnostic**. Link to Repair Diagnostic.
-- **Is General Repair**. Checkbox.
-- **Is Body Repair**. Checkbox.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Repair Concern
+
+1. Open the Repair Concern list.
+2. Add Repair Concern.
+3. Fill the form.
+4. Save.
+
+Code is filled on this form.
+
+Description is filled on this form.
+
+Icon is filled on this form.
+
+Diagnostic names [Repair Diagnostic](/autods-docs/repair-diagnostic).
+
+Is General Repair is a tick on this form.
+
+Is Body Repair is a tick on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

@@ -1,15 +1,11 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Desk documentation for every AutoDS DocType.
+"""User pages for every AutoDS DocType.
 
-This module does not import Frappe. Frappe version-16 reads the DocType
-property ``documentation`` and adds a Documentation item to the form Menu and
-the list Menu. That item calls ``window.open`` on the URL. The Menu code does
-not check for System Manager.
-
-On a new unsaved document, Frappe hides the whole form Menu. The list Menu
-still shows Documentation.
+This module does not import Frappe. Frappe reads the DocType property
+``documentation`` and opens that URL from the form Menu and the list Menu.
+Running this module rewrites the pages under ``www/autods-docs``.
 """
 
 from __future__ import annotations
@@ -23,16 +19,12 @@ REPO = APP.parent
 DOCS_DIR = APP / "www" / "autods-docs"
 PREFIX = "/autods-docs"
 LAYOUT = frozenset({"Section Break", "Column Break", "Tab Break"})
-MONEY = (
-	"Money is posted on Sales Invoice, Payment Entry, Journal Entry, "
-	"Stock Entry, and the buying documents. This page does not state a "
-	"price, a rate, a tax, or a balance."
-)
+LEGACY_VEHICLE_UNIT = "autods/autods/doctype/vehicle_unit/vehicle_unit.json"
 DOC_LINE = re.compile(r'^ "documentation": "[^"]*",\n', re.M)
-STUB_INTRO = (
-	"The AutoDS module still has a legacy Vehicle Unit file. "
-	"The desk form is the Vehicle Sales record in the field list above. "
-	"The legacy file is not the inventory record. Its fields are:"
+FIGURE = re.compile(r"\d|[₱$€£¥]|PHP")
+FIELDTYPE_WORD = re.compile(
+	r"\b(?:Currency|Float|Data|Int|Percent|Checkbox|Choices|Whole number|Dynamic Link|Link to)\b",
+	re.IGNORECASE,
 )
 
 PURPOSES = {
@@ -92,7 +84,10 @@ PURPOSES = {
 		"The salesperson's inspection before delivery is Pre-Delivery Inspection."
 	),
 	"ShopFloor Schedule": "A row on the workshop schedule.",
-	"Spareparts Request": "Asks the parts counter for items on a repair. Stock stays on the Item.",
+	"Spareparts Request": (
+		"Spareparts Request asks the parts counter for items on a repair, "
+		"and the quantity on hand stays on the Item."
+	),
 	"Test Drive": (
 		"Records a drive. The desk names the unit, one Customer or a prospect name, "
 		"the User, and when the drive starts. The prospect name is text the desk types."
@@ -123,13 +118,34 @@ PURPOSES = {
 		"The invoice is a Sales Invoice."
 	),
 	"Vehicle Unit": (
-		"The vehicle in stock. Plate, engine, and chassis are on this form. "
+		"Vehicle Unit is the vehicle in stock. "
+		"Plate, engine, and chassis are on this form. "
 		"The quantity for the unit is this record."
 	),
 	"VINCheck": "A stored VIN lookup. The vehicle in stock is Vehicle Unit.",
 	"Warranty Claim": (
 		"Records a warranty claim for a sold unit and a repair order. "
 		"The Sales Invoice link is where warranty money is invoiced."
+	),
+}
+
+EXTRAS = {
+	"Vehicle Sales Quote": (
+		"When the quote is submitted and status is not Cancelled, Lost, Expired, or Ordered, "
+		"the form shows Create → Sales Order, which opens a Vehicle Sales Order.",
+		"The accessories row is added on the quote, in Accessories.",
+	),
+	"Repair Estimate": (
+		"Actions → Approve is on the form while the estimate is submitted and status is Submitted. "
+		"Service Manager and System Manager can approve.",
+		"Create → Repair Order is on the form while the estimate is submitted, status is Submitted "
+		"or Approved, and no repair order is linked. The form asks for at least one charge line "
+		"before it creates the order.",
+		"When a repair order is linked, the form shows View → Open Repair Order.",
+	),
+	"Spareparts Request": (
+		"Actions → Create Material Request is on the form while the request is a draft and the "
+		"Items table has rows. Item warehouses on that request have to belong to the same company.",
 	),
 }
 
@@ -165,36 +181,24 @@ def module_order():
 	return [line.strip() for line in text.splitlines() if line.strip()]
 
 
-def content_fields(meta):
-	return [field for field in meta.get("fields") or [] if field.get("fieldtype") not in LAYOUT]
-
-
-def field_label(field):
-	label = (field.get("label") or "").strip()
-	if label:
-		return label
-	if field.get("fieldname") == "dashboard_html":
-		return "Dashboard"
-	return field.get("fieldname") or ""
-
-
-def clean(value):
+def show(value) -> str:
 	text = " ".join(str(value or "").replace("\r", " ").split())
 	return text.replace("{{", "&#123;&#123;").replace("{%", "&#123;%")
 
 
-def first_line(options):
+def first_line(options) -> str:
 	for line in str(options or "").splitlines():
 		if line.strip():
 			return line.strip()
 	return ""
 
 
-def select_choices(options):
+def select_choices(options) -> list[str]:
 	return [line.strip() for line in str(options or "").splitlines() if line.strip()]
 
 
-def join_names(names):
+def join_names(names) -> str:
+	names = [name for name in names if name]
 	if not names:
 		return ""
 	if len(names) == 1:
@@ -204,127 +208,377 @@ def join_names(names):
 	return ", ".join(names[:-1]) + ", and " + names[-1]
 
 
-def parents_for(catalog):
-	found = {}
-	for meta in catalog:
-		parent = meta.get("name")
-		for field in meta.get("fields") or []:
-			if field.get("fieldtype") != "Table":
-				continue
-			child = first_line(field.get("options"))
-			if not child:
-				continue
-			found.setdefault(child, [])
-			if parent not in found[child]:
-				found[child].append(parent)
-	return found
+def linked_name(target: str, known: set[str]) -> str:
+	target = show(target)
+	if target in known:
+		return f"[{target}]({url_for(target)})"
+	return target
 
 
 def choose_primary(metas):
 	for meta in metas:
-		if meta.get("_path", "").endswith("vehicle_sales/doctype/vehicle_unit/vehicle_unit.json"):
+		if (meta.get("_path") or "").endswith("vehicle_sales/doctype/vehicle_unit/vehicle_unit.json"):
 			return meta
 	return metas[0]
 
 
-def opening(meta, parents):
-	custom = PURPOSES.get(meta.get("name"))
-	if custom:
-		return custom
+def child_parents(catalog):
+	found = {}
+	for meta in catalog:
+		parent = meta.get("name")
+		by_name = {field.get("fieldname"): field for field in meta.get("fields") or []}
+		for fieldname in meta.get("field_order") or []:
+			field = by_name.get(fieldname)
+			if not field or field.get("fieldtype") != "Table":
+				continue
+			child = show(first_line(field.get("options")))
+			if not child:
+				continue
+			row = {"parent": parent, "label": show(field.get("label"))}
+			bucket = found.setdefault(child, [])
+			if row not in bucket:
+				bucket.append(row)
+	return found
+
+
+def split_sentences(text: str) -> list[str]:
+	return [part.strip() for part in re.split(r"(?<=[.!?])\s+", text.strip()) if part.strip()]
+
+
+def intro_paragraphs(meta):
 	name = meta.get("name")
 	module = meta.get("module") or "AutoDS"
-	if meta.get("istable"):
-		if parents:
-			return f"{name} is a table on {join_names(parents)}."
-		return f"{name} is a child table."
+	purpose = PURPOSES.get(name)
+	if not purpose:
+		article = "an" if module[:1].lower() in "aeiou" else "a"
+		opening = f"{name} is {article} {module} form."
+		when = (
+			None if meta.get("issingle") else (f"The desk opens the {name} list to add or update the record.")
+		)
+		return opening, when
+	parts = split_sentences(show(purpose))
+	opening = parts[0]
+	rest = " ".join(parts[1:]).strip()
+	if rest:
+		return opening, rest
 	if meta.get("issingle"):
-		return f"{name} is the single settings record for {module}."
-	return f"{name} is a form in {module}."
+		return opening, None
+	return opening, f"The desk opens the {name} list to add or update the record."
 
 
-def describe(field, by_name, known_names):
-	fieldtype = field.get("fieldtype") or ""
-	options = field.get("options") or ""
-	if fieldtype == "Link":
-		target = first_line(options)
-		return f"Link to {clean(target)}." if target else "Link."
-	if fieldtype == "Table":
-		target = first_line(options)
-		if not target:
-			return "Table."
-		if target in known_names:
-			return f"Table of [{clean(target)}]({url_for(target)})."
-		return f"Table of {clean(target)}."
-	if fieldtype == "Select":
-		choices = select_choices(options)
-		if not choices:
-			return "Select."
-		return "Choices: " + ", ".join(clean(choice) for choice in choices) + "."
-	if fieldtype == "Dynamic Link":
-		source = by_name.get(first_line(options))
-		source_label = field_label(source) if source else first_line(options)
-		if source_label:
-			return f"Dynamic link. The document type is taken from {clean(source_label)}."
-		return "Dynamic link."
-	if fieldtype == "Currency":
-		return "Currency."
-	if fieldtype == "Percent":
-		return "Percent."
-	if fieldtype == "Float":
-		return "Number."
-	if fieldtype == "Int":
-		return "Whole number."
-	if fieldtype == "Check":
-		return "Checkbox."
-	if fieldtype == "Date":
-		return "Date."
-	if fieldtype == "Datetime":
-		return "Date and time."
-	if fieldtype == "Time":
-		return "Time."
-	if fieldtype == "Attach Image":
-		return "Image file."
-	if fieldtype == "Attach":
-		return "File."
-	if fieldtype == "HTML":
-		return "Shown on the form."
-	if fieldtype == "Icon":
-		return "Icon."
-	return "Text."
-
-
-def field_lines(meta, known_names):
-	fields = content_fields(meta)
-	if not fields:
-		return ["The name is the record. There are no other fields."]
+def prerequisite_lines(meta, known: set[str]) -> list[str]:
 	by_name = {field.get("fieldname"): field for field in meta.get("fields") or []}
-	labels = [field_label(field) for field in fields]
-	repeated = {label for label in labels if labels.count(label) > 1}
-	lines = []
-	for field in fields:
-		label = field_label(field)
-		shown = clean(label)
-		if label in repeated and field.get("fieldname"):
-			shown = f"{shown} ({clean(field['fieldname'])})"
-		flags = []
-		if field.get("reqd"):
-			flags.append("required")
-		if field.get("read_only"):
-			flags.append("read only")
-		if field.get("hidden"):
-			flags.append("hidden")
-		suffix = f" ({', '.join(flags)})" if flags else ""
-		sentence = f"- **{shown}**{suffix}. {describe(field, by_name, known_names)}"
-		description = clean(field.get("description"))
-		if description:
-			sentence = f"{sentence} {description}"
-		lines.append(sentence)
+	seen = []
+	for fieldname in meta.get("field_order") or []:
+		field = by_name.get(fieldname)
+		if not field or field.get("fieldtype") != "Link" or not field.get("reqd"):
+			continue
+		target = show(first_line(field.get("options")))
+		if not target or target in seen:
+			continue
+		seen.append(target)
+	lines = ["## Prerequisites", ""]
+	if not seen:
+		lines.append("None.")
+	else:
+		lines.extend(f"- {linked_name(target, known)}" for target in seen)
+	lines.append("")
 	return lines
 
 
-def render_page(name, metas, parents, known_names):
+def child_steps(parents) -> list[str]:
+	if not parents:
+		return [
+			"Open the parent form.",
+			"Add a row in the table.",
+			"Fill the row.",
+			"Save the parent.",
+		]
+	if len(parents) == 1:
+		parent = parents[0]["parent"]
+		label = parents[0]["label"]
+		where = f"in {label} on {parent}" if label else f"in the table on {parent}"
+		return [
+			f"Open {parent}.",
+			f"Add a row {where}.",
+			"Fill the row.",
+			f"Save {parent}.",
+		]
+	names = []
+	places = []
+	for row in parents:
+		if row["parent"] not in names:
+			names.append(row["parent"])
+		if row["label"]:
+			places.append(f"in {row['label']} on {row['parent']}")
+		else:
+			places.append(f"in the table on {row['parent']}")
+	return [
+		f"Open {join_names(names)}.",
+		f"Add a row {join_names(places)}.",
+		"Fill the row.",
+		"Save the parent.",
+	]
+
+
+def procedure_lines(meta, parents) -> list[str]:
+	name = meta.get("name")
+	if meta.get("istable"):
+		heading = "## How to add a row"
+		steps = child_steps(parents)
+	elif meta.get("issingle"):
+		heading = f"## How to open {name}"
+		steps = [f"Open {name}.", "Fill the form.", "Save."]
+	else:
+		heading = f"## How to create {name}"
+		steps = [
+			f"Open the {name} list.",
+			f"Add {name}.",
+			"Fill the form.",
+			"Save.",
+		]
+	if meta.get("is_submittable"):
+		steps.append("Submit.")
+	lines = [heading, ""]
+	lines.extend(f"{index}. {step}" for index, step in enumerate(steps, start=1))
+	lines.append("")
+	for extra in EXTRAS.get(name, ()):
+		lines.append(extra)
+		lines.append("")
+	return lines
+
+
+def desk_label(field, section: str, tab: str) -> str:
+	if field.get("fieldname") == "dashboard_html":
+		return "Dashboard"
+	label = show(field.get("label"))
+	if label:
+		return label
+	if section:
+		return section
+	if tab:
+		return tab
+	return field.get("fieldname") or ""
+
+
+def usable_description(value) -> str:
+	text = show(value)
+	if not text or FIGURE.search(text) or FIELDTYPE_WORD.search(text):
+		return ""
+	if text[-1] not in ".!?":
+		text += "."
+	return text
+
+
+def field_map(meta):
+	return {field.get("fieldname"): field for field in meta.get("fields") or []}
+
+
+def layout_events(meta):
+	"""Walk ``field_order``. Headings follow labeled tabs and sections only."""
+	by_name = field_map(meta)
+	tab = ""
+	section = ""
+	tab_open = False
+	events = []
+	fields = []
+	for fieldname in meta.get("field_order") or []:
+		field = by_name.get(fieldname)
+		if not field:
+			continue
+		fieldtype = field.get("fieldtype") or ""
+		if fieldtype == "Tab Break":
+			tab_open = True
+			tab = show(field.get("label"))
+			section = ""
+			if tab:
+				events.append(("h", 2, tab))
+			continue
+		if fieldtype == "Section Break":
+			section = show(field.get("label"))
+			if section:
+				events.append(("h", 3 if tab_open else 2, section))
+			continue
+		if fieldtype == "Column Break":
+			continue
+		fields.append((field, tab, section))
+		events.append(("f", len(fields) - 1))
+	labels = [desk_label(field, section, tab) for field, tab, section in fields]
+	counts = {}
+	for label in labels:
+		counts[label] = counts.get(label, 0) + 1
+	return events, fields, counts
+
+
+def select_body(meta, field) -> str:
+	choices = [show(choice) for choice in select_choices(field.get("options"))]
+	if not choices:
+		return "It is filled on this form."
+	if (
+		meta.get("name") == "Test Drive"
+		and field.get("fieldname") == "status"
+		and choices == ["Draft", "Submitted"]
+	):
+		return "It is Draft, then Submitted."
+	sentence = f"It is {join_names(choices)}."
+	if meta.get("name") == "Repair Estimate" and field.get("fieldname") == "status":
+		sentence += " Approved comes from the Approve button."
+	return sentence
+
+
+def generated_body(meta, field, by_name, known: set[str]) -> str:
+	fieldtype = field.get("fieldtype") or ""
+	if fieldtype == "Select":
+		return select_body(meta, field)
+	if fieldtype in {"Link", "Table"}:
+		target = show(first_line(field.get("options")))
+		if target:
+			return f"It names {linked_name(target, known)}."
+		return "It is filled on this form."
+	if fieldtype == "Dynamic Link":
+		source = by_name.get(first_line(field.get("options")))
+		source_label = ""
+		if source:
+			source_label = show(source.get("label")) or first_line(field.get("options"))
+		if source_label:
+			return f"It follows {source_label}, the field that holds the document type."
+		return "It follows the field that holds the document type."
+	if fieldtype == "HTML":
+		return "It is shown on the form."
+	if fieldtype == "Check":
+		return "It is a tick on this form."
+	if fieldtype in {"Attach", "Attach Image"}:
+		return "It is a file on this form."
+	return "It is filled on this form."
+
+
+def field_subject(field, tab: str, section: str, repeated: bool, legacy: bool) -> str:
+	shown = desk_label(field, section, tab)
+	text = shown
+	label = show(field.get("label"))
+	fieldname = field.get("fieldname") or ""
+	if not label and fieldname and shown != fieldname:
+		text = f"{shown} ({fieldname})"
+	if repeated:
+		place = section or tab
+		if place:
+			text = f"{text} in {place}"
+	if legacy:
+		text = f"{text} on the legacy file"
+	return text
+
+
+def field_sentence(meta, field, by_name, known, tab, section, repeated, legacy) -> str:
+	subject = field_subject(field, tab, section, repeated, legacy)
+	flags = []
+	if field.get("reqd"):
+		flags.append("required")
+	if field.get("read_only"):
+		flags.append("read only")
+	if field.get("hidden"):
+		body = "It is not shown on the form."
+	else:
+		body = usable_description(field.get("description")) or generated_body(meta, field, by_name, known)
+	if flags:
+		return f"{subject} is {join_names(flags)}. {body}"
+	if body.startswith("It "):
+		return f"{subject} {body[3:]}"
+	return f"{subject}. {body}"
+
+
+def append_fields(lines, meta, known: set[str], legacy: bool = False):
+	events, fields, counts = layout_events(meta)
+	by_name = field_map(meta)
+	for event in events:
+		if event[0] == "h":
+			if legacy:
+				continue
+			_, level, text = event
+			lines.append(f"{'#' * level} {text}")
+			lines.append("")
+			continue
+		field, tab, section = fields[event[1]]
+		label = desk_label(field, section, tab)
+		sentence = field_sentence(
+			meta,
+			field,
+			by_name,
+			known,
+			tab,
+			section,
+			counts[label] > 1,
+			legacy,
+		)
+		lines.append(sentence)
+		lines.append("")
+
+
+def names_sales_invoice(meta) -> bool:
+	by_name = field_map(meta)
+	for fieldname in meta.get("field_order") or []:
+		field = by_name.get(fieldname)
+		if (
+			field
+			and field.get("fieldtype") == "Link"
+			and show(first_line(field.get("options"))) == "Sales Invoice"
+		):
+			return True
+	for row in meta.get("links") or []:
+		if show(row.get("link_doctype")) == "Sales Invoice":
+			return True
+	return False
+
+
+def related_lines(meta, parents, known: set[str]) -> list[str]:
+	items = []
+	seen = set()
+
+	def add(key, text):
+		if not key or key in seen:
+			return
+		seen.add(key)
+		items.append(text)
+
+	for row in parents:
+		add(row["parent"], linked_name(row["parent"], known))
+	by_name = field_map(meta)
+	for fieldname in meta.get("field_order") or []:
+		field = by_name.get(fieldname)
+		if not field or field.get("fieldtype") != "Table":
+			continue
+		target = show(first_line(field.get("options")))
+		if target in known:
+			add(target, linked_name(target, known))
+	for row in meta.get("links") or []:
+		target = show(row.get("link_doctype"))
+		if target in known:
+			add(target, linked_name(target, known))
+	if names_sales_invoice(meta):
+		add("Sales Invoice", "Sales Invoice")
+	lines = ["## Related", ""]
+	lines.extend(f"- {item}" for item in items)
+	lines.append("- [AutoDS documentation index](/autods-docs)")
+	lines.append("")
+	return lines
+
+
+def legacy_lines(metas, known: set[str]) -> list[str]:
+	lines = [
+		"## Legacy file",
+		"",
+		"The file autods/autods/doctype/vehicle_unit is not the inventory record. "
+		"The desk form is the Vehicle Sales Vehicle Unit.",
+		"",
+	]
+	for meta in metas:
+		append_fields(lines, meta, known, legacy=True)
+	return lines
+
+
+def render_page(name, metas, parents, known: set[str]) -> str:
 	primary = choose_primary(metas)
 	others = [meta for meta in metas if meta.get("_path") != primary.get("_path")]
+	opening, when = intro_paragraphs(primary)
 	lines = [
 		"---",
 		f"title: {json.dumps(name, ensure_ascii=False)}",
@@ -334,35 +588,46 @@ def render_page(name, metas, parents, known_names):
 		"",
 		f"# {name}",
 		"",
-		opening(primary, parents.get(name) or []),
+		opening,
 		"",
-		MONEY,
-		"",
-		"## Fields",
-		"",
-		*field_lines(primary, known_names),
 	]
+	if when:
+		lines.append(when)
+		lines.append("")
+	lines.extend(prerequisite_lines(primary, known))
+	lines.extend(procedure_lines(primary, parents.get(name) or []))
+	append_fields(lines, primary, known, legacy=False)
+	lines.extend(related_lines(primary, parents.get(name) or [], known))
 	if others:
-		lines.extend(["", "## Legacy stub", "", STUB_INTRO, ""])
-		for other in others:
-			lines.extend(field_lines(other, known_names))
-	lines.extend(
-		[
-			"",
-			"All forms are listed on the [AutoDS documentation index](/autods-docs).",
-			"",
-		]
-	)
+		lines.extend(legacy_lines(others, known))
 	return "\n".join(lines)
 
 
-def render_index(catalog):
+def index_note(meta, parents) -> str:
+	path = meta.get("_path") or ""
+	if path.endswith(LEGACY_VEHICLE_UNIT):
+		return " — the vehicle in stock is Vehicle Sales → Vehicle Unit"
+	if meta.get("istable"):
+		names = []
+		for row in parents.get(meta.get("name")) or []:
+			if row["parent"] not in names:
+				names.append(row["parent"])
+		if names:
+			return " — row on " + join_names(names)
+		return " — row"
+	if meta.get("issingle"):
+		return " (settings)"
+	return ""
+
+
+def render_index(catalog, parents) -> str:
 	order = module_order()
 	grouped = {module: [] for module in order}
 	for meta in catalog:
 		module = meta.get("module") or "AutoDS"
 		grouped.setdefault(module, [])
-		if meta.get("name") not in [row.get("name") for row in grouped[module]]:
+		names = [row.get("name") for row in grouped[module]]
+		if meta.get("name") not in names:
 			grouped[module].append(meta)
 	lines = [
 		"---",
@@ -377,27 +642,16 @@ def render_index(catalog):
 		"",
 		"On a saved document, open Menu and choose Documentation. "
 		"The same item is on the list Menu. Any desk user who can open the form "
-		"or the list can use it. Frappe hides the form Menu until the document has been saved.",
-		"",
-		MONEY,
+		"or the list can use it.",
 		"",
 	]
-	for module in grouped:
-		rows = grouped[module]
+	for module, rows in grouped.items():
 		if not rows:
 			continue
 		lines.extend([f"## {module}", ""])
 		for meta in sorted(rows, key=lambda row: row.get("name") or ""):
 			name = meta.get("name")
-			path = meta.get("_path") or ""
-			note = ""
-			if path.endswith("autods/autods/doctype/vehicle_unit/vehicle_unit.json"):
-				note = " (legacy file)"
-			elif meta.get("istable"):
-				note = " (table)"
-			elif meta.get("issingle"):
-				note = " (settings)"
-			lines.append(f"- [{name}]({url_for(name)}){note}")
+			lines.append(f"- [{name}]({url_for(name)}){index_note(meta, parents)}")
 		lines.append("")
 	return "\n".join(lines)
 
@@ -405,11 +659,11 @@ def render_index(catalog):
 def rendered_pages(catalog=None):
 	catalog = catalog if catalog is not None else load_catalog()
 	known = {meta.get("name") for meta in catalog}
-	parents = parents_for(catalog)
+	parents = child_parents(catalog)
 	by_name = {}
 	for meta in catalog:
 		by_name.setdefault(meta.get("name"), []).append(meta)
-	pages = {"index.md": render_index(catalog)}
+	pages = {"index.md": render_index(catalog, parents)}
 	for name in sorted(by_name):
 		pages[f"{slug(name)}.md"] = render_page(name, by_name[name], parents, known)
 	return pages

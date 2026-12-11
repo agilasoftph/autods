@@ -6,19 +6,38 @@ no_cache: 1
 
 # Vehicle Delivery Note Accessory
 
-Vehicle Delivery Note Accessory is a table on Vehicle Delivery Note.
+Vehicle Delivery Note Accessory is a Vehicle Sales form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Vehicle Delivery Note Accessory list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Accessory**. Link to Vehicle Accessory.
-- **Item**. Link to Item.
-- **Item Name** (read only). Text.
-- **Type**. Choices: Accessory, Configuration, Optional Fitting.
-- **Qty**. Number.
-- **Rate**. Currency.
-- **Installation Cost**. Currency.
-- **Amount** (read only). Currency.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open Vehicle Delivery Note.
+2. Add a row in Accessories on Vehicle Delivery Note.
+3. Fill the row.
+4. Save Vehicle Delivery Note.
+
+Accessory names [Vehicle Accessory](/autods-docs/vehicle-accessory).
+
+Item names Item.
+
+Item Name is read only. It is filled on this form.
+
+Type is Accessory, Configuration, and Optional Fitting.
+
+Qty is filled on this form.
+
+Rate is filled on this form.
+
+Installation Cost is filled on this form.
+
+Amount is read only. It is filled on this form.
+
+## Related
+
+- [Vehicle Delivery Note](/autods-docs/vehicle-delivery-note)
+- [AutoDS documentation index](/autods-docs)

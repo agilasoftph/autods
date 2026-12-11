@@ -6,21 +6,41 @@ no_cache: 1
 
 # RO Legacy Service Row
 
-RO Legacy Service Row is a child table.
+RO Legacy Service Row is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the RO Legacy Service Row list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Service Item**. Link to Item.
-- **Description**. Text.
-- **Quantity**. Number.
-- **UOM**. Link to UOM.
-- **Currency**. Link to Currency.
-- **Rate**. Currency.
-- **Amount**. Currency.
-- **Bill To**. Link to Customer.
-- **Item Name**. Text.
-- **Bill Type**. Choices: Customer, Insurance, Warranty.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open the parent form.
+2. Add a row in the table.
+3. Fill the row.
+4. Save the parent.
+
+Service Item names Item.
+
+Item Name is filled on this form.
+
+Bill Type is Customer, Insurance, and Warranty.
+
+Bill To names Customer.
+
+Quantity is filled on this form.
+
+UOM names UOM.
+
+Currency names Currency.
+
+Rate is filled on this form.
+
+Amount is filled on this form.
+
+Description is filled on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

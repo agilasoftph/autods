@@ -6,14 +6,27 @@ no_cache: 1
 
 # Fuel Type
 
-Fuel Type is a form in AutoDS.
+Fuel Type is an AutoDS form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Fuel Type list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Code** (required). Text.
-- **Description**. Text.
-- **Type**. Choices: Fuel, Hybrid, Electric, Solar, Hydro, Others.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Fuel Type
+
+1. Open the Fuel Type list.
+2. Add Fuel Type.
+3. Fill the form.
+4. Save.
+
+Code is required. It is filled on this form.
+
+Description is filled on this form.
+
+Type is Fuel, Hybrid, Electric, Solar, Hydro, and Others.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

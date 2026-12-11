@@ -6,19 +6,37 @@ no_cache: 1
 
 # Service Job Card Operation
 
-Service Job Card Operation is a child table.
+Service Job Card Operation is an AutoDS form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Service Job Card Operation list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Technician**. Link to Employee.
-- **Start Date**. Date and time.
-- **End Date**. Date and time.
-- **Technician Notes**. Text.
-- **Duration**. Number.
-- **Std Hours** (read only). Number.
-- **Service Item**. Link to Item.
-- **Item Name**. Text.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open the parent form.
+2. Add a row in the table.
+3. Fill the row.
+4. Save the parent.
+
+Service Item names Item.
+
+Item Name is filled on this form.
+
+Technician names Employee.
+
+Start Date is filled on this form.
+
+End Date is filled on this form.
+
+Std Hours is read only. It is filled on this form.
+
+Duration is filled on this form.
+
+Technician Notes is filled on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

@@ -6,23 +6,45 @@ no_cache: 1
 
 # Repair Estimate Overhead
 
-Repair Estimate Overhead is a child table.
+Repair Estimate Overhead is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Repair Estimate Overhead list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Item**. Link to Item.
-- **Item Name** (read only). Text.
-- **Description**. Text.
-- **Qty**. Number.
-- **UOM**. Link to UOM.
-- **Rate**. Currency.
-- **Amount** (read only). Currency.
-- **Bill To**. Choices: Customer, Insurance, Warranty.
-- **Bill To Party**. Link to Customer.
-- **Item Tax Template**. Link to Item Tax Template.
-- **Service Template** (read only). Link to Service Template.
-- **Service row #**. Whole number. Row index (idx) of the service line under Services this overhead line belongs to. Use 0 for unassigned.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open the parent form.
+2. Add a row in the table.
+3. Fill the row.
+4. Save the parent.
+
+Item names Item.
+
+Item Name is read only. It is filled on this form.
+
+Description is filled on this form.
+
+Bill To is Customer, Insurance, and Warranty.
+
+Bill To Party names Customer.
+
+Qty is filled on this form.
+
+UOM names UOM.
+
+Rate is filled on this form.
+
+Item Tax Template names Item Tax Template.
+
+Service Template is read only. It names [Service Template](/autods-docs/service-template).
+
+Service row # is filled on this form.
+
+Amount is read only. It is filled on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

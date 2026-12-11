@@ -6,17 +6,33 @@ no_cache: 1
 
 # Vehicle Model
 
-Vehicle Model is a form in Vehicle Sales.
+Vehicle Model is a Vehicle Sales form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Vehicle Model list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Code**. Text.
-- **Description**. Text.
-- **Make**. Link to Vehicle Make.
-- **Fuel Type**. Choices: Gasoline, Diesel, Hybrid, Electric.
-- **EV Type**. Choices: HEV, PHEV, BEV, FCEV.
-- **Image**. Image file.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Vehicle Model
+
+1. Open the Vehicle Model list.
+2. Add Vehicle Model.
+3. Fill the form.
+4. Save.
+
+Code is filled on this form.
+
+Description is filled on this form.
+
+Make names [Vehicle Make](/autods-docs/vehicle-make).
+
+Fuel Type is Gasoline, Diesel, Hybrid, and Electric.
+
+EV Type is HEV, PHEV, BEV, and FCEV.
+
+Image is a file on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

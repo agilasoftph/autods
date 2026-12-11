@@ -6,32 +6,63 @@ no_cache: 1
 
 # Gate Pass
 
-Workshop entry and exit. Release of a sold unit is Release Authorization, under Vehicle Sales.
+Workshop entry and exit.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+Release of a sold unit is Release Authorization, under Vehicle Sales.
 
-## Fields
+## Prerequisites
 
-- **Naming Series**. Choices: GP.#########.
-- **Gate Pass Type** (required). Choices: Entry, Exit, Both.
-- **Repair Order**. Link to Repair Order.
-- **Job Card**. Link to Job Card.
-- **Customer**. Link to Customer.
-- **Vehicle Unit**. Link to Vehicle Unit.
-- **Plate No**. Text.
-- **Entry Date**. Date.
-- **Entry Time**. Time.
-- **Entry Odometer Reading**. Whole number.
-- **Entry Guard**. Link to Employee.
-- **Exit Date**. Date.
-- **Exit Time**. Time.
-- **Exit Odometer Reading**. Whole number.
-- **Exit Guard**. Link to Employee.
-- **Status**. Choices: Entry Only, Exit Only, Completed, Cancelled.
-- **Driver Name**. Text.
-- **Driver Contact**. Text.
-- **Driver ID Number**. Text.
-- **Purpose**. Text.
-- **Notes**. Text.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Gate Pass
+
+1. Open the Gate Pass list.
+2. Add Gate Pass.
+3. Fill the form.
+4. Save.
+
+Naming Series is GP.#########.
+
+Gate Pass Type is required. It is Entry, Exit, and Both.
+
+Repair Order names [Repair Order](/autods-docs/repair-order).
+
+Job Card names [Job Card](/autods-docs/job-card).
+
+Customer names Customer.
+
+Vehicle Unit names [Vehicle Unit](/autods-docs/vehicle-unit).
+
+Plate No is filled on this form.
+
+Entry Date is filled on this form.
+
+Entry Time is filled on this form.
+
+Entry Odometer Reading is filled on this form.
+
+Entry Guard names Employee.
+
+Exit Date is filled on this form.
+
+Exit Time is filled on this form.
+
+Exit Odometer Reading is filled on this form.
+
+Exit Guard names Employee.
+
+Status is Entry Only, Exit Only, Completed, and Cancelled.
+
+Driver Name is filled on this form.
+
+Driver Contact is filled on this form.
+
+Driver ID Number is filled on this form.
+
+Purpose is filled on this form.
+
+Notes is filled on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

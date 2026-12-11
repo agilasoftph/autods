@@ -6,25 +6,50 @@ no_cache: 1
 
 # Insurance Company
 
-Insurance Company is a form in Sales and Pricing.
+Insurance Company is a Sales and Pricing form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Insurance Company list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Company Code**. Text.
-- **Company Name**. Text.
-- **Customer**. Link to Customer.
-- **Contact Person**. Text.
-- **Email**. Text.
-- **Phone**. Text.
-- **Address**. Text.
-- **Tax ID**. Text.
-- **License Number**. Text.
-- **Insurance Types Offered**. Table of [Insurance Types Offered](/autods-docs/insurance-types-offered).
-- **Claims Processing Email**. Text.
-- **Claims Processing Phone**. Text.
-- **Payment Terms**. Link to Payment Terms Template.
-- **Status**. Choices: Active, Inactive.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Insurance Company
+
+1. Open the Insurance Company list.
+2. Add Insurance Company.
+3. Fill the form.
+4. Save.
+
+Company Code is filled on this form.
+
+Company Name is filled on this form.
+
+Customer names Customer.
+
+Contact Person is filled on this form.
+
+Email is filled on this form.
+
+Phone is filled on this form.
+
+Address is filled on this form.
+
+Tax ID is filled on this form.
+
+License Number is filled on this form.
+
+Insurance Types Offered names [Insurance Types Offered](/autods-docs/insurance-types-offered).
+
+Claims Processing Email is filled on this form.
+
+Claims Processing Phone is filled on this form.
+
+Payment Terms names Payment Terms Template.
+
+Status is Active and Inactive.
+
+## Related
+
+- [Insurance Types Offered](/autods-docs/insurance-types-offered)
+- [AutoDS documentation index](/autods-docs)

@@ -6,110 +6,283 @@ no_cache: 1
 
 # Repair Order
 
-The workshop order. Invoice lines come from the charges table. The invoice is a Sales Invoice.
+The workshop order.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+Invoice lines come from the charges table. The invoice is a Sales Invoice.
 
-## Fields
+## Prerequisites
 
-- **Dashboard**. Shown on the form.
-- **Naming Series**. Choices: GR.#########.
-- **Estimate Date**. Date.
-- **Validity Date**. Date.
-- **Repair Date**. Date.
-- **Service Type**. Link to Service Type.
-- **Repair Type**. Link to Repair Type.
-- **Service Advisor**. Link to Employee.
-- **Customer**. Link to Customer.
-- **Vehicle Unit**. Link to Vehicle Unit.
-- **Plate No**. Text.
-- **Vehicle ID No**. Text.
-- **Odometer**. Text.
-- **Engine Number** (read only). Text.
-- **Chassis Number** (read only). Text.
-- **Status**. Choices: Draft, Submitted, Completed, Cancelled.
-- **Expected Completion Date**. Date and time. Shop local time (system timezone)
-- **Service Description**. Text.
-- **Make** (read only). Link to Vehicle Make.
-- **Model** (read only). Link to Vehicle Model.
-- **Variant** (read only). Link to Vehicle Variant.
-- **Year Model** (read only). Whole number.
-- **Edition** (read only). Link to Vehicle Edition.
-- **Color** (read only). Text.
-- **Transmission Type** (read only). Link to Transmission Type.
-- **Drive Type** (read only). Link to Drive Type.
-- **Fuel Type** (read only). Link to Fuel Type.
-- **Body Type** (read only). Link to Body Type.
-- **Warehouse** (read only). Link to Warehouse.
-- **Purchase Date** (read only). Date.
-- **Purchase Price** (read only). Currency.
-- **Current Cost** (read only). Currency.
-- **Insurance**. Link to Customer.
-- **Insurance Claim No**. Text.
-- **Insurance Company**. Link to Customer.
-- **Warranty**. Link to Customer.
-- **Failure Date**. Date. When the failure happened. Blank is allowed.
-- **Coverage**. Text. The coverage that applies. Blank is allowed.
-- **Campaign**. Text. The campaign that applies. Blank is allowed.
-- **Failed Part Return**. Checkbox. Checked when the failed part goes back.
-- **Principal Decision**. Choices: Accepted, Partial, Rejected. Accepted, Partial, or Rejected. Blank is allowed. Partial stores no amount. This is not Status.
-- **Insurance — Services** (read only). Currency.
-- **Insurance — Parts** (read only). Currency.
-- **Insurance — Overhead** (read only). Currency.
-- **Insurance Billed Subtotal** (read only). Currency.
-- **Participation Fee**. Currency.
-- **Depreciation Fee**. Currency.
-- **Other Fees (Customer)**. Currency.
-- **Other Fees Description**. Text.
-- **Customer Collectibles Total** (read only). Currency.
-- **Concerns**. Table of [Repair Order Concerns](/autods-docs/repair-order-concerns).
-- **diagnostics**. Table of [Repair Order Diagnostics](/autods-docs/repair-order-diagnostics).
-- **Service Inspections**. Table of [Repair Order Service Inspection](/autods-docs/repair-order-service-inspection).
-- **Items / Charges**. Table of [Repair Order Charges](/autods-docs/repair-order-charges).
-- **Total — Service** (read only). Currency.
-- **Total — Spareparts** (read only). Currency.
-- **Total — Overhead** (read only). Currency.
-- **Services (summary_customer_services)** (read only). Currency.
-- **Spareparts (summary_customer_parts)** (read only). Currency.
-- **Overhead (summary_customer_overhead)** (read only). Currency.
-- **Net (summary_customer_net)** (read only). Currency.
-- **Tax (allocated) (summary_customer_tax)** (read only). Currency.
-- **Total (summary_customer_grand)** (read only). Currency.
-- **Services (summary_insurance_services)** (read only). Currency.
-- **Spareparts (summary_insurance_parts)** (read only). Currency.
-- **Overhead (summary_insurance_overhead)** (read only). Currency.
-- **Net (summary_insurance_net)** (read only). Currency.
-- **Tax (allocated) (summary_insurance_tax)** (read only). Currency.
-- **Total (summary_insurance_grand)** (read only). Currency.
-- **Services (summary_warranty_services)** (read only). Currency.
-- **Spareparts (summary_warranty_parts)** (read only). Currency.
-- **Overhead (summary_warranty_overhead)** (read only). Currency.
-- **Net (summary_warranty_net)** (read only). Currency.
-- **Tax (allocated) (summary_warranty_tax)** (read only). Currency.
-- **Total (summary_warranty_grand)** (read only). Currency.
-- **Total — Customer (net)** (read only, hidden). Currency.
-- **Total — Insurance (net)** (read only, hidden). Currency.
-- **Total — Warranty (net)** (read only, hidden). Currency.
-- **Company**. Link to Company.
-- **Currency**. Link to Currency.
-- **Exchange Rate**. Number.
-- **Tax Category**. Link to Tax Category.
-- **Sales Taxes and Charges Template**. Link to Sales Taxes and Charges Template.
-- **Sales Taxes and Charges**. Table of Sales Taxes and Charges.
-- **Net Total** (read only). Currency.
-- **Customer Total Responsibility** (read only). Currency.
-- **Total Taxes and Charges** (read only). Currency.
-- **Grand Total** (read only). Currency.
-- **Customer Bill**. Table of [RO Customer Bill](/autods-docs/ro-customer-bill).
-- **Insurance Bill To**. Link to Customer.
-- **Insurance Bill**. Table of [RO Insurance Bill](/autods-docs/ro-insurance-bill).
-- **Photos**. Table of [Repair Order Photos](/autods-docs/repair-order-photos).
-- **Service Level Agreement**. Link to Service Level Agreement.
-- **sla_notes**. Text.
-- **Terms and Conditions**. Link to Terms and Conditions.
-- **tc_notes**. Text.
-- **Service Appointment** (read only). Link to Service Appointment.
-- **Repair Estimate** (read only). Link to Repair Estimate.
-- **Amended From** (read only). Link to Repair Order.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Repair Order
+
+1. Open the Repair Order list.
+2. Add Repair Order.
+3. Fill the form.
+4. Save.
+5. Submit.
+
+## Dashboard
+
+Dashboard (dashboard_html) is shown on the form.
+
+## Details
+
+Naming Series is GR.#########.
+
+Estimate Date is filled on this form.
+
+Validity Date is filled on this form.
+
+Repair Date is filled on this form.
+
+Service Type names [Service Type](/autods-docs/service-type).
+
+Repair Type names [Repair Type](/autods-docs/repair-type).
+
+Service Advisor names Employee.
+
+Customer names Customer.
+
+Vehicle Unit names [Vehicle Unit](/autods-docs/vehicle-unit).
+
+Plate No is filled on this form.
+
+Vehicle ID No is filled on this form.
+
+Odometer is filled on this form.
+
+Engine Number is read only. It is filled on this form.
+
+Chassis Number is read only. It is filled on this form.
+
+Status is Draft, Submitted, Completed, and Cancelled.
+
+Expected Completion Date. Shop local time (system timezone).
+
+Service Description is filled on this form.
+
+### Vehicle Unit Information
+
+Make is read only. It names [Vehicle Make](/autods-docs/vehicle-make).
+
+Model is read only. It names [Vehicle Model](/autods-docs/vehicle-model).
+
+Variant is read only. It names [Vehicle Variant](/autods-docs/vehicle-variant).
+
+Year Model is read only. It is filled on this form.
+
+Edition is read only. It names [Vehicle Edition](/autods-docs/vehicle-edition).
+
+Color is read only. It is filled on this form.
+
+Transmission Type is read only. It names [Transmission Type](/autods-docs/transmission-type).
+
+Drive Type is read only. It names [Drive Type](/autods-docs/drive-type).
+
+Fuel Type is read only. It names [Fuel Type](/autods-docs/fuel-type).
+
+Body Type is read only. It names [Body Type](/autods-docs/body-type).
+
+Warehouse is read only. It names Warehouse.
+
+Purchase Date is read only. It is filled on this form.
+
+Purchase Price is read only. It is filled on this form.
+
+Current Cost is read only. It is filled on this form.
+
+## Insurance
+
+### Insurance Details
+
+Insurance names Customer.
+
+Insurance Claim No is filled on this form.
+
+Insurance Company names Customer.
+
+Warranty names Customer.
+
+Failure Date. When the failure happened. Blank is allowed.
+
+Coverage. The coverage that applies. Blank is allowed.
+
+Campaign. The campaign that applies. Blank is allowed.
+
+Failed Part Return. Checked when the failed part goes back.
+
+Principal Decision. Accepted, Partial, or Rejected. Blank is allowed. Partial stores no amount. This is not Status.
+
+### Charges Billed to Insurance
+
+Insurance — Services is read only. It is filled on this form.
+
+Insurance — Parts is read only. It is filled on this form.
+
+Insurance — Overhead is read only. It is filled on this form.
+
+Insurance Billed Subtotal is read only. It is filled on this form.
+
+### Customer Collectibles (Insurance Job)
+
+Participation Fee is filled on this form.
+
+Depreciation Fee is filled on this form.
+
+Other Fees (Customer) is filled on this form.
+
+Other Fees Description is filled on this form.
+
+Customer Collectibles Total is read only. It is filled on this form.
+
+## Concerns
+
+### Cause and Concerns
+
+Concerns names [Repair Order Concerns](/autods-docs/repair-order-concerns).
+
+### Diagnostics
+
+Diagnostics (diagnostics) names [Repair Order Diagnostics](/autods-docs/repair-order-diagnostics).
+
+## Inspection
+
+Service Inspections names [Repair Order Service Inspection](/autods-docs/repair-order-service-inspection).
+
+## Items / Charges
+
+### Services, Spareparts, and Overhead Items
+
+Items / Charges names [Repair Order Charges](/autods-docs/repair-order-charges).
+
+### Totals by Service Item Type
+
+Total — Service is read only. It is filled on this form.
+
+Total — Spareparts is read only. It is filled on this form.
+
+Total — Overhead is read only. It is filled on this form.
+
+### Customer Summary
+
+Services in Customer Summary is read only. It is filled on this form.
+
+Spareparts in Customer Summary is read only. It is filled on this form.
+
+Overhead in Customer Summary is read only. It is filled on this form.
+
+Net in Customer Summary is read only. It is filled on this form.
+
+Tax (allocated) in Customer Summary is read only. It is filled on this form.
+
+Total in Customer Summary is read only. It is filled on this form.
+
+### Insurance Summary
+
+Services in Insurance Summary is read only. It is filled on this form.
+
+Spareparts in Insurance Summary is read only. It is filled on this form.
+
+Overhead in Insurance Summary is read only. It is filled on this form.
+
+Net in Insurance Summary is read only. It is filled on this form.
+
+Tax (allocated) in Insurance Summary is read only. It is filled on this form.
+
+Total in Insurance Summary is read only. It is filled on this form.
+
+### Warranty Summary
+
+Services in Warranty Summary is read only. It is filled on this form.
+
+Spareparts in Warranty Summary is read only. It is filled on this form.
+
+Overhead in Warranty Summary is read only. It is filled on this form.
+
+Net in Warranty Summary is read only. It is filled on this form.
+
+Tax (allocated) in Warranty Summary is read only. It is filled on this form.
+
+Total in Warranty Summary is read only. It is filled on this form.
+
+### Summary & Taxes
+
+Company names Company.
+
+Currency names Currency.
+
+Exchange Rate is filled on this form.
+
+Tax Category names Tax Category.
+
+Sales Taxes and Charges Template names Sales Taxes and Charges Template.
+
+### Sales Taxes and Charges
+
+Sales Taxes and Charges names Sales Taxes and Charges.
+
+### Totals
+
+Net Total is read only. It is filled on this form.
+
+Customer Total Responsibility is read only. It is filled on this form.
+
+Total Taxes and Charges is read only. It is filled on this form.
+
+Grand Total is read only. It is filled on this form.
+
+## Billing
+
+### Customer Billing
+
+Customer Bill names [RO Customer Bill](/autods-docs/ro-customer-bill).
+
+### Insurance Billing
+
+Insurance Bill To names Customer.
+
+Insurance Bill names [RO Insurance Bill](/autods-docs/ro-insurance-bill).
+
+## Photos
+
+Photos names [Repair Order Photos](/autods-docs/repair-order-photos).
+
+## Other Information
+
+### Service Level Agreement
+
+Service Level Agreement in Service Level Agreement names Service Level Agreement.
+
+Service Level Agreement (sla_notes) in Service Level Agreement is filled on this form.
+
+### Terms and Conditions
+
+Terms and Conditions in Terms and Conditions names Terms and Conditions.
+
+Terms and Conditions (tc_notes) in Terms and Conditions is filled on this form.
+
+### Links
+
+Service Appointment is read only. It names [Service Appointment](/autods-docs/service-appointment).
+
+Repair Estimate is read only. It names [Repair Estimate](/autods-docs/repair-estimate).
+
+Amended From is read only. It names [Repair Order](/autods-docs/repair-order).
+
+Total — Customer (net) is read only. It is not shown on the form.
+
+Total — Insurance (net) is read only. It is not shown on the form.
+
+Total — Warranty (net) is read only. It is not shown on the form.
+
+## Related
+
+- [Repair Order Concerns](/autods-docs/repair-order-concerns)
+- [Repair Order Diagnostics](/autods-docs/repair-order-diagnostics)
+- [Repair Order Service Inspection](/autods-docs/repair-order-service-inspection)
+- [Repair Order Charges](/autods-docs/repair-order-charges)
+- [RO Customer Bill](/autods-docs/ro-customer-bill)
+- [RO Insurance Bill](/autods-docs/ro-insurance-bill)
+- [Repair Order Photos](/autods-docs/repair-order-photos)
+- [AutoDS documentation index](/autods-docs)

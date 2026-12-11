@@ -6,17 +6,34 @@ no_cache: 1
 
 # Service Inspection Template Item
 
-Service Inspection Template Item is a table on Service Inspection Template.
+Service Inspection Template Item is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Service Inspection Template Item list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Item Code**. Link to Inspection Item.
-- **Item Name**. Text.
-- **Specification**. Text.
-- **Expected Value**. Text.
-- **UOM**. Link to UOM.
-- **Is Mandatory**. Checkbox.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open Service Inspection Template.
+2. Add a row in Inspection Items on Service Inspection Template.
+3. Fill the row.
+4. Save Service Inspection Template.
+
+Item Code names [Inspection Item](/autods-docs/inspection-item).
+
+Item Name is filled on this form.
+
+Specification is filled on this form.
+
+Expected Value is filled on this form.
+
+UOM names UOM.
+
+Is Mandatory is a tick on this form.
+
+## Related
+
+- [Service Inspection Template](/autods-docs/service-inspection-template)
+- [AutoDS documentation index](/autods-docs)

@@ -6,68 +6,162 @@ no_cache: 1
 
 # Vehicle Sales Order
 
-The vehicle sale. The unit is required. Delivery status and billing status are on this form. The invoice is a Sales Invoice.
+The vehicle sale.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The unit is required. Delivery status and billing status are on this form. The invoice is a Sales Invoice.
 
-## Fields
+## Prerequisites
 
-- **Naming Series** (required). Choices: VSO-.YYYY.-.
-- **Customer** (required). Link to Customer.
-- **Customer Name** (read only). Text.
-- **Vehicle Sales Quote** (read only). Link to Vehicle Sales Quote.
-- **Order Date** (required). Date.
-- **Delivery Date** (required). Date.
-- **Status** (read only). Choices: Draft, To Deliver and Bill, To Bill, To Deliver, Completed, Cancelled, Closed.
-- **Delivery Status** (read only). Choices: Not Delivered, Delivered, Returned.
-- **Billing Status** (read only). Choices: Not Billed, Partly Billed, Fully Billed.
-- **Order Type**. Choices: Sales, Fleet, Lease.
-- **Company** (required). Link to Company.
-- **Amended From** (read only). Link to Vehicle Sales Order.
-- **Vehicle Unit (VIN/Serial)** (required). Link to Vehicle Unit.
-- **Item** (read only). Link to Item.
-- **Item Name** (read only). Text.
-- **Make** (read only). Link to Vehicle Make.
-- **Model** (read only). Link to Vehicle Model.
-- **Variant** (read only). Link to Vehicle Variant.
-- **Edition** (read only). Link to Vehicle Edition.
-- **Year Model** (read only). Whole number.
-- **Color** (read only). Text.
-- **Chassis Number** (read only). Text.
-- **Engine Number** (read only). Text.
-- **Transmission Type** (read only). Link to Transmission Type.
-- **Fuel Type** (read only). Link to Fuel Type.
-- **Currency** (required). Link to Currency.
-- **Exchange Rate**. Number.
-- **Price List**. Link to Price List.
-- **Price List Currency** (read only). Link to Currency.
-- **Price List Exchange Rate**. Number.
-- **Vehicle Base Price** (required). Currency.
-- **Accessories**. Table of [Vehicle Sales Order Accessory](/autods-docs/vehicle-sales-order-accessory).
-- **Accessories Total** (read only). Currency.
-- **Net Total** (read only). Currency.
-- **Additional Discount %**. Number.
-- **Discount Amount**. Currency.
-- **Advance Paid** (read only). Currency.
-- **Sales Taxes and Charges Template**. Link to Sales Taxes and Charges Template.
-- **Sales Taxes and Charges**. Table of Sales Taxes and Charges.
-- **Total Taxes and Charges** (read only). Currency.
-- **Grand Total** (read only). Currency.
-- **Grand Total in Words** (read only). Text.
-- **Customer Address**. Link to Address.
-- **Address** (read only). Text.
-- **Contact Person**. Link to Contact.
-- **Contact** (read only). Text.
-- **Shipping Address**. Link to Address.
-- **Shipping Address Display** (read only). Text.
-- **Mobile No** (read only). Text.
-- **Contact Email** (read only). Text.
-- **Terms Template**. Link to Terms and Conditions.
-- **Terms and Conditions**. Text.
-- **Letter Head**. Link to Letter Head.
-- **Print Heading**. Link to Print Heading.
-- **Print Language**. Link to Language.
-- **Sales Person**. Link to Sales Person.
-- **Remarks**. Text.
+- Customer
+- Company
+- [Vehicle Unit](/autods-docs/vehicle-unit)
+- Currency
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Vehicle Sales Order
+
+1. Open the Vehicle Sales Order list.
+2. Add Vehicle Sales Order.
+3. Fill the form.
+4. Save.
+5. Submit.
+
+## Customer
+
+Naming Series is required. It is VSO-.YYYY.-.
+
+Customer is required. It names Customer.
+
+Customer Name is read only. It is filled on this form.
+
+Vehicle Sales Quote is read only. It names [Vehicle Sales Quote](/autods-docs/vehicle-sales-quote).
+
+Order Date is required. It is filled on this form.
+
+Delivery Date is required. It is filled on this form.
+
+Status is read only. It is Draft, To Deliver and Bill, To Bill, To Deliver, Completed, Cancelled, and Closed.
+
+Delivery Status is read only. It is Not Delivered, Delivered, and Returned.
+
+Billing Status is read only. It is Not Billed, Partly Billed, and Fully Billed.
+
+Order Type is Sales, Fleet, and Lease.
+
+Company is required. It names Company.
+
+Amended From is read only. It names [Vehicle Sales Order](/autods-docs/vehicle-sales-order).
+
+## Vehicle
+
+Vehicle Unit (VIN/Serial) is required. It names [Vehicle Unit](/autods-docs/vehicle-unit).
+
+Item is read only. It names Item.
+
+Item Name is read only. It is filled on this form.
+
+Make is read only. It names [Vehicle Make](/autods-docs/vehicle-make).
+
+Model is read only. It names [Vehicle Model](/autods-docs/vehicle-model).
+
+Variant is read only. It names [Vehicle Variant](/autods-docs/vehicle-variant).
+
+Edition is read only. It names [Vehicle Edition](/autods-docs/vehicle-edition).
+
+Year Model is read only. It is filled on this form.
+
+Color is read only. It is filled on this form.
+
+Chassis Number is read only. It is filled on this form.
+
+Engine Number is read only. It is filled on this form.
+
+Transmission Type is read only. It names [Transmission Type](/autods-docs/transmission-type).
+
+Fuel Type is read only. It names [Fuel Type](/autods-docs/fuel-type).
+
+## Currency & Price List
+
+Currency is required. It names Currency.
+
+Exchange Rate is filled on this form.
+
+Price List names Price List.
+
+Price List Currency is read only. It names Currency.
+
+Price List Exchange Rate is filled on this form.
+
+## Pricing
+
+Vehicle Base Price is required. It is filled on this form.
+
+## Accessories & Configurations
+
+Accessories names [Vehicle Sales Order Accessory](/autods-docs/vehicle-sales-order-accessory).
+
+## Totals
+
+Accessories Total is read only. It is filled on this form.
+
+Net Total is read only. It is filled on this form.
+
+Additional Discount % is filled on this form.
+
+Discount Amount is filled on this form.
+
+Advance Paid is read only. It is filled on this form.
+
+## Taxes & Charges
+
+Sales Taxes and Charges Template names Sales Taxes and Charges Template.
+
+Sales Taxes and Charges names Sales Taxes and Charges.
+
+Total Taxes and Charges is read only. It is filled on this form.
+
+Grand Total is read only. It is filled on this form.
+
+Grand Total in Words is read only. It is filled on this form.
+
+## Address & Contact
+
+Customer Address names Address.
+
+Address is read only. It is filled on this form.
+
+Contact Person names Contact.
+
+Contact is read only. It is filled on this form.
+
+Shipping Address names Address.
+
+Shipping Address Display is read only. It is filled on this form.
+
+Mobile No is read only. It is filled on this form.
+
+Contact Email is read only. It is filled on this form.
+
+## Terms
+
+Terms Template names Terms and Conditions.
+
+Terms and Conditions is filled on this form.
+
+## More
+
+Letter Head names Letter Head.
+
+Print Heading names Print Heading.
+
+Print Language names Language.
+
+Sales Person names Sales Person.
+
+Remarks is filled on this form.
+
+## Related
+
+- [Vehicle Sales Order Accessory](/autods-docs/vehicle-sales-order-accessory)
+- [Vehicle Delivery Note](/autods-docs/vehicle-delivery-note)
+- Sales Invoice
+- [AutoDS documentation index](/autods-docs)

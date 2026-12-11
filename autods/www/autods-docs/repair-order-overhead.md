@@ -6,22 +6,43 @@ no_cache: 1
 
 # Repair Order Overhead
 
-Repair Order Overhead is a child table.
+Repair Order Overhead is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Repair Order Overhead list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Item**. Link to Item.
-- **Item Name** (read only). Text.
-- **Description**. Text.
-- **Qty**. Number.
-- **UOM**. Link to UOM.
-- **Rate**. Currency.
-- **Service Template** (read only). Link to Service Template.
-- **Service row #**. Whole number. Row index (idx) of the service line under Services this overhead line belongs to. Use 0 for unassigned.
-- **Amount** (read only). Currency.
-- **Bill Type**. Choices: Customer, Insurance, Warranty.
-- **Bill To**. Link to Customer.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open the parent form.
+2. Add a row in the table.
+3. Fill the row.
+4. Save the parent.
+
+Item names Item.
+
+Item Name is read only. It is filled on this form.
+
+Description is filled on this form.
+
+Qty is filled on this form.
+
+UOM names UOM.
+
+Rate is filled on this form.
+
+Service Template is read only. It names [Service Template](/autods-docs/service-template).
+
+Service row # is filled on this form.
+
+Amount is read only. It is filled on this form.
+
+Bill Type is Customer, Insurance, and Warranty.
+
+Bill To names Customer.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

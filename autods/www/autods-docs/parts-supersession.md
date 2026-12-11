@@ -6,21 +6,41 @@ no_cache: 1
 
 # Parts Supersession
 
-Which part replaces another. The quantity on hand stays on the Item.
+Which part replaces another.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The quantity on hand stays on the Item.
 
-## Fields
+## Prerequisites
 
-- **Naming Series**. Choices: PS.#########.
-- **Original Part**. Link to Item.
-- **Superseded Part**. Link to Item.
-- **Supersession Type**. Choices: Direct Replacement, Upgrade, Downgrade, Alternative.
-- **Effective Date**. Date.
-- **End Date**. Date.
-- **Is Two-Way**. Checkbox.
-- **Status**. Choices: Active, Inactive.
-- **Supersession Reason**. Text.
-- **Compatibility Notes**. Text.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Parts Supersession
+
+1. Open the Parts Supersession list.
+2. Add Parts Supersession.
+3. Fill the form.
+4. Save.
+
+Naming Series is PS.#########.
+
+Original Part names Item.
+
+Superseded Part names Item.
+
+Supersession Type is Direct Replacement, Upgrade, Downgrade, and Alternative.
+
+Effective Date is filled on this form.
+
+End Date is filled on this form.
+
+Is Two-Way is a tick on this form.
+
+Status is Active and Inactive.
+
+Supersession Reason is filled on this form.
+
+Compatibility Notes is filled on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

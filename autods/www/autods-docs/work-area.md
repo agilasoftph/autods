@@ -6,17 +6,33 @@ no_cache: 1
 
 # Work Area
 
-Work Area is a form in Service.
+Work Area is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Work Area list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Work Area Name** (required). Text.
-- **Work Area Code**. Text.
-- **Description**. Text.
-- **Work Area Type**. Choices: Service Bay, Paint Booth, Body Shop, Diagnostic Bay, Wash Bay, Other.
-- **Capacity (Number of vehicles)**. Whole number.
-- **Is Active**. Checkbox.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Work Area
+
+1. Open the Work Area list.
+2. Add Work Area.
+3. Fill the form.
+4. Save.
+
+Work Area Name is required. It is filled on this form.
+
+Work Area Code is filled on this form.
+
+Description is filled on this form.
+
+Work Area Type is Service Bay, Paint Booth, Body Shop, Diagnostic Bay, Wash Bay, and Other.
+
+Capacity (Number of vehicles) is filled on this form.
+
+Is Active is a tick on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

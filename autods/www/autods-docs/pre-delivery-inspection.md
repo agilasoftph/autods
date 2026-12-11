@@ -6,16 +6,32 @@ no_cache: 1
 
 # Pre-Delivery Inspection
 
-The inspection a salesperson fills before delivery. The workshop inspection is Service Inspection.
+The inspection a salesperson fills before delivery.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The workshop inspection is Service Inspection.
 
-## Fields
+## Prerequisites
 
-- **Series** (required). Choices: PDI-.YYYY.-.
-- **Vehicle Sales Order** (required). Link to Vehicle Sales Order. The deal inspected before delivery. Customer name and the unit are copied from this order.
-- **Customer Name** (read only). Text. Copied from the order. The salesperson does not type it.
-- **Vehicle Unit** (read only). Link to Vehicle Unit. Copied from the order. Plate, chassis, engine, and code stay on the unit.
-- **Status** (read only). Choices: Draft, Submitted.
+- [Vehicle Sales Order](/autods-docs/vehicle-sales-order)
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Pre-Delivery Inspection
+
+1. Open the Pre-Delivery Inspection list.
+2. Add Pre-Delivery Inspection.
+3. Fill the form.
+4. Save.
+5. Submit.
+
+Series is required. It is PDI-.YYYY.-.
+
+Vehicle Sales Order is required. The deal inspected before delivery. Customer name and the unit are copied from this order.
+
+Customer Name is read only. Copied from the order. The salesperson does not type it.
+
+Vehicle Unit is read only. Copied from the order. Plate, chassis, engine, and code stay on the unit.
+
+Status is read only. It is Draft and Submitted.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

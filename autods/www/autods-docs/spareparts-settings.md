@@ -6,19 +6,38 @@ no_cache: 1
 
 # Spareparts Settings
 
-Spareparts Settings is the single settings record for Spareparts.
+Spareparts Settings is a Spareparts form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+## Prerequisites
 
-## Fields
+None.
 
-- **Default Spareparts Warehouse**. Link to Warehouse.
-- **Default Spareparts Cost Center**. Link to Cost Center.
-- **Default Spareparts Income Account**. Link to Account.
-- **Default Spareparts Expense Account**. Link to Account.
-- **Enable Parts Supersession**. Checkbox.
-- **Auto-suggest Superseded Parts**. Checkbox.
-- **Require Supersession Approval**. Checkbox.
-- **Naming Series for Parts Supersession**. Choices: PS.#########.
+## How to open Spareparts Settings
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+1. Open Spareparts Settings.
+2. Fill the form.
+3. Save.
+
+Default Spareparts Warehouse names Warehouse.
+
+Default Spareparts Cost Center names Cost Center.
+
+Default Spareparts Income Account names Account.
+
+Default Spareparts Expense Account names Account.
+
+## Parts Supersession
+
+Enable Parts Supersession is a tick on this form.
+
+Auto-suggest Superseded Parts is a tick on this form.
+
+Require Supersession Approval is a tick on this form.
+
+## Naming Series
+
+Naming Series for Parts Supersession is PS.#########.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)

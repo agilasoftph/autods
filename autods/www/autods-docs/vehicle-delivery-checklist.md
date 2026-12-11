@@ -6,15 +6,30 @@ no_cache: 1
 
 # Vehicle Delivery Checklist
 
-Vehicle Delivery Checklist is a table on Vehicle Delivery Note.
+Vehicle Delivery Checklist is a Vehicle Sales form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Vehicle Delivery Checklist list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Checklist Item**. Link to Delivery Checklist Item.
-- **Description**. Text.
-- **Checked**. Checkbox.
-- **Remarks**. Text.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open Vehicle Delivery Note.
+2. Add a row in Checklist on Vehicle Delivery Note.
+3. Fill the row.
+4. Save Vehicle Delivery Note.
+
+Checklist Item names [Delivery Checklist Item](/autods-docs/delivery-checklist-item).
+
+Description is filled on this form.
+
+Checked is a tick on this form.
+
+Remarks is filled on this form.
+
+## Related
+
+- [Vehicle Delivery Note](/autods-docs/vehicle-delivery-note)
+- [AutoDS documentation index](/autods-docs)

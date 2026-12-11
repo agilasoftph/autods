@@ -6,16 +6,32 @@ no_cache: 1
 
 # Service BOO Item
 
-Service BOO Item is a table on Service BOO.
+Service BOO Item is an AutoDS form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Service BOO Item list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Std Hours**. Number.
-- **Description**. Text.
-- **Item Name**. Text.
-- **Technician Group**. Link to Technician Group.
-- **Item**. Link to Item.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open Service BOO.
+2. Add a row in the table on Service BOO.
+3. Fill the row.
+4. Save Service BOO.
+
+Item names Item.
+
+Item Name is filled on this form.
+
+Std Hours is filled on this form.
+
+Technician Group names [Technician Group](/autods-docs/technician-group).
+
+Description is filled on this form.
+
+## Related
+
+- [Service BOO](/autods-docs/service-boo)
+- [AutoDS documentation index](/autods-docs)

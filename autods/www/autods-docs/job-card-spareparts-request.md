@@ -6,23 +6,46 @@ no_cache: 1
 
 # Job Card Spareparts Request
 
-Job Card Spareparts Request is a table on Job Card.
+Job Card Spareparts Request is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Job Card Spareparts Request list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Item Code**. Link to Item.
-- **Item Name**. Text.
-- **Quantity** (required). Number.
-- **UOM**. Link to UOM.
-- **Requested By**. Link to Employee.
-- **Requested Date**. Date and time.
-- **Status**. Choices: Requested, Approved, Rejected, Issued, Cancelled.
-- **Stock Entry** (read only). Link to Stock Entry.
-- **Material Request**. Link to Material Request.
-- **Approved By**. Link to Employee.
-- **Approved Date**. Date and time.
-- **Notes**. Text.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to add a row
+
+1. Open Job Card.
+2. Add a row in Spareparts Requests on Job Card.
+3. Fill the row.
+4. Save Job Card.
+
+Item Code names Item.
+
+Item Name is filled on this form.
+
+Quantity is required. It is filled on this form.
+
+UOM names UOM.
+
+Requested By names Employee.
+
+Requested Date is filled on this form.
+
+Status is Requested, Approved, Rejected, Issued, and Cancelled.
+
+Stock Entry is read only. It names Stock Entry.
+
+Material Request names Material Request.
+
+Approved By names Employee.
+
+Approved Date is filled on this form.
+
+Notes is filled on this form.
+
+## Related
+
+- [Job Card](/autods-docs/job-card)
+- [AutoDS documentation index](/autods-docs)

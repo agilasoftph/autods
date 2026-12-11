@@ -6,14 +6,28 @@ no_cache: 1
 
 # Technician Skills Group
 
-Technician Skills Group is a form in Service.
+Technician Skills Group is a Service form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Technician Skills Group list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Skill Group Name** (required). Text.
-- **Description**. Text.
-- **Skills**. Table of [Technician Skill](/autods-docs/technician-skill).
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Technician Skills Group
+
+1. Open the Technician Skills Group list.
+2. Add Technician Skills Group.
+3. Fill the form.
+4. Save.
+
+Skill Group Name is required. It is filled on this form.
+
+Description is filled on this form.
+
+Skills names [Technician Skill](/autods-docs/technician-skill).
+
+## Related
+
+- [Technician Skill](/autods-docs/technician-skill)
+- [AutoDS documentation index](/autods-docs)

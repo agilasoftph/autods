@@ -6,50 +6,116 @@ no_cache: 1
 
 # Vehicle Receiving
 
-Receipt of a unit from a supplier. This form names the Journal Entry and the Vehicle Cost Ledger row when those exist. The supplier bill stays on the buying documents.
+Receipt of a unit from a supplier.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+This form names the Journal Entry and the Vehicle Cost Ledger row when those exist. The supplier bill stays on the buying documents.
 
-## Fields
+## Prerequisites
 
-- **Naming Series** (required). Choices: VRC-.YYYY.-.
-- **Supplier** (required). Link to Supplier.
-- **Supplier Name** (read only). Text.
-- **Purchase Order**. Link to Purchase Order.
-- **Posting Date** (required). Date.
-- **Posting Time**. Time.
-- **Company** (required). Link to Company.
-- **Status** (read only). Choices: Draft, Received, Cancelled.
-- **Vehicle Unit (VIN/Serial)**. Link to Vehicle Unit. Leave blank to auto-create from chassis/VIN.
-- **Vehicle Item** (required). Link to Item.
-- **Item Name** (read only). Text.
-- **Chassis Number / VIN** (required). Text.
-- **Engine Number**. Text.
-- **Make**. Link to Vehicle Make.
-- **Model**. Link to Vehicle Model.
-- **Variant**. Link to Vehicle Variant.
-- **Year Model**. Whole number.
-- **Edition**. Link to Vehicle Edition.
-- **Color**. Text.
-- **Transmission Type**. Link to Transmission Type.
-- **Drive Type**. Link to Drive Type.
-- **Fuel Type**. Link to Fuel Type.
-- **Body Type**. Link to Body Type.
-- **Received Qty** (read only). Number.
-- **Base Cost** (required). Currency.
-- **Freight**. Currency.
-- **Other Landed Cost**. Currency.
-- **Total Cost** (read only). Currency.
-- **Currency**. Link to Currency.
-- **Exchange Rate**. Number.
-- **Vehicle Inventory Account**. Link to Account.
-- **Stock Received But Not Billed**. Link to Account.
-- **Cost Center**. Link to Cost Center.
-- **Supplier (Creditors) Account**. Link to Account.
-- **Display Warehouse**. Link to Warehouse. Display-only physical location. Stock movements are not posted to ERPNext Stock Ledger.
-- **Remarks**. Text.
-- **Journal Entry** (read only). Link to Journal Entry.
-- **Vehicle Cost Ledger Entry** (read only). Link to Vehicle Cost Ledger.
-- **Amended From** (read only). Link to Vehicle Receiving.
+- Supplier
+- Company
+- Item
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Vehicle Receiving
+
+1. Open the Vehicle Receiving list.
+2. Add Vehicle Receiving.
+3. Fill the form.
+4. Save.
+5. Submit.
+
+Naming Series is required. It is VRC-.YYYY.-.
+
+Supplier is required. It names Supplier.
+
+Supplier Name is read only. It is filled on this form.
+
+Purchase Order names Purchase Order.
+
+Posting Date is required. It is filled on this form.
+
+Posting Time is filled on this form.
+
+Company is required. It names Company.
+
+Status is read only. It is Draft, Received, and Cancelled.
+
+## Vehicle
+
+Vehicle Unit (VIN/Serial). Leave blank to auto-create from chassis/VIN.
+
+Vehicle Item is required. It names Item.
+
+Item Name is read only. It is filled on this form.
+
+Chassis Number / VIN is required. It is filled on this form.
+
+Engine Number is filled on this form.
+
+Make names [Vehicle Make](/autods-docs/vehicle-make).
+
+Model names [Vehicle Model](/autods-docs/vehicle-model).
+
+Variant names [Vehicle Variant](/autods-docs/vehicle-variant).
+
+Year Model is filled on this form.
+
+Edition names [Vehicle Edition](/autods-docs/vehicle-edition).
+
+Color is filled on this form.
+
+## Specifications
+
+Transmission Type names [Transmission Type](/autods-docs/transmission-type).
+
+Drive Type names [Drive Type](/autods-docs/drive-type).
+
+Fuel Type names [Fuel Type](/autods-docs/fuel-type).
+
+Body Type names [Body Type](/autods-docs/body-type).
+
+## Cost
+
+Received Qty is read only. It is filled on this form.
+
+Base Cost is required. It is filled on this form.
+
+Freight is filled on this form.
+
+Other Landed Cost is filled on this form.
+
+Total Cost is read only. It is filled on this form.
+
+Currency names Currency.
+
+Exchange Rate is filled on this form.
+
+## Accounting
+
+Vehicle Inventory Account names Account.
+
+Stock Received But Not Billed names Account.
+
+Cost Center names Cost Center.
+
+Supplier (Creditors) Account names Account.
+
+## Warehouse / Notes
+
+Display Warehouse. Display-only physical location. Stock movements are not posted to ERPNext Stock Ledger.
+
+Remarks is filled on this form.
+
+## Linked Documents
+
+Journal Entry is read only. It names Journal Entry.
+
+Vehicle Cost Ledger Entry is read only. It names [Vehicle Cost Ledger](/autods-docs/vehicle-cost-ledger).
+
+Amended From is read only. It names [Vehicle Receiving](/autods-docs/vehicle-receiving).
+
+## Related
+
+- [Vehicle Unit](/autods-docs/vehicle-unit)
+- [Vehicle Cost Ledger](/autods-docs/vehicle-cost-ledger)
+- [AutoDS documentation index](/autods-docs)

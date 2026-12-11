@@ -6,13 +6,25 @@ no_cache: 1
 
 # Drive Type
 
-Drive Type is a form in AutoDS.
+Drive Type is an AutoDS form.
 
-Money is posted on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents. This page does not state a price, a rate, a tax, or a balance.
+The desk opens the Drive Type list to add or update the record.
 
-## Fields
+## Prerequisites
 
-- **Code** (required). Text.
-- **Description**. Text.
+None.
 
-All forms are listed on the [AutoDS documentation index](/autods-docs).
+## How to create Drive Type
+
+1. Open the Drive Type list.
+2. Add Drive Type.
+3. Fill the form.
+4. Save.
+
+Code is required. It is filled on this form.
+
+Description is filled on this form.
+
+## Related
+
+- [AutoDS documentation index](/autods-docs)
