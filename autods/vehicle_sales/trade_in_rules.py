@@ -1,10 +1,11 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Trade In rules for ADR-032 and ADR-035.
+"""Trade In rules for ADR-032, ADR-035, and ADR-045.
 
 This module does not import Frappe. The DocType controller loads the documents
 and passes the values in. The allowance stays on the Sales Invoice.
+evaluate_trade_in does not require a party. Blank text stays blank.
 """
 
 DRAFT = "Draft"
@@ -31,6 +32,8 @@ def evaluate_trade_in(
 	odometer,
 	condition,
 	encumbered,
+	incoming_registration,
+	transfer_document,
 	status,
 	docstatus,
 	submitting,
@@ -59,6 +62,8 @@ def evaluate_trade_in(
 	_check_odometer(odometer)
 	_check_condition(condition)
 	_check_encumbered(encumbered)
+	_check_optional_text(incoming_registration, "Incoming Registration")
+	_check_optional_text(transfer_document, "Transfer Document")
 	return _status(status, docstatus, submitting)
 
 
@@ -104,6 +109,15 @@ def _check_condition(value):
 		return
 	if not isinstance(value, str) or value.strip() not in ("", *CONDITIONS):
 		raise TradeInError("Condition must be Good, Fair, or Poor.")
+
+
+def _check_optional_text(value, label):
+	if value is None or value == "":
+		return
+	if not isinstance(value, str):
+		raise TradeInError(f"{label} must be text.")
+	if not value.strip():
+		return
 
 
 def _check_encumbered(value):

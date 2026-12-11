@@ -11,6 +11,9 @@
   "filed_by",
   "receipt_number",
   "certificate_number",
+  "paper_release_date",
+  "financing",
+  "vehicle_delivery_note",
   "column_break_status",
   "status",
   "sales_invoice"
@@ -59,6 +62,27 @@
    "label": "Certificate Number"
   },
   {
+   "allow_on_submit": 1,
+   "description": "The date the papers were released. Blank is allowed. This is not a fee.",
+   "fieldname": "paper_release_date",
+   "fieldtype": "Date",
+   "label": "Paper Release Date"
+  },
+  {
+   "description": "When set, that Financing record's order must name this Vehicle Unit.",
+   "fieldname": "financing",
+   "fieldtype": "Link",
+   "label": "Financing",
+   "options": "Financing"
+  },
+  {
+   "description": "When set, that delivery must name this Vehicle Unit.",
+   "fieldname": "vehicle_delivery_note",
+   "fieldtype": "Link",
+   "label": "Vehicle Delivery Note",
+   "options": "Vehicle Delivery Note"
+  },
+  {
    "fieldname": "column_break_status",
    "fieldtype": "Column Break"
   },
@@ -84,7 +108,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-11 06:20:00",
+ "modified": "2026-12-11 08:40:00",
  "modified_by": "Administrator",
  "module": "Vehicle Sales",
  "name": "Registration",

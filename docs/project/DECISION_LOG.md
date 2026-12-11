@@ -385,3 +385,40 @@ Date: 11 December 2026 (Asia/Manila). ADR-037 left the filing date, who filed, a
 | LTO, OR, and CR | Not labels, not links, and not statuses. ADR-037 stands. |
 
 Paper release, a conduction sticker, a chattel mortgage, compulsory cover, a financing link, a Vehicle Delivery Note link, and a Customer link are not fields. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row. Status stays Draft, then Submitted. No column is dropped.
+
+## ADR-045 — Aligned leftovers
+
+Date: 11 December 2026 (Asia/Manila). The facts below have one home. The same row is in `docs/project/DECISION_LOG.md` and `docs/autods/DECISION_LOG.md`. No new DocType, no new role, no Currency, no workspace, no `hooks.py`, and no dropped column. Status lists stay as they are.
+
+Registration (`autods/vehicle_sales/doctype/registration`):
+
+| Field | Choice |
+|---|---|
+| `paper_release_date` | Date. Label Paper Release Date. Optional. `allow_on_submit` 1. This is the only Registration field with `allow_on_submit`. It is placed after `certificate_number`. Blank is allowed. When both this date and `filing_date` are set, the paper date must be on or after the filing date, compared as calendar dates. A paper date with a blank filing date saves. Whitespace is blank. An unparseable date raises `RegistrationError`. Vehicle Delivery Note `released_on` is not read. |
+| `financing` | Link to Financing. Optional. No `allow_on_submit`. It is placed before `sales_invoice`. When set, the Financing row must exist, its `vehicle_sales_order` must exist, and that order's `vehicle_unit` must equal Registration `vehicle_unit`. A blank unit on the order fails. A blank unit is not skipped. |
+| `vehicle_delivery_note` | Link to Vehicle Delivery Note. Optional. No `allow_on_submit`. It is placed before `sales_invoice`. When set, the delivery must exist and its `vehicle_unit` must equal Registration `vehicle_unit`. A blank delivery unit fails. |
+
+No Customer field, no fee, and no LTO, OR, or CR labels. Status stays Draft, then Submitted.
+
+Trade In (`autods/vehicle_sales/doctype/trade_in`), placed after `encumbered`:
+
+| Field | Choice |
+|---|---|
+| `incoming_registration` | Data. Label Incoming Registration. Optional. No `allow_on_submit`. |
+| `transfer_document` | Data. Label Transfer Document. Optional. No `allow_on_submit`. |
+
+No Supplier, no Customer, no allowance, and no Registration link. `evaluate_trade_in` still does not require a party. Blank stays blank. Status stays Draft, then Submitted.
+
+Repair Order (`autods/service/doctype/repair_order`). The rules live in `autods/service/repair_order_rules.py`, which does not import Frappe. `RepairOrder.validate` calls those rules and does not assign `self.status` from `principal_decision`.
+
+| Field | Choice |
+|---|---|
+| `failure_date` | Date. Label Failure Date. Optional. No `allow_on_submit`. |
+| `coverage` | Data. Label Coverage. Optional. No `allow_on_submit`. |
+| `campaign` | Data. Label Campaign. Optional. No `allow_on_submit`. |
+| `failed_part_return` | Check. Label Failed Part Return. Default 0. No `allow_on_submit`. |
+| `principal_decision` | Select. Label Principal Decision. Options are blank, then Accepted, Partial, and Rejected. `allow_on_submit` 1. This is the only Repair Order field with `allow_on_submit`. It is not `status`. |
+
+Blank `principal_decision` saves. Accepted, Partial, and Rejected save. Any other value raises. Partial adds no amount. Mileage stays the existing `odometer` Data field. No Int named `mileage` is added. No Currency is added. Warranty Claim JSON gains no fields. Repair Order status stays Draft, Submitted, Completed, and Cancelled.
+
+These controllers do not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row.

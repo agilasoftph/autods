@@ -20,7 +20,7 @@ Cancel of the order releases Reserved to Available. Cancel of the delivery sets 
 
 Implemented slice (ADR-034, ADR-037, ADR-044): Registration links a Vehicle Unit whose status is Sold. Status is Draft, then Submitted. filing_date, filed_by (User), receipt_number, and certificate_number are already optional. The Sales Invoice link is the fee. The registration does not store a fee amount. LTO, OR, and CR are not labels, links, or statuses. It does not post a ledger and does not copy the unit.
 
-**Target, no document:** test drive, unallocated quote, discount approval, commission, pre-delivery inspection as its own record, release authorization separate from the checklist. Paper release stays off the form.
+**Target, no document:** test drive, unallocated quote, discount approval, commission, pre-delivery inspection as its own record, release authorization separate from the checklist. Paper release is paper_release_date on Registration. financing and vehicle_delivery_note are links on Registration.
 
 ## Workshop
 
@@ -53,7 +53,7 @@ Implemented path:
 
 Implemented: a charge line with bill type Warranty, a Customer in the warranty field, and a Sales Invoice for that payer. Warranty Claim (ADR-031) links a Sold Vehicle Unit and a Repair Order. Status is Draft, then Submitted. The Sales Invoice link is the money. The claim does not post a ledger.
 
-**Target:** OEM approval, partial acceptance, failed-part return, and reimbursement matching. VINCheck’s notice fields are a shell, not this process.
+Failure date, coverage, campaign, principal decision, and failed-part return live on Repair Order. **Target:** reimbursement matching. VINCheck’s notice fields are a shell, not this process.
 
 ## Finance and insurance at the sale
 
@@ -65,7 +65,7 @@ Implemented slice: Financing (ADR-033, ADR-036, ADR-043) links a Vehicle Sales O
 
 Implemented slice (ADR-032, ADR-035): Trade In links a Vehicle Sales Order that names the unit being sold, and a different acquired Vehicle Unit. Optional fields record the appraisal odometer, the condition, and whether the incoming registration is encumbered. Status is Draft, then Submitted. The Sales Invoice link is the allowance. The trade-in does not post a ledger, does not store an allowance amount, and does not create the unit.
 
-**Target:** the party who sells the used unit, the incoming registration, and the transfer document. The allowance line or journal stays on ERPNext.
+Incoming registration is incoming_registration on Trade In. The transfer document is transfer_document on Trade In. **Target:** the party who sells the used unit. The allowance line or journal stays on ERPNext.
 
 ## Principal
 

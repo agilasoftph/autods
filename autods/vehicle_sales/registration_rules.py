@@ -1,14 +1,15 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Registration rules for ADR-034, ADR-037, and ADR-044.
+"""Registration rules for ADR-034, ADR-037, ADR-044, and ADR-045.
 
 This module does not import Frappe. The DocType controller loads the documents
 and passes the values in. The filing date, the user who filed, the receipt
-number, and the certificate number are facts. A fee is not stored here.
+number, the certificate number, and the paper release date are facts. A fee
+is not stored here.
 """
 
-from datetime import date
+from datetime import date, datetime
 
 DRAFT = "Draft"
 SUBMITTED = "Submitted"
@@ -29,6 +30,15 @@ def evaluate_registration(
 	user_found,
 	receipt_number,
 	certificate_number,
+	paper_release_date,
+	financing,
+	financing_found,
+	financing_order,
+	financing_order_found,
+	financing_order_vehicle_unit,
+	vehicle_delivery_note,
+	delivery_found,
+	delivery_vehicle_unit,
 	sales_invoice,
 	invoice_found,
 	invoice_docstatus,
@@ -43,10 +53,24 @@ def evaluate_registration(
 		raise RegistrationError("Vehicle Unit was not found.")
 	if (unit_status or "").strip() != SOLD:
 		raise RegistrationError("Vehicle Unit must be Sold.")
-	_check_filing_date(filing_date)
+	_check_paper_release(paper_release_date, filing_date)
 	_check_filed_by(filed_by, user_found)
 	_check_text(receipt_number, "Receipt Number")
 	_check_text(certificate_number, "Certificate Number")
+	_check_financing(
+		financing,
+		financing_found,
+		financing_order,
+		financing_order_found,
+		financing_order_vehicle_unit,
+		vehicle_unit,
+	)
+	_check_delivery(
+		vehicle_delivery_note,
+		delivery_found,
+		delivery_vehicle_unit,
+		vehicle_unit,
+	)
 	_check_sales_invoice(
 		sales_invoice,
 		invoice_found,
@@ -64,23 +88,84 @@ def _required_unit(value):
 	return cleaned
 
 
-def _check_filing_date(value):
+def _check_paper_release(paper_release_date, filing_date):
+	paper = _as_calendar_date(paper_release_date, "Paper Release Date")
+	filing = _as_calendar_date(filing_date, "Filing Date")
+	if paper is not None and filing is not None and paper < filing:
+		raise RegistrationError("Paper Release Date must be on or after Filing Date.")
+
+
+def _as_calendar_date(value, label):
+	"""Return the calendar date, or None when the value is blank.
+
+	A datetime keeps its calendar day and drops the time. Whitespace is blank.
+	"""
 	if value is None or value == "":
-		return
+		return None
+	if isinstance(value, datetime):
+		return value.date()
+	if isinstance(value, date):
+		return value
 	if isinstance(value, str):
 		text = value.strip()
 		if not text:
-			return
+			return None
 		if len(text) != 10 or text[4] != "-" or text[7] != "-":
-			raise RegistrationError("Filing Date must be a date.")
+			raise RegistrationError(f"{label} must be a date.")
 		try:
-			date.fromisoformat(text)
+			return date.fromisoformat(text)
 		except ValueError:
-			raise RegistrationError("Filing Date must be a date.") from None
+			raise RegistrationError(f"{label} must be a date.") from None
+	raise RegistrationError(f"{label} must be a date.")
+
+
+def _optional_link(value, missing):
+	if value is None:
+		return None
+	if not isinstance(value, str):
+		raise RegistrationError(missing)
+	cleaned = value.strip()
+	if not cleaned:
+		return None
+	return cleaned
+
+
+def _check_financing(
+	financing,
+	financing_found,
+	financing_order,
+	financing_order_found,
+	financing_order_vehicle_unit,
+	vehicle_unit,
+):
+	if _optional_link(financing, "Financing was not found.") is None:
 		return
-	if isinstance(value, date):
+	if not financing_found:
+		raise RegistrationError("Financing was not found.")
+	if (
+		_optional_link(financing_order, "Vehicle Sales Order was not found.") is None
+		or not financing_order_found
+	):
+		raise RegistrationError("Vehicle Sales Order was not found.")
+	unit = _optional_link(
+		financing_order_vehicle_unit,
+		"Vehicle Sales Order must name this Vehicle Unit.",
+	)
+	if unit is None or unit != vehicle_unit:
+		raise RegistrationError("Vehicle Sales Order must name this Vehicle Unit.")
+
+
+def _check_delivery(vehicle_delivery_note, delivery_found, delivery_vehicle_unit, vehicle_unit):
+	if _optional_link(vehicle_delivery_note, "Vehicle Delivery Note was not found.") is None:
 		return
-	raise RegistrationError("Filing Date must be a date.")
+	if not delivery_found:
+		raise RegistrationError("Vehicle Delivery Note was not found.")
+	unit = _optional_link(
+		delivery_vehicle_unit,
+		"Vehicle Delivery Note must name this Vehicle Unit.",
+	)
+	if unit is None or unit != vehicle_unit:
+		raise RegistrationError("Vehicle Delivery Note must name this Vehicle Unit.")
 
 
 def _check_filed_by(filed_by, user_found):

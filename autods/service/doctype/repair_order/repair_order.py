@@ -11,8 +11,9 @@ from autods.service.charge_service_row import (
 	resolve_charge_parent_service_links,
 	validate_charge_service_links,
 )
-from autods.service.job_card_planning import get_locked_charge_row_names
 from autods.service.gate_pass_utils import has_entry_gate_pass, require_entry_gate_pass
+from autods.service.job_card_planning import get_locked_charge_row_names
+from autods.service.repair_order_rules import RepairOrderRulesError, check_repair_order_facts
 from autods.service.service_appointment_utils import get_expected_completion_datetime
 from autods.service.service_inspection_sync import (
 	find_service_inspection,
@@ -35,6 +36,16 @@ class RepairOrder(Document):
 		self.validate_charges()
 		if self.validity_date and self.estimate_date and getdate(self.validity_date) < getdate(self.estimate_date):
 			frappe.throw(_("Validity Date cannot be before Estimate Date"))
+		try:
+			check_repair_order_facts(
+				failure_date=self.failure_date,
+				coverage=self.coverage,
+				campaign=self.campaign,
+				failed_part_return=self.failed_part_return,
+				principal_decision=self.principal_decision,
+			)
+		except RepairOrderRulesError as exc:
+			frappe.throw(_(str(exc)))
 
 	def before_submit(self):
 		require_entry_gate_pass(
