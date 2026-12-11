@@ -525,3 +525,22 @@ Date: 11 December 2026 (Asia/Manila). The same row is in `docs/autods/DECISION_L
 The pages are markdown in `autods/www/autods-docs/`. Each page lists the fields on that DocType. The pages do not state a price, a rate, a tax, or a balance. Money stays on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents.
 
 No new DocType, role, module, or workspace shortcut. `hooks.py` is not edited. No column is dropped. The legacy Vehicle Unit file is not given new fields. Both Vehicle Unit JSON files point at `/autods-docs/vehicle-unit`. That page describes the Vehicle Sales form and lists the legacy file's fields under a separate heading. Child tables get the same property and their own page.
+
+## ADR-052 — VIN Decode field list
+
+Date: 12 December 2026 (Asia/Manila). Phase 4 starts with a saved decode. The desk names an existing Vehicle Unit. The controller writes the unit's make, model, and year as text. This row does not add a vehicle identity. VINCheck stays the shell ADR-031 left. Chassis stays Vehicle Unit `code`. The same row is in `docs/autods/DECISION_LOG.md`. No new Frappe module is created, so no desktop icon is added. Vehicle Sales already has its 12-column workspace. This row adds one shortcut, VIN Decode, at col 4 after Test Drive. `hooks.py` is not edited. No column is dropped. No Currency, percent, or amount. Parts demand and workshop load stay out of this row.
+
+Vehicle Sales DocType **VIN Decode** (`autods/vehicle_sales/doctype/vin_decode`). Series `VIN-.YYYY.-`. System Manager and Sales User may create, submit, cancel, and amend. System Manager may also delete. No new role.
+
+| Field | Choice |
+|---|---|
+| `vehicle_unit` | Link to Vehicle Unit. Required. The unit must exist. The desk chooses it. Plate, chassis, engine, and `code` are not copied. The controller does not write the unit. Not `allow_on_submit`. |
+| `decoded_make` | Data. Label Make. Read only. The controller writes the make stored on the unit, as text. Blank stays blank. Not a Vehicle Make link. Not `allow_on_submit`. |
+| `decoded_model` | Data. Label Model. Read only. The controller writes the model stored on the unit, as text. Blank stays blank. Not a Vehicle Model link. Not `allow_on_submit`. |
+| `decoded_year` | Data. Label Year. Read only. The controller writes `year_model` from the unit as text. Blank stays blank. A stored zero stays blank. A negative year is rejected. Not `allow_on_submit`. |
+| `status` | Select `Draft` then `Submitted`. Default Draft. Read only. Not copied on amend. Not `allow_on_submit`. Save stores Draft. Submit stores Submitted. Cancel stores Draft and does not change the unit or the three texts. A draft cannot be labeled Submitted. |
+| Amounts | Not fields. No Sales Invoice link. |
+
+The form shows the three texts when the unit is chosen. The controller writes them again on save and on submit. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row. It does not read VINCheck.
+
+Still open: parts demand from compatibility, and workshop load from ShopFloor Schedule.

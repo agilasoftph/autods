@@ -122,6 +122,11 @@ PURPOSES = {
 		"Plate, engine, and chassis are on this form. "
 		"The quantity for the unit is this record."
 	),
+	"VIN Decode": (
+		"Records a decode for one Vehicle Unit. "
+		"The controller writes the make, the model, and the year as text. "
+		"The unit code stays the chassis. VINCheck stays unchanged."
+	),
 	"VINCheck": "A stored VIN lookup. The vehicle in stock is Vehicle Unit.",
 	"Warranty Claim": (
 		"Records a warranty claim for a sold unit and a repair order. "

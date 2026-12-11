@@ -374,3 +374,20 @@ Date: 11 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_
 The pages are markdown in `autods/www/autods-docs/`. Each page lists the fields on that DocType. The pages do not state a price, a rate, a tax, or a balance. Money stays on Sales Invoice, Payment Entry, Journal Entry, Stock Entry, and the buying documents.
 
 No new DocType, role, module, or workspace shortcut. `hooks.py` is not edited. No column is dropped. The legacy Vehicle Unit file is not given new fields. Both Vehicle Unit JSON files point at `/autods-docs/vehicle-unit`. That page describes the Vehicle Sales form and lists the legacy file's fields under a separate heading. Child tables get the same property and their own page.
+
+## ADR-052 — VIN Decode field list
+
+Date: 12 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. Phase 4 starts with a saved decode in Vehicle Sales. The desk names an existing Vehicle Unit. The controller writes the unit's make, model, and year as text. VINCheck stays the shell ADR-031 left. Chassis stays Vehicle Unit `code`. No new module. One shortcut is added on the Vehicle Sales workspace, col 4, after Test Drive. `hooks.py` is not edited. No column is dropped. No Currency, percent, or amount. Parts demand and workshop load stay out of this row.
+
+| Field | Choice |
+|---|---|
+| `vehicle_unit` | Link to Vehicle Unit. Required. The unit must exist. Plate, chassis, engine, and code are not copied. The desk chooses it. The controller does not write the unit. |
+| `decoded_make` | Data. Label Make. Read only. The controller writes the make stored on the unit, as text. Blank stays blank. |
+| `decoded_model` | Data. Label Model. Read only. The controller writes the model stored on the unit, as text. Blank stays blank. |
+| `decoded_year` | Data. Label Year. Read only. The controller writes `year_model` from the unit as text. Blank stays blank. A stored zero stays blank. A negative year is rejected. |
+| `status` | Draft, then Submitted. Cancel returns Draft and does not change the unit or the three texts. |
+| Amounts | Not fields. No Sales Invoice link. |
+
+Series `VIN-.YYYY.-`. System Manager and Sales User. No new role. The form shows the three texts when the unit is chosen. The controller writes them again on save. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row. It does not read VINCheck.
+
+Still open: parts demand from compatibility, and workshop load from ShopFloor Schedule.
