@@ -136,6 +136,9 @@ PURPOSES = {
 		"Records a warranty claim for a sold unit and a repair order. "
 		"The Sales Invoice link is where warranty money is invoiced."
 	),
+	"Workshop Load Suggestion": (
+		"Records a suggested job count for one date. " "The count is a number of jobs. It is not an amount."
+	),
 }
 
 EXTRAS = {

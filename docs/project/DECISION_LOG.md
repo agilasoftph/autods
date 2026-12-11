@@ -561,3 +561,18 @@ Spareparts DocType **Parts Demand Suggestion** (`autods/spareparts/doctype/parts
 The controller writes the Item and the count again on save and on submit. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row.
 
 Workshop load stays open.
+
+## ADR-054 — Workshop Load Suggestion field list
+
+Date: 12 December 2026 (Asia/Manila). The desk names one date and records a suggested job count. The count is an Int. It is a number of jobs. No Currency. The same row is in `docs/autods/DECISION_LOG.md`. No new Frappe module is created, so no desktop icon is added. Service already has its workspace. This row adds one shortcut, Workshop Load Suggestion, at col 3 after Sales Invoice. `hooks.py` is not edited. No column is dropped. ShopFloor Schedule is not read.
+
+Service DocType **Workshop Load Suggestion** (`autods/service/doctype/workshop_load_suggestion`). Series `WLS-.YYYY.-`. System Manager, Service User, and Service Manager may create, submit, cancel, and amend. System Manager may also delete. No new role.
+
+| Field | Choice |
+|---|---|
+| `load_date` | Date. Label Date. Required. A calendar day. Blank is rejected. A value that is not a date is rejected. Not `allow_on_submit`. |
+| `suggested_job_count` | Int. Label Suggested Job Count. Required. `non_negative`. Zero or more. Blank is rejected. A negative number is rejected. Not an amount. Not `allow_on_submit`. |
+| `status` | Select `Draft` then `Submitted`. Default Draft. Read only. Not copied on amend. Not `allow_on_submit`. Save stores Draft. Submit stores Submitted. Cancel stores Draft and does not change the date or the count. A draft cannot be labeled Submitted. |
+| Amounts | Not fields. No Sales Invoice link. No Job Card. |
+
+The controller writes the date and the count again on save and on submit. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row.
