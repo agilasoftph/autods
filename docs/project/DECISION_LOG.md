@@ -478,3 +478,22 @@ Vehicle Sales DocType **Release Authorization** (`autods/vehicle_sales/doctype/r
 The form script reads the customer name and the unit when the order is chosen. The controller overwrites both on save and on submit. The delivery checklist, `odometer_reading`, `gate_pass`, `released_on`, and `released_by` stay on Vehicle Delivery Note. This document does not link that note and does not write those stamps. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row, and it does not create a Vehicle Delivery Note.
 
 Still open: blocking Vehicle Delivery Note submit until this authorization exists; a second authorization for the same order.
+
+## ADR-049 — Assignment field list
+
+Date: 11 December 2026 (Asia/Manila). This row records which User is responsible for a vehicle sale. The quote, the order, and the delivery already have `salesperson` as a link to Sales Person. Those fields stay. This document does not copy that link and does not write it. The same row is in `docs/autods/DECISION_LOG.md`. No new Frappe module is created, so no desktop icon is added. Vehicle Sales already has its 12-column workspace. This row adds one shortcut, Assignment, at col 4 after Release Authorization. Discount Approval, Pre-Delivery Inspection, and Release Authorization already fill the row above it. `hooks.py` is not edited. No column is dropped. No Currency, percent, or amount.
+
+Vehicle Sales DocType **Assignment** (`autods/vehicle_sales/doctype/assignment`). Series `AS-.YYYY.-`. System Manager and Sales User may create, submit, cancel, and amend. System Manager may also delete. No new role.
+
+| Field | Choice |
+|---|---|
+| `vehicle_sales_order` | Link to Vehicle Sales Order. Required. The order must exist. `docstatus` 2 is rejected. `docstatus` 0 and 1 are accepted. |
+| `salesperson` | Link to User. Label Salesperson. Required. Whitespace is empty. When set, the User must exist. The user's name is not copied. Not read only. Not `allow_on_submit`. Not fetched from the order's Sales Person. |
+| `customer_name` | Data. Label Customer Name. Read only. The controller copies it from the order. A blank source stays blank. Not `allow_on_submit`. |
+| `vehicle_unit` | Link to Vehicle Unit. Read only. The controller copies it from the order. The order must name a unit, and that unit must exist. Plate, chassis, engine, and `code` are not copied. Not `allow_on_submit`. |
+| `status` | Select `Draft` then `Submitted`. Default Draft. Read only. Not copied on amend. Not `allow_on_submit`. Save stores Draft. Submit stores Submitted. Cancel stores Draft and does not change the order, the User, or the unit. A draft cannot be labeled Submitted. |
+| Amounts | Not fields. No percent. No commission amount. No Sales Invoice link. |
+
+The form script reads the customer name and the unit when the order is chosen. It does not set `salesperson`. The controller overwrites the User, the name, and the unit on save and on submit. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row, and it does not change the Sales Person link on the quote, the order, or the delivery.
+
+Still open: requiring one assignment before the order is submitted; a second User for the same order.
