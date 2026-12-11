@@ -422,3 +422,25 @@ Repair Order (`autods/service/doctype/repair_order`). The rules live in `autods/
 Blank `principal_decision` saves. Accepted, Partial, and Rejected save. Any other value raises. Partial adds no amount. Mileage stays the existing `odometer` Data field. No Int named `mileage` is added. No Currency is added. Warranty Claim JSON gains no fields. Repair Order status stays Draft, Submitted, Completed, and Cancelled.
 
 These controllers do not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row.
+
+## ADR-046 — Discount Approval field list
+
+Date: 11 December 2026 (Asia/Manila). The quote and the order already store the discount. No controller records a second approver. This row is that record. The same row is in `docs/autods/DECISION_LOG.md`. No new Frappe module is created, so no desktop icon is added. Vehicle Sales already has its 12-column workspace. This row adds one shortcut, Discount Approval, on its own row at col 4, after the Sales Invoice shortcut. `hooks.py` is not edited. Logo and favicon files are not edited. No column is dropped.
+
+Vehicle Sales DocType **Discount Approval** (`autods/vehicle_sales/doctype/discount_approval`). Series `DA-.YYYY.-`. System Manager and Sales User may create, submit, cancel, and amend. System Manager may also delete. No new role.
+
+| Field | Choice |
+|---|---|
+| `vehicle_sales_quote` | Link to Vehicle Sales Quote. Optional on the form. Exactly one of this and `vehicle_sales_order`. Whitespace is empty. When set, the quote must exist. `docstatus` 2 is rejected. `docstatus` 0 and 1 are accepted. |
+| `vehicle_sales_order` | Link to Vehicle Sales Order. The same pair rule. When set, the order must exist. `docstatus` 2 is rejected. |
+| `customer_name` | Data. Label Customer Name. Read only. The user does not type it. On validate and before submit the controller copies it from the named quote or order. A blank source stays blank. A client value that differs does not persist. Not `allow_on_submit`. |
+| `vehicle_unit` | Link to Vehicle Unit. Read only. The controller copies it from the named document. Blank stays blank. When set, the unit must exist. Plate, chassis, engine, and `code` are not copied. Not `allow_on_submit`. |
+| `status` | Select `Draft` then `Submitted`. Default Draft. Read only. Not copied on amend. Not `allow_on_submit`. Save stores Draft. Submit stores Submitted. Cancel stores Draft and does not change the quote, the order, the unit, or the invoice. A draft cannot be labeled Submitted. |
+| `sales_invoice` | Link to Sales Invoice. Optional. The only money link. No Currency, percent, or amount. When set, the invoice must exist and must not be cancelled. |
+| Amounts | Not fields. `discount_amount` and `additional_discount_percentage` stay on the quote and the order. |
+
+`show_title_field_in_link` is set on Vehicle Unit so the link shows `plate_no`. No Vehicle Unit column is added. `autoname` stays `field:code`. Permissions stay System Manager only. The form script reads the customer name and the unit when the quote or the order is chosen, and it clears the other link. The controller overwrites both on save and on submit.
+
+The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row.
+
+Still open: blocking submit of the quote, the order, or the invoice until an approval exists; a second approval for the same deal; requiring the invoice to match the order; a threshold.
