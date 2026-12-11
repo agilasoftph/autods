@@ -497,3 +497,23 @@ Vehicle Sales DocType **Assignment** (`autods/vehicle_sales/doctype/assignment`)
 The form script reads the customer name and the unit when the order is chosen. It does not set `salesperson`. The controller overwrites the User, the name, and the unit on save and on submit. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row, and it does not change the Sales Person link on the quote, the order, or the delivery.
 
 Still open: requiring one assignment before the order is submitted; a second User for the same order.
+
+## ADR-050 — Test Drive field list
+
+Date: 11 December 2026 (Asia/Manila). This row records a drive. The desk names the unit, one Customer or a prospect name, the User responsible for the drive, and when it starts. The prospect name is text. It is not a link to Prospect, Lead, or Opportunity. The same row is in `docs/autods/DECISION_LOG.md`. No new Frappe module is created, so no desktop icon is added. Vehicle Sales already has its 12-column workspace. This row adds one shortcut, Test Drive, at col 4 after Assignment. `hooks.py` is not edited. No column is dropped. No Currency, percent, or amount.
+
+Vehicle Sales DocType **Test Drive** (`autods/vehicle_sales/doctype/test_drive`). Series `TD-.YYYY.-`. System Manager and Sales User may create, submit, cancel, and amend. System Manager may also delete. No new role.
+
+| Field | Choice |
+|---|---|
+| `vehicle_unit` | Link to Vehicle Unit. Required. The unit must exist. The desk chooses it. It is not read only and it is not copied from an order. Plate, chassis, engine, and `code` are not copied. Not `allow_on_submit`. |
+| `customer` | Link to Customer. Optional on the form. Exactly one of this and `prospect_name`. Whitespace is empty. When set, the Customer must exist. Not read only. Not `allow_on_submit`. |
+| `prospect_name` | Data. Label Prospect Name. Optional on the form. The desk types it. Exactly one of this and `customer`. Whitespace is empty. Not a link. Not read only. Not `allow_on_submit`. |
+| `salesperson` | Link to User. Label Salesperson. Required. Whitespace is empty. When set, the User must exist. The user's name is not copied. Not the Sales Person link on the quote, the order, or the delivery. Not `allow_on_submit`. |
+| `starts_on` | Datetime. Label Starts On. Required. Whitespace is empty. Not `allow_on_submit`. |
+| `status` | Select `Draft` then `Submitted`. Default Draft. Read only. Not copied on amend. Not `allow_on_submit`. Save stores Draft. Submit stores Submitted. Cancel stores Draft and does not change the unit or the User. A draft cannot be labeled Submitted. |
+| Amounts | Not fields. No percent. No end time. No odometer. No Sales Invoice link. No Vehicle Sales Order link. |
+
+The form script clears `prospect_name` when a Customer is set, and clears `customer` when a prospect name is typed. It does not read the Customer, the unit, or the User. The controller overwrites the unit, the party, the User, and the start on save and on submit. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row.
+
+Still open: an end time, a return odometer, and blocking another sale of the unit while the drive is out.
