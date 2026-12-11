@@ -291,3 +291,19 @@ Repair Order (`autods/service/doctype/repair_order`). The rules live in `autods/
 Blank `principal_decision` saves. Accepted, Partial, and Rejected save. Any other value raises. Partial adds no amount. Mileage stays the existing `odometer` Data field. No Int named `mileage` is added. No Currency is added. Warranty Claim JSON gains no fields. Repair Order status stays Draft, Submitted, Completed, and Cancelled.
 
 These controllers do not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row.
+
+## ADR-046 — Discount Approval field list
+
+Date: 11 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. The quote and the order already store the discount. This row records the approval without a second copy of the amount. Series `DA-.YYYY.-`. Home is Vehicle Sales. System Manager and Sales User may create, submit, cancel, and amend. System Manager may also delete. No new role. No new module, so no desktop icon. One shortcut is added on the Vehicle Sales 12-column workspace, col 4, after Sales Invoice. `hooks.py` is not edited. No column is dropped.
+
+| Field | Choice |
+|---|---|
+| `vehicle_sales_quote` | Link. Exactly one of this and the order. The named document must exist. A cancelled document is rejected. |
+| `vehicle_sales_order` | Link. The same pair rule. |
+| `customer_name` | Data. Read only. The controller copies it from the named quote or order. Blank stays blank. |
+| `vehicle_unit` | Link to Vehicle Unit. Read only. The controller copies it. Blank stays blank. When set, the unit must exist. Plate, chassis, engine, and code are not copied. |
+| `status` | Draft, then Submitted. Cancel returns Draft and does not change the quote, the order, the unit, or the invoice. |
+| `sales_invoice` | Optional link. No Currency, percent, or amount. |
+| Amounts | Not fields. The discount stays on the quote, the order, and the Sales Invoice. |
+
+`show_title_field_in_link` is set on Vehicle Unit so the link shows the plate. No Vehicle Unit field is added. The form shows the name and the unit when the deal is chosen. The controller writes them again on save. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row.
