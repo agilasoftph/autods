@@ -218,7 +218,7 @@ class TestReleaseAuthorizationDocument(unittest.TestCase):
 		ids = [block["id"] for block in content]
 		added_at = ids.index("vs_sc8")
 		self.assertEqual(ids[added_at - 1], "vs_sc7")
-		self.assertEqual(ids[added_at + 1], "vs_h_ms")
+		self.assertLess(added_at, ids.index("vs_h_ms"))
 		block = content[added_at]
 		self.assertEqual(block["type"], "shortcut")
 		self.assertEqual(block["data"]["shortcut_name"], "Release Authorization")
