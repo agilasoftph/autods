@@ -321,3 +321,17 @@ Date: 11 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_
 | Amounts | Not fields. No Sales Invoice link. |
 
 The form shows the name and the unit when the order is chosen. The controller writes them again on save. This document does not link the Vehicle Delivery Note. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row, and it does not create a delivery note.
+
+## ADR-048 — Release Authorization field list
+
+Date: 11 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. Vehicle Sales owns the unit at handover. The delivery checklist, odometer reading, gate pass, `released_on`, and `released_by` stay on Vehicle Delivery Note. Paper release stays `paper_release_date` on Registration. This document records that the unit may be released. It is not a checklist line. Series `RA-.YYYY.-`. System Manager and Sales User. No new role. No new module. One shortcut is added on the Vehicle Sales workspace, col 4, beside Pre-Delivery Inspection. `hooks.py` is not edited. No column is dropped. No Currency, percent, or amount.
+
+| Field | Choice |
+|---|---|
+| `vehicle_sales_order` | Link. Required. The order must exist. A cancelled order is rejected. |
+| `customer_name` | Data. Read only. The controller copies it from the order. Blank stays blank. |
+| `vehicle_unit` | Link to Vehicle Unit. Read only. The controller copies it from the order. The order must name a unit, and that unit must exist. Plate, chassis, engine, and code are not copied. |
+| `status` | Draft, then Submitted. Cancel returns Draft and does not change the order or the unit. |
+| Amounts | Not fields. No Sales Invoice link. |
+
+The form shows the name and the unit when the order is chosen. The controller writes them again on save. This document does not link the Vehicle Delivery Note and does not write `released_on` or `released_by`. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row, and it does not create a delivery note.

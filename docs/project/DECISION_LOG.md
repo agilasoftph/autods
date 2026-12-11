@@ -460,3 +460,21 @@ Vehicle Sales DocType **Pre-Delivery Inspection** (`autods/vehicle_sales/doctype
 | Amounts | Not fields. No Sales Invoice link. |
 
 The form script reads the customer name and the unit when the order is chosen. The controller overwrites both on save and on submit. The delivery checklist, `odometer_reading`, and `gate_pass` stay on Vehicle Delivery Note. This document does not link that note. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row, and it does not create a Vehicle Delivery Note.
+
+## ADR-048 — Release Authorization field list
+
+Date: 11 December 2026 (Asia/Manila). The delivery checklist, odometer reading, Gate Pass No, `released_on`, and `released_by` stay on Vehicle Delivery Note. Paper release stays `paper_release_date` on Registration. This row is the authorization a salesperson records that the unit may be released. It is not a checklist line. The same row is in `docs/autods/DECISION_LOG.md`. No new Frappe module is created, so no desktop icon is added. Vehicle Sales already owns the unit at handover and already has its 12-column workspace. This row adds one shortcut, Release Authorization, at col 4 beside Pre-Delivery Inspection. Those three shortcuts, with Discount Approval, fill one row. `hooks.py` is not edited. No column is dropped. No Currency, percent, or amount.
+
+Vehicle Sales DocType **Release Authorization** (`autods/vehicle_sales/doctype/release_authorization`). Series `RA-.YYYY.-`. System Manager and Sales User may create, submit, cancel, and amend. System Manager may also delete. No new role.
+
+| Field | Choice |
+|---|---|
+| `vehicle_sales_order` | Link to Vehicle Sales Order. Required. The order must exist. `docstatus` 2 is rejected. `docstatus` 0 and 1 are accepted. |
+| `customer_name` | Data. Label Customer Name. Read only. The controller copies it from the order. A blank source stays blank. The salesperson does not type it. Not `allow_on_submit`. |
+| `vehicle_unit` | Link to Vehicle Unit. Read only. The controller copies it from the order. The order must name a unit, and that unit must exist. Plate, chassis, engine, and `code` are not copied. Not `allow_on_submit`. |
+| `status` | Select `Draft` then `Submitted`. Default Draft. Read only. Not copied on amend. Not `allow_on_submit`. Save stores Draft. Submit stores Submitted. Cancel stores Draft and does not change the order or the unit. A draft cannot be labeled Submitted. |
+| Amounts | Not fields. No Sales Invoice link. |
+
+The form script reads the customer name and the unit when the order is chosen. The controller overwrites both on save and on submit. The delivery checklist, `odometer_reading`, `gate_pass`, `released_on`, and `released_by` stay on Vehicle Delivery Note. This document does not link that note and does not write those stamps. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row, and it does not create a Vehicle Delivery Note.
+
+Still open: blocking Vehicle Delivery Note submit until this authorization exists; a second authorization for the same order.
