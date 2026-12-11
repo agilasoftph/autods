@@ -1,13 +1,14 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Trade In (ADR-032, ADR-035).
+"""Trade In (ADR-032, ADR-035, ADR-045).
 
 The trade-in links a Vehicle Sales Order and the acquired Vehicle Unit. The
 appraisal stores an odometer, a condition, and whether the incoming
-registration is encumbered. The allowance stays on the linked Sales Invoice.
+registration is encumbered. Optional text stores the incoming registration
+and the transfer document. The allowance stays on the linked Sales Invoice.
 This controller does not create that invoice, a journal, a payment, a
-cost-ledger row, or a Vehicle Unit.
+cost-ledger row, or a Vehicle Unit, and it does not require a party.
 """
 
 import frappe
@@ -43,6 +44,8 @@ class TradeIn(Document):
 				odometer=self.odometer,
 				condition=self.condition,
 				encumbered=self.encumbered,
+				incoming_registration=self.incoming_registration,
+				transfer_document=self.transfer_document,
 				status=self.status,
 				docstatus=self.docstatus,
 				submitting=submitting,

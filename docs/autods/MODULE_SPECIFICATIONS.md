@@ -26,7 +26,7 @@ Frappe module names stay AutoDS, Vehicle Sales, Service, Spareparts, and Sales a
 
 **Built slice (ADR-034, ADR-037, ADR-044):** Registration in Vehicle Sales. Fields are `vehicle_unit` (required; status must be Sold), `filing_date` (optional Date), `filed_by` (optional link to User), `receipt_number` (optional), `certificate_number` (optional), `sales_invoice` (optional link; no amount on the registration), and `status` Draft then Submitted. Series `RG-.YYYY.-`. filing_date, filed_by (User), receipt_number, and certificate_number are already optional. The registration does not copy the unit and does not post a ledger. The fee is not a column. LTO, OR, and CR are not labels, not links, and not statuses.
 
-**Still open:** paper release. Paper release stays off the form. The fee line stays on the Sales Invoice.
+Paper release is `paper_release_date` on Registration. `financing` and `vehicle_delivery_note` are links on Registration. The fee line stays on the Sales Invoice.
 
 **Class:** ENHANCE.
 
@@ -80,7 +80,7 @@ Frappe module names stay AutoDS, Vehicle Sales, Service, Spareparts, and Sales a
 
 **Built slice (ADR-031):** Warranty Claim in Service. Fields are `vehicle_unit` (required, unit status Sold), `repair_order` (required, same unit), `sales_invoice` (optional link; no amount on the claim), and `status` Draft then Submitted. Series `WC-.YYYY.-`. The claim does not post a ledger. Warranty billing is still the Repair Order Sales Invoice.
 
-**Still open:** eligibility, coverage, campaign, partial approval, failed-part return, and recall. VINCheck stays a shell.
+Failure date, coverage, campaign, failed-part return, and principal decision live on Repair Order (`failure_date`, `coverage`, `campaign`, `failed_part_return`, `principal_decision`). Partial adds no amount. **Still open:** recall. VINCheck stays a shell.
 
 **Class:** ENHANCE the slice. CREATE the rest when those fields are decided.
 
@@ -111,7 +111,7 @@ Repair Order `insurance_company` is a Link to Customer, not to Insurance Company
 
 **Built slice (ADR-032, ADR-035):** Trade In in Vehicle Sales. Fields are `vehicle_sales_order` (required; the order names the unit being sold), `acquired_vehicle_unit` (required; a different Vehicle Unit), `odometer` (optional whole number, zero or more), `condition` (optional Good, Fair, or Poor), `encumbered` (check; the incoming registration carries a security interest), `sales_invoice` (optional link; no amount on the trade-in), and `status` Draft then Submitted. Series `TI-.YYYY.-`. The trade-in does not create the unit and does not post a ledger. The allowance is not a column. It stays on the Sales Invoice.
 
-**Still open:** Supplier versus Customer, the incoming registration, and the transfer document. The allowance line or journal stays on ERPNext.
+Incoming registration is `incoming_registration` on Trade In. The transfer document is `transfer_document` on Trade In. **Still open:** Supplier versus Customer. The allowance line or journal stays on ERPNext.
 
 **Class:** ENHANCE the slice. CREATE the rest when those fields are decided.
 

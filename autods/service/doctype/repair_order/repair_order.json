@@ -52,6 +52,11 @@
   "insurance_claim_no",
   "insurance_company",
   "warranty",
+  "failure_date",
+  "coverage",
+  "campaign",
+  "failed_part_return",
+  "principal_decision",
   "section_insurance_billed_summary",
   "insurance_billed_services_total",
   "insurance_billed_parts_total",
@@ -439,6 +444,39 @@
    "label": "Warranty",
    "link_filters": "[[\"Customer\",\"custom_is_warranty\",\"=\",1]]",
    "options": "Customer"
+  },
+  {
+   "description": "When the failure happened. Blank is allowed.",
+   "fieldname": "failure_date",
+   "fieldtype": "Date",
+   "label": "Failure Date"
+  },
+  {
+   "description": "The coverage that applies. Blank is allowed.",
+   "fieldname": "coverage",
+   "fieldtype": "Data",
+   "label": "Coverage"
+  },
+  {
+   "description": "The campaign that applies. Blank is allowed.",
+   "fieldname": "campaign",
+   "fieldtype": "Data",
+   "label": "Campaign"
+  },
+  {
+   "default": "0",
+   "description": "Checked when the failed part goes back.",
+   "fieldname": "failed_part_return",
+   "fieldtype": "Check",
+   "label": "Failed Part Return"
+  },
+  {
+   "allow_on_submit": 1,
+   "description": "Accepted, Partial, or Rejected. Blank is allowed. Partial stores no amount. This is not Status.",
+   "fieldname": "principal_decision",
+   "fieldtype": "Select",
+   "label": "Principal Decision",
+   "options": "\nAccepted\nPartial\nRejected"
   },
   {
    "collapsible": 1,
@@ -998,7 +1036,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-06-30 14:19:26.220783",
+ "modified": "2026-12-11 08:40:00",
  "modified_by": "ejay.sambrano@agilasoft.com",
  "module": "Service",
  "name": "Repair Order",

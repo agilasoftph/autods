@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Trade In follows ADR-032 and ADR-035.
+"""Trade In follows ADR-032, ADR-035, and ADR-045.
 
 This file reads the DocType JSON and the controller source, and it imports
 ``trade_in_rules``, which does not import Frappe. A bench that has already
@@ -57,6 +57,8 @@ def _trade(**overrides):
 		"odometer": None,
 		"condition": None,
 		"encumbered": 0,
+		"incoming_registration": None,
+		"transfer_document": None,
 		"status": DRAFT,
 		"docstatus": 0,
 		"submitting": False,
@@ -203,3 +205,37 @@ class TestTradeInRules(unittest.TestCase):
 			_trade(condition="Wreck")
 		with self.assertRaises(TradeInError):
 			_trade(encumbered=2)
+
+	def test_incoming_registration_and_transfer_document_are_optional_text(self):
+		meta = _meta()
+		for name, label in (
+			("incoming_registration", "Incoming Registration"),
+			("transfer_document", "Transfer Document"),
+		):
+			field = _field(meta, name)
+			self.assertEqual(field["fieldtype"], "Data")
+			self.assertEqual(field["label"], label)
+			self.assertFalse(field.get("reqd"))
+			self.assertFalse(field.get("allow_on_submit"))
+			self.assertNotIn("options", field)
+		order = meta["field_order"]
+		self.assertLess(order.index("encumbered"), order.index("incoming_registration"))
+		self.assertLess(order.index("incoming_registration"), order.index("transfer_document"))
+		fieldnames = {field["fieldname"] for field in meta["fields"]}
+		for absent in ("supplier", "customer", "allowance"):
+			self.assertNotIn(absent, fieldnames)
+		links = {field.get("options") for field in meta["fields"] if field["fieldtype"] == "Link"}
+		self.assertNotIn("Registration", links)
+		self.assertNotIn("Supplier", links)
+		self.assertNotIn("Customer", links)
+		self.assertEqual(
+			_trade(incoming_registration="REG-1", transfer_document="Deed of sale"),
+			DRAFT,
+		)
+		self.assertEqual(_trade(incoming_registration=None, transfer_document=None), DRAFT)
+		self.assertEqual(_trade(incoming_registration="", transfer_document=""), DRAFT)
+		self.assertEqual(_trade(incoming_registration="   ", transfer_document="   "), DRAFT)
+		with self.assertRaises(TradeInError):
+			_trade(incoming_registration=1)
+		with self.assertRaises(TradeInError):
+			_trade(transfer_document=2)

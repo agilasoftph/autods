@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Registration follows ADR-034, ADR-037, and ADR-044.
+"""Registration follows ADR-034, ADR-037, ADR-044, and ADR-045.
 
 This file reads the DocType JSON and the controller source, and it imports
 ``registration_rules``, which does not import Frappe. A bench that has already
@@ -56,6 +56,15 @@ def _registration(**overrides):
 		"user_found": False,
 		"receipt_number": None,
 		"certificate_number": None,
+		"paper_release_date": None,
+		"financing": None,
+		"financing_found": False,
+		"financing_order": None,
+		"financing_order_found": False,
+		"financing_order_vehicle_unit": None,
+		"vehicle_delivery_note": None,
+		"delivery_found": False,
+		"delivery_vehicle_unit": None,
 		"sales_invoice": None,
 		"invoice_found": False,
 		"invoice_docstatus": None,
@@ -112,11 +121,13 @@ class TestRegistrationDocument(unittest.TestCase):
 			tokens = {token.upper() for token in _LABEL_TOKENS.findall(field.get("label") or "")}
 			self.assertTrue(_BANNED_LABEL_TOKENS.isdisjoint(tokens), field.get("label"))
 		source = REGISTRATION_PY.read_text(encoding="utf-8")
-		self.assertIn("evaluate_registration", source)
-		self.assertNotIn("insert(", source)
-		for word in MONEY_WORDS:
-			self.assertNotIn(word, source)
 		rules = RULES_PY.read_text(encoding="utf-8")
+		self.assertIn("evaluate_registration", source)
+		for path, text in ((REGISTRATION_PY, source), (RULES_PY, rules)):
+			self.assertNotIn("insert(", text, path.name)
+			self.assertNotIn("released_on", text, path.name)
+			for word in (*MONEY_WORDS, "Stock Entry"):
+				self.assertNotIn(word, text, path.name)
 		self.assertNotIn("sys.modules", rules)
 		self.assertNotIn("import frappe", rules)
 
@@ -147,17 +158,18 @@ class TestRegistrationDocument(unittest.TestCase):
 			"official_receipt",
 			"certificate_of_registration",
 			"release_date",
-			"paper_release_date",
 			"conduction_sticker",
 			"chattel_mortgage",
 			"compulsory_cover",
-			"financing",
-			"vehicle_delivery_note",
 			"fee_amount",
 		):
 			self.assertNotIn(refused, fieldnames)
 		links = {field["options"] for field in meta["fields"] if field["fieldtype"] == "Link"}
-		self.assertEqual(links, {"Vehicle Unit", "Sales Invoice", "User"})
+		self.assertEqual(
+			links,
+			{"Vehicle Unit", "Sales Invoice", "User", "Financing", "Vehicle Delivery Note"},
+		)
+		self.assertNotIn("Customer", links)
 		filing_date = _field(meta, "filing_date")
 		self.assertEqual(filing_date["fieldtype"], "Date")
 		self.assertEqual(filing_date["label"], "Filing Date")
@@ -305,6 +317,172 @@ class TestRegistrationRules(unittest.TestCase):
 		with self.assertRaises(RegistrationError) as raised:
 			_registration(certificate_number=200)
 		self.assertEqual(str(raised.exception), "Certificate Number must be text.")
+
+	def test_paper_release_is_the_only_field_allowed_on_submit(self):
+		meta = _meta()
+		flagged = [field["fieldname"] for field in meta["fields"] if field.get("allow_on_submit")]
+		self.assertEqual(flagged, ["paper_release_date"])
+		paper = _field(meta, "paper_release_date")
+		self.assertEqual(paper["fieldtype"], "Date")
+		self.assertEqual(paper["label"], "Paper Release Date")
+		self.assertEqual(paper["allow_on_submit"], 1)
+		self.assertFalse(paper.get("reqd"))
+		for name, options in (
+			("financing", "Financing"),
+			("vehicle_delivery_note", "Vehicle Delivery Note"),
+		):
+			field = _field(meta, name)
+			self.assertEqual(field["fieldtype"], "Link")
+			self.assertEqual(field["options"], options)
+			self.assertFalse(field.get("reqd"))
+			self.assertFalse(field.get("allow_on_submit"))
+		order = meta["field_order"]
+		self.assertEqual(order[order.index("certificate_number") + 1], "paper_release_date")
+		self.assertLess(order.index("financing"), order.index("sales_invoice"))
+		self.assertLess(order.index("vehicle_delivery_note"), order.index("sales_invoice"))
+		self.assertNotIn("Currency", {field["fieldtype"] for field in meta["fields"]})
+		self.assertNotIn("customer", {field["fieldname"] for field in meta["fields"]})
+
+	def test_blank_paper_release_date_saves(self):
+		self.assertEqual(_registration(filing_date="2026-12-11"), DRAFT)
+		self.assertEqual(_registration(paper_release_date=None), DRAFT)
+		self.assertEqual(_registration(paper_release_date=""), DRAFT)
+		self.assertEqual(_registration(paper_release_date="   ", filing_date="2026-12-11"), DRAFT)
+
+	def test_paper_release_on_or_after_filing_date_saves(self):
+		self.assertEqual(
+			_registration(filing_date="2026-12-11", paper_release_date="2026-12-12"),
+			DRAFT,
+		)
+		self.assertEqual(
+			_registration(filing_date=date(2026, 12, 11), paper_release_date="2026-12-11"),
+			DRAFT,
+		)
+
+	def test_paper_release_before_filing_date_raises(self):
+		with self.assertRaises(RegistrationError) as raised:
+			_registration(filing_date="2026-12-11", paper_release_date="2026-12-10")
+		self.assertEqual(str(raised.exception), "Paper Release Date must be on or after Filing Date.")
+		with self.assertRaises(RegistrationError):
+			_registration(
+				filing_date=datetime(2026, 12, 11, 0, 30),
+				paper_release_date="2026-12-10",
+			)
+
+	def test_paper_release_on_the_same_calendar_day_passes(self):
+		self.assertEqual(
+			_registration(
+				filing_date=datetime(2026, 12, 11, 23, 59),
+				paper_release_date=date(2026, 12, 11),
+			),
+			DRAFT,
+		)
+		self.assertEqual(
+			_registration(
+				filing_date=date(2026, 12, 11),
+				paper_release_date=datetime(2026, 12, 11, 0, 1),
+			),
+			DRAFT,
+		)
+
+	def test_paper_release_with_a_blank_filing_date_saves(self):
+		self.assertEqual(_registration(paper_release_date="2026-12-11", filing_date=None), DRAFT)
+		self.assertEqual(_registration(paper_release_date="2026-12-11", filing_date=""), DRAFT)
+		self.assertEqual(_registration(paper_release_date=date(2026, 12, 11), filing_date="   "), DRAFT)
+
+	def test_unparseable_paper_release_date_raises(self):
+		for paper_release_date in ("2026-13-01", "11/12/2026", "20261211", "not-a-date", 20261211, True):
+			with self.assertRaises(RegistrationError) as raised:
+				_registration(paper_release_date=paper_release_date, filing_date=None)
+			self.assertEqual(str(raised.exception), "Paper Release Date must be a date.")
+
+	def test_blank_financing_saves(self):
+		self.assertEqual(_registration(financing=None), DRAFT)
+		self.assertEqual(_registration(financing=""), DRAFT)
+		self.assertEqual(_registration(financing="   "), DRAFT)
+
+	def test_financing_must_name_this_unit(self):
+		with self.assertRaises(RegistrationError) as raised:
+			_registration(financing="FN-MISSING", financing_found=False)
+		self.assertEqual(str(raised.exception), "Financing was not found.")
+		with self.assertRaises(RegistrationError) as raised:
+			_registration(
+				financing="FN-1",
+				financing_found=True,
+				financing_order="VSO-MISSING",
+				financing_order_found=False,
+			)
+		self.assertEqual(str(raised.exception), "Vehicle Sales Order was not found.")
+		with self.assertRaises(RegistrationError) as raised:
+			_registration(
+				financing="FN-1",
+				financing_found=True,
+				financing_order="",
+				financing_order_found=False,
+			)
+		self.assertEqual(str(raised.exception), "Vehicle Sales Order was not found.")
+		for unit in ("", None, "   "):
+			with self.assertRaises(RegistrationError) as raised:
+				_registration(
+					financing="FN-1",
+					financing_found=True,
+					financing_order="VSO-1",
+					financing_order_found=True,
+					financing_order_vehicle_unit=unit,
+				)
+			self.assertEqual(str(raised.exception), "Vehicle Sales Order must name this Vehicle Unit.")
+		with self.assertRaises(RegistrationError) as raised:
+			_registration(
+				financing="FN-1",
+				financing_found=True,
+				financing_order="VSO-1",
+				financing_order_found=True,
+				financing_order_vehicle_unit="OTHER",
+			)
+		self.assertEqual(str(raised.exception), "Vehicle Sales Order must name this Vehicle Unit.")
+		self.assertEqual(
+			_registration(
+				financing="FN-1",
+				financing_found=True,
+				financing_order="VSO-1",
+				financing_order_found=True,
+				financing_order_vehicle_unit="UNIT-1",
+			),
+			DRAFT,
+		)
+
+	def test_blank_delivery_saves(self):
+		self.assertEqual(_registration(vehicle_delivery_note=None), DRAFT)
+		self.assertEqual(_registration(vehicle_delivery_note=""), DRAFT)
+		self.assertEqual(_registration(vehicle_delivery_note="   "), DRAFT)
+
+	def test_delivery_must_name_this_unit(self):
+		with self.assertRaises(RegistrationError) as raised:
+			_registration(vehicle_delivery_note="VDN-MISSING", delivery_found=False)
+		self.assertEqual(str(raised.exception), "Vehicle Delivery Note was not found.")
+		for unit in ("", None, "   "):
+			with self.assertRaises(RegistrationError) as raised:
+				_registration(
+					vehicle_delivery_note="VDN-1",
+					delivery_found=True,
+					delivery_vehicle_unit=unit,
+				)
+			self.assertEqual(str(raised.exception), "Vehicle Delivery Note must name this Vehicle Unit.")
+		with self.assertRaises(RegistrationError) as raised:
+			_registration(
+				vehicle_delivery_note="VDN-1",
+				delivery_found=True,
+				delivery_vehicle_unit="OTHER",
+			)
+		self.assertEqual(str(raised.exception), "Vehicle Delivery Note must name this Vehicle Unit.")
+		self.assertEqual(
+			_registration(
+				vehicle_delivery_note="VDN-1",
+				delivery_found=True,
+				delivery_vehicle_unit="UNIT-1",
+			),
+			DRAFT,
+		)
 
 	def test_draft_invoice_for_this_unit_stays_draft(self):
 		self.assertEqual(
