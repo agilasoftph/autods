@@ -95,6 +95,8 @@ class TestDeskLayout(unittest.TestCase):
 			"Service": APP / "service/workspace/service/service.json",
 			"Spareparts": APP / "spareparts/workspace/spareparts/spareparts.json",
 			"Sales and Pricing": APP / "sales_and_pricing/workspace/sales_and_pricing/sales_and_pricing.json",
+			"Principal Management": APP
+			/ "principal_management/workspace/principal_management/principal_management.json",
 		}
 		for name, path in pages.items():
 			page = _load(path)
