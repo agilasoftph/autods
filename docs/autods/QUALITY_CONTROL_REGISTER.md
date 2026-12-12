@@ -216,3 +216,13 @@ ADR-055. `/repair-history` lists submitted Repair Orders for a Portal User: `doc
 `python3 -m unittest autods.service.test_repair_history`
 
 31 tests, 0 failures.
+
+## ADR-056 Customer warranty details
+
+Recorded 12 December 2026 (Asia/Manila).
+
+ADR-056. `/warranty-details` lists a submitted Warranty Claim for a Portal User only when the Repair Order named on the claim belongs to that customer. Status Draft and cancelled claims are absent. The line is the claim name, the repair order, the failure date, the coverage text, and Submitted. No amount, plate, chassis, engine, unit name, or Sales Invoice. No new DocType. `hooks.py` is not edited. `customer_portal.html` stays unwired. Repair history is unchanged. No commission DocType. The test reads the www files and imports `warranty_details_rules`, which does not import Frappe.
+
+`python3 -m unittest autods.service.test_warranty_details`
+
+21 tests, 0 failures.

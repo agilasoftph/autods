@@ -1,0 +1,16 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Warranty Details") }}{% endblock %}
+
+{% block page_content %}
+<h1>{{ _("Warranty Details") }}</h1>
+{% if message %}
+<p>{{ message }}</p>
+{% else %}
+<ul>
+	{% for claim in claims %}
+	<li>{{ claim.line }}</li>
+	{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
