@@ -292,13 +292,16 @@ class RepairEstimate(Document):
 	@frappe.whitelist()
 	def fetch_template_items(self, service_template=None):
 		"""Fetch charges and service inspections from Service Template (Actions → Load Service Template)."""
-		from autods.service.template_charges import apply_template_terms, charge_row_from_template
+		from autods.service.template_charges import (
+			apply_template_terms,
+			assert_template_apply_target,
+			authorize_template_apply,
+			charge_row_from_template,
+		)
 
-		if not service_template:
-			frappe.throw(_("Please select a Service Template"))
+		template, authorized_name = authorize_template_apply(self, service_template)
 		template_name = service_template
 		try:
-			template = frappe.get_doc("Service Template", template_name)
 			self.service_template = template_name
 			apply_template_terms(self, template)
 			self.charges = []
@@ -335,8 +338,9 @@ class RepairEstimate(Document):
 			self.calculate_bill_to_summaries()
 			ch = self.charges or []
 			frappe.msgprint(_("Items fetched from Service Template {0}").format(frappe.bold(template_name)))
-			if self.name:
-				self.save(ignore_permissions=True)
+			if authorized_name:
+				assert_template_apply_target(self, authorized_name)
+				self.save()
 			return {
 				"service_items_count": len([r for r in ch if (r.service_item_type or "").strip() == "Service"]),
 				"spareparts_count": len([r for r in ch if (r.service_item_type or "").strip() == "Spareparts"]),
@@ -346,8 +350,8 @@ class RepairEstimate(Document):
 				),
 				"doc": self.as_dict(),
 			}
-		except frappe.DoesNotExistError:
-			frappe.throw(_("Service Template {0} not found").format(frappe.bold(template_name)))
+		except frappe.PermissionError:
+			raise
 		except Exception as e:
 			frappe.log_error(f"Error fetching template items: {str(e)}", "Repair Estimate - Fetch Template")
 			frappe.throw(_("Error fetching items from template: {0}").format(str(e)))
@@ -575,8 +579,10 @@ def create_repair_order(doctype=None, name=None):
 @frappe.whitelist()
 def fetch_template_items(doctype=None, name=None, service_template=None, doc=None):
 	"""Module-level wrapper for RepairEstimate.fetch_template_items (supports new/saved docs)."""
+	from autods.service.template_charges import load_template_apply_target
+
 	if not doctype:
-		doctype = frappe.form_dict.get("doctype", "Repair Estimate")
+		doctype = frappe.form_dict.get("doctype")
 	if not name:
 		name = frappe.form_dict.get("name")
 	if not service_template:
@@ -584,25 +590,7 @@ def fetch_template_items(doctype=None, name=None, service_template=None, doc=Non
 	if not doc:
 		doc = frappe.form_dict.get("doc")
 
-	if doc:
-		if isinstance(doc, str):
-			try:
-				doc = frappe.parse_json(doc)
-			except Exception:
-				pass
-		if isinstance(doc, dict):
-			if doc.get("name"):
-				doc_obj = frappe.get_doc(doctype, doc["name"])
-			else:
-				doc_obj = frappe.new_doc(doctype)
-				doc_obj.update(doc)
-		else:
-			frappe.throw(_("Invalid document format"))
-	elif name:
-		doc_obj = frappe.get_doc(doctype, name)
-	else:
-		frappe.throw(_("Repair Estimate document is required"))
-
+	doc_obj = load_template_apply_target("Repair Estimate", doctype, name, doc)
 	result = doc_obj.fetch_template_items(service_template=service_template)
 	result["doc"] = doc_obj.as_dict()
 	return result
