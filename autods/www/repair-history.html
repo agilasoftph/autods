@@ -1,0 +1,16 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Repair History") }}{% endblock %}
+
+{% block page_content %}
+<h1>{{ _("Repair History") }}</h1>
+{% if message %}
+<p>{{ message }}</p>
+{% else %}
+<ul>
+	{% for order in orders %}
+	<li>{{ order.line }}</li>
+	{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

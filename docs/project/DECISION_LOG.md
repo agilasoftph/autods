@@ -576,3 +576,15 @@ Service DocType **Workshop Load Suggestion** (`autods/service/doctype/workshop_l
 | Amounts | Not fields. No Sales Invoice link. No Job Card. |
 
 The controller writes the date and the count again on save and on submit. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row.
+
+## ADR-055 — Customer repair history
+
+Date: 12 December 2026 (Asia/Manila). The route is `/repair-history`, from `autods/www/repair-history.html` and `autods/www/repair_history.py`. The same section is in `docs/autods/DECISION_LOG.md` and `docs/project/DECISION_LOG.md`.
+
+The portal session is the logged-in website user who has a Portal User row on a Customer (`user`, `parent`, `parenttype` Customer). Guest, a blank user, and a whitespace user are not a session. They are redirected to `/login?redirect-to=/repair-history` before any database read. The page reads `frappe.session.user` and does not assign it. A login with no Customer portal parent sees "This login is not a portal user for a customer." A portal user with a loaded list that produces no lines sees "There is no repair history."
+
+History is Repair Order `docstatus` integer 1 and status Draft, Submitted, or Completed. Status Cancelled is absent. `docstatus` 0 and `docstatus` 2 are absent. A submitted order whose status is still Draft is shown on purpose. ADR-028: status is not `allow_on_submit`, and the controller does not write Submitted, Completed, or Cancelled. The JSON default is Draft, so a submitted order can still say Draft.
+
+The line is the order name, the repair date (`YYYY-MM-DD` or blank), the Repair Type description or the stored code when that description is blank, and the status. One line per order name. No amounts. The page does not show plate, chassis, engine, address, email, mobile, odometer, advisor, or customer name.
+
+Later, not built: records of insurance, warranty details, next PMS, and requesting a service appointment. No new DocType. `hooks.py` is not edited. `customer_portal.html` stays unwired. Customer Notice and `/customer-notice` are unchanged. No commission DocType.

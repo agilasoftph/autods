@@ -206,3 +206,13 @@ ADR-041. Principal Target names one Vehicle Make. Status is Draft, then Submitte
 `python3 -m unittest autods.vehicle_sales.test_principal_target`
 
 16 tests, 0 failures.
+
+## ADR-055 Customer repair history
+
+Recorded 12 December 2026 (Asia/Manila).
+
+ADR-055. `/repair-history` lists submitted Repair Orders for a Portal User: `docstatus` 1 and status Draft, Submitted, or Completed. A submitted order whose status is still Draft is shown because ADR-028 does not rewrite status. Cancelled and `docstatus` 0 and 2 are absent. Guest and a blank user are redirected before a query. No amount, plate, chassis, engine, address, email, mobile, odometer, advisor, or customer name. No new DocType. `hooks.py` is not edited. `customer_portal.html` stays unwired. Customer Notice is unchanged. No commission DocType. The test reads the www files and imports `repair_history_rules`, which does not import Frappe.
+
+`python3 -m unittest autods.service.test_repair_history`
+
+31 tests, 0 failures.
