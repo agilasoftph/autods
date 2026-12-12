@@ -15,6 +15,7 @@
   "estimate_date",
   "validity_date",
   "repair_date",
+  "next_pms_date",
   "service_type",
   "repair_type",
   "service_advisor",
@@ -189,6 +190,11 @@
    "fieldname": "repair_date",
    "fieldtype": "Date",
    "label": "Repair Date"
+  },
+  {
+   "fieldname": "next_pms_date",
+   "fieldtype": "Date",
+   "label": "Next PMS Date"
   },
   {
    "fieldname": "service_type",

@@ -618,3 +618,15 @@ The portal session is the logged-in website user who has a Portal User row on a 
 A request inserts one draft Service Appointment. Status is Scheduled. The page does not submit it. Submitting on the desk sets Confirmed. The customer is one of this login's Portal User parents. A posted customer that is not one of those parents is rejected. One parent and a blank posted customer uses that parent. The date, the start, and the end are required. The end must be after the start. Expected completion is the appointment date, because the desk requires that date. Subject is optional and at most 140 characters. No vehicle, plate, advisor, or mobile. No amount. The portal user has no Service User permission, so the page inserts with `ignore_permissions` only after the rules accept the request. No Website User row is added. The page then lists that login's appointments as the name, the date, and the status. Another customer's appointment stays off the list.
 
 Later, not built: next PMS. No date for it is stored. No new DocType. `hooks.py` is not edited. `customer_portal.html` stays unwired. `/repair-history`, `/warranty-details`, and `/insurance-records` are unchanged. No commission DocType.
+
+## ADR-059 — Customer next PMS
+
+Date: 12 December 2026 (Asia/Manila). The route is `/next-pms`, from `autods/www/next-pms.html` and `autods/www/next_pms.py`. The same section is in `docs/autods/DECISION_LOG.md`.
+
+Repair Order gains an optional Date, `next_pms_date`, label Next PMS Date, on the Details tab immediately after Repair Date. No default. Not read only. Not allow_on_submit. The advisor types it on the draft. After submit it stays. It is not a status. It stores no amount.
+
+The portal session is the logged-in website user who has a Portal User row on a Customer. Guest, a blank user, and a whitespace user are redirected to `/login?redirect-to=/next-pms` before any database read. The page reads `frappe.session.user` and does not assign it. A login with no Customer portal parent sees "This login is not a portal user for a customer." A portal user whose loaded orders produce no date on or after the site date sees "There is no next PMS."
+
+The page shows one line: the repair order name and the date `YYYY-MM-DD`. The date is the earliest `next_pms_date` on or after the site date among that login's Repair Orders with `docstatus` integer 1 and status Draft, Submitted, or Completed. A tie keeps the name that sorts first. Another customer's order stays off the page. No amount, plate, chassis, engine, address, email, mobile, odometer, advisor, or customer name.
+
+Later, not built: a Principal Management module. Dealer Management is not a module, workspace, DocType, or desktop icon on develop. Vehicle Make and Principal Target stay in Vehicle Sales. No new module, desk icon, Module Workspace, or fifth dock button. No commission DocType. `hooks.py` is not edited. `customer_portal.html` stays unwired. `/repair-history`, `/warranty-details`, `/insurance-records`, and `/appointment-request` are unchanged.

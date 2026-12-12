@@ -440,6 +440,8 @@ def select_body(meta, field) -> str:
 
 def generated_body(meta, field, by_name, known: set[str]) -> str:
 	fieldtype = field.get("fieldtype") or ""
+	if meta.get("name") == "Repair Order" and field.get("fieldname") == "next_pms_date":
+		return "It is the next preventive-maintenance date. It is filled on this form."
 	if fieldtype == "Select":
 		return select_body(meta, field)
 	if fieldtype in {"Link", "Table"}:

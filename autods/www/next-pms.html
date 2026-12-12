@@ -1,0 +1,8 @@
+{% extends "templates/web.html" %}
+{% block title %}{{ _("Next PMS") }}{% endblock %}
+{% block page_content %}
+<h1>{{ _("Next PMS") }}</h1>
+{% if message %}
+<p>{{ message }}</p>
+{% endif %}
+{% endblock %}

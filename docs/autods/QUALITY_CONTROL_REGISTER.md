@@ -246,3 +246,13 @@ ADR-058. `/appointment-request` inserts one draft Service Appointment for a Port
 `python3 -m unittest autods.service.test_appointment_request`
 
 15 tests, 0 failures.
+
+## ADR-059 Customer next PMS
+
+Recorded 12 December 2026 (Asia/Manila).
+
+ADR-059. Optional Next PMS Date on Repair Order. `/next-pms` shows one date for the Portal User's own submitted repair orders. No amount. No new DocType. `hooks.py` is not edited. `customer_portal.html` stays unwired. Principal Management later. No commission DocType. The test reads the www files and imports `next_pms_rules`, which does not import Frappe.
+
+`python3 -m unittest autods.service.test_next_pms`
+
+26 tests, 0 failures.
