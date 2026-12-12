@@ -256,3 +256,13 @@ ADR-059. Optional Next PMS Date on Repair Order. `/next-pms` shows one date for 
 `python3 -m unittest autods.service.test_next_pms`
 
 26 tests, 0 failures.
+
+## ADR-060 Principal Management
+
+Recorded 13 December 2026 (Asia/Manila).
+
+ADR-060. Principal Management is a Frappe module. The desktop icon opens its sidebar and its 12-column workspace. The shortcuts and the card link Vehicle Make and Principal Target. Those DocTypes stay in Vehicle Sales. No new DocType. No amount. No dock button. `hooks.py` is not edited. No commission DocType. The test reads the JSON and does not import Frappe.
+
+`python3 -m unittest autods.test_principal_management autods.test_desk_layout`
+
+10 tests, 0 failures.

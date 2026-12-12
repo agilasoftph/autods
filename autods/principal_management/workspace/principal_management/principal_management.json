@@ -1,0 +1,81 @@
+{
+ "app": "autods",
+ "charts": [],
+ "content": "[{\"id\":\"pm_h_tx\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Principal</b></span>\",\"col\":12}},{\"id\":\"pm_sc1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Make\",\"col\":6}},{\"id\":\"pm_sc2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Principal Target\",\"col\":6}},{\"id\":\"pm_h_ms\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Existing records</b></span>\",\"col\":12}},{\"id\":\"pm_c1\",\"type\":\"card\",\"data\":{\"card_name\":\"Records\",\"col\":12}}]",
+ "creation": "2026-12-13 00:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "building",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Principal Management",
+ "link_type": "DocType",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Records",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Vehicle Make",
+   "link_count": 0,
+   "link_to": "Vehicle Make",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Principal Target",
+   "link_count": 0,
+   "link_to": "Principal Target",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Principal Management",
+ "name": "Principal Management",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 9.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Vehicle Make",
+   "link_to": "Vehicle Make",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Principal Target",
+   "link_to": "Principal Target",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "Principal Management",
+ "type": "Workspace"
+}

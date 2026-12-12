@@ -176,7 +176,10 @@ class TestPartsDemandSuggestionDocument(unittest.TestCase):
 		modules = [
 			line.strip() for line in MODULES_TXT.read_text(encoding="utf-8").splitlines() if line.strip()
 		]
-		self.assertEqual(modules, ["AutoDS", "Vehicle Sales", "Service", "Spareparts", "Sales and Pricing"])
+		self.assertEqual(
+			modules,
+			["AutoDS", "Vehicle Sales", "Service", "Spareparts", "Sales and Pricing", "Principal Management"],
+		)
 		hooks = HOOKS_PY.read_text(encoding="utf-8")
 		self.assertNotIn("Parts Demand Suggestion", hooks)
 		self.assertNotIn("parts_demand_suggestion", hooks)

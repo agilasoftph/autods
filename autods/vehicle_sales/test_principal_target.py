@@ -135,7 +135,10 @@ class TestPrincipalTargetDocument(unittest.TestCase):
 		modules = [
 			line.strip() for line in MODULES_TXT.read_text(encoding="utf-8").splitlines() if line.strip()
 		]
-		self.assertEqual(modules, ["AutoDS", "Vehicle Sales", "Service", "Spareparts", "Sales and Pricing"])
+		self.assertEqual(
+			modules,
+			["AutoDS", "Vehicle Sales", "Service", "Spareparts", "Sales and Pricing", "Principal Management"],
+		)
 		workspace = WORKSPACE.read_text(encoding="utf-8")
 		self.assertNotIn("Principal Target", workspace)
 		self.assertFalse((APP / "desktop_icon" / "principal_target.json").exists())

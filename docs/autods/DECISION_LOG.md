@@ -473,3 +473,13 @@ The portal session is the logged-in website user who has a Portal User row on a 
 The page shows one line: the repair order name and the date `YYYY-MM-DD`. The date is the earliest `next_pms_date` on or after the site date among that login's Repair Orders with `docstatus` integer 1 and status Draft, Submitted, or Completed. A tie keeps the name that sorts first. Another customer's order stays off the page. No amount, plate, chassis, engine, address, email, mobile, odometer, advisor, or customer name.
 
 Later, not built: a Principal Management module. Dealer Management is not a module, workspace, DocType, or desktop icon on develop. Vehicle Make and Principal Target stay in Vehicle Sales. No new module, desk icon, Module Workspace, or fifth dock button. No commission DocType. `hooks.py` is not edited. `customer_portal.html` stays unwired. `/repair-history`, `/warranty-details`, `/insurance-records`, and `/appointment-request` are unchanged.
+
+## ADR-060 — Principal Management
+
+Date: 13 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+Principal Management is a Frappe module. Dealer Management is not a module, workspace, DocType, or desktop icon on develop. The principal records that exist are Vehicle Make and Principal Target. Both stay in Vehicle Sales. This module does not copy them and does not add a DocType.
+
+The desktop icon Principal Management uses link type Workspace Sidebar and opens the Principal Management sidebar. The sidebar Home item opens the Principal Management workspace. The sidebar and the workspace link Vehicle Make and Principal Target. The workspace rows are 12 columns: a header, the two shortcuts, a header, and one card. There is no chart and no number card. There is no amount. Money stays on the Sales Invoice named by Principal Target.
+
+There is no dock button. The dock stays Vehicle Sales, Service, Spareparts, and Sales and Pricing. The desktop icon reaches the module. `hooks.py` is not edited. No new role. No commission DocType. The Vehicle Sales workspace still does not list Principal Target. The AutoDS mark is unchanged.

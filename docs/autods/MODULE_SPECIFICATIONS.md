@@ -2,7 +2,7 @@
 
 Evidence from the repository plus the target boundary. A section that says “target” is not implemented. DocType paths are the JSON that exists today.
 
-Frappe module names stay AutoDS, Vehicle Sales, Service, Spareparts, and Sales and Pricing.
+Frappe module names are AutoDS, Vehicle Sales, Service, Spareparts, Sales and Pricing, and Principal Management.
 
 ## CRM — customer relationship
 
@@ -121,7 +121,9 @@ Incoming registration is `incoming_registration` on Trade In. The transfer docum
 
 **Evidence:** Make is linked from the unit, the quote, the order, the delivery, and parts compatibility.
 
-**Built slice (ADR-041, ADR-042):** Principal Target links a Vehicle Make, an optional `quantity`, and an optional Sales Invoice. `quantity` is an optional Int, zero or more when set, blank allowed. Status is Draft then Submitted. Series `PT-.YYYY.-`. There is a quantity column. Incentive and holdback stay on the Sales Invoice. The invoice is the only money link. Vehicle Make stays the brand key. No new module.
+**Built slice (ADR-041, ADR-042):** Principal Target links a Vehicle Make, an optional `quantity`, and an optional Sales Invoice. `quantity` is an optional Int, zero or more when set, blank allowed. Status is Draft then Submitted. Series `PT-.YYYY.-`. There is a quantity column. Incentive and holdback stay on the Sales Invoice. The invoice is the only money link. Vehicle Make stays the brand key.
+
+**Built slice (ADR-060):** Principal Management is the desk module. The desktop icon opens its sidebar and its 12-column workspace. The shortcuts and the card link Vehicle Make and Principal Target. Those DocTypes stay in Vehicle Sales. No new DocType. No amount. No dock button.
 
 **Class:** ENHANCE the slice. RETAIN the make master.
 
