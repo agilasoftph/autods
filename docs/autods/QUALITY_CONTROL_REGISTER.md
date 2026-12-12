@@ -236,3 +236,13 @@ ADR-057. `/insurance-records` lists a Portal User's submitted Repair Orders that
 `python3 -m unittest autods.service.test_insurance_records`
 
 15 tests, 0 failures.
+
+## ADR-058 Customer appointment request
+
+Recorded 12 December 2026 (Asia/Manila).
+
+ADR-058. `/appointment-request` inserts one draft Service Appointment for a Portal User's own customer. Status is Scheduled. The page does not submit it. A posted customer that is not one of that login's Portal User parents is rejected. Expected completion is the appointment date. The list shows that customer's appointments only. No amount, plate, advisor, or mobile. No Website User row. `ignore_permissions` runs only after the rules accept the request. No new DocType. `hooks.py` is not edited. `customer_portal.html` stays unwired. Next PMS stays unbuilt. No commission DocType. The test reads the www files and imports `appointment_request_rules`, which does not import Frappe.
+
+`python3 -m unittest autods.service.test_appointment_request`
+
+15 tests, 0 failures.

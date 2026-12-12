@@ -1,0 +1,45 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Appointment Request") }}{% endblock %}
+
+{% block page_content %}
+<h1>{{ _("Appointment Request") }}</h1>
+{% if message %}
+<p>{{ message }}</p>
+{% endif %}
+{% if created %}
+<p>{{ _("Requested") }} {{ created }}.</p>
+{% endif %}
+{% if show_form %}
+<form method="post">
+	<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+	<label>{{ _("Customer") }}
+		<select name="customer">
+			{% for customer in customers %}
+			<option value="{{ customer }}">{{ customer }}</option>
+			{% endfor %}
+		</select>
+	</label>
+	<label>{{ _("Appointment Date") }}
+		<input type="date" name="appointment_date">
+	</label>
+	<label>{{ _("Start Time") }}
+		<input type="time" name="appointment_start_time">
+	</label>
+	<label>{{ _("End Time") }}
+		<input type="time" name="appointment_end_time">
+	</label>
+	<label>{{ _("Subject") }}
+		<input type="text" name="subject">
+	</label>
+	<button type="submit">{{ _("Request appointment") }}</button>
+</form>
+{% endif %}
+{% if appointments %}
+<ul>
+	{% for appointment in appointments %}
+	<li>{{ appointment.line }}</li>
+	{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
