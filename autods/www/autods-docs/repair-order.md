@@ -36,6 +36,8 @@ Validity Date is filled on this form.
 
 Repair Date is filled on this form.
 
+Next PMS Date is the next preventive-maintenance date. It is filled on this form.
+
 Service Type names [Service Type](/autods-docs/service-type).
 
 Repair Type names [Repair Type](/autods-docs/repair-type).

@@ -64,6 +64,7 @@ These are not written as tests in this pull request.
 | T-21 | `/warranty-details` is a Portal User session. Guest and a blank user are redirected before a query. A submitted Warranty Claim is listed only when its Repair Order belongs to that customer. No amount, plate, chassis, engine, or Sales Invoice | Unit (`test_warranty_details`) |
 | T-22 | `/insurance-records` is a Portal User session. Guest and a blank user are redirected before a query. A submitted Repair Order is listed only when it belongs to that customer and stores a claim number or an insurer. No amount, plate, or chassis | Unit (`test_insurance_records`) |
 | T-23 | `/appointment-request` is a Portal User session. Guest and a blank user are redirected before a query. A request inserts one draft Service Appointment for that customer only, status Scheduled, and does not submit it. The list shows only that customer's appointments. No amount or plate | Unit (`test_appointment_request`) |
+| T-24 | `/next-pms` is a Portal User session. Guest and a blank user are redirected before a query. The page shows one Next PMS Date from that customer's submitted Repair Orders, the earliest date on or after the site date. No amount, plate, or chassis | Unit (`test_next_pms`) |
 
 ## Site rule
 
