@@ -156,4 +156,4 @@ class TestSubmittedJobCardSparepartsLink(unittest.TestCase):
 
 		self.assertEqual(row.material_request, "MAT-MR-NEW")
 		self.assertTrue(job_doc.flags.ignore_validate_update_after_submit)
-		job_doc.save.assert_called_once_with(ignore_permissions=True)
+		job_doc.save.assert_called_once_with()

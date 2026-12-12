@@ -50,7 +50,7 @@ class JobCard(Document):
 		if self.spareparts_requests:
 			return
 		if ro is None:
-			ro = frappe.get_doc("Repair Order", self.repair_order)
+			ro = frappe.get_doc("Repair Order", self.repair_order, check_permission="read")
 		service_charge_row = (self.service_charge_row or "").strip() or None
 		for charge_row in sparepart_rows_for_material_request(ro, service_charge_row, None):
 			row = charge_row_to_jc_spareparts_request_row(charge_row, self.technician)
@@ -210,7 +210,7 @@ class JobCard(Document):
 			"Add a spareparts row without a Material Request to create another."
 		)
 
-		ro = frappe.get_doc("Repair Order", self.repair_order)
+		ro = frappe.get_doc("Repair Order", self.repair_order, check_permission="read")
 		all_spare = sparepart_rows_for_material_request(ro, None, None)
 		all_payload = _filter_material_request_payloads(
 			_material_request_line_payloads(ro, all_spare), self
@@ -301,7 +301,10 @@ class JobCard(Document):
 		if not self.repair_order:
 			frappe.throw(_("Repair Order is required to create a Material Request"))
 
-		ro = frappe.get_doc("Repair Order", self.repair_order)
+		# Use ro.name from here on: self.repair_order comes from the posted document.
+		ro = frappe.get_doc("Repair Order", self.repair_order, check_permission="read")
+		frappe.has_permission("Material Request", "create", throw=True)
+		frappe.has_permission("Job Card", "write", self.name, throw=True)
 		ro_names, _jc_row_names = _split_charge_row_names(charge_row_names)
 
 		if charge_row_names is not None and charge_row_names != "":
@@ -335,7 +338,7 @@ class JobCard(Document):
 			)
 
 		material_request = _create_material_request_from_repair_order(
-			repair_order=self.repair_order,
+			repair_order=ro.name,
 			job_card=self.name,
 			items=items,
 		)
@@ -759,7 +762,7 @@ def _link_material_request_to_spareparts_rows(job_card_name, material_request_na
 	if updated:
 		if job_doc.docstatus == 1:
 			job_doc.flags.ignore_validate_update_after_submit = True
-		job_doc.save(ignore_permissions=True)
+		job_doc.save()
 
 
 def _submit_material_request_for_issue(material_request):

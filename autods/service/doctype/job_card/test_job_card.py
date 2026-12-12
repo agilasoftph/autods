@@ -136,7 +136,7 @@ class TestLinkMaterialRequestToSparepartsRows(unittest.TestCase):
 		self.assertIsNone(row_b.material_request)
 		self.assertEqual(row_c.material_request, "MAT-MR-OLD")
 		self.assertEqual(row_d.material_request, "MAT-MR-NEW")
-		job_doc.save.assert_called_once_with(ignore_permissions=True)
+		job_doc.save.assert_called_once_with()
 
 	def test_skips_save_when_nothing_to_link(self):
 		row = self._row("PART-A", material_request="MAT-MR-OLD")
