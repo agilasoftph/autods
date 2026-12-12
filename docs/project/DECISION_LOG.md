@@ -588,3 +588,13 @@ History is Repair Order `docstatus` integer 1 and status Draft, Submitted, or Co
 The line is the order name, the repair date (`YYYY-MM-DD` or blank), the Repair Type description or the stored code when that description is blank, and the status. One line per order name. No amounts. The page does not show plate, chassis, engine, address, email, mobile, odometer, advisor, or customer name.
 
 Later, not built: records of insurance, warranty details, next PMS, and requesting a service appointment. No new DocType. `hooks.py` is not edited. `customer_portal.html` stays unwired. Customer Notice and `/customer-notice` are unchanged. No commission DocType.
+
+## ADR-056 — Customer warranty details
+
+Date: 12 December 2026 (Asia/Manila). The route is `/warranty-details`, from `autods/www/warranty-details.html` and `autods/www/warranty_details.py`. The same section is in `docs/autods/DECISION_LOG.md` and `docs/project/DECISION_LOG.md`.
+
+The portal session is the logged-in website user who has a Portal User row on a Customer (`user`, `parent`, `parenttype` Customer). Guest, a blank user, and a whitespace user are redirected to `/login?redirect-to=/warranty-details` before any database read. The page reads `frappe.session.user` and does not assign it. A login with no Customer portal parent sees "This login is not a portal user for a customer." A portal user with a loaded list that produces no lines sees "There are no warranty details."
+
+A Warranty Claim is shown when `docstatus` is integer 1, status is Submitted, and the Repair Order named on the claim has a customer that is one of this login's Portal User parents. Draft and cancelled claims are absent. Status Draft is absent. Submit writes Submitted. The unit's document name is not shown. The Sales Invoice is not shown. The line is the claim name, the repair order name, the failure date on that repair order (`YYYY-MM-DD` or blank), the coverage text on that repair order (or blank), and the status. Campaign, principal decision, failed-part return, and the warranty provider stay off the page. No amount, plate, chassis, engine, address, email, mobile, odometer, advisor, or customer name.
+
+Later, not built: records of insurance, next PMS, and requesting a service appointment. No new DocType. `hooks.py` is not edited. `customer_portal.html` stays unwired. Customer Notice and `/repair-history` are unchanged. No commission DocType.
