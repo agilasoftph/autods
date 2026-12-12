@@ -1,0 +1,41 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Customer Portal") }}{% endblock %}
+
+{% block page_content %}
+<h1>{{ _("Customer Portal") }}</h1>
+{% if message %}
+<p>{{ message }}</p>
+{% else %}
+<h2>{{ _("Dashboard") }}</h2>
+<ul>
+	{% for item in counts %}
+	<li>{{ item.label }} {{ item.count }}</li>
+	{% endfor %}
+</ul>
+<h2>{{ _("Vehicles") }}</h2>
+{% if vehicles_message %}
+<p>{{ vehicles_message }}</p>
+{% else %}
+<ul>
+	{% for vehicle in vehicles %}
+	<li>{{ vehicle.line }}</li>
+	{% endfor %}
+</ul>
+{% endif %}
+{% if details %}
+<h2>{{ _("Details") }}</h2>
+<ul>
+	{% for detail in details %}
+	<li>{{ detail.line }}</li>
+	{% endfor %}
+</ul>
+{% endif %}
+<h2>{{ _("Pages") }}</h2>
+<ul>
+	{% for card in cards %}
+	<li><a href="{{ card.route }}">{{ card.title }}</a></li>
+	{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
