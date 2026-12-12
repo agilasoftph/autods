@@ -60,6 +60,7 @@ These are not written as tests in this pull request.
 | T-17 | Customer Notice names one Service Appointment or one Sales Invoice. Status is Draft, then Submitted. Submit queues one email to `Customer.email_id` and does not store the address. The invoice is the only money link. No customer column or amount | Unit (`test_customer_notice`) |
 | T-18 | `/customer-notice` is a Portal User session. Guest is redirected before a query. The page lists only that user's submitted notices, as the email sentence. No amount, plate, or address | Unit (`test_customer_notice`) |
 | T-19 | Principal Target links a Vehicle Make. Status is Draft, then Submitted. The Sales Invoice is the only money link. No quantity, incentive, or holdback column | Unit (`test_principal_target`) |
+| T-20 | `/repair-history` is a Portal User session. Guest and a blank user are redirected before a query. Submitted Repair Orders with status Draft, Submitted, or Completed are listed. Cancelled and docstatus 0 and 2 are absent. No amount, plate, chassis, or engine | Unit (`test_repair_history`) |
 
 ## Site rule
 
