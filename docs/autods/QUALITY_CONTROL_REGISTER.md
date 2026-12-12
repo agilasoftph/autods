@@ -226,3 +226,13 @@ ADR-056. `/warranty-details` lists a submitted Warranty Claim for a Portal User 
 `python3 -m unittest autods.service.test_warranty_details`
 
 21 tests, 0 failures.
+
+## ADR-057 Customer insurance records
+
+Recorded 12 December 2026 (Asia/Manila).
+
+ADR-057. `/insurance-records` lists a Portal User's submitted Repair Orders that store a claim number or an insurer. Status Draft, Submitted, or Completed with `docstatus` 1 is included. Cancelled and `docstatus` 0 and 2 are absent. An order with neither fact is absent. The line is the order name, the claim number, the insurer, and the status. No amount, plate, chassis, or engine. The Insurance master is not read. No new DocType. `hooks.py` is not edited. `customer_portal.html` stays unwired. Repair history and warranty details are unchanged. No commission DocType. The test reads the www files and imports `insurance_records_rules`, which does not import Frappe.
+
+`python3 -m unittest autods.service.test_insurance_records`
+
+15 tests, 0 failures.

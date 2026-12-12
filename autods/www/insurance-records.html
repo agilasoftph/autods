@@ -1,0 +1,16 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Insurance Records") }}{% endblock %}
+
+{% block page_content %}
+<h1>{{ _("Insurance Records") }}</h1>
+{% if message %}
+<p>{{ message }}</p>
+{% else %}
+<ul>
+	{% for order in orders %}
+	<li>{{ order.line }}</li>
+	{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
