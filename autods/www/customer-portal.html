@@ -14,12 +14,24 @@
 		line-height: 1.3;
 	}
 	.customer-portal h2 {
+		display: block;
+		width: 100%;
 		margin: 0 0 10px;
 		font-size: 1rem;
 		line-height: 1.3;
 	}
 	.customer-portal .portal-section {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: flex-start;
+		width: 100%;
 		margin: 0 0 22px;
+		padding: 0;
+	}
+	.customer-portal .portal-section > * {
+		width: 100%;
+		max-width: 100%;
 	}
 	.customer-portal .portal-counts,
 	.customer-portal .portal-vehicles,
@@ -28,6 +40,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 10px;
+		width: 100%;
 		list-style: none;
 		margin: 0;
 		padding: 0;
