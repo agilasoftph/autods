@@ -542,52 +542,22 @@ class TestCustomerPortalFiles(unittest.TestCase):
 		html = PAGE_HTML.read_text(encoding="utf-8")
 		self.assertEqual(
 			html,
-			'{% extends "templates/web.html" %}\n'
-			"\n"
-			'{% block title %}{{ _("Customer Portal") }}{% endblock %}\n'
-			"\n"
-			"{% block page_content %}\n"
-			'<h1>{{ _("Customer Portal") }}</h1>\n'
-			"{% if message %}\n"
-			"<p>{{ message }}</p>\n"
-			"{% else %}\n"
-			'<h2>{{ _("Dashboard") }}</h2>\n'
-			"<ul>\n"
-			"\t{% for item in counts %}\n"
-			"\t<li>{{ item.label }} {{ item.count }}</li>\n"
-			"\t{% endfor %}\n"
-			"</ul>\n"
-			'<h2>{{ _("Vehicles") }}</h2>\n'
-			"{% if vehicles_message %}\n"
-			"<p>{{ vehicles_message }}</p>\n"
-			"{% else %}\n"
-			"<ul>\n"
-			"\t{% for vehicle in vehicles %}\n"
-			"\t<li>{{ vehicle.line }}</li>\n"
-			"\t{% endfor %}\n"
-			"</ul>\n"
-			"{% endif %}\n"
-			"{% if details %}\n"
-			'<h2>{{ _("Details") }}</h2>\n'
-			"<ul>\n"
-			"\t{% for detail in details %}\n"
-			"\t<li>{{ detail.line }}</li>\n"
-			"\t{% endfor %}\n"
-			"</ul>\n"
-			"{% endif %}\n"
-			'<h2>{{ _("Pages") }}</h2>\n'
-			"<ul>\n"
-			"\t{% for card in cards %}\n"
-			'\t<li><a href="{{ card.route }}">{{ card.title }}</a></li>\n'
-			"\t{% endfor %}\n"
-			"</ul>\n"
-			"{% endif %}\n"
-			"{% endblock %}\n",
+			'{% extends "templates/web.html" %}\n\n{% block title %}{{ _("Customer Portal") }}{% endblock %}\n\n{% block page_content %}\n<style>\n\t.customer-portal {\n\t\tmax-width: 100%;\n\t\tcolor: #1c2430;\n\t}\n\t.customer-portal h1 {\n\t\tmargin: 0 0 16px;\n\t\tfont-size: 1.35rem;\n\t\tline-height: 1.3;\n\t}\n\t.customer-portal h2 {\n\t\tmargin: 0 0 10px;\n\t\tfont-size: 1rem;\n\t\tline-height: 1.3;\n\t}\n\t.customer-portal .portal-section {\n\t\tmargin: 0 0 22px;\n\t}\n\t.customer-portal .portal-counts,\n\t.customer-portal .portal-vehicles,\n\t.customer-portal .portal-details,\n\t.customer-portal .portal-pages {\n\t\tdisplay: flex;\n\t\tflex-wrap: wrap;\n\t\tgap: 10px;\n\t\tlist-style: none;\n\t\tmargin: 0;\n\t\tpadding: 0;\n\t}\n\t.customer-portal .portal-counts li,\n\t.customer-portal .portal-vehicles li,\n\t.customer-portal .portal-details li,\n\t.customer-portal .portal-pages li {\n\t\tbox-sizing: border-box;\n\t\tmin-width: 0;\n\t\tbackground: #fff;\n\t\tborder: 1px solid #d9e2ee;\n\t\tborder-radius: 12px;\n\t\tbox-shadow: 0 1px 2px rgba(20, 40, 80, 0.06);\n\t}\n\t.customer-portal .portal-counts li {\n\t\tflex: 0 1 calc(50% - 10px);\n\t\tpadding: 14px 12px;\n\t\tborder-top: 3px solid #1558d6;\n\t}\n\t.customer-portal .portal-number {\n\t\tdisplay: block;\n\t\tfont-size: 1.6rem;\n\t\tfont-weight: 700;\n\t\tline-height: 1.1;\n\t\tcolor: #1558d6;\n\t}\n\t.customer-portal .portal-caption {\n\t\tdisplay: block;\n\t\tmargin-top: 4px;\n\t\tfont-size: 0.9rem;\n\t\tline-height: 1.3;\n\t\tcolor: #5b6778;\n\t}\n\t.customer-portal .portal-vehicles li,\n\t.customer-portal .portal-details li {\n\t\tflex: 1 1 100%;\n\t\tpadding: 14px 16px;\n\t\tline-height: 1.45;\n\t\toverflow-wrap: anywhere;\n\t}\n\t.customer-portal .portal-details li {\n\t\tborder-left: 4px solid #1558d6;\n\t}\n\t.customer-portal .portal-pages li {\n\t\tflex: 1 1 100%;\n\t\tpadding: 0;\n\t\toverflow: hidden;\n\t}\n\t.customer-portal .portal-pages a {\n\t\tdisplay: flex;\n\t\talign-items: center;\n\t\tjustify-content: space-between;\n\t\tgap: 12px;\n\t\tmin-height: 48px;\n\t\tpadding: 14px 16px;\n\t\tcolor: #12315f;\n\t\tfont-weight: 600;\n\t\tline-height: 1.3;\n\t\ttext-decoration: none;\n\t}\n\t.customer-portal .portal-pages a::after {\n\t\tcontent: "\\203A";\n\t\tcolor: #1558d6;\n\t\tfont-size: 1.35rem;\n\t\tline-height: 1;\n\t}\n\t.customer-portal .portal-note {\n\t\tmargin: 0;\n\t\tpadding: 14px 16px;\n\t\tbackground: #fff;\n\t\tborder: 1px solid #d9e2ee;\n\t\tborder-radius: 12px;\n\t\tline-height: 1.45;\n\t}\n\t@media (min-width: 768px) {\n\t\t.customer-portal .portal-counts li {\n\t\t\tflex-basis: calc(25% - 10px);\n\t\t\tflex-grow: 0;\n\t\t}\n\t\t.customer-portal .portal-vehicles li,\n\t\t.customer-portal .portal-pages li {\n\t\t\tflex-basis: calc(50% - 10px);\n\t\t}\n\t}\n</style>\n<div class="customer-portal">\n<h1>{{ _("Customer Portal") }}</h1>\n{% if message %}\n<p class="portal-note">{{ message }}</p>\n{% else %}\n<section class="portal-section">\n<h2>{{ _("Dashboard") }}</h2>\n<ul class="portal-counts">\n\t{% for item in counts %}\n\t<li><span class="portal-number">{{ item.count }}</span><span class="portal-caption">{{ item.label }}</span></li>\n\t{% endfor %}\n</ul>\n</section>\n<section class="portal-section">\n<h2>{{ _("Vehicles") }}</h2>\n{% if vehicles_message %}\n<p class="portal-note">{{ vehicles_message }}</p>\n{% else %}\n<ul class="portal-vehicles">\n\t{% for vehicle in vehicles %}\n\t<li>{{ vehicle.line }}</li>\n\t{% endfor %}\n</ul>\n{% endif %}\n</section>\n{% if details %}\n<section class="portal-section">\n<h2>{{ _("Details") }}</h2>\n<ul class="portal-details">\n\t{% for detail in details %}\n\t<li>{{ detail.line }}</li>\n\t{% endfor %}\n</ul>\n</section>\n{% endif %}\n<section class="portal-section">\n<h2>{{ _("Pages") }}</h2>\n<ul class="portal-pages">\n\t{% for card in cards %}\n\t<li><a href="{{ card.route }}">{{ card.title }}</a></li>\n\t{% endfor %}\n</ul>\n</section>\n{% endif %}\n</div>\n{% endblock %}\n',
 		)
 		shown = html.replace("templates", "")
 		for word in (*HIDDEN, "|safe"):
 			self.assertNotIn(word, shown, word)
 		self.assertNotIn("<table", html)
+		self.assertIn("{{ item.count }}", html)
+		self.assertIn("{{ item.label }}", html)
+		self.assertIn("{{ vehicle.line }}", html)
+		self.assertIn("{{ vehicles_message }}", html)
+		self.assertIn("{{ detail.line }}", html)
+		self.assertIn('href="{{ card.route }}"', html)
+		self.assertIn("{{ card.title }}", html)
+		self.assertIn("flex: 0 1 calc(50% - 10px)", html)
+		self.assertIn("min-height: 48px", html)
+		self.assertIn("@media (min-width: 768px)", html)
 
 	def test_hooks_static_file_and_existing_routes_stay_unchanged(self):
 		hooks = HOOKS_PY.read_text(encoding="utf-8")

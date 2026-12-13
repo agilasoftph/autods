@@ -3,39 +3,160 @@
 {% block title %}{{ _("Customer Portal") }}{% endblock %}
 
 {% block page_content %}
+<style>
+	.customer-portal {
+		max-width: 100%;
+		color: #1c2430;
+	}
+	.customer-portal h1 {
+		margin: 0 0 16px;
+		font-size: 1.35rem;
+		line-height: 1.3;
+	}
+	.customer-portal h2 {
+		margin: 0 0 10px;
+		font-size: 1rem;
+		line-height: 1.3;
+	}
+	.customer-portal .portal-section {
+		margin: 0 0 22px;
+	}
+	.customer-portal .portal-counts,
+	.customer-portal .portal-vehicles,
+	.customer-portal .portal-details,
+	.customer-portal .portal-pages {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.customer-portal .portal-counts li,
+	.customer-portal .portal-vehicles li,
+	.customer-portal .portal-details li,
+	.customer-portal .portal-pages li {
+		box-sizing: border-box;
+		min-width: 0;
+		background: #fff;
+		border: 1px solid #d9e2ee;
+		border-radius: 12px;
+		box-shadow: 0 1px 2px rgba(20, 40, 80, 0.06);
+	}
+	.customer-portal .portal-counts li {
+		flex: 0 1 calc(50% - 10px);
+		padding: 14px 12px;
+		border-top: 3px solid #1558d6;
+	}
+	.customer-portal .portal-number {
+		display: block;
+		font-size: 1.6rem;
+		font-weight: 700;
+		line-height: 1.1;
+		color: #1558d6;
+	}
+	.customer-portal .portal-caption {
+		display: block;
+		margin-top: 4px;
+		font-size: 0.9rem;
+		line-height: 1.3;
+		color: #5b6778;
+	}
+	.customer-portal .portal-vehicles li,
+	.customer-portal .portal-details li {
+		flex: 1 1 100%;
+		padding: 14px 16px;
+		line-height: 1.45;
+		overflow-wrap: anywhere;
+	}
+	.customer-portal .portal-details li {
+		border-left: 4px solid #1558d6;
+	}
+	.customer-portal .portal-pages li {
+		flex: 1 1 100%;
+		padding: 0;
+		overflow: hidden;
+	}
+	.customer-portal .portal-pages a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		min-height: 48px;
+		padding: 14px 16px;
+		color: #12315f;
+		font-weight: 600;
+		line-height: 1.3;
+		text-decoration: none;
+	}
+	.customer-portal .portal-pages a::after {
+		content: "\203A";
+		color: #1558d6;
+		font-size: 1.35rem;
+		line-height: 1;
+	}
+	.customer-portal .portal-note {
+		margin: 0;
+		padding: 14px 16px;
+		background: #fff;
+		border: 1px solid #d9e2ee;
+		border-radius: 12px;
+		line-height: 1.45;
+	}
+	@media (min-width: 768px) {
+		.customer-portal .portal-counts li {
+			flex-basis: calc(25% - 10px);
+			flex-grow: 0;
+		}
+		.customer-portal .portal-vehicles li,
+		.customer-portal .portal-pages li {
+			flex-basis: calc(50% - 10px);
+		}
+	}
+</style>
+<div class="customer-portal">
 <h1>{{ _("Customer Portal") }}</h1>
 {% if message %}
-<p>{{ message }}</p>
+<p class="portal-note">{{ message }}</p>
 {% else %}
+<section class="portal-section">
 <h2>{{ _("Dashboard") }}</h2>
-<ul>
+<ul class="portal-counts">
 	{% for item in counts %}
-	<li>{{ item.label }} {{ item.count }}</li>
+	<li><span class="portal-number">{{ item.count }}</span><span class="portal-caption">{{ item.label }}</span></li>
 	{% endfor %}
 </ul>
+</section>
+<section class="portal-section">
 <h2>{{ _("Vehicles") }}</h2>
 {% if vehicles_message %}
-<p>{{ vehicles_message }}</p>
+<p class="portal-note">{{ vehicles_message }}</p>
 {% else %}
-<ul>
+<ul class="portal-vehicles">
 	{% for vehicle in vehicles %}
 	<li>{{ vehicle.line }}</li>
 	{% endfor %}
 </ul>
 {% endif %}
+</section>
 {% if details %}
+<section class="portal-section">
 <h2>{{ _("Details") }}</h2>
-<ul>
+<ul class="portal-details">
 	{% for detail in details %}
 	<li>{{ detail.line }}</li>
 	{% endfor %}
 </ul>
+</section>
 {% endif %}
+<section class="portal-section">
 <h2>{{ _("Pages") }}</h2>
-<ul>
+<ul class="portal-pages">
 	{% for card in cards %}
 	<li><a href="{{ card.route }}">{{ card.title }}</a></li>
 	{% endfor %}
 </ul>
+</section>
 {% endif %}
+</div>
 {% endblock %}
