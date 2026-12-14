@@ -6,6 +6,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils.data import flt, getdate, now_datetime
 
+from autods.vehicle_sales.cancel_linked_rules import cancel_submitted, finish_source_cancel
 from autods.vehicle_sales.cogs_journal import cogs_journal_amount
 from autods.vehicle_sales.doctype.vehicle_cost_ledger.vehicle_cost_ledger import (
 	add_entry as add_cost_ledger_entry,
@@ -20,6 +21,11 @@ from autods.vehicle_sales.journal_account_rules import (
 	check_posting_accounts,
 )
 from autods.vehicle_sales.vehicle_delivery_rules import DeliveryUnitError, check_delivered_unit
+
+
+def _cancel_linked(doc):
+	doc.flags.ignore_permissions = True
+	doc.cancel()
 
 
 class VehicleDeliveryNote(Document):
@@ -52,10 +58,11 @@ class VehicleDeliveryNote(Document):
 		self._update_vehicle_unit_links()
 		self._update_sales_order_status()
 
-	def on_cancel(self):
+	def before_cancel(self):
+		finish_source_cancel(self._cancel_journal_entry, self._cancel_cost_ledger)
 		self.status = "Cancelled"
-		self._cancel_journal_entry()
-		self._cancel_cost_ledger()
+
+	def on_cancel(self):
 		self._unlink_from_vehicle_unit()
 		self._update_sales_order_status()
 
@@ -254,24 +261,22 @@ class VehicleDeliveryNote(Document):
 	def _cancel_journal_entry(self):
 		if not self.journal_entry:
 			return
-		try:
-			je = frappe.get_doc("Journal Entry", self.journal_entry)
-			if je.docstatus == 1:
-				je.flags.ignore_permissions = True
-				je.cancel()
-		except Exception:
-			frappe.log_error(frappe.get_traceback(), "Vehicle Delivery JE cancel failed")
+		journal = frappe.get_doc("Journal Entry", self.journal_entry)
+
+		def cancel_journal():
+			_cancel_linked(journal)
+
+		cancel_submitted(journal.docstatus, cancel_journal)
 
 	def _cancel_cost_ledger(self):
 		if not self.vehicle_cost_ledger:
 			return
-		try:
-			vcl = frappe.get_doc("Vehicle Cost Ledger", self.vehicle_cost_ledger)
-			if vcl.docstatus == 1:
-				vcl.flags.ignore_permissions = True
-				vcl.cancel()
-		except Exception:
-			frappe.log_error(frappe.get_traceback(), "Vehicle Cost Ledger cancel failed")
+		ledger = frappe.get_doc("Vehicle Cost Ledger", self.vehicle_cost_ledger)
+
+		def cancel_ledger():
+			_cancel_linked(ledger)
+
+		cancel_submitted(ledger.docstatus, cancel_ledger)
 
 	def _unlink_from_vehicle_unit(self):
 		if not self.vehicle_unit:
