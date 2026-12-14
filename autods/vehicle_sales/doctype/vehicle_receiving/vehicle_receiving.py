@@ -14,6 +14,7 @@ from autods.vehicle_sales.doctype.vehicle_sales_settings.vehicle_sales_settings 
 	get_settings,
 )
 from autods.vehicle_sales.mapper_permissions import require_source_read
+from autods.vehicle_sales.vehicle_receiving_rules import ReceivingUnitError, check_received_unit
 
 
 class VehicleReceiving(Document):
@@ -27,12 +28,14 @@ class VehicleReceiving(Document):
 		self._compute_total_cost()
 		self._apply_company_defaults()
 		self._validate_or_link_vehicle_unit()
+		self._check_received_unit()
 
 	def before_submit(self):
 		self.status = "Received"
 
 	def on_submit(self):
 		self._ensure_vehicle_unit()
+		self._check_received_unit()
 		ledger = self._post_cost_ledger()
 		if ledger:
 			self.db_set("vehicle_cost_ledger", ledger.name)
@@ -88,6 +91,23 @@ class VehicleReceiving(Document):
 			existing = frappe.db.get_value("Vehicle Unit", {"code": self.chassis_number}, "name")
 			if existing:
 				self.vehicle_unit = existing
+
+	def _check_received_unit(self):
+		"""Reject another company's unit or a customer-owned unit. Write nothing on the unit."""
+		name = (self.vehicle_unit or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Vehicle Unit", name, ["ownership", "company"], as_dict=True)
+		try:
+			check_received_unit(
+				name,
+				row.ownership if row else None,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except ReceivingUnitError as exc:
+			frappe.throw(_(str(exc)))
 
 	def _ensure_vehicle_unit(self):
 		if self.vehicle_unit:
