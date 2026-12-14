@@ -537,3 +537,13 @@ Vehicle Delivery Note checks the selected Vehicle Unit. A Dealership unit whose 
 No new DocType. Rejecting the bad case does not rewrite a Journal Entry. `hooks.py` is not edited.
 
 Later, not built: AUTODS-004 through AUTODS-011, fixtures, and the docs/remediation set.
+
+## ADR-065 — Journal account check
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+When Vehicle Sales Settings `auto_post_je` is on, Vehicle Receiving and Vehicle Delivery Note reject submit if a required account or the cost center is missing, was not found, is disabled, is a group, or belongs to another company. Receiving checks the Vehicle Inventory Account, Stock Received But Not Billed, and the Cost Center already on that document. Delivery checks the Vehicle Inventory Account, the Cost of Goods Sold Account, and the Cost Center. Those values still come from the document or the existing per-company Vehicle Sales Settings row. A blank company is not replaced with another company. The check runs before a Vehicle Cost Ledger row or a Journal Entry is written. It does not skip the journal with a message. When `auto_post_je` is off, this check does not run.
+
+No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: AUTODS-005 through AUTODS-011, fixtures, and the docs/remediation set.

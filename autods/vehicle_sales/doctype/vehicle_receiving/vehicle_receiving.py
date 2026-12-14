@@ -13,6 +13,11 @@ from autods.vehicle_sales.doctype.vehicle_sales_settings.vehicle_sales_settings 
 	get_company_settings,
 	get_settings,
 )
+from autods.vehicle_sales.journal_account_rules import (
+	RECEIVING_POSTING,
+	JournalAccountError,
+	check_posting_accounts,
+)
 from autods.vehicle_sales.mapper_permissions import require_source_read
 from autods.vehicle_sales.vehicle_receiving_rules import ReceivingUnitError, check_received_unit
 
@@ -31,6 +36,7 @@ class VehicleReceiving(Document):
 		self._check_received_unit()
 
 	def before_submit(self):
+		self._check_journal_accounts()
 		self.status = "Received"
 
 	def on_submit(self):
@@ -160,18 +166,43 @@ class VehicleReceiving(Document):
 			submit=True,
 		)
 
+	def _check_journal_accounts(self):
+		"""Reject a bad account or cost center before a ledger or journal is written."""
+		settings = get_settings()
+		if not settings.auto_post_je:
+			return
+		rows = []
+		for label, fieldname, doctype in RECEIVING_POSTING:
+			name = getattr(self, fieldname, None)
+			record = None
+			if (name or "").strip():
+				record = frappe.db.get_value(
+					doctype,
+					(name or "").strip(),
+					["company", "disabled", "is_group"],
+					as_dict=True,
+				)
+			rows.append(
+				{
+					"label": label,
+					"name": name,
+					"found": bool(record),
+					"company": record.company if record else None,
+					"disabled": record.disabled if record else None,
+					"is_group": record.is_group if record else None,
+				}
+			)
+		try:
+			check_posting_accounts(self.company, rows)
+		except JournalAccountError as exc:
+			frappe.throw(_(str(exc)))
+
 	def _post_journal_entry(self, ledger=None):
 		settings = get_settings()
 		if not settings.auto_post_je:
 			return None
+		self._check_journal_accounts()
 		if flt(self.total_cost) <= 0:
-			return None
-		if not self.vehicle_inventory_account or not self.stock_received_but_not_billed:
-			frappe.msgprint(
-				_("Skipping Journal Entry: Vehicle Inventory Account or Stock Received But Not Billed not configured."),
-				alert=True,
-				indicator="orange",
-			)
 			return None
 		je = frappe.new_doc("Journal Entry")
 		je.voucher_type = "Journal Entry"
