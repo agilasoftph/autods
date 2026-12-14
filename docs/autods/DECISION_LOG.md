@@ -639,3 +639,15 @@ A Spareparts Request stores the Job Card company, or the Repair Order company wh
 No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
 Later, not built: AUTODS-009, insurance fee item checks, fixtures, and the docs/remediation set.
+
+## ADR-076 — A settings default belongs to the transaction company
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+Service Settings default warehouse is copied onto a Job Card Material Request when a sparepart line has no warehouse. That warehouse must belong to the Repair Order or Job Card company. A warehouse of another company stops the Material Request. A missing default stays missing and is not replaced with another company's warehouse.
+
+Service Settings default cost center is not copied onto a transaction. Spareparts Settings default warehouse and default cost center are not copied onto a transaction. Stock Entry reads `default_parts_warehouse`, which is not a Service Settings field, so it does not apply the default warehouse. Those settings are not given a company. No new settings DocType is added.
+
+No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: insurance fee item checks, fixtures, and the docs/remediation set.

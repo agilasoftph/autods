@@ -11,6 +11,7 @@ from autods.service.charge_service_row import (
 	sparepart_rows_for_material_request,
 )
 from autods.service.gate_pass_utils import require_entry_gate_pass
+from autods.service.settings_default_rules import SettingsDefaultError, settings_default
 from autods.service.spareparts_company_rules import (
 	SparepartsCompanyError,
 	check_warehouses,
@@ -791,15 +792,18 @@ def _create_material_request_from_repair_order(repair_order, job_card, items):
 	material_request.repair_order = repair_order
 	material_request.schedule_date = getdate(nowdate())
 
-	default_warehouse = frappe.db.get_single_value("Service Settings", "default_warehouse")
+	raw_default = frappe.db.get_single_value("Service Settings", "default_warehouse")
 
 	try:
 		company = service_company(
 			_linked_company("Repair Order", repair_order),
 			_linked_company("Job Card", job_card),
 		)
+		default_warehouse = None
+		if _line_without_warehouse(items):
+			default_warehouse = settings_default(company, raw_default, _warehouse_company(raw_default))
 		company = check_warehouses(company, _material_request_warehouses(items, default_warehouse))
-	except SparepartsCompanyError as exc:
+	except (SparepartsCompanyError, SettingsDefaultError) as exc:
 		frappe.throw(_(str(exc)))
 	material_request.company = company
 
@@ -843,6 +847,21 @@ def _material_request_warehouses(items, default_warehouse):
 		company = frappe.db.get_value("Warehouse", warehouse, "company")
 		rows.append((warehouse, company if isinstance(company, str) else None))
 	return rows
+
+
+def _line_without_warehouse(items):
+	for row in items or []:
+		warehouse = getattr(row, "warehouse", None)
+		if not isinstance(warehouse, str) or not warehouse.strip():
+			return True
+	return False
+
+
+def _warehouse_company(warehouse):
+	if not isinstance(warehouse, str) or not warehouse.strip():
+		return None
+	company = frappe.db.get_value("Warehouse", warehouse.strip(), "company")
+	return company if isinstance(company, str) else None
 
 
 @frappe.whitelist()
