@@ -1,16 +1,20 @@
 ---
 title: "Vehicle Delivery Note"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Vehicle Delivery Note
 
-Handover of a unit to the customer.
+**Vehicle Delivery Note is for handover of a unit to the customer.**
 
 This form names the cost Journal Entry and the Vehicle Cost Ledger row when those exist. The invoice is a Sales Invoice.
 
 ## Prerequisites
+
+Create these records first.
 
 - Customer
 - Company
@@ -18,11 +22,15 @@ This form names the cost Journal Entry and the Vehicle Cost Ledger row when thos
 
 ## How to create Vehicle Delivery Note
 
+Add the record, save it, and submit it.
+
 1. Open the Vehicle Delivery Note list.
 2. Add Vehicle Delivery Note.
 3. Fill the form.
 4. Save.
 5. Submit.
+
+## Fields
 
 Naming Series is required. It is VDN-.YYYY.-.
 
@@ -161,6 +169,8 @@ Print Language names Language.
 Sales Person names Sales Person.
 
 ## Related
+
+Other pages for this form.
 
 - [Vehicle Delivery Note Accessory](/autods-docs/vehicle-delivery-note-accessory)
 - [Vehicle Delivery Checklist](/autods-docs/vehicle-delivery-checklist)

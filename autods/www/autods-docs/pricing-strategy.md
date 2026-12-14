@@ -1,25 +1,31 @@
 ---
 title: "Pricing Strategy"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Pricing Strategy
 
-Names a pricing approach.
+**Pricing Strategy names a pricing approach.**
 
 Its rules are Pricing Rule records. Amounts stay on that ERPNext document.
 
 ## Prerequisites
 
-None.
+No other record is required.
 
 ## How to create Pricing Strategy
+
+Add the record, then save it.
 
 1. Open the Pricing Strategy list.
 2. Add Pricing Strategy.
 3. Fill the form.
 4. Save.
+
+## Fields
 
 Strategy Code is filled on this form.
 
@@ -42,5 +48,7 @@ Pricing Rules names Pricing Rule.
 Status is Active and Inactive.
 
 ## Related
+
+Other pages for this form.
 
 - [AutoDS documentation index](/autods-docs)

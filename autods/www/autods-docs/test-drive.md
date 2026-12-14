@@ -1,27 +1,35 @@
 ---
 title: "Test Drive"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Test Drive
 
-Records a drive.
+**Test Drive records a drive.**
 
 The desk names the unit, one Customer or a prospect name, the User, and when the drive starts. The prospect name is text the desk types.
 
 ## Prerequisites
+
+Create these records first.
 
 - [Vehicle Unit](/autods-docs/vehicle-unit)
 - User
 
 ## How to create Test Drive
 
+Add the record, save it, and submit it.
+
 1. Open the Test Drive list.
 2. Add Test Drive.
 3. Fill the form.
 4. Save.
 5. Submit.
+
+## Fields
 
 Series is required. It is TD-.YYYY.-.
 
@@ -38,5 +46,7 @@ Starts On is required. When the drive starts.
 Status is read only. It is Draft, then Submitted.
 
 ## Related
+
+Other pages for this form.
 
 - [AutoDS documentation index](/autods-docs)

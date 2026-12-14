@@ -1,25 +1,33 @@
 ---
 title: "Service Template Charges"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Service Template Charges
 
-Service Template Charges is a Service form.
+**Service Template Charges is a Service form.**
 
 The desk opens the Service Template Charges list to add or update the record.
 
 ## Prerequisites
 
+Create these records first.
+
 - Item
 
 ## How to add a row
+
+Add the row on the parent.
 
 1. Open Service Template.
 2. Add a row in Charges on Service Template.
 3. Fill the row.
 4. Save Service Template.
+
+## Fields
 
 Service Item Type is required. It is Service, Spareparts, and Overhead.
 
@@ -60,6 +68,8 @@ Color Code is filled on this form.
 Paint Type is Base, Clear, Primer, and Other.
 
 ## Related
+
+Other pages for this form.
 
 - [Service Template](/autods-docs/service-template)
 - [AutoDS documentation index](/autods-docs)

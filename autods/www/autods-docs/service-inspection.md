@@ -1,25 +1,31 @@
 ---
 title: "Service Inspection"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Service Inspection
 
-The inspection the workshop fills.
+**Service Inspection is the inspection the workshop fills.**
 
 The salesperson's inspection before delivery is Pre-Delivery Inspection.
 
 ## Prerequisites
 
-None.
+No other record is required.
 
 ## How to create Service Inspection
+
+Add the record, then save it.
 
 1. Open the Service Inspection list.
 2. Add Service Inspection.
 3. Fill the form.
 4. Save.
+
+## Fields
 
 Naming Series is SI.#########.
 
@@ -58,6 +64,8 @@ Remarks is filled on this form.
 Attachments is a file on this form.
 
 ## Related
+
+Other pages for this form.
 
 - [Service Inspection Item](/autods-docs/service-inspection-item)
 - [AutoDS documentation index](/autods-docs)

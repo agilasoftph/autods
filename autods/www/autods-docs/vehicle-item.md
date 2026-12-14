@@ -1,25 +1,31 @@
 ---
 title: "Vehicle Item"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Vehicle Item
 
-The model line and its ERPNext Item.
+**Vehicle Item is the model line and its ERPNext Item.**
 
 The vehicle in stock is Vehicle Unit.
 
 ## Prerequisites
 
-None.
+No other record is required.
 
 ## How to create Vehicle Item
+
+Add the record, then save it.
 
 1. Open the Vehicle Item list.
 2. Add Vehicle Item.
 3. Fill the form.
 4. Save.
+
+## Fields
 
 Code is filled on this form.
 
@@ -48,5 +54,7 @@ Body Type names [Body Type](/autods-docs/body-type).
 Specifications (text_editor_wvug) is filled on this form.
 
 ## Related
+
+Other pages for this form.
 
 - [AutoDS documentation index](/autods-docs)

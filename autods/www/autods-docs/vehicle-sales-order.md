@@ -1,16 +1,20 @@
 ---
 title: "Vehicle Sales Order"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Vehicle Sales Order
 
-The vehicle sale.
+**Vehicle Sales Order is the vehicle sale.**
 
 The unit is required. Delivery status and billing status are on this form. The invoice is a Sales Invoice.
 
 ## Prerequisites
+
+Create these records first.
 
 - Customer
 - Company
@@ -18,6 +22,8 @@ The unit is required. Delivery status and billing status are on this form. The i
 - Currency
 
 ## How to create Vehicle Sales Order
+
+Add the record, save it, and submit it.
 
 1. Open the Vehicle Sales Order list.
 2. Add Vehicle Sales Order.
@@ -160,6 +166,8 @@ Sales Person names Sales Person.
 Remarks is filled on this form.
 
 ## Related
+
+Other pages for this form.
 
 - [Vehicle Sales Order Accessory](/autods-docs/vehicle-sales-order-accessory)
 - [Vehicle Delivery Note](/autods-docs/vehicle-delivery-note)

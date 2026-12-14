@@ -1,25 +1,31 @@
 ---
 title: "Gate Pass"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Gate Pass
 
-Workshop entry and exit.
+**Gate Pass is for workshop entry and exit.**
 
 Release of a sold unit is Release Authorization, under Vehicle Sales.
 
 ## Prerequisites
 
-None.
+No other record is required.
 
 ## How to create Gate Pass
+
+Add the record, then save it.
 
 1. Open the Gate Pass list.
 2. Add Gate Pass.
 3. Fill the form.
 4. Save.
+
+## Fields
 
 Naming Series is GP.#########.
 
@@ -64,5 +70,7 @@ Purpose is filled on this form.
 Notes is filled on this form.
 
 ## Related
+
+Other pages for this form.
 
 - [AutoDS documentation index](/autods-docs)

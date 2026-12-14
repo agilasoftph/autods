@@ -6,6 +6,8 @@
 This module does not import Frappe. Frappe reads the DocType property
 ``documentation`` and opens that URL from the form Menu and the list Menu.
 Running this module rewrites the pages under ``www/autods-docs``.
+Each page uses ``autods/templates/autods_docs.html``. The sentences describe
+the desk, so a page does not carry a screenshot.
 """
 
 from __future__ import annotations
@@ -18,6 +20,7 @@ APP = Path(__file__).resolve().parent
 REPO = APP.parent
 DOCS_DIR = APP / "www" / "autods-docs"
 PREFIX = "/autods-docs"
+BASE_TEMPLATE = "autods/templates/autods_docs.html"
 LAYOUT = frozenset({"Section Break", "Column Break", "Tab Break"})
 LEGACY_VEHICLE_UNIT = "autods/autods/doctype/vehicle_unit/vehicle_unit.json"
 DOC_LINE = re.compile(r'^ "documentation": "[^"]*",\n', re.M)
@@ -141,6 +144,15 @@ PURPOSES = {
 	),
 }
 
+MODULE_NOTES = {
+	"AutoDS": "Shared masters used across the desk.",
+	"Vehicle Sales": "The sale of a vehicle.",
+	"Service": "The workshop visit, from the appointment to the gate pass.",
+	"Spareparts": "Which part fits a vehicle. The quantity on hand stays on the Item.",
+	"Sales and Pricing": "Insurance companies and the name of a pricing approach.",
+	"Principal Management": "The vehicle make and the unit quantity for that make.",
+}
+
 EXTRAS = {
 	"Vehicle Sales Quote": (
 		"When the quote is submitted and status is not Cancelled, Lost, Expired, or Ordered, "
@@ -160,6 +172,18 @@ EXTRAS = {
 		"Items table has rows. Item warehouses on that request have to belong to the same company.",
 	),
 }
+
+
+def page_frontmatter(title: str, *, breadcrumbs: bool) -> list[str]:
+	lines = [
+		"---",
+		f"title: {json.dumps(title, ensure_ascii=False)}",
+		f"base_template: {json.dumps(BASE_TEMPLATE, ensure_ascii=False)}",
+	]
+	if breadcrumbs:
+		lines.append("add_breadcrumbs: 1")
+	lines.extend(["sitemap: 0", "no_cache: 1", "---", ""])
+	return lines
 
 
 def slug(name: str) -> str:
@@ -257,6 +281,23 @@ def split_sentences(text: str) -> list[str]:
 	return [part.strip() for part in re.split(r"(?<=[.!?])\s+", text.strip()) if part.strip()]
 
 
+def plain_definition(name: str, opening: str) -> str:
+	"""Turn a stored purpose into one plain sentence."""
+	text = opening.strip()
+	if text.startswith(name):
+		return text
+	lowered = text[:1].lower() + text[1:]
+	if text.startswith(("Records ", "Names ")):
+		return f"{name} {lowered}"
+	if text.startswith("Which "):
+		return f"{name} records {lowered}"
+	if text.startswith(("Parts ", "Operations ")):
+		return f"{name} lists {lowered}"
+	if text.startswith(("Workshop ", "Work ", "Handover ", "Receipt ")):
+		return f"{name} is for {lowered}"
+	return f"{name} is {lowered}"
+
+
 def intro_paragraphs(meta):
 	name = meta.get("name")
 	module = meta.get("module") or "AutoDS"
@@ -269,7 +310,7 @@ def intro_paragraphs(meta):
 		)
 		return opening, when
 	parts = split_sentences(show(purpose))
-	opening = parts[0]
+	opening = plain_definition(name, parts[0])
 	rest = " ".join(parts[1:]).strip()
 	if rest:
 		return opening, rest
@@ -291,8 +332,10 @@ def prerequisite_lines(meta, known: set[str]) -> list[str]:
 		seen.append(target)
 	lines = ["## Prerequisites", ""]
 	if not seen:
-		lines.append("None.")
+		lines.append("No other record is required.")
 	else:
+		lines.append("Create these records first.")
+		lines.append("")
 		lines.extend(f"- {linked_name(target, known)}" for target in seen)
 	lines.append("")
 	return lines
@@ -338,9 +381,11 @@ def procedure_lines(meta, parents) -> list[str]:
 	if meta.get("istable"):
 		heading = "## How to add a row"
 		steps = child_steps(parents)
+		lead = "Add the row on the parent."
 	elif meta.get("issingle"):
 		heading = f"## How to open {name}"
 		steps = [f"Open {name}.", "Fill the form.", "Save."]
+		lead = "Open the form, then save it."
 	else:
 		heading = f"## How to create {name}"
 		steps = [
@@ -349,14 +394,21 @@ def procedure_lines(meta, parents) -> list[str]:
 			"Fill the form.",
 			"Save.",
 		]
+		if meta.get("is_submittable"):
+			lead = "Add the record, save it, and submit it."
+		else:
+			lead = "Add the record, then save it."
 	if meta.get("is_submittable"):
 		steps.append("Submit.")
-	lines = [heading, ""]
+	lines = [heading, "", lead, ""]
 	lines.extend(f"{index}. {step}" for index, step in enumerate(steps, start=1))
 	lines.append("")
-	for extra in EXTRAS.get(name, ()):
-		lines.append(extra)
-		lines.append("")
+	extras = EXTRAS.get(name, ())
+	if extras:
+		lines.extend(["### Also on this form", ""])
+		for extra in extras:
+			lines.append(extra)
+			lines.append("")
 	return lines
 
 
@@ -503,13 +555,15 @@ def field_sentence(meta, field, by_name, known, tab, section, repeated, legacy) 
 def append_fields(lines, meta, known: set[str], legacy: bool = False):
 	events, fields, counts = layout_events(meta)
 	by_name = field_map(meta)
+	emitted = []
 	for event in events:
 		if event[0] == "h":
 			if legacy:
 				continue
 			_, level, text = event
-			lines.append(f"{'#' * level} {text}")
-			lines.append("")
+			while emitted and emitted[-1][0] == "h" and emitted[-1][1] >= level:
+				emitted.pop()
+			emitted.append(("h", level, text))
 			continue
 		field, tab, section = fields[event[1]]
 		label = desk_label(field, section, tab)
@@ -523,8 +577,18 @@ def append_fields(lines, meta, known: set[str], legacy: bool = False):
 			counts[label] > 1,
 			legacy,
 		)
-		lines.append(sentence)
-		lines.append("")
+		if not legacy and not any(item[0] == "h" for item in emitted):
+			emitted.append(("h", 2, "Fields"))
+		emitted.append(("p", sentence))
+	while emitted and emitted[-1][0] == "h":
+		emitted.pop()
+	for item in emitted:
+		if item[0] == "h":
+			lines.append("#" * item[1] + " " + item[2])
+			lines.append("")
+		else:
+			lines.append(item[1])
+			lines.append("")
 
 
 def names_sales_invoice(meta) -> bool:
@@ -569,7 +633,7 @@ def related_lines(meta, parents, known: set[str]) -> list[str]:
 			add(target, linked_name(target, known))
 	if names_sales_invoice(meta):
 		add("Sales Invoice", "Sales Invoice")
-	lines = ["## Related", ""]
+	lines = ["## Related", "", "Other pages for this form.", ""]
 	lines.extend(f"- {item}" for item in items)
 	lines.append("- [AutoDS documentation index](/autods-docs)")
 	lines.append("")
@@ -593,18 +657,15 @@ def render_page(name, metas, parents, known: set[str]) -> str:
 	primary = choose_primary(metas)
 	others = [meta for meta in metas if meta.get("_path") != primary.get("_path")]
 	opening, when = intro_paragraphs(primary)
-	lines = [
-		"---",
-		f"title: {json.dumps(name, ensure_ascii=False)}",
-		"sitemap: 0",
-		"no_cache: 1",
-		"---",
-		"",
-		f"# {name}",
-		"",
-		opening,
-		"",
-	]
+	lines = page_frontmatter(name, breadcrumbs=True)
+	lines.extend(
+		[
+			f"# {name}",
+			"",
+			f"**{opening}**",
+			"",
+		]
+	)
 	if when:
 		lines.append(when)
 		lines.append("")
@@ -643,26 +704,31 @@ def render_index(catalog, parents) -> str:
 		names = [row.get("name") for row in grouped[module]]
 		if meta.get("name") not in names:
 			grouped[module].append(meta)
-	lines = [
-		"---",
-		'title: "AutoDS"',
-		"sitemap: 0",
-		"no_cache: 1",
-		"---",
-		"",
-		"# AutoDS",
-		"",
-		"These pages describe the AutoDS forms.",
-		"",
-		"On a saved document, open Menu and choose Documentation. "
-		"The same item is on the list Menu. Any desk user who can open the form "
-		"or the list can use it.",
-		"",
-	]
+	lines = page_frontmatter("AutoDS", breadcrumbs=False)
+	lines.extend(
+		[
+			"# AutoDS",
+			"",
+			"**These pages describe the AutoDS forms.**",
+			"",
+			"## Open a page",
+			"",
+			"On a saved document, open Menu and choose Documentation.",
+			"",
+			"The same item is on the list Menu.",
+			"",
+			"Any desk user who can open the form or the list can use it.",
+			"",
+		]
+	)
 	for module, rows in grouped.items():
 		if not rows:
 			continue
 		lines.extend([f"## {module}", ""])
+		note = MODULE_NOTES.get(module)
+		if note:
+			lines.append(note)
+			lines.append("")
 		for meta in sorted(rows, key=lambda row: row.get("name") or ""):
 			name = meta.get("name")
 			lines.append(f"- [{name}]({url_for(name)}){index_note(meta, parents)}")

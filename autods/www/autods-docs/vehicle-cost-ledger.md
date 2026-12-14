@@ -1,27 +1,35 @@
 ---
 title: "Vehicle Cost Ledger"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Vehicle Cost Ledger
 
-The automotive cost subledger for one unit.
+**Vehicle Cost Ledger is the automotive cost subledger for one unit.**
 
 The row names its voucher. General ledger posting stays on the Journal Entry and the other ERPNext documents.
 
 ## Prerequisites
+
+Create these records first.
 
 - [Vehicle Unit](/autods-docs/vehicle-unit)
 - Company
 
 ## How to create Vehicle Cost Ledger
 
+Add the record, save it, and submit it.
+
 1. Open the Vehicle Cost Ledger list.
 2. Add Vehicle Cost Ledger.
 3. Fill the form.
 4. Save.
 5. Submit.
+
+## Fields
 
 Naming Series is required. It is VCL-.YYYY.-.
 
@@ -54,5 +62,7 @@ Remarks is filled on this form.
 Amended From is read only. It names [Vehicle Cost Ledger](/autods-docs/vehicle-cost-ledger).
 
 ## Related
+
+Other pages for this form.
 
 - [AutoDS documentation index](/autods-docs)

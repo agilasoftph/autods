@@ -1,16 +1,20 @@
 ---
 title: "Vehicle Receiving"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Vehicle Receiving
 
-Receipt of a unit from a supplier.
+**Vehicle Receiving is for receipt of a unit from a supplier.**
 
 This form names the Journal Entry and the Vehicle Cost Ledger row when those exist. The supplier bill stays on the buying documents.
 
 ## Prerequisites
+
+Create these records first.
 
 - Supplier
 - Company
@@ -18,11 +22,15 @@ This form names the Journal Entry and the Vehicle Cost Ledger row when those exi
 
 ## How to create Vehicle Receiving
 
+Add the record, save it, and submit it.
+
 1. Open the Vehicle Receiving list.
 2. Add Vehicle Receiving.
 3. Fill the form.
 4. Save.
 5. Submit.
+
+## Fields
 
 Naming Series is required. It is VRC-.YYYY.-.
 
@@ -115,6 +123,8 @@ Vehicle Cost Ledger Entry is read only. It names [Vehicle Cost Ledger](/autods-d
 Amended From is read only. It names [Vehicle Receiving](/autods-docs/vehicle-receiving).
 
 ## Related
+
+Other pages for this form.
 
 - [Vehicle Unit](/autods-docs/vehicle-unit)
 - [Vehicle Cost Ledger](/autods-docs/vehicle-cost-ledger)
