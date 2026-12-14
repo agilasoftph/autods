@@ -674,3 +674,13 @@ No new DocType. `hooks.py` is not edited. The legacy file `autods/autods/doctype
 Later, not built: AUTODS-002 through AUTODS-011, fixtures, and the docs/remediation set.
 
 The route stays `/autods-docs/vehicle-unit`. The opening sentence stays "Vehicle Unit is the vehicle in stock."
+
+## ADR-063 — Vehicle Receiving ownership check
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+Vehicle Receiving checks a Vehicle Unit that is already selected or resolved from the chassis. A Dealership unit whose Company differs from the receiving Company is rejected. The check writes nothing on that unit: not company, not warehouse, and not cost. A Dealership unit of the same Company is received as before, including the existing warehouse and purchase price update. A Customer unit is not inventory and is rejected, so it is not overwritten. A blank ownership is not treated as Dealership or Customer. The check does not write an ownership or a company onto it.
+
+No new DocType. This check does not insert or rewrite a Journal Entry or a Vehicle Cost Ledger row. `hooks.py` is not edited.
+
+Later, not built: AUTODS-003 through AUTODS-011, fixtures, and the docs/remediation set.
