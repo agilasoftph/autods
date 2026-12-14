@@ -634,8 +634,8 @@ Later, not built: AUTODS-008, AUTODS-009, insurance fee item checks, fixtures, a
 
 Date: 14 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
 
-A Spareparts Request stores the Job Card company, or the Repair Order company when the Job Card has none. The Material Request created from that Spareparts Request uses the same company. A warehouse of another company stops the Material Request. The company is not taken from a selected warehouse or from the user's default. No intercompany purchase is created. The Job Card's own Material Request method is a different path.
+A Spareparts Request stores the Job Card company, or the Repair Order company when the Job Card has none. The Material Request created from that Spareparts Request uses the same company. The Material Request created from a Job Card by `_create_material_request_from_repair_order` uses that same company. A warehouse of another company stops either Material Request. The company is not taken from a selected warehouse or from the user's default. No intercompany purchase is created.
 
 No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
-Later, not built: AUTODS-009, the Job Card Material Request company, insurance fee item checks, fixtures, and the docs/remediation set.
+Later, not built: AUTODS-009, insurance fee item checks, fixtures, and the docs/remediation set.

@@ -22,6 +22,7 @@ SERVICE = Path(__file__).resolve().parent
 REPO = SERVICE.parents[1]
 RULES = SERVICE / "spareparts_company_rules.py"
 REQUEST = SERVICE / "doctype" / "spareparts_request" / "spareparts_request.py"
+JOB_CARD = SERVICE / "doctype" / "job_card" / "job_card.py"
 REQUEST_JSON = SERVICE / "doctype" / "spareparts_request" / "spareparts_request.json"
 PAGE = SERVICE.parent.parent / "autods" / "www" / "autods-docs" / "spareparts-request.md"
 HOOKS = SERVICE.parent / "hooks.py"
@@ -67,6 +68,21 @@ class TestSparepartsCompany(unittest.TestCase):
 		for banned in ("import frappe", "session.user", "ownership", "vehicle_unit", "sys.modules"):
 			self.assertNotIn(banned, rules)
 		self.assertNotIn("spareparts_company_rules", HOOKS.read_text(encoding="utf-8"))
+
+	def test_job_card_material_request_uses_the_service_company(self):
+		create = _method(JOB_CARD.read_text(encoding="utf-8"), "_create_material_request_from_repair_order")
+		self.assertIn("service_company", create)
+		self.assertIn("check_warehouses", create)
+		self.assertLess(create.index("check_warehouses"), create.index("material_request.company"))
+		self.assertLess(create.index("material_request.company"), create.index("material_request.insert"))
+		for banned in (
+			"get_default_company",
+			"get_user_default",
+			"default_company",
+			"Global Defaults",
+			"erpnext",
+		):
+			self.assertNotIn(banned, create)
 
 	def test_company_field_and_documentation_sentence(self):
 		meta = json.loads(REQUEST_JSON.read_text(encoding="utf-8"))
