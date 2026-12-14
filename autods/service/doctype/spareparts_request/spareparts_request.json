@@ -11,6 +11,7 @@
   "naming_series",
   "job_card",
   "repair_order",
+  "company",
   "requested_by",
   "requested_date",
   "column_break_1",
@@ -43,6 +44,12 @@
    "in_list_view": 1,
    "label": "Repair Order",
    "options": "Repair Order"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
   },
   {
    "fieldname": "requested_by",

@@ -6,10 +6,11 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils.data import getdate, now, nowdate
 
-try:
-	import erpnext
-except ImportError:
-	erpnext = None
+from autods.service.spareparts_company_rules import (
+	SparepartsCompanyError,
+	check_warehouses,
+	service_company,
+)
 
 
 class SparepartsRequest(Document):
@@ -18,6 +19,16 @@ class SparepartsRequest(Document):
 			self.requested_date = now()
 		if not self.requested_by:
 			self.requested_by = frappe.session.user
+		self._set_service_company()
+
+	def _set_service_company(self):
+		try:
+			self.company = service_company(
+				_linked_company("Repair Order", self.repair_order),
+				_linked_company("Job Card", self.job_card),
+			)
+		except SparepartsCompanyError as exc:
+			frappe.throw(_(str(exc)))
 
 	@frappe.whitelist()
 	def make_material_request(self):
@@ -44,26 +55,15 @@ def create_material_request_from_spareparts_request(spareparts_request, job_card
 	material_request.spareparts_request = spareparts_request.name
 	material_request.schedule_date = getdate(nowdate())
 
-	# Use company from item warehouses so MR company matches (avoid InvalidWarehouseCompany)
-	company = None
-	companies = set()
-	for item in spareparts_request.items:
-		wh = item.get("warehouse")
-		if wh:
-			wh_company = frappe.db.get_value("Warehouse", wh, "company")
-			if wh_company:
-				companies.add(wh_company)
-				if company is None:
-					company = wh_company
-	if len(companies) > 1:
-		frappe.throw(_("All item warehouses must belong to the same company. Found: {0}").format(", ".join(companies)))
-	if not company:
-		if erpnext:
-			company = erpnext.get_default_company()
-		else:
-			company = frappe.db.get_single_value("Global Defaults", "default_company")
-	if company:
-		material_request.company = company
+	try:
+		company = service_company(
+			_linked_company("Repair Order", getattr(spareparts_request, "repair_order", None)),
+			_linked_company("Job Card", material_request.job_card),
+		)
+		company = check_warehouses(company, _warehouse_companies(spareparts_request.items))
+	except SparepartsCompanyError as exc:
+		frappe.throw(_(str(exc)))
+	material_request.company = company
 
 	for item in spareparts_request.items:
 		uom = item.get("uom") or frappe.db.get_value("Item", item.item_code, "stock_uom")
@@ -77,3 +77,21 @@ def create_material_request_from_spareparts_request(spareparts_request, job_card
 
 	material_request.insert()
 	return material_request
+
+
+def _linked_company(doctype, name):
+	if not isinstance(name, str) or not name.strip():
+		return None
+	company = frappe.db.get_value(doctype, name.strip(), "company")
+	return company if isinstance(company, str) else None
+
+
+def _warehouse_companies(items):
+	rows = []
+	for item in items or []:
+		warehouse = item.get("warehouse") if hasattr(item, "get") else None
+		if not isinstance(warehouse, str) or not warehouse.strip():
+			continue
+		company = frappe.db.get_value("Warehouse", warehouse, "company")
+		rows.append((warehouse, company if isinstance(company, str) else None))
+	return rows
