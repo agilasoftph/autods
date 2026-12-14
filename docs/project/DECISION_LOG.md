@@ -716,3 +716,13 @@ Service Settings and Spareparts Settings store a warehouse, a cost center, or an
 No new DocType. `hooks.py` is not edited. Frappe and ERPNext core are not changed. Client filters are not the check.
 
 Later, not built: AUTODS-005 through AUTODS-009, AUTODS-011, fixtures, and the docs/remediation set.
+
+## ADR-067 — Vehicle Cost Ledger company
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+Vehicle Cost Ledger no longer reads the user's default company. A blank company is taken from the originating submitted voucher when that document stores a company, or from the Vehicle Unit when Ownership is Dealership and that company is already stored. A blank ownership is not treated as Dealership, and a Customer unit is not a source. A company that differs from the vehicle's owning company or from the submitted reference document's company is rejected. No intercompany transfer is created.
+
+The existing cost types stay. No second ledger. The opening backfill skips a unit that is not a Dealership unit with a stored company. It does not read a user default. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: AUTODS-005 through AUTODS-009, fixtures, and the docs/remediation set.

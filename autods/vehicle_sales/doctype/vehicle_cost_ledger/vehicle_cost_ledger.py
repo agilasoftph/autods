@@ -6,14 +6,49 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils.data import flt
 
+from autods.vehicle_sales.cost_ledger_company_rules import (
+	SUBMITTED_REFERENCE_TYPES,
+	CostLedgerCompanyError,
+	resolve_cost_ledger_company,
+)
+
 
 class VehicleCostLedger(Document):
 	def validate(self):
-		if self.vehicle_unit and not self.company:
-			# Best-effort: pick first company on this site
-			self.company = frappe.defaults.get_user_default("Company") or self.company
+		self._resolve_cost_company()
 		if not self.posting_date:
 			self.posting_date = frappe.utils.getdate()
+
+	def _resolve_cost_company(self):
+		"""Use the submitted voucher or a stored Dealership company. Do not read a user default."""
+		voucher_type = (self.voucher_type or "").strip()
+		voucher_no = (self.voucher_no or "").strip()
+		reference_company = None
+		reference_submitted = False
+		if voucher_type in SUBMITTED_REFERENCE_TYPES and voucher_no:
+			row = frappe.db.get_value(voucher_type, voucher_no, ["company", "docstatus"], as_dict=True)
+			if row and int(row.docstatus or 0) == 1:
+				reference_submitted = True
+				reference_company = row.company
+		ownership = None
+		unit_company = None
+		if (self.vehicle_unit or "").strip():
+			unit = frappe.db.get_value(
+				"Vehicle Unit", self.vehicle_unit, ["ownership", "company"], as_dict=True
+			)
+			if unit:
+				ownership = unit.ownership
+				unit_company = unit.company
+		try:
+			self.company = resolve_cost_ledger_company(
+				self.company,
+				reference_company,
+				reference_submitted,
+				ownership,
+				unit_company,
+			)
+		except CostLedgerCompanyError as exc:
+			frappe.throw(_(str(exc)))
 
 	def on_submit(self):
 		recompute_vehicle_unit_cost(self.vehicle_unit)
@@ -81,7 +116,7 @@ def add_entry(
 	doc.account = account
 	doc.cost_center = cost_center
 	doc.posting_date = posting_date or frappe.utils.getdate()
-	doc.company = company or frappe.defaults.get_user_default("Company")
+	doc.company = company
 	doc.journal_entry = journal_entry
 	doc.remarks = remarks
 	doc.is_opening = 1 if is_opening else 0
