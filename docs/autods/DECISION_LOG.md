@@ -495,3 +495,25 @@ A vehicle is a Vehicle Unit whose customer is one of this login's Portal User pa
 The dashboard counts are integers from those same records. Vehicles is the number of lines. Repair orders is the number of qualifying repair orders. Warranty claims is the number of submitted Warranty Claims whose repair order is one of those. Insurance records is the number of those repair orders that store a claim number or an insurer. Appointments is the number of qualifying service appointments. Next PMS is the number of those repair orders whose Next PMS Date is on or after the site date, using the unstripped status, the same rule as `/next-pms`. Notices is the number of submitted Customer Notices `/customer-notice` would list. One detail shows the earliest of those Next PMS dates as `Next PMS` and `YYYY-MM-DD`, without the repair order name. The cards are links to `/repair-history`, `/warranty-details`, `/insurance-records`, `/appointment-request`, `/next-pms`, and `/customer-notice`. The page does not copy those lists.
 
 No new DocType. No new module, desk icon, or dock button. No commission DocType. `hooks.py` is not edited. `autods/public/customer_portal.html` stays unwired. The six existing routes are unchanged.
+
+## ADR-062 — Vehicle Unit ownership
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+Vehicle Unit records who owns the vehicle. `ownership` is a Select labeled Ownership on the Vehicle Sales Vehicle Unit. The options are a blank line, Dealership, and Customer. There is no default. The DocType does not require it.
+
+`company` is a Link to Company. The DocType does not require it and does not default it. The form shows Company and marks it required only while Ownership is Dealership. A Dealership unit names a Company that exists. The controller reads `frappe.db.exists` and does not read Global Defaults or `default_company`.
+
+`customer` stays the existing Customer link. The form marks it required only while Ownership is Customer. A Customer already filled stays when Ownership is blank or Dealership. A Customer unit stores no Company. A blank Customer on a Customer unit is rejected. The Customer must exist.
+
+A blank Ownership saves. It stores no Company. `ownership_ambiguous` is 1. That Check is hidden and read only. While Ownership is blank, the line under the select is "Choose Dealership or Customer." Choosing Dealership or Customer clears that line. The client script clears a Company value when Ownership is not Dealership, and it sets Company required off. It does not clear Customer. It does not write `ownership_ambiguous`.
+
+The patch `autods.patches.post_model_sync.set_vehicle_unit_ownership_ambiguous` is listed under `[post_model_sync]` in `autods/patches.txt`. It sets `ownership_ambiguous` to 1 where ownership is null or blank and the flag is not already 1. It does not set company or ownership. A second run writes nothing. It does not rewrite a submitted Sales Invoice, Payment Entry, Journal Entry, Stock Entry, or Vehicle Cost Ledger row.
+
+The fields sit in the first column after Plate No: Ownership, then Company. Ownership Ambiguous is in the field order and is hidden. Status stays Available, Reserved, Sold, and In Service.
+
+No new DocType. `hooks.py` is not edited. The legacy file `autods/autods/doctype/vehicle_unit` is not given these fields. No Currency field is added.
+
+Later, not built: AUTODS-002 through AUTODS-011, fixtures, and the docs/remediation set.
+
+The route stays `/autods-docs/vehicle-unit`. The opening sentence stays "Vehicle Unit is the vehicle in stock."

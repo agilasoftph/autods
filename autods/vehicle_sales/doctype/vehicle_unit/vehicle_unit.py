@@ -6,14 +6,42 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils.data import flt
 
+from autods.vehicle_sales.vehicle_unit_ownership_rules import (
+	OwnershipError,
+	resolve_vehicle_unit_ownership,
+)
+
 
 class VehicleUnit(Document):
 	def validate(self):
+		self._apply_ownership()
 		self._strip_identifiers()
 		self._validate_unique_identifiers()
 		self._reject_vin_change_after_transaction()
 		self.update_current_cost()
 		self.update_cost_summary()
+
+	def _apply_ownership(self):
+		"""Store dealership or customer ownership. Never copy a site default company."""
+		company = (self.get("company") or "").strip()
+		customer = (self.get("customer") or "").strip()
+		try:
+			decision = resolve_vehicle_unit_ownership(
+				self.get("ownership"),
+				company,
+				self._link_exists("Company", company),
+				customer,
+				self._link_exists("Customer", customer),
+			)
+		except OwnershipError as exc:
+			frappe.throw(_(str(exc)))
+		self.ownership = decision.ownership
+		self.company = decision.company
+		self.customer = decision.customer
+		self.ownership_ambiguous = decision.ownership_ambiguous
+
+	def _link_exists(self, doctype, name):
+		return bool(name) and bool(frappe.db.exists(doctype, name))
 
 	def _strip_identifiers(self):
 		for fieldname in ("plate_no", "engine_number", "chassis_number"):

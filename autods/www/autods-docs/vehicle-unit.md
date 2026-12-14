@@ -33,6 +33,12 @@ Plate No is filled on this form.
 
 Image is not shown on the form.
 
+Ownership is Dealership and Customer.
+
+Company names Company.
+
+Ownership Ambiguous is read only. It is not shown on the form.
+
 Make names [Vehicle Make](/autods-docs/vehicle-make).
 
 Model names [Vehicle Model](/autods-docs/vehicle-model).

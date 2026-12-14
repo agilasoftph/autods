@@ -13,6 +13,9 @@
   "customer",
   "plate_no",
   "image",
+  "ownership",
+  "company",
+  "ownership_ambiguous",
   "column_break_1",
   "make",
   "model",
@@ -279,6 +282,27 @@
    "fieldname": "plate_no",
    "fieldtype": "Data",
    "label": "Plate No"
+  },
+  {
+   "fieldname": "ownership",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Ownership",
+   "options": "\nDealership\nCustomer"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "default": "0",
+   "fieldname": "ownership_ambiguous",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Ownership Ambiguous",
+   "read_only": 1
   }
  ],
  "image_field": "image",
