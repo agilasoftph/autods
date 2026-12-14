@@ -776,3 +776,13 @@ A Service Appointment stores a Company. A new appointment with no company uses t
 No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
 Later, not built: AUTODS-008, AUTODS-009, insurance fee item checks, fixtures, and the docs/remediation set.
+
+## ADR-074 — Job Card keeps the Repair Order company
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+A Job Card created from a Repair Order stores that order's company. Job Card had no Company field, so this record adds one and sets it from the order. A company already on the Job Card stays. The user's default company is not written onto the Job Card. The servicing company does not have to own the vehicle.
+
+No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: AUTODS-008, AUTODS-009, insurance fee item checks, fixtures, and the docs/remediation set.

@@ -15,6 +15,7 @@ from autods.service.charge_service_row import (
 	sparepart_linked_to_service,
 )
 from autods.service.gate_pass_utils import require_entry_gate_pass
+from autods.service.job_card_company_rules import job_card_company
 from autods.service.vehicle_schedule_utils import job_card_schedule_window
 
 # Charge fields that must not change while a non-Cancelled Job Card locks the row.
@@ -839,6 +840,9 @@ def create_job_cards(ro, selected_charge_rows=None) -> dict:
 
 		jc = frappe.new_doc("Job Card")
 		jc.repair_order = ro.name
+		order_company = ro.company if isinstance(getattr(ro, "company", None), str) else None
+		existing_company = jc.company if isinstance(getattr(jc, "company", None), str) else None
+		jc.company = job_card_company(order_company, existing_company=existing_company)
 		jc.customer = ro.customer
 		jc.vehicle_unit = ro.vehicle_unit
 		jc.plate_no = ro.plate_no

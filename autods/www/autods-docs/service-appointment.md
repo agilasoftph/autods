@@ -40,6 +40,8 @@ Naming Series is SA-.#########.
 
 Customer is required. It names Customer.
 
+Company names Company.
+
 Vehicle Unit names [Vehicle Unit](/autods-docs/vehicle-unit).
 
 Subject / Description is filled on this form.
