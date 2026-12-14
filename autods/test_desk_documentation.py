@@ -320,9 +320,7 @@ class TestDeskDocumentation(unittest.TestCase):
 		for index, (start, level, line) in enumerate(headings):
 			end = headings[index + 1][0] if index + 1 < len(headings) else len(lines)
 			next_level = headings[index + 1][1] if index + 1 < len(headings) else None
-			body_lines = [
-				row for row in lines[start + 1 : end] if row.strip() and not row.startswith("#")
-			]
+			body_lines = [row for row in lines[start + 1 : end] if row.strip() and not row.startswith("#")]
 			if next_level is not None and next_level > level:
 				continue
 			self.assertTrue(body_lines, f"{name} empty {line}")
