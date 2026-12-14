@@ -736,3 +736,13 @@ A new Repair Order stays Draft. Submit sets status to Submitted, unless it is al
 No new DocType. Sales Invoice amounts stay on the Sales Invoice. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
 Later, not built: structured repair invoice links, duplicate payer billing, insurance fee item checks, AUTODS-006 through AUTODS-009, fixtures, and the docs/remediation set.
+
+## ADR-070 — Repair invoice link
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+A Sales Invoice created from a Repair Order stores that Repair Order on `repair_order`. That is the fieldname the mapper and the accounting dimension already use. Install and migrate create the custom field when it is missing, and leave an existing custom field with that fieldname as the site saved it. The mapper writes the Repair Order name when the field is present. Sales Invoice amounts stay on the Sales Invoice. Historical invoices are not rewritten.
+
+No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: duplicate payer billing, insurance fee item checks, AUTODS-006 through AUTODS-009, fixtures, and the docs/remediation set.

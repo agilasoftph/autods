@@ -143,8 +143,19 @@ def after_migrate():
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "AutoDS: install_custom_fields failed")
 	initialize_settings()
+	_install_repair_invoice_fields()
 
 
 def after_install():
 	install_custom_fields()
 	initialize_settings()
+	_install_repair_invoice_fields()
+
+
+def _install_repair_invoice_fields():
+	from autods.service.setup import install_repair_invoice_fields
+
+	try:
+		install_repair_invoice_fields()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "AutoDS: repair invoice fields failed")
