@@ -62,7 +62,9 @@ class TestCogsJournalAmount(unittest.TestCase):
 		self.assertIn('"account": self.vehicle_inventory_account', body)
 		self.assertIn('"credit_in_account_currency"', body)
 		self.assertLess(body.index("self.cogs_account"), body.index("self.vehicle_inventory_account"))
-		self.assertIn(DRAFT_ON_SUBMIT, body)
+		self.assertNotIn(DRAFT_ON_SUBMIT, body)
+		self.assertIn("run_journal_post", body)
+		self.assertFalse(any(isinstance(node, ast.Try) for node in ast.walk(function)))
 
 
 def _method(tree, name):

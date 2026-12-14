@@ -726,3 +726,13 @@ Vehicle Cost Ledger no longer reads the user's default company. A blank company 
 The existing cost types stay. No second ledger. The opening backfill skips a unit that is not a Dealership unit with a stored company. It does not read a user default. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
 Later, not built: AUTODS-005 through AUTODS-009, fixtures, and the docs/remediation set.
+
+## ADR-068 — Journal failure stops the source
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+Vehicle Receiving and Vehicle Delivery Note no longer keep going when a Journal Entry insert or submit fails. The error is not caught, and the controller does not commit. The source stores the journal, links the cost ledger, and updates the vehicle only after that journal call returns. A document that already stores a journal reuses that name and does not insert a second journal. The account check from ADR-065 still runs before a new journal is built.
+
+No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: AUTODS-006 through AUTODS-009, fixtures, and the docs/remediation set.
