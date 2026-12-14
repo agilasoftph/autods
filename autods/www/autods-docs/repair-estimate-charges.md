@@ -1,25 +1,33 @@
 ---
 title: "Repair Estimate Charges"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Repair Estimate Charges
 
-Repair Estimate Charges is a Service form.
+**Repair Estimate Charges is a Service form.**
 
 The desk opens the Repair Estimate Charges list to add or update the record.
 
 ## Prerequisites
 
+Create these records first.
+
 - Item
 
 ## How to add a row
+
+Add the row on the parent.
 
 1. Open Repair Estimate.
 2. Add a row in Charges on Repair Estimate.
 3. Fill the row.
 4. Save Repair Estimate.
+
+## Fields
 
 Service Item Type is required. It is Service, Spareparts, and Overhead.
 
@@ -66,6 +74,8 @@ Paint Type is Base, Clear, Primer, and Other.
 Service Template is read only. It names [Service Template](/autods-docs/service-template).
 
 ## Related
+
+Other pages for this form.
 
 - [Repair Estimate](/autods-docs/repair-estimate)
 - [AutoDS documentation index](/autods-docs)

@@ -1,20 +1,24 @@
 ---
 title: "Job Card"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Job Card
 
-Work from a repair order: the technician, the work area, and the hours.
+**Job Card is for work from a repair order: the technician, the work area, and the hours.**
 
 The desk opens the Job Card list to add or update the record.
 
 ## Prerequisites
 
-None.
+No other record is required.
 
 ## How to create Job Card
+
+Add the record, save it, and submit it.
 
 1. Open the Job Card list.
 2. Add Job Card.
@@ -79,6 +83,8 @@ Total Hours is read only. It is filled on this form.
 Notes is filled on this form.
 
 ## Related
+
+Other pages for this form.
 
 - [Job Card Work Detail](/autods-docs/job-card-work-detail)
 - [Job Card Spareparts Request](/autods-docs/job-card-spareparts-request)

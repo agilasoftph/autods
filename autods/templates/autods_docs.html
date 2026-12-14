@@ -1,0 +1,127 @@
+{% extends "templates/web.html" %}
+
+{% block style %}
+	{% if colocated_css -%}
+		<style>{{ colocated_css }}</style>
+	{%- endif %}
+	<style>
+		.page-content-wrapper:has(.autods-docs-tools) main.container {
+			max-width: 44rem;
+		}
+		.autods-docs-back {
+			margin: 0 0 0.75rem;
+			font-size: 0.92rem;
+		}
+		.autods-docs-toc {
+			margin: 0 0 1.25rem;
+			padding: 0.75rem 0.9rem;
+			border: 1px solid #e3e8ee;
+			border-radius: 8px;
+			background: #f7f9fb;
+		}
+		.autods-docs-toc summary {
+			cursor: pointer;
+			font-size: 0.82rem;
+			font-weight: 600;
+			letter-spacing: 0.01em;
+			color: #3d4853;
+		}
+		.autods-docs-toc ul {
+			margin: 0.55rem 0 0;
+			padding-left: 1.1rem;
+		}
+		.autods-docs-toc li {
+			margin: 0.2rem 0;
+			font-size: 0.88rem;
+			line-height: 1.4;
+		}
+		.page_content .from-markdown {
+			color: #1f272e;
+			font-size: 1rem;
+			line-height: 1.65;
+		}
+		.page_content .from-markdown h1 {
+			margin: 0 0 0.75rem;
+			font-size: 1.75rem;
+			line-height: 1.25;
+			font-weight: 600;
+		}
+		.page_content .from-markdown h2 {
+			margin: 2rem 0 0.7rem;
+			padding-top: 1rem;
+			border-top: 1px solid #e3e8ee;
+			font-size: 1.28rem;
+			line-height: 1.3;
+			font-weight: 600;
+		}
+		.page_content .from-markdown h3 {
+			margin: 1.35rem 0 0.45rem;
+			font-size: 1.05rem;
+			line-height: 1.35;
+			font-weight: 600;
+		}
+		.page_content .from-markdown p,
+		.page_content .from-markdown li {
+			margin-top: 0;
+			margin-bottom: 0.7rem;
+		}
+		.page_content .from-markdown ul,
+		.page_content .from-markdown ol {
+			margin: 0 0 0.9rem;
+			padding-left: 1.3rem;
+		}
+		.page_content .from-markdown strong {
+			font-weight: 600;
+		}
+		.page_content .from-markdown img {
+			display: block;
+			max-width: 100%;
+			height: auto;
+			margin: 0.5rem 0 1rem;
+		}
+		@media (min-width: 960px) {
+			.page-content-wrapper:has(.autods-docs-tools) main.container {
+				display: grid;
+				grid-template-columns: minmax(0, 40rem) minmax(13rem, 16rem);
+				column-gap: 2.5rem;
+				align-items: start;
+				max-width: 64rem;
+			}
+			.page-content-wrapper:has(.autods-docs-tools) .page-header-wrapper {
+				grid-column: 2;
+				grid-row: 1;
+				position: sticky;
+				top: 1rem;
+				margin: 0;
+			}
+			.page-content-wrapper:has(.autods-docs-tools) .page_content {
+				grid-column: 1;
+				grid-row: 1;
+				min-width: 0;
+			}
+			.page-content-wrapper:has(.autods-docs-tools) .page-footer {
+				grid-column: 1 / -1;
+			}
+			.autods-docs-toc {
+				max-height: calc(100vh - 2rem);
+				overflow: auto;
+			}
+		}
+	</style>
+{% endblock %}
+
+{% block header %}
+	<div class="autods-docs-tools">
+		{% if route != "autods-docs" %}
+			<p class="autods-docs-back"><a href="/autods-docs">All forms</a></p>
+		{% endif %}
+		{% if page_toc_html %}
+			<details class="autods-docs-toc" open>
+				<summary>On this page</summary>
+				<nav aria-label="On this page">
+					{{ page_toc_html | safe }}
+				</nav>
+			</details>
+		{% endif %}
+	</div>
+{% endblock %}

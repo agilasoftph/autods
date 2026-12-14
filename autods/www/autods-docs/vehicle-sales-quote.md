@@ -1,16 +1,20 @@
 ---
 title: "Vehicle Sales Quote"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Vehicle Sales Quote
 
-An offer for a vehicle.
+**Vehicle Sales Quote is an offer for a vehicle.**
 
 The quote can be saved while the unit is still blank. The invoice is a Sales Invoice.
 
 ## Prerequisites
+
+Create these records first.
 
 - Customer
 - Company
@@ -18,11 +22,15 @@ The quote can be saved while the unit is still blank. The invoice is a Sales Inv
 
 ## How to create Vehicle Sales Quote
 
+Add the record, save it, and submit it.
+
 1. Open the Vehicle Sales Quote list.
 2. Add Vehicle Sales Quote.
 3. Fill the form.
 4. Save.
 5. Submit.
+
+### Also on this form
 
 When the quote is submitted and status is not Cancelled, Lost, Expired, or Ordered, the form shows Create → Sales Order, which opens a Vehicle Sales Order.
 
@@ -157,6 +165,8 @@ Sales Person names Sales Person.
 Opportunity is read only. It names Opportunity.
 
 ## Related
+
+Other pages for this form.
 
 - [Vehicle Sales Quote Accessory](/autods-docs/vehicle-sales-quote-accessory)
 - [Vehicle Sales Order](/autods-docs/vehicle-sales-order)

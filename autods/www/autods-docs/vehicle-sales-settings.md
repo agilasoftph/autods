@@ -1,18 +1,22 @@
 ---
 title: "Vehicle Sales Settings"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Vehicle Sales Settings
 
-Vehicle Sales Settings is a Vehicle Sales form.
+**Vehicle Sales Settings is a Vehicle Sales form.**
 
 ## Prerequisites
 
-None.
+No other record is required.
 
 ## How to open Vehicle Sales Settings
+
+Open the form, then save it.
 
 1. Open Vehicle Sales Settings.
 2. Fill the form.
@@ -43,6 +47,8 @@ Auto-create Vehicle Unit on Receiving. If checked, Vehicle Receiving will create
 Per-Company GL Defaults names [Vehicle Sales Company Settings](/autods-docs/vehicle-sales-company-settings).
 
 ## Related
+
+Other pages for this form.
 
 - [Vehicle Sales Company Settings](/autods-docs/vehicle-sales-company-settings)
 - [AutoDS documentation index](/autods-docs)

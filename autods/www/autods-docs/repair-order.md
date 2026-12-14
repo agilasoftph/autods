@@ -1,20 +1,24 @@
 ---
 title: "Repair Order"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Repair Order
 
-The workshop order.
+**Repair Order is the workshop order.**
 
 Invoice lines come from the charges table. The invoice is a Sales Invoice.
 
 ## Prerequisites
 
-None.
+No other record is required.
 
 ## How to create Repair Order
+
+Add the record, save it, and submit it.
 
 1. Open the Repair Order list.
 2. Add Repair Order.
@@ -279,6 +283,8 @@ Total — Insurance (net) is read only. It is not shown on the form.
 Total — Warranty (net) is read only. It is not shown on the form.
 
 ## Related
+
+Other pages for this form.
 
 - [Repair Order Concerns](/autods-docs/repair-order-concerns)
 - [Repair Order Diagnostics](/autods-docs/repair-order-diagnostics)

@@ -1,26 +1,34 @@
 ---
 title: "Registration"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Registration
 
-Records the filing for a sold unit.
+**Registration records the filing for a sold unit.**
 
 The Sales Invoice link is where a registration fee is invoiced.
 
 ## Prerequisites
 
+Create these records first.
+
 - [Vehicle Unit](/autods-docs/vehicle-unit)
 
 ## How to create Registration
+
+Add the record, save it, and submit it.
 
 1. Open the Registration list.
 2. Add Registration.
 3. Fill the form.
 4. Save.
 5. Submit.
+
+## Fields
 
 Series is required. It is RG-.YYYY.-.
 
@@ -45,6 +53,8 @@ Status is Draft and Submitted.
 Sales Invoice. Any registration fee stays on this Sales Invoice. This registration stores no amount and posts no ledger.
 
 ## Related
+
+Other pages for this form.
 
 - Sales Invoice
 - [AutoDS documentation index](/autods-docs)

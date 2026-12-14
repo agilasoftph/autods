@@ -1,22 +1,28 @@
 ---
 title: "Service Settings"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Service Settings
 
-Service Settings is a Service form.
+**Service Settings is a Service form.**
 
 ## Prerequisites
 
-None.
+No other record is required.
 
 ## How to open Service Settings
+
+Open the form, then save it.
 
 1. Open Service Settings.
 2. Fill the form.
 3. Save.
+
+## Fields
 
 Default Warehouse names Warehouse.
 
@@ -69,5 +75,7 @@ Insurance Depreciation Item. Item used on the customer Sales Invoice for the dep
 Insurance Other Fee Item. Item used on the customer Sales Invoice for other insurance fees charged to the customer.
 
 ## Related
+
+Other pages for this form.
 
 - [AutoDS documentation index](/autods-docs)

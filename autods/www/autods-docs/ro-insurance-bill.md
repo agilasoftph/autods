@@ -1,25 +1,31 @@
 ---
 title: "RO Insurance Bill"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # RO Insurance Bill
 
-RO Insurance Bill is a Service form.
+**RO Insurance Bill is a Service form.**
 
 The desk opens the RO Insurance Bill list to add or update the record.
 
 ## Prerequisites
 
-None.
+No other record is required.
 
 ## How to add a row
+
+Add the row on the parent.
 
 1. Open Repair Order.
 2. Add a row in Insurance Bill on Repair Order.
 3. Fill the row.
 4. Save Repair Order.
+
+## Fields
 
 Item names Item.
 
@@ -46,6 +52,8 @@ Amount is read only. It is filled on this form.
 Item Tax Template names Item Tax Template.
 
 ## Related
+
+Other pages for this form.
 
 - [Repair Order](/autods-docs/repair-order)
 - [AutoDS documentation index](/autods-docs)

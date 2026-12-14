@@ -139,12 +139,19 @@ class TestDeskDocumentation(unittest.TestCase):
 		for name, text in pages.items():
 			self.assertEqual(on_disk[name], text, name)
 			self.assertTrue(text.endswith("\n"), name)
+			self.assertIn('base_template: "autods/templates/autods_docs.html"', text, name)
+			self.assertNotIn("![", text, name)
 			self.assertNotIn("{{", text, name)
 			self.assertNotIn("{%", text, name)
 			self.assertNotIn("₱", text, name)
 			self.assertNotIn("PHP", text, name)
 			self.assertNotIn("Frappe hides", text, name)
 			self.assertNotRegex(text, r"(?m)[ \t]+$")
+			self.assert_heading_has_a_body(text, name)
+			if name == "index.md":
+				self.assertNotIn("add_breadcrumbs:", text)
+			else:
+				self.assertIn("add_breadcrumbs: 1", text, name)
 
 	def test_every_doctype_points_at_its_page(self):
 		catalog = load_catalog()
@@ -220,6 +227,7 @@ class TestDeskDocumentation(unittest.TestCase):
 		self.assertIn("## How to add a row", pages["vehicle-sales-company-settings.md"])
 		self.assertIn("## How to open Vehicle Sales Settings", pages["vehicle-sales-settings.md"])
 		opened = procedure_text(pages["vehicle-sales-settings.md"])
+		self.assertIn("Open the form, then save it.", opened)
 		self.assertNotIn("list", opened.lower())
 		self.assertNotRegex(opened, r"(?m)^\d+\. Add")
 
@@ -255,9 +263,15 @@ class TestDeskDocumentation(unittest.TestCase):
 		self.assertIn("the same company", spare_steps)
 		self.assertNotRegex(spare_steps, r"(?m)^\d+\. Submit\.")
 		order = pages["repair-order.md"]
+		self.assertIn("**Repair Order is the workshop order.**", order)
 		self.assertIn("Draft, Submitted, Completed, and Cancelled", order)
 		self.assertIn("\n5. Submit.", procedure_text(order))
 		drive = pages["test-drive.md"]
+		self.assertIn("**Test Drive records a drive.**", drive)
+		self.assertIn(
+			"**Service BOM lists parts for a service on a vehicle item.**",
+			pages["service-bom.md"],
+		)
 		self.assertIn("## How to create Test Drive", drive)
 		self.assertIn("\n5. Submit.", procedure_text(drive))
 		self.assertIn("Starts On", drive)
@@ -267,7 +281,8 @@ class TestDeskDocumentation(unittest.TestCase):
 		self.assertNotIn("odometer", drive.lower())
 		self.assertNotIn("amount", drive.lower())
 		unit = pages["vehicle-unit.md"]
-		self.assertIn("Vehicle Unit is the vehicle in stock.", unit)
+		self.assertIn("**Vehicle Unit is the vehicle in stock.**", unit)
+		self.assertIn("No other record is required.", unit)
 		self.assertIn("Plate, engine, and chassis are on this form.", unit)
 		self.assertIn("The quantity for the unit is this record.", unit)
 		self.assertIn("text_editor_wvug", unit)
@@ -293,6 +308,29 @@ class TestDeskDocumentation(unittest.TestCase):
 			self.assertNotIn("/autods-docs/sales-invoice", text, name)
 		self.assertIn("Sales Invoice", pages["vehicle-sales-order.md"])
 		self.assertIn("- [AutoDS documentation index](/autods-docs)", pages["test-drive.md"])
+
+	def assert_heading_has_a_body(self, text, name):
+		body = text.split("---", 2)[-1]
+		lines = body.splitlines()
+		headings = []
+		for index, line in enumerate(lines):
+			if line.startswith("#"):
+				level = len(line) - len(line.lstrip("#"))
+				headings.append((index, level, line))
+		for index, (start, level, line) in enumerate(headings):
+			end = headings[index + 1][0] if index + 1 < len(headings) else len(lines)
+			next_level = headings[index + 1][1] if index + 1 < len(headings) else None
+			body_lines = [row for row in lines[start + 1 : end] if row.strip() and not row.startswith("#")]
+			if next_level is not None and next_level > level:
+				continue
+			self.assertTrue(body_lines, f"{name} empty {line}")
+
+	def test_layout_template_stays_on_the_docs_route(self):
+		template = (REPO / "autods" / "templates" / "autods_docs.html").read_text(encoding="utf-8")
+		self.assertIn('{% extends "templates/web.html" %}', template)
+		self.assertIn("autods-docs-toc", template)
+		self.assertIn('href="/autods-docs"', template)
+		self.assertIn("On this page", template)
 
 	def test_hooks_are_untouched_and_adr_051_is_recorded(self):
 		hooks = HOOKS.read_text(encoding="utf-8")

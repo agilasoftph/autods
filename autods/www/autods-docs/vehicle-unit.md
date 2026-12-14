@@ -1,25 +1,31 @@
 ---
 title: "Vehicle Unit"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Vehicle Unit
 
-Vehicle Unit is the vehicle in stock.
+**Vehicle Unit is the vehicle in stock.**
 
 Plate, engine, and chassis are on this form. The quantity for the unit is this record.
 
 ## Prerequisites
 
-None.
+No other record is required.
 
 ## How to create Vehicle Unit
+
+Add the record, then save it.
 
 1. Open the Vehicle Unit list.
 2. Add Vehicle Unit.
 3. Fill the form.
 4. Save.
+
+## Fields
 
 Code (Serial Number / VIN) is filled on this form.
 
@@ -99,9 +105,9 @@ Total Unit Cost (Base + Accessories) is read only. It is filled on this form.
 
 Accessories & Configurations names [Vehicle Unit Accessory](/autods-docs/vehicle-unit-accessory).
 
-## Insurance
-
 ## Related
+
+Other pages for this form.
 
 - [Vehicle Unit Accessory](/autods-docs/vehicle-unit-accessory)
 - Sales Invoice

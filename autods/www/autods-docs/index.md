@@ -1,16 +1,25 @@
 ---
 title: "AutoDS"
+base_template: "autods/templates/autods_docs.html"
 sitemap: 0
 no_cache: 1
 ---
 
 # AutoDS
 
-These pages describe the AutoDS forms.
+**These pages describe the AutoDS forms.**
 
-On a saved document, open Menu and choose Documentation. The same item is on the list Menu. Any desk user who can open the form or the list can use it.
+## Open a page
+
+On a saved document, open Menu and choose Documentation.
+
+The same item is on the list Menu.
+
+Any desk user who can open the form or the list can use it.
 
 ## AutoDS
+
+Shared masters used across the desk.
 
 - [Body Type](/autods-docs/body-type)
 - [Drive Type](/autods-docs/drive-type)
@@ -31,6 +40,8 @@ On a saved document, open Menu and choose Documentation. The same item is on the
 - [Vehicle Unit](/autods-docs/vehicle-unit) — the vehicle in stock is Vehicle Sales → Vehicle Unit
 
 ## Vehicle Sales
+
+The sale of a vehicle.
 
 - [Assignment](/autods-docs/assignment)
 - [Compatible Vehicle Models](/autods-docs/compatible-vehicle-models) — row on Vehicle Accessory
@@ -66,6 +77,8 @@ On a saved document, open Menu and choose Documentation. The same item is on the
 - [Vehicle Variant](/autods-docs/vehicle-variant)
 
 ## Service
+
+The workshop visit, from the appointment to the gate pass.
 
 - [Concern Category](/autods-docs/concern-category)
 - [Customer Notice](/autods-docs/customer-notice)
@@ -122,12 +135,16 @@ On a saved document, open Menu and choose Documentation. The same item is on the
 
 ## Spareparts
 
+Which part fits a vehicle. The quantity on hand stays on the Item.
+
 - [Parts Compatibility](/autods-docs/parts-compatibility)
 - [Parts Demand Suggestion](/autods-docs/parts-demand-suggestion)
 - [Parts Supersession](/autods-docs/parts-supersession)
 - [Spareparts Settings](/autods-docs/spareparts-settings) (settings)
 
 ## Sales and Pricing
+
+Insurance companies and the name of a pricing approach.
 
 - [Insurance Company](/autods-docs/insurance-company)
 - [Insurance Types Offered](/autods-docs/insurance-types-offered) — row on Insurance Company

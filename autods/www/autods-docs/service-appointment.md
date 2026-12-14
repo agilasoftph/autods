@@ -1,20 +1,26 @@
 ---
 title: "Service Appointment"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Service Appointment
 
-A booked workshop visit.
+**Service Appointment is a booked workshop visit.**
 
 The desk opens the Service Appointment list to add or update the record.
 
 ## Prerequisites
 
+Create these records first.
+
 - Customer
 
 ## How to create Service Appointment
+
+Add the record, save it, and submit it.
 
 1. Open the Service Appointment list.
 2. Add Service Appointment.
@@ -79,5 +85,7 @@ Notes is filled on this form.
 Cancellation Reason is filled on this form.
 
 ## Related
+
+Other pages for this form.
 
 - [AutoDS documentation index](/autods-docs)

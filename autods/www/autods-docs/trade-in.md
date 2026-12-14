@@ -1,27 +1,35 @@
 ---
 title: "Trade In"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Trade In
 
-Records the used unit taken against a sale, with the appraisal facts.
+**Trade In records the used unit taken against a sale, with the appraisal facts.**
 
 The Sales Invoice link is where the allowance is invoiced.
 
 ## Prerequisites
+
+Create these records first.
 
 - [Vehicle Sales Order](/autods-docs/vehicle-sales-order)
 - [Vehicle Unit](/autods-docs/vehicle-unit)
 
 ## How to create Trade In
 
+Add the record, save it, and submit it.
+
 1. Open the Trade In list.
 2. Add Trade In.
 3. Fill the form.
 4. Save.
 5. Submit.
+
+## Fields
 
 Series is required. It is TI-.YYYY.-.
 
@@ -44,6 +52,8 @@ Status is Draft and Submitted.
 Sales Invoice. The allowance stays on this Sales Invoice. This trade-in stores no amount and posts no ledger.
 
 ## Related
+
+Other pages for this form.
 
 - Sales Invoice
 - [AutoDS documentation index](/autods-docs)

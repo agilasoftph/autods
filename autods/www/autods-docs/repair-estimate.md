@@ -1,26 +1,34 @@
 ---
 title: "Repair Estimate"
+base_template: "autods/templates/autods_docs.html"
+add_breadcrumbs: 1
 sitemap: 0
 no_cache: 1
 ---
 
 # Repair Estimate
 
-A workshop estimate before the repair order.
+**Repair Estimate is a workshop estimate before the repair order.**
 
 Approval is stored by the Approve button on this document.
 
 ## Prerequisites
 
+Create these records first.
+
 - [Vehicle Unit](/autods-docs/vehicle-unit)
 
 ## How to create Repair Estimate
+
+Add the record, save it, and submit it.
 
 1. Open the Repair Estimate list.
 2. Add Repair Estimate.
 3. Fill the form.
 4. Save.
 5. Submit.
+
+### Also on this form
 
 Actions → Approve is on the form while the estimate is submitted and status is Submitted. Service Manager and System Manager can approve.
 
@@ -257,6 +265,8 @@ Total Insurance (net) is read only. It is not shown on the form.
 Total Warranty (net) is read only. It is not shown on the form.
 
 ## Related
+
+Other pages for this form.
 
 - [Repair Estimate Concerns](/autods-docs/repair-estimate-concerns)
 - [Repair Estimate Diagnostics](/autods-docs/repair-estimate-diagnostics)
