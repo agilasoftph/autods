@@ -726,3 +726,13 @@ Vehicle Cost Ledger no longer reads the user's default company. A blank company 
 The existing cost types stay. No second ledger. The opening backfill skips a unit that is not a Dealership unit with a stored company. It does not read a user default. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
 Later, not built: AUTODS-005 through AUTODS-009, fixtures, and the docs/remediation set.
+
+## ADR-069 — Repair Order submitted status
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+A new Repair Order stays Draft. Submit sets status to Submitted, unless it is already Completed. Cancel sets status to Cancelled. A submitted Repair Order cannot be saved back to Draft. An ordinary save leaves Completed as Completed. Creating a Sales Invoice does not set Completed. The migration sets Submitted where the document is submitted and the status is still blank or Draft, and Cancelled where the document is cancelled and the status is still blank, Draft, or Submitted. It leaves Completed, and it reports any other mismatch without changing it.
+
+No new DocType. Sales Invoice amounts stay on the Sales Invoice. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: structured repair invoice links, duplicate payer billing, insurance fee item checks, AUTODS-006 through AUTODS-009, fixtures, and the docs/remediation set.
