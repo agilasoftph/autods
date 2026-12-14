@@ -547,3 +547,15 @@ When Vehicle Sales Settings `auto_post_je` is on, Vehicle Receiving and Vehicle 
 No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
 Later, not built: AUTODS-005 through AUTODS-011, fixtures, and the docs/remediation set.
+
+## ADR-066 — Company link check
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+Vehicle Sales Settings checks each per-company row on the server. Company is required and must exist. A duplicate company row is still rejected. An account, warehouse, or cost center on that row must exist, belong to that company, and be usable: not disabled, and not a group. A blank optional link stays blank. A blank company is not replaced from a linked account, warehouse, or cost center.
+
+Service Settings and Spareparts Settings store a warehouse, a cost center, or an account, and they do not store a company. This check does not assign them one.
+
+No new DocType. `hooks.py` is not edited. Frappe and ERPNext core are not changed. Client filters are not the check.
+
+Later, not built: AUTODS-005 through AUTODS-009, AUTODS-011, fixtures, and the docs/remediation set.

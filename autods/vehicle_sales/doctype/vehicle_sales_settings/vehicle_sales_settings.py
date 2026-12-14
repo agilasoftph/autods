@@ -5,21 +5,60 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from autods.vehicle_sales.company_link_rules import (
+	VEHICLE_SALES_COMPANY_LINKS,
+	CompanyLinkError,
+	check_company_rows,
+)
+
 
 class VehicleSalesSettings(Document):
 	def validate(self):
-		self._validate_unique_companies()
+		self._validate_company_rows()
 
-	def _validate_unique_companies(self):
-		seen = set()
-		for row in self.get("company_settings") or []:
-			if not row.company:
-				continue
-			if row.company in seen:
-				frappe.throw(
-					_("Company {0} appears more than once in Per-Company Settings").format(row.company)
+	def _validate_company_rows(self):
+		"""Reject a duplicate company or a link that is missing, disabled, a group, or another company's."""
+		rows = []
+		for child in self.get("company_settings") or []:
+			company_name = (getattr(child, "company", None) or "").strip()
+			links = []
+			for label, fieldname, kind, required in VEHICLE_SALES_COMPANY_LINKS:
+				name = getattr(child, fieldname, None)
+				record = None
+				if (name or "").strip():
+					record = frappe.db.get_value(
+						kind,
+						(name or "").strip(),
+						["company", "disabled", "is_group"],
+						as_dict=True,
+					)
+				links.append(
+					{
+						"label": label,
+						"name": name,
+						"kind": kind,
+						"required": required,
+						"found": bool(record),
+						"company": record.company if record else None,
+						"disabled": record.disabled if record else None,
+						"is_group": record.is_group if record else None,
+					}
 				)
-			seen.add(row.company)
+			company_found = False
+			if company_name:
+				company_found = bool(frappe.db.exists("Company", company_name))
+			rows.append(
+				{
+					"company": child.company,
+					"company_required": True,
+					"company_found": company_found,
+					"links": links,
+				}
+			)
+		try:
+			check_company_rows(rows)
+		except CompanyLinkError as exc:
+			frappe.throw(_(str(exc)))
 
 
 def get_settings():
