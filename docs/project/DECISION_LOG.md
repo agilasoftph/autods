@@ -756,3 +756,13 @@ A Repair Order charge is billed to one payer. The invoice mapper keeps each char
 Sales Invoice amounts stay on the Sales Invoice. No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
 Later, not built: insurance fee item checks, AUTODS-006 through AUTODS-009, fixtures, and the docs/remediation set.
+
+## ADR-072 — Cancel stops when the journal or cost ledger cancel fails
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+Cancelling a Vehicle Receiving or a Vehicle Delivery Note cancels the submitted Journal Entry and then the submitted Vehicle Cost Ledger before the source is marked cancelled. If either cancel fails, that error propagates and the source stays uncancelled. A missing link, and a link that is not submitted, is left as it is. This change does not set a vehicle status. Submitted journal and ledger rows are not rewritten. ADR-068, on the open journal-post pull request, is a different record, so this one is ADR-072.
+
+No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: AUTODS-007 through AUTODS-009, insurance fee item checks, fixtures, and the docs/remediation set.
