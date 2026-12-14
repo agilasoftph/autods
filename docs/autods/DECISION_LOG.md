@@ -609,3 +609,13 @@ Cancelling a Vehicle Receiving or a Vehicle Delivery Note cancels the submitted 
 No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
 Later, not built: AUTODS-007 through AUTODS-009, insurance fee item checks, fixtures, and the docs/remediation set.
+
+## ADR-073 — Appointment company stays on the estimate and the order
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+A Service Appointment stores a Company. A new appointment with no company uses the user's default company. An appointment that already names a company keeps that company. A Repair Estimate and a Repair Order created from the appointment use that appointment company. The servicing company does not have to own the customer vehicle.
+
+No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: AUTODS-008, AUTODS-009, insurance fee item checks, fixtures, and the docs/remediation set.
