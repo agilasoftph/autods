@@ -699,6 +699,7 @@ def make_sales_invoice(source_name, target_doc=None, args=None):
 	"""
 	from frappe.model.mapper import get_mapped_doc
 
+	from autods.service.repair_charge_payer import mapper_payer_args
 	from autods.service.repair_order_invoice import (
 		RepairInvoiceError,
 		build_invoice_groups,
@@ -709,7 +710,11 @@ def make_sales_invoice(source_name, target_doc=None, args=None):
 
 	if isinstance(args, str):
 		args = frappe.parse_json(args)
-	args = args or {}
+	flags = getattr(frappe, "flags", None)
+	flags_args = getattr(flags, "args", None) if flags is not None else None
+	if isinstance(flags_args, str):
+		flags_args = frappe.parse_json(flags_args)
+	args = mapper_payer_args(args, flags_args)
 	bill_type = args.get("bill_type")
 	bill_to = args.get("bill_to")
 	# open_mapped_doc passes selected child rows in this argument, not a target doc.

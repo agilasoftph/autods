@@ -746,3 +746,13 @@ A Sales Invoice created from a Repair Order stores that Repair Order on `repair_
 No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
 Later, not built: duplicate payer billing, insurance fee item checks, AUTODS-006 through AUTODS-009, fixtures, and the docs/remediation set.
+
+## ADR-071 — One payer per repair charge
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+A Repair Order charge is billed to one payer. The invoice mapper keeps each charge in one bill-type group. The same charge name in a second payer group stops the Sales Invoice. Frappe's copy of Repair Order Charges stays switched off, so the invoice items are the selected group's lines. The desk stores the payer on `frappe.flags.args`; the mapper reads that when its own argument is empty. An explicit argument still wins.
+
+Sales Invoice amounts stay on the Sales Invoice. No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: insurance fee item checks, AUTODS-006 through AUTODS-009, fixtures, and the docs/remediation set.
