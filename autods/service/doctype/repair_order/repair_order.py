@@ -14,6 +14,12 @@ from autods.service.charge_service_row import (
 from autods.service.gate_pass_utils import has_entry_gate_pass, require_entry_gate_pass
 from autods.service.job_card_planning import get_locked_charge_row_names
 from autods.service.repair_order_rules import RepairOrderRulesError, check_repair_order_facts
+from autods.service.repair_order_status_rules import (
+	RepairOrderStatusError,
+	status_for_cancel,
+	status_for_submit,
+	status_for_validate,
+)
 from autods.service.service_appointment_utils import get_expected_completion_datetime
 from autods.service.service_inspection_sync import (
 	find_service_inspection,
@@ -46,6 +52,7 @@ class RepairOrder(Document):
 			)
 		except RepairOrderRulesError as exc:
 			frappe.throw(_(str(exc)))
+		self._check_repair_order_status()
 
 	def before_submit(self):
 		require_entry_gate_pass(
@@ -54,6 +61,21 @@ class RepairOrder(Document):
 			customer=self.customer,
 			context=_("Repair Order submission"),
 		)
+		try:
+			self.status = status_for_submit(self.status)
+		except RepairOrderStatusError as exc:
+			frappe.throw(_(str(exc)))
+
+	def before_cancel(self):
+		self.status = status_for_cancel()
+
+	def _check_repair_order_status(self):
+		previous = self.get_doc_before_save()
+		previous_docstatus = previous.docstatus if previous else 0
+		try:
+			status_for_validate(self.docstatus, self.status, previous_docstatus)
+		except RepairOrderStatusError as exc:
+			frappe.throw(_(str(exc)))
 
 	def set_expected_completion_from_appointment(self):
 		if not self.service_appointment:
