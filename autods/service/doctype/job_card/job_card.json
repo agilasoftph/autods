@@ -13,6 +13,7 @@
   "details_tab",
   "naming_series",
   "repair_order",
+  "company",
   "customer",
   "vehicle_unit",
   "plate_no",
@@ -65,6 +66,12 @@
    "in_standard_filter": 1,
    "label": "Repair Order",
    "options": "Repair Order"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
   },
   {
    "fieldname": "customer",
