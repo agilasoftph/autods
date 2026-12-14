@@ -527,3 +527,13 @@ Vehicle Receiving checks a Vehicle Unit that is already selected or resolved fro
 No new DocType. This check does not insert or rewrite a Journal Entry or a Vehicle Cost Ledger row. `hooks.py` is not edited.
 
 Later, not built: AUTODS-003 through AUTODS-011, fixtures, and the docs/remediation set.
+
+## ADR-064 — Vehicle Delivery ownership check
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+Vehicle Delivery Note checks the selected Vehicle Unit. A Dealership unit whose Company differs from the delivery Company is rejected before cost is posted. The check writes nothing on that unit: not company, not warehouse, and not cost. A Dealership unit of the same Company is delivered as before, including the existing COGS cost ledger and journal. A Customer unit is not inventory and is rejected, so it is not delivered as stock. A blank ownership is not treated as Dealership or Customer. The check does not write an ownership or a company onto it.
+
+No new DocType. Rejecting the bad case does not rewrite a Journal Entry. `hooks.py` is not edited.
+
+Later, not built: AUTODS-004 through AUTODS-011, fixtures, and the docs/remediation set.
