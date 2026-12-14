@@ -579,3 +579,73 @@ Vehicle Receiving and Vehicle Delivery Note no longer keep going when a Journal 
 No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
 Later, not built: AUTODS-006 through AUTODS-009, fixtures, and the docs/remediation set.
+
+## ADR-069 — Repair Order submitted status
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+A new Repair Order stays Draft. Submit sets status to Submitted, unless it is already Completed. Cancel sets status to Cancelled. A submitted Repair Order cannot be saved back to Draft. An ordinary save leaves Completed as Completed. Creating a Sales Invoice does not set Completed. The migration sets Submitted where the document is submitted and the status is still blank or Draft, and Cancelled where the document is cancelled and the status is still blank, Draft, or Submitted. It leaves Completed, and it reports any other mismatch without changing it.
+
+No new DocType. Sales Invoice amounts stay on the Sales Invoice. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: structured repair invoice links, duplicate payer billing, insurance fee item checks, AUTODS-006 through AUTODS-009, fixtures, and the docs/remediation set.
+
+## ADR-070 — Repair invoice link
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+A Sales Invoice created from a Repair Order stores that Repair Order on `repair_order`. That is the fieldname the mapper and the accounting dimension already use. Install and migrate create the custom field when it is missing, and leave an existing custom field with that fieldname as the site saved it. The mapper writes the Repair Order name when the field is present. Sales Invoice amounts stay on the Sales Invoice. Historical invoices are not rewritten.
+
+No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: duplicate payer billing, insurance fee item checks, AUTODS-006 through AUTODS-009, fixtures, and the docs/remediation set.
+
+## ADR-071 — One payer per repair charge
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+A Repair Order charge is billed to one payer. The invoice mapper keeps each charge in one bill-type group. The same charge name in a second payer group stops the Sales Invoice. Frappe's copy of Repair Order Charges stays switched off, so the invoice items are the selected group's lines. The desk stores the payer on `frappe.flags.args`; the mapper reads that when its own argument is empty. An explicit argument still wins.
+
+Sales Invoice amounts stay on the Sales Invoice. No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: insurance fee item checks, AUTODS-006 through AUTODS-009, fixtures, and the docs/remediation set.
+
+## ADR-072 — Cancel stops when the journal or cost ledger cancel fails
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+Cancelling a Vehicle Receiving or a Vehicle Delivery Note cancels the submitted Journal Entry and then the submitted Vehicle Cost Ledger before the source is marked cancelled. If either cancel fails, that error propagates and the source stays uncancelled. A missing link, and a link that is not submitted, is left as it is. This change does not set a vehicle status. Submitted journal and ledger rows are not rewritten. ADR-068, on the open journal-post pull request, is a different record, so this one is ADR-072.
+
+No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: AUTODS-007 through AUTODS-009, insurance fee item checks, fixtures, and the docs/remediation set.
+
+## ADR-073 — Appointment company stays on the estimate and the order
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+A Service Appointment stores a Company. A new appointment with no company uses the user's default company. An appointment that already names a company keeps that company. A Repair Estimate and a Repair Order created from the appointment use that appointment company. The servicing company does not have to own the customer vehicle.
+
+No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: AUTODS-008, AUTODS-009, insurance fee item checks, fixtures, and the docs/remediation set.
+
+## ADR-074 — Job Card keeps the Repair Order company
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+A Job Card created from a Repair Order stores that order's company. Job Card had no Company field, so this record adds one and sets it from the order. A company already on the Job Card stays. The user's default company is not written onto the Job Card. The servicing company does not have to own the vehicle.
+
+No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: AUTODS-008, AUTODS-009, insurance fee item checks, fixtures, and the docs/remediation set.
+
+## ADR-075 — Spareparts Request uses the Repair Order or Job Card company
+
+Date: 14 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+A Spareparts Request stores the Job Card company, or the Repair Order company when the Job Card has none. The Material Request created from that Spareparts Request uses the same company. The Material Request created from a Job Card by `_create_material_request_from_repair_order` uses that same company. A warehouse of another company stops either Material Request. The company is not taken from a selected warehouse or from the user's default. No intercompany purchase is created.
+
+No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: AUTODS-009, insurance fee item checks, fixtures, and the docs/remediation set.

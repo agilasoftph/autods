@@ -14,6 +14,12 @@ from autods.service.charge_service_row import (
 from autods.service.gate_pass_utils import has_entry_gate_pass, require_entry_gate_pass
 from autods.service.job_card_planning import get_locked_charge_row_names
 from autods.service.repair_order_rules import RepairOrderRulesError, check_repair_order_facts
+from autods.service.repair_order_status_rules import (
+	RepairOrderStatusError,
+	status_for_cancel,
+	status_for_submit,
+	status_for_validate,
+)
 from autods.service.service_appointment_utils import get_expected_completion_datetime
 from autods.service.service_inspection_sync import (
 	find_service_inspection,
@@ -46,6 +52,7 @@ class RepairOrder(Document):
 			)
 		except RepairOrderRulesError as exc:
 			frappe.throw(_(str(exc)))
+		self._check_repair_order_status()
 
 	def before_submit(self):
 		require_entry_gate_pass(
@@ -54,6 +61,21 @@ class RepairOrder(Document):
 			customer=self.customer,
 			context=_("Repair Order submission"),
 		)
+		try:
+			self.status = status_for_submit(self.status)
+		except RepairOrderStatusError as exc:
+			frappe.throw(_(str(exc)))
+
+	def before_cancel(self):
+		self.status = status_for_cancel()
+
+	def _check_repair_order_status(self):
+		previous = self.get_doc_before_save()
+		previous_docstatus = previous.docstatus if previous else 0
+		try:
+			status_for_validate(self.docstatus, self.status, previous_docstatus)
+		except RepairOrderStatusError as exc:
+			frappe.throw(_(str(exc)))
 
 	def set_expected_completion_from_appointment(self):
 		if not self.service_appointment:
@@ -69,7 +91,7 @@ class RepairOrder(Document):
 		sync_repair_order_inspection_links(self)
 
 	def set_financial_defaults(self):
-		if not self.company:
+		if not self.company and not self.service_appointment:
 			self.company = frappe.defaults.get_user_default("Company")
 		if self.company and not self.currency:
 			self.currency = frappe.get_cached_value("Company", self.company, "default_currency")
@@ -677,6 +699,7 @@ def make_sales_invoice(source_name, target_doc=None, args=None):
 	"""
 	from frappe.model.mapper import get_mapped_doc
 
+	from autods.service.repair_charge_payer import mapper_payer_args
 	from autods.service.repair_order_invoice import (
 		RepairInvoiceError,
 		build_invoice_groups,
@@ -687,7 +710,11 @@ def make_sales_invoice(source_name, target_doc=None, args=None):
 
 	if isinstance(args, str):
 		args = frappe.parse_json(args)
-	args = args or {}
+	flags = getattr(frappe, "flags", None)
+	flags_args = getattr(flags, "args", None) if flags is not None else None
+	if isinstance(flags_args, str):
+		flags_args = frappe.parse_json(flags_args)
+	args = mapper_payer_args(args, flags_args)
 	bill_type = args.get("bill_type")
 	bill_to = args.get("bill_to")
 	# open_mapped_doc passes selected child rows in this argument, not a target doc.

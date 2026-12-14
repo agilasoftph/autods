@@ -6,6 +6,8 @@
 import frappe
 from frappe import _
 
+from autods.service.repair_charge_payer import ChargePayerError, payers_by_charge
+
 
 class RepairInvoiceError(Exception):
 	"""Raised when a Repair Order cannot be turned into a Sales Invoice."""
@@ -164,6 +166,7 @@ def build_invoice_groups(header, charges, taxes=None, collectible_items=None):
 	buckets = {}
 	order = []
 	document_net = 0.0
+	assignments = []
 
 	for row in charges or []:
 		amount = _flt(_get(row, "amount"))
@@ -173,11 +176,17 @@ def build_invoice_groups(header, charges, taxes=None, collectible_items=None):
 		bill_type = normalize_bill_type(_get(row, "bill_type"))
 		bill_to = party_for_charge(header, row)
 		key = (bill_type, bill_to)
+		assignments.append((_get(row, "name"), key))
 		if key not in buckets:
 			buckets[key] = []
 			order.append(key)
 		buckets[key].append(_charge_line(row))
 		document_net += amount
+
+	try:
+		payers_by_charge(assignments)
+	except ChargePayerError as exc:
+		raise RepairInvoiceError(str(exc)) from exc
 
 	header_net = _flt(_get(header, "net_total"))
 	if header_net:

@@ -11,6 +11,11 @@ from autods.service.charge_service_row import (
 	sparepart_rows_for_material_request,
 )
 from autods.service.gate_pass_utils import require_entry_gate_pass
+from autods.service.spareparts_company_rules import (
+	SparepartsCompanyError,
+	check_warehouses,
+	service_company,
+)
 from autods.service.vehicle_schedule_utils import (
 	intervals_overlap,
 	job_card_schedule_window,
@@ -779,10 +784,6 @@ def _submit_material_request_for_issue(material_request):
 def _create_material_request_from_repair_order(repair_order, job_card, items):
 	"""Create Material Request (Material Issue) from Repair Order spareparts. References: job_card, repair_order."""
 	from frappe.utils.data import getdate, nowdate
-	try:
-		import erpnext
-	except ImportError:
-		erpnext = None
 
 	material_request = frappe.new_doc("Material Request")
 	material_request.material_request_type = "Material Issue"
@@ -792,23 +793,15 @@ def _create_material_request_from_repair_order(repair_order, job_card, items):
 
 	default_warehouse = frappe.db.get_single_value("Service Settings", "default_warehouse")
 
-	# Company from item warehouses so MR company matches (avoid InvalidWarehouseCompany)
-	company = None
-	companies = set()
-	for row in items:
-		wh = getattr(row, "warehouse", None) or default_warehouse
-		if wh:
-			wh_company = frappe.db.get_value("Warehouse", wh, "company")
-			if wh_company:
-				companies.add(wh_company)
-				if company is None:
-					company = wh_company
-	if len(companies) > 1:
-		frappe.throw(_("All item warehouses must belong to the same company. Found: {0}").format(", ".join(companies)))
-	if not company:
-		company = erpnext.get_default_company() if erpnext else frappe.db.get_single_value("Global Defaults", "default_company")
-	if company:
-		material_request.company = company
+	try:
+		company = service_company(
+			_linked_company("Repair Order", repair_order),
+			_linked_company("Job Card", job_card),
+		)
+		company = check_warehouses(company, _material_request_warehouses(items, default_warehouse))
+	except SparepartsCompanyError as exc:
+		frappe.throw(_(str(exc)))
+	material_request.company = company
 
 	for row in items:
 		item_code = getattr(row, "item", None)
@@ -832,6 +825,24 @@ def _create_material_request_from_repair_order(repair_order, job_card, items):
 
 	material_request.insert()
 	return material_request
+
+
+def _linked_company(doctype, name):
+	if not isinstance(name, str) or not name.strip():
+		return None
+	company = frappe.db.get_value(doctype, name.strip(), "company")
+	return company if isinstance(company, str) else None
+
+
+def _material_request_warehouses(items, default_warehouse):
+	rows = []
+	for row in items or []:
+		warehouse = getattr(row, "warehouse", None) or default_warehouse
+		if not isinstance(warehouse, str) or not warehouse.strip():
+			continue
+		company = frappe.db.get_value("Warehouse", warehouse, "company")
+		rows.append((warehouse, company if isinstance(company, str) else None))
+	return rows
 
 
 @frappe.whitelist()
