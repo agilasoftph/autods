@@ -9,15 +9,24 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils.data import get_time, getdate, today
 
+from autods.service.appointment_company_rules import appointment_company, child_company
 from autods.service.service_appointment_utils import get_expected_completion_datetime
 from autods.service.vehicle_schedule_utils import validate_vehicle_service_appointment_conflict
 
 
 class ServiceAppointment(Document):
 	def validate(self):
+		self._set_appointment_company()
 		self.validate_expected_completion()
 		self.validate_time_range()
 		self.validate_vehicle_schedule()
+
+	def _set_appointment_company(self):
+		company = self.company if isinstance(self.company, str) else None
+		user_default = None
+		if self.is_new() and not (company or "").strip():
+			user_default = frappe.defaults.get_user_default("Company")
+		self.company = appointment_company(company, user_default, bool(self.is_new()))
 
 	def validate_expected_completion(self):
 		if not self.expected_completion_date:
@@ -63,7 +72,7 @@ class ServiceAppointment(Document):
 
 		estimate = frappe.new_doc("Repair Estimate")
 		estimate.service_appointment = self.name
-		estimate.company = frappe.defaults.get_user_default("Company")
+		estimate.company = child_company(self.company if isinstance(self.company, str) else None)
 		if estimate.company:
 			estimate.currency = frappe.db.get_value("Company", estimate.company, "default_currency")
 		estimate.customer = self.customer
@@ -115,6 +124,7 @@ class ServiceAppointment(Document):
 
 		ro = frappe.new_doc("Repair Order")
 		ro.repair_date = self.appointment_date
+		ro.company = child_company(self.company if isinstance(self.company, str) else None)
 		ro.customer = self.customer
 		ro.vehicle_unit = self.vehicle_unit
 		ro.service_advisor = self.service_advisor
