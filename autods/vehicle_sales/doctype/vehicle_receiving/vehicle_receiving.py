@@ -19,6 +19,7 @@ from autods.vehicle_sales.journal_account_rules import (
 	JournalAccountError,
 	check_posting_accounts,
 )
+from autods.vehicle_sales.journal_post_rules import run_journal_post
 from autods.vehicle_sales.mapper_permissions import require_source_read
 from autods.vehicle_sales.vehicle_receiving_rules import ReceivingUnitError, check_received_unit
 
@@ -49,9 +50,9 @@ class VehicleReceiving(Document):
 		self._ensure_vehicle_unit()
 		self._check_received_unit()
 		ledger = self._post_cost_ledger()
+		je = self._post_journal_entry(ledger)
 		if ledger:
 			self.db_set("vehicle_cost_ledger", ledger.name)
-		je = self._post_journal_entry(ledger)
 		if je:
 			self.db_set("journal_entry", je)
 			if ledger:
@@ -211,41 +212,46 @@ class VehicleReceiving(Document):
 		self._check_journal_accounts()
 		if flt(self.total_cost) <= 0:
 			return None
-		je = frappe.new_doc("Journal Entry")
-		je.voucher_type = "Journal Entry"
-		je.posting_date = self.posting_date
-		je.company = self.company
-		je.user_remark = _("Vehicle Receiving {0} - VIN {1}").format(self.name, self.chassis_number)
-		# Dr Vehicle Inventory
-		je.append(
-			"accounts",
-			{
-				"account": self.vehicle_inventory_account,
-				"debit_in_account_currency": flt(self.total_cost, 2),
-				"cost_center": self.cost_center,
-				"reference_type": self.doctype,
-				"reference_name": self.name,
-			},
-		)
-		# Cr Stock Received But Not Billed
-		je.append(
-			"accounts",
-			{
-				"account": self.stock_received_but_not_billed,
-				"credit_in_account_currency": flt(self.total_cost, 2),
-				"cost_center": self.cost_center,
-				"reference_type": self.doctype,
-				"reference_name": self.name,
-			},
-		)
-		je.flags.ignore_permissions = True
-		je.insert(ignore_permissions=True)
-		try:
+
+		def insert():
+			je = frappe.new_doc("Journal Entry")
+			je.voucher_type = "Journal Entry"
+			je.posting_date = self.posting_date
+			je.company = self.company
+			je.user_remark = _("Vehicle Receiving {0} - VIN {1}").format(self.name, self.chassis_number)
+			# Dr Vehicle Inventory
+			je.append(
+				"accounts",
+				{
+					"account": self.vehicle_inventory_account,
+					"debit_in_account_currency": flt(self.total_cost, 2),
+					"cost_center": self.cost_center,
+					"reference_type": self.doctype,
+					"reference_name": self.name,
+				},
+			)
+			# Cr Stock Received But Not Billed
+			je.append(
+				"accounts",
+				{
+					"account": self.stock_received_but_not_billed,
+					"credit_in_account_currency": flt(self.total_cost, 2),
+					"cost_center": self.cost_center,
+					"reference_type": self.doctype,
+					"reference_name": self.name,
+				},
+			)
+			je.flags.ignore_permissions = True
+			je.insert(ignore_permissions=True)
+			return je
+
+		def submit(je):
 			je.submit()
-		except Exception:
-			frappe.log_error(frappe.get_traceback(), "Vehicle Receiving JE submit failed")
-			frappe.msgprint(_("Journal Entry created in Draft state due to a posting error."), alert=True, indicator="orange")
-		return je.name
+
+		posted = run_journal_post(self.journal_entry, insert, submit)
+		if isinstance(posted, str):
+			return posted
+		return posted.name
 
 	def _update_vehicle_unit_links(self):
 		if not self.vehicle_unit:
