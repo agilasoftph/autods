@@ -705,3 +705,13 @@ A submitted Vehicle Delivery Note for a Dealership Vehicle Unit that already sto
 The comparison does not insert a Vehicle Cost Ledger row. It does not rewrite a submitted delivery, journal, cost ledger, or vehicle cost. Service reconciliation stays later.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-080 — Repair charge and invoice comparison
+
+Date: 15 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+A submitted Repair Order that already stores a company, and whose charges are each already placed on one payer, can be compared with the open Sales Invoices that store that Repair Order on `repair_order`. A charge is placed when its bill type is Customer, Insurance, or Warranty and its party is already stored: `bill_to` when that is set, otherwise the order's customer, insurance company, or warranty for that bill type. The charge amount is the amount on those charges. The invoice amount for the same payer is the sum of the item amounts on the draft or submitted Sales Invoices for that customer and `custom_repair_bill_type`, in that company. Item lines for the insurance fee items stored in Service Settings are left out of that sum. When a charge item is one of those fee items, the amounts cannot be separated, and the order is not compared. A difference is reported. A charge that is not placed is not compared and is not given a payer. A Sales Invoice with no customer or no repair bill type is not given a payer. A blank company is not filled from an invoice or a user default. A stored currency that differs is not converted.
+
+The comparison does not rewrite a Repair Order, a charge, a Sales Invoice, or a journal. It does not insert a ledger.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
