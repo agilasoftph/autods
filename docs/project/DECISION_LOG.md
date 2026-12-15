@@ -872,3 +872,15 @@ A submitted Repair Order that already stores a company, and whose charges are ea
 The comparison does not rewrite a Repair Order, a charge, a Sales Invoice, or a journal. It does not insert a ledger.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-081 — Insurance fee comparison
+
+Date: 15 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-080 is the repair invoice comparison. This record is ADR-081.
+
+A submitted Repair Order that already stores a company can be compared with the insurance fee amounts it stores and the customer Sales Invoice lines that use the insurance fee items stored in Service Settings. The fees are participation, depreciation, and other fees charged to the customer. Each fee amount is the amount stored on the order. The invoice amount is the sum of the item amounts on the draft or submitted Customer Sales Invoices for that order's customer and company, on the item Service Settings stores for that fee. A difference is reported. A fee with an amount and no item is reported and is not given an item. A fee item that is also a charge item, or that is shared by two fees, is not split. A blank customer is not used as the payer for a fee that has an amount. A blank company is not filled from an invoice. A stored currency that differs is not converted.
+
+The comparison does not rewrite a Repair Order, a fee, a Sales Invoice, or a journal. It does not insert a ledger.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
