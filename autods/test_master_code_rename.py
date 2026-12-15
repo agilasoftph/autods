@@ -195,9 +195,13 @@ class TestPatchAndDecision(unittest.TestCase):
 	def test_adr_078_is_in_both_logs(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
+			self.assertIn("## ADR-077 — Read-only vehicle cost comparison", text)
 			self.assertIn("## ADR-078 — Master records are named by the code they already store", text)
+			self.assertLess(
+				text.index("## ADR-077 — Read-only vehicle cost comparison"),
+				text.index("## ADR-078 — Master records are named by the code they already store"),
+			)
 			self.assertIn("open pull request 243", text)
 			self.assertIn("VINCheck", text)
 			self.assertIn("notice_code", text)
 			self.assertIn("Vehicle Unit", text)
-			self.assertNotIn("## ADR-077", text)
