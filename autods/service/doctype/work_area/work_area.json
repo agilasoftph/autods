@@ -2,7 +2,7 @@
  "actions": [],
  "allow_import": 1,
  "allow_rename": 1,
- "autoname": "field:work_area_name",
+ "autoname": "field:work_area_code",
  "creation": "2025-01-01 00:00:00",
  "doctype": "DocType",
  "documentation": "/autods-docs/work-area",
@@ -29,6 +29,7 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Work Area Code",
+   "reqd": 1,
    "unique": 1
   },
   {

@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "field:vin",
  "creation": "2025-08-16 13:28:38.031502",
  "doctype": "DocType",
  "documentation": "/autods-docs/vincheck",
@@ -17,7 +18,9 @@
   {
    "fieldname": "vin",
    "fieldtype": "Data",
-   "label": "VIN"
+   "label": "VIN",
+   "reqd": 1,
+   "unique": 1
   },
   {
    "fieldname": "make",
@@ -51,6 +54,7 @@
  "modified_by": "Administrator",
  "module": "AutoDS",
  "name": "VINCheck",
+ "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {

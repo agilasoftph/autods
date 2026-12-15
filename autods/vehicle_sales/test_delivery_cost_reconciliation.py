@@ -231,8 +231,7 @@ class TestDeliveryCostReconciliation(unittest.TestCase):
 	def test_adr_079_records_the_delivery_comparison(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
-			self.assertIn("## ADR-079", text)
-			self.assertNotIn("## ADR-078", text)
+			self.assertLess(text.index("## ADR-078"), text.index("## ADR-079"))
 			self.assertIn("Service reconciliation stays later.", text)
 			self.assertIn("does not insert a Vehicle Cost Ledger row", text)
 
