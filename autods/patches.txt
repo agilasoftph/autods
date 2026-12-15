@@ -7,6 +7,7 @@ autods.patches.pre_model_sync.rename_service_order_type_to_service_type
 autods.patches.pre_model_sync.rename_charge_child_doctypes
 autods.patches.pre_model_sync.backup_service_template_charges
 autods.patches.pre_model_sync.rename_charge_hours_to_standard_hours
+autods.patches.pre_model_sync.rename_master_documents_to_code
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated

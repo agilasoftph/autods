@@ -27,7 +27,7 @@ Add the record, then save it.
 
 ## Fields
 
-VIN is filled on this form.
+VIN is required. It is filled on this form.
 
 Make is filled on this form.
 

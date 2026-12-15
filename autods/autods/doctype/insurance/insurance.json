@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "field:code",
  "creation": "2025-06-03 22:21:48.344778",
  "doctype": "DocType",
  "documentation": "/autods-docs/insurance",
@@ -13,7 +14,9 @@
   {
    "fieldname": "code",
    "fieldtype": "Data",
-   "label": "Code"
+   "label": "Code",
+   "reqd": 1,
+   "unique": 1
   },
   {
    "fieldname": "insurance_name",
@@ -28,6 +31,7 @@
  "modified_by": "Administrator",
  "module": "AutoDS",
  "name": "Insurance",
+ "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {

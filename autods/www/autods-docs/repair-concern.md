@@ -27,7 +27,7 @@ Add the record, then save it.
 
 ## Fields
 
-Code is filled on this form.
+Code is required. It is filled on this form.
 
 Description is filled on this form.
 
