@@ -1,0 +1,241 @@
+# Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
+# For license information, please see license.txt
+
+"""Vehicle Delivery cost comparison follows ADR-079.
+
+This file reads source and imports ``delivery_cost_reconciliation``, which
+does not import Frappe. It does not patch ``frappe.session.user``.
+"""
+
+import ast
+import unittest
+from decimal import Decimal
+from pathlib import Path
+
+from autods.vehicle_sales.delivery_cost_reconciliation import reconcile_delivery_cost
+from autods.vehicle_sales.vehicle_unit_ownership_rules import CUSTOMER, DEALERSHIP
+
+REPO = Path(__file__).resolve().parents[2]
+RULES = REPO / "autods" / "vehicle_sales" / "delivery_cost_reconciliation.py"
+REPORT = REPO / "autods" / "vehicle_sales" / "delivery_cost_reconciliation_report.py"
+HOOKS = REPO / "autods" / "hooks.py"
+DECISION_LOGS = (
+	REPO / "docs" / "autods" / "DECISION_LOG.md",
+	REPO / "docs" / "project" / "DECISION_LOG.md",
+)
+_WRITE_CALLS = {
+	"set_value",
+	"insert",
+	"save",
+	"submit",
+	"cancel",
+	"commit",
+	"add_entry",
+	"sql",
+	"db_set",
+	"set_single_value",
+	"rename_doc",
+	"delete",
+	"recompute_vehicle_unit_cost",
+	"update_current_cost",
+}
+
+
+def _delivery(name, company, unit, cost="100.00", journal="JE-1", ledger="VCL-1"):
+	return {
+		"name": name,
+		"docstatus": 1,
+		"company": company,
+		"vehicle_unit": unit,
+		"journal_entry": journal,
+		"vehicle_cost_ledger": ledger,
+		"cogs_account": "COGS",
+		"vehicle_inventory_account": "Inventory",
+	}
+
+
+def _unit(name, company, ownership=DEALERSHIP):
+	return {"name": name, "ownership": ownership, "company": company}
+
+
+def _ledger(name, unit, company, amount, voucher, cost_type="COGS", docstatus=1):
+	return {
+		"name": name,
+		"vehicle_unit": unit,
+		"company": company,
+		"docstatus": docstatus,
+		"cost_type": cost_type,
+		"amount": amount,
+		"voucher_type": "Vehicle Delivery Note",
+		"voucher_no": voucher,
+	}
+
+
+def _line(journal, account, company, debit=0, credit=0, docstatus=1):
+	return {
+		"journal_entry": journal,
+		"account": account,
+		"company": company,
+		"debit": debit,
+		"credit": credit,
+		"docstatus": docstatus,
+	}
+
+
+def _match(company, amount, name, unit, journal, ledger):
+	return reconcile_delivery_cost(
+		_delivery(name, company, unit, journal=journal, ledger=ledger),
+		_unit(unit, company),
+		[_ledger(ledger, unit, company, amount, name)],
+		[
+			_line(journal, "Inventory", company, credit=amount),
+			_line(journal, "COGS", company, debit=amount),
+		],
+	)
+
+
+def _calls(source):
+	names = set()
+	for node in ast.walk(ast.parse(source)):
+		if not isinstance(node, ast.Call):
+			continue
+		func = node.func
+		if isinstance(func, ast.Name):
+			names.add(func.id)
+		elif isinstance(func, ast.Attribute):
+			names.add(func.attr)
+	return names
+
+
+class TestDeliveryCostReconciliation(unittest.TestCase):
+	def test_company_a_and_company_b_match(self):
+		company_a = _match("A", "100.00", "DN-A", "UNIT-A", "JE-A", "VCL-A")
+		company_b = _match("B", "80.50", "DN-B", "UNIT-B", "JE-B", "VCL-B")
+		for result, cost in ((company_a, "100.00"), (company_b, "80.50")):
+			self.assertTrue(result.compared)
+			self.assertFalse(result.mismatch)
+			self.assertEqual(result.mismatches, ())
+			self.assertEqual(result.relieved_cost, Decimal(cost))
+			self.assertEqual(result.ledger_cogs, Decimal(cost))
+			self.assertEqual(result.journal_cogs, Decimal(cost))
+
+	def test_relieved_ledger_and_journal_mismatch(self):
+		ledger = reconcile_delivery_cost(
+			_delivery("DN-A", "A", "UNIT-A"),
+			_unit("UNIT-A", "A"),
+			[_ledger("VCL-1", "UNIT-A", "A", "90.00", "DN-A")],
+			[
+				_line("JE-1", "Inventory", "A", credit="100.00"),
+				_line("JE-1", "COGS", "A", debit="100.00"),
+			],
+		)
+		self.assertTrue(ledger.mismatch)
+		self.assertIn("Unit cost relieved does not match the Vehicle Cost Ledger COGS.", ledger.mismatches)
+		self.assertEqual(ledger.ledger_cogs, Decimal("90.00"))
+		relieved = reconcile_delivery_cost(
+			_delivery("DN-A", "A", "UNIT-A"),
+			_unit("UNIT-A", "A"),
+			[_ledger("VCL-1", "UNIT-A", "A", "100.00", "DN-A")],
+			[
+				_line("JE-1", "Inventory", "A", credit="80.00"),
+				_line("JE-1", "COGS", "A", debit="100.00"),
+			],
+		)
+		self.assertIn("Unit cost relieved does not match the Journal Entry lines.", relieved.mismatches)
+		self.assertEqual(relieved.relieved_cost, Decimal("80.00"))
+		journal = reconcile_delivery_cost(
+			_delivery("DN-A", "A", "UNIT-A"),
+			_unit("UNIT-A", "A"),
+			[_ledger("VCL-1", "UNIT-A", "A", "100.00", "DN-A")],
+			[
+				_line("JE-1", "Inventory", "A", credit="100.00"),
+				_line("JE-1", "COGS", "A", debit="70.00"),
+			],
+		)
+		self.assertIn("Vehicle Cost Ledger COGS does not match the Journal Entry lines.", journal.mismatches)
+		self.assertEqual(journal.journal_cogs, Decimal("70.00"))
+
+	def test_blank_ownership_customer_and_draft_are_not_sources(self):
+		delivery = _delivery("DN-A", "A", "UNIT-A")
+		rows = [_ledger("VCL-1", "UNIT-A", "A", "20.00", "DN-A")]
+		lines = [
+			_line("JE-1", "Inventory", "A", credit="10.00"),
+			_line("JE-1", "COGS", "A", debit="10.00"),
+		]
+		blank = reconcile_delivery_cost(delivery, _unit("UNIT-A", "A", ownership="  "), rows, lines)
+		customer = reconcile_delivery_cost(delivery, _unit("UNIT-A", "Beta", ownership=CUSTOMER), rows, lines)
+		missing_company = reconcile_delivery_cost(delivery, _unit("UNIT-A", "  "), rows, lines)
+		draft = dict(delivery)
+		draft["docstatus"] = 0
+		not_submitted = reconcile_delivery_cost(draft, _unit("UNIT-A", "A"), rows, lines)
+		for result in (blank, customer, missing_company, not_submitted):
+			self.assertFalse(result.compared)
+			self.assertFalse(result.mismatch)
+			self.assertIsNone(result.relieved_cost)
+			self.assertEqual(result.mismatches, ())
+		self.assertNotIn("A", repr(blank))
+		self.assertNotIn("Beta", repr(customer))
+		self.assertNotIn("A", repr(missing_company))
+
+	def test_other_company_and_other_delivery_are_not_the_source(self):
+		result = reconcile_delivery_cost(
+			_delivery("DN-A", "A", "UNIT-A", journal="JE-A", ledger="VCL-A"),
+			_unit("UNIT-A", "A"),
+			[
+				_ledger("VCL-A", "UNIT-A", "A", "100.00", "DN-A"),
+				_ledger("VCL-B", "UNIT-A", "B", "40.00", "DN-A"),
+				_ledger("VCL-OTHER", "UNIT-A", "A", "15.00", "DN-OTHER"),
+				_ledger("VCL-DRAFT", "UNIT-A", "A", "15.00", "DN-A", docstatus=0),
+				_ledger("VCL-OLD", "UNIT-A", "A", "15.00", "DN-A", docstatus=2),
+				_ledger("VCL-BASE", "UNIT-A", "A", "15.00", "DN-A", cost_type="Base"),
+			],
+			[
+				_line("JE-A", "Inventory", "A", credit="100.00"),
+				_line("JE-A", "COGS", "A", debit="100.00"),
+				_line("JE-B", "Inventory", "B", credit="40.00"),
+				_line("JE-A", "Inventory", "A", credit="50.00", docstatus=0),
+			],
+		)
+		self.assertTrue(result.mismatch)
+		self.assertIn("Vehicle Cost Ledger VCL-B belongs to B, not A.", result.mismatches)
+		self.assertEqual(result.ledger_cogs, Decimal("100.00"))
+		self.assertEqual(result.relieved_cost, Decimal("100.00"))
+		self.assertEqual(result.journal_cogs, Decimal("100.00"))
+		self.assertNotIn("DN-OTHER", " ".join(result.mismatches))
+
+	def test_missing_journal_is_a_mismatch_and_nothing_is_written(self):
+		delivery = _delivery("DN-A", "A", "UNIT-A", journal="")
+		result = reconcile_delivery_cost(
+			delivery,
+			_unit("UNIT-A", "A"),
+			[_ledger("VCL-1", "UNIT-A", "A", "25.00", "DN-A")],
+			[],
+		)
+		self.assertTrue(result.mismatch)
+		self.assertIn("Vehicle Delivery Note DN-A has no Journal Entry.", result.mismatches)
+		self.assertEqual(result.journal_cogs, Decimal("0.00"))
+		self.assertEqual(result.relieved_cost, Decimal("0.00"))
+		rules = RULES.read_text(encoding="utf-8")
+		report = REPORT.read_text(encoding="utf-8")
+		self.assertNotIn("import frappe", rules)
+		self.assertNotIn("session.user", rules)
+		self.assertNotIn(DEALERSHIP, report)
+		self.assertNotIn(CUSTOMER, report)
+		self.assertNotIn("customer", report)
+		self.assertIn("reconcile_delivery_cost", report)
+		self.assertIn("limit_page_length=0", report)
+		self.assertTrue(_WRITE_CALLS.isdisjoint(_calls(rules)))
+		self.assertTrue(_WRITE_CALLS.isdisjoint(_calls(report)))
+		self.assertNotIn("delivery_cost_reconciliation", HOOKS.read_text(encoding="utf-8"))
+
+	def test_adr_079_records_the_delivery_comparison(self):
+		for path in DECISION_LOGS:
+			text = path.read_text(encoding="utf-8")
+			self.assertIn("## ADR-079", text)
+			self.assertNotIn("## ADR-078", text)
+			self.assertIn("Service reconciliation stays later.", text)
+			self.assertIn("does not insert a Vehicle Cost Ledger row", text)
+
+
+if __name__ == "__main__":
+	unittest.main()
