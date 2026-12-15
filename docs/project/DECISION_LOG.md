@@ -884,3 +884,13 @@ A submitted Repair Order that already stores a company can be compared with the 
 The comparison does not rewrite a Repair Order, a fee, a Sales Invoice, or a journal. It does not insert a ledger.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-082 — Receiving cost comparison
+
+Date: 16 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+A submitted Vehicle Receiving for a Dealership Vehicle Unit that already stores a company can be compared with three amounts. The received cost is the total cost stored on the receiving. The Vehicle Cost Ledger amount is the submitted rows for that receiving and that company. The Journal Entry inventory line is the net debit on that receiving's Vehicle Inventory Account. A difference is reported. A blank ownership is not compared and is not treated as Dealership. A Customer unit is not a source. A blank company is not filled from the receiving, a ledger row, or a journal.
+
+The comparison does not insert a Vehicle Cost Ledger row. It does not rewrite a submitted receiving, journal, cost ledger, or vehicle cost.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
