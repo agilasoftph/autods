@@ -852,3 +852,13 @@ An empty string in the code column is stored as NULL before the unique index is 
 No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
 Later, not built: insurance fee item checks, fixtures, and the docs/remediation set.
+
+## ADR-079 — Delivery cost comparison
+
+Date: 15 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+A submitted Vehicle Delivery Note for a Dealership Vehicle Unit that already stores a company can be compared with three amounts. The unit cost relieved is the net credit on that delivery's Vehicle Inventory Account in its Journal Entry. The Vehicle Cost Ledger amount is the submitted COGS row for that delivery and that company. The Journal Entry COGS line is the net debit on that delivery's Cost of Goods Sold Account. A difference is reported. A blank ownership is not compared and is not treated as Dealership. A Customer unit is not a source. A blank company is not filled from the delivery, a ledger row, or a journal.
+
+The comparison does not insert a Vehicle Cost Ledger row. It does not rewrite a submitted delivery, journal, cost ledger, or vehicle cost. Service reconciliation stays later.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
