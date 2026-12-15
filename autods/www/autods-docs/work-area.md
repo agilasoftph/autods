@@ -29,7 +29,7 @@ Add the record, then save it.
 
 Work Area Name is required. It is filled on this form.
 
-Work Area Code is filled on this form.
+Work Area Code is required. It is filled on this form.
 
 Description is filled on this form.
 
