@@ -863,11 +863,21 @@ The comparison does not insert a Vehicle Cost Ledger row. It does not rewrite a 
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
+## ADR-080 — Repair charge and invoice comparison
+
+Date: 15 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+A submitted Repair Order that already stores a company, and whose charges are each already placed on one payer, can be compared with the open Sales Invoices that store that Repair Order on `repair_order`. A charge is placed when its bill type is Customer, Insurance, or Warranty and its party is already stored: `bill_to` when that is set, otherwise the order's customer, insurance company, or warranty for that bill type. The charge amount is the amount on those charges. The invoice amount for the same payer is the sum of the item amounts on the draft or submitted Sales Invoices for that customer and `custom_repair_bill_type`, in that company. Item lines for the insurance fee items stored in Service Settings are left out of that sum. When a charge item is one of those fee items, the amounts cannot be separated, and the order is not compared. A difference is reported. A charge that is not placed is not compared and is not given a payer. A Sales Invoice with no customer or no repair bill type is not given a payer. A blank company is not filled from an invoice or a user default. A stored currency that differs is not converted.
+
+The comparison does not rewrite a Repair Order, a charge, a Sales Invoice, or a journal. It does not insert a ledger.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
 ## ADR-081 — Insurance fee comparison
 
 Date: 15 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
 
-ADR-080 is the repair invoice comparison on open pull request 249. This record is ADR-081.
+ADR-080 is the repair invoice comparison. This record is ADR-081.
 
 A submitted Repair Order that already stores a company can be compared with the insurance fee amounts it stores and the customer Sales Invoice lines that use the insurance fee items stored in Service Settings. The fees are participation, depreciation, and other fees charged to the customer. Each fee amount is the amount stored on the order. The invoice amount is the sum of the item amounts on the draft or submitted Customer Sales Invoices for that order's customer and company, on the item Service Settings stores for that fee. A difference is reported. A fee with an amount and no item is reported and is not given an item. A fee item that is also a charge item, or that is shared by two fees, is not split. A blank customer is not used as the payer for a fee that has an amount. A blank company is not filled from an invoice. A stored currency that differs is not converted.
 
