@@ -818,3 +818,13 @@ Service Settings default cost center is not copied onto a transaction. Sparepart
 No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
 Later, not built: insurance fee item checks, fixtures, and the docs/remediation set.
+
+## ADR-077 — Read-only vehicle cost comparison
+
+Date: 15 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+A Dealership Vehicle Unit that already stores a company can be compared with its submitted Vehicle Cost Ledger rows and the related Journal Entry GL lines. The stored cost is `current_cost`. The ledger total adds every submitted row and subtracts COGS, which is the existing cost formula. The GL total is the movement on the account stored on each of those rows for this company: a debit minus a credit, and COGS reduces the cost. A difference is reported. A blank ownership is not compared and is not treated as Dealership. A Customer unit is not a source. A blank company is not filled from a ledger row, a journal, or a user default.
+
+The comparison does not insert a Vehicle Cost Ledger row. It does not rewrite a submitted journal, a cost ledger, or a vehicle cost. Delivery-versus-COGS and service reconciliation stay later.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
