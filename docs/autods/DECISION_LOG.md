@@ -661,3 +661,27 @@ Service Settings default cost center is not copied onto a transaction. Sparepart
 No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
 Later, not built: insurance fee item checks, fixtures, and the docs/remediation set.
+
+## ADR-078 — Master records are named by the code they already store
+
+Date: 15 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-077 is the read-only vehicle cost comparison on open pull request 243. This record is ADR-078.
+
+Body Type, Financing Institution, Insurance, and Repair Concern store a `code` and were named by a prompt. Each now uses `autoname` `field:code` and `naming_rule` `By fieldname`. `code` is required and unique.
+
+Work Area was named by `work_area_name`. It now uses `autoname` `field:work_area_code`. `work_area_code` is required. It was already unique. `naming_rule` stays `By fieldname`.
+
+Concern Category already uses `autoname` `field:code`, and `code` is already required and unique. The DocType now stores `naming_rule` `By fieldname`.
+
+VINCheck is named by `vin`. `vin` is required and unique. `notice_code` stays optional and is not the document name.
+
+Masters that already name by their code are unchanged. That includes a title field that shows a description, a name, or a plate. Vehicle Unit stays `field:code`. The Vehicle Sales record keeps the plate as its title.
+
+A migrate patch renames an existing row to its code only when that code is already filled and that value is unique among the rows of that DocType, and the target name is free or becomes free because another row in the same set moves off it. A blank code is not given a value. A repeated code is not rewritten, and those rows keep their names. The patch does not raise, so a row it cannot rename does not stop install.
+
+An empty string in the code column is stored as NULL before the unique index is added. Frappe saves an empty unique field as NULL, and more than one empty value can remain. Where the same filled code is already on more than one row, MariaDB migrate would stop when it adds the unique index. The patch leaves a non-unique index with that field's name so Frappe keeps the index and install continues. The stored codes are not changed. New documents still validate the field as required and unique.
+
+No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+Later, not built: insurance fee item checks, fixtures, and the docs/remediation set.

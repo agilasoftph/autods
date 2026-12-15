@@ -52,6 +52,7 @@
  "modified_by": "Administrator",
  "module": "Service",
  "name": "Concern Category",
+ "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {
