@@ -930,3 +930,15 @@ A submitted Vehicle Receiving for a Dealership Vehicle Unit that already stores 
 The comparison does not insert a Vehicle Cost Ledger row. It does not rewrite a submitted receiving, journal, cost ledger, or vehicle cost.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-086 — Warranty claim and invoice links
+
+Date: 16 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-085 is the purchase date comparison. This record is ADR-086.
+
+A submitted Warranty Claim that already stores a Sales Invoice can be compared with that invoice. The claim stores no amount. The comparison is the stored links. When the invoice stores a Vehicle Unit, it is compared with the claim's Vehicle Unit. When the invoice stores a Repair Order, it is compared with the claim's Repair Order. When the Repair Order already stores a company and the invoice's company differs, that is reported. A blank invoice link is not filled from the claim. A blank company is not filled from the invoice. A claim with no Sales Invoice is not compared. A cancelled invoice is reported.
+
+The comparison does not rewrite a claim, a repair order, or an invoice. It does not insert a ledger.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
