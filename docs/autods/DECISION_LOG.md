@@ -737,3 +737,15 @@ A submitted Vehicle Receiving for a Dealership Vehicle Unit that already stores 
 The comparison does not insert a Vehicle Cost Ledger row. It does not rewrite a submitted receiving, journal, cost ledger, or vehicle cost.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-083 — Receiving clearing comparison
+
+Date: 16 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-082 compares the inventory debit. This record is ADR-083.
+
+A submitted Vehicle Receiving for a Dealership Vehicle Unit that already stores a company can be compared with two amounts. The received cost is the total cost stored on the receiving. The clearing credit is the net credit on that receiving's Stock Received But Not Billed account in its Journal Entry. A difference is reported. A blank ownership is not compared and is not treated as Dealership. A Customer unit is not a source. A blank company is not filled from the receiving or a journal. The Vehicle Inventory Account is not the clearing amount.
+
+The comparison does not insert a Vehicle Cost Ledger row. It does not rewrite a submitted receiving, journal, cost ledger, or vehicle cost.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
