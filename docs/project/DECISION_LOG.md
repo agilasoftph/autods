@@ -918,3 +918,15 @@ A submitted Vehicle Receiving for a Dealership Vehicle Unit that already stores 
 The comparison does not insert a Vehicle Cost Ledger row. It does not rewrite a submitted receiving, journal, cost ledger, or vehicle cost.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-085 — Receiving purchase date comparison
+
+Date: 16 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-084 is the purchase price comparison. This record is ADR-085.
+
+A submitted Vehicle Receiving for a Dealership Vehicle Unit that already stores a company can be compared when that unit already stores this receiving. The purchase date is the purchase date stored on the unit. The receiving date is the posting date stored on the receiving. A difference is reported. A blank date is left blank. A blank ownership is not compared and is not treated as Dealership. A Customer unit is not a source. A blank company is not filled from the receiving. A unit that stores a different receiving is not a source.
+
+The comparison does not insert a Vehicle Cost Ledger row. It does not rewrite a submitted receiving, journal, cost ledger, or vehicle cost.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
