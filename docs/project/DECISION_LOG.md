@@ -966,3 +966,15 @@ A submitted Stock Entry that already stores a company and whose purpose is Mater
 The comparison does not rewrite a stock entry. It does not insert a Stock Ledger Entry.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-089 — Material Receipt and Stock Ledger
+
+Date: 16 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-088 is the Material Transfer comparison. This record is ADR-089.
+
+A submitted Stock Entry that already stores a company and whose purpose is Material Receipt can be compared with its Stock Ledger Entry rows. The movement quantity is the transfer quantity stored on the Stock Entry lines for each item. The ledger quantity is the stored actual quantity at the line's target warehouse. A Material Receipt stores a positive stock ledger quantity at the target. A row for another voucher, a cancelled row, or a row for a different company is not part of that quantity. A different company is reported. A blank company is not filled from a ledger row. A blank target warehouse is not filled from another warehouse. A draft Stock Entry is not compared. A purpose other than Material Receipt is not compared.
+
+The comparison does not rewrite a stock entry. It does not insert a Stock Ledger Entry.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
