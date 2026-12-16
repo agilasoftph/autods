@@ -942,3 +942,15 @@ A submitted Warranty Claim that already stores a Sales Invoice can be compared w
 The comparison does not rewrite a claim, a repair order, or an invoice. It does not insert a ledger.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-087 — Material Issue and Stock Ledger
+
+Date: 16 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-086 is the warranty claim and invoice link comparison. This record is ADR-087.
+
+A submitted Stock Entry that already stores a company and whose purpose is Material Issue can be compared with its Stock Ledger Entry rows. The movement quantity is the quantity stored on the Stock Entry lines for each item. The ledger quantity is the outgoing quantity: the stored actual quantity with its sign reversed. A Material Issue stores a negative stock ledger quantity. A Stock Ledger row for another voucher, a cancelled row, or a row for a different company is not part of that quantity. A different company is reported. A blank company is not filled from a ledger row. A draft Stock Entry is not compared. A purpose other than Material Issue is not compared.
+
+The comparison does not rewrite a stock entry. It does not insert a Stock Ledger Entry.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
