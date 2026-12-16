@@ -831,3 +831,13 @@ ADR-089 is the Material Receipt comparison. This record is ADR-090.
 A Vehicle Sales Order that names a Vehicle Unit checks that unit before the order is saved and again before the unit is reserved. A customer-owned unit cannot be reserved. A Dealership unit whose stored company differs from the company already stored on the order cannot be ordered for that company. A blank ownership is not treated as Dealership. A blank company is not filled from the unit or from the order. The check does not write a company, an ownership, or a cost.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-091 — Vehicle Sales Quote unit company
+
+Date: 17 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-090 is the Vehicle Sales Order unit check. This record is ADR-091.
+
+A Vehicle Sales Quote that names a Vehicle Unit checks that unit before the quote is saved and again before the quote is submitted. A customer-owned unit cannot be quoted. A Dealership unit whose stored company differs from the company already stored on the quote cannot be quoted for that company. A quote with no Vehicle Unit is left as it is. A blank ownership is not treated as Dealership. A blank company is not filled from the unit or from the quote. The check does not reserve the unit. It does not write a company, an ownership, or a cost.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
