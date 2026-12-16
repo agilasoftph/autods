@@ -978,3 +978,13 @@ A submitted Stock Entry that already stores a company and whose purpose is Mater
 The comparison does not rewrite a stock entry. It does not insert a Stock Ledger Entry.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-090 — Vehicle Sales Order unit company
+
+Date: 16 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-089 is the Material Receipt comparison. This record is ADR-090.
+
+A Vehicle Sales Order that names a Vehicle Unit checks that unit before the order is saved and again before the unit is reserved. A customer-owned unit cannot be reserved. A Dealership unit whose stored company differs from the company already stored on the order cannot be ordered for that company. A blank ownership is not treated as Dealership. A blank company is not filled from the unit or from the order. The check does not write a company, an ownership, or a cost.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

@@ -9,6 +9,7 @@ from frappe.utils.data import flt, getdate
 
 from autods.vehicle_sales.mapper_permissions import require_source_read
 from autods.vehicle_sales.sales_reporting import SALES_INVOICE_FOR_VSO, billing_status_for_amounts
+from autods.vehicle_sales.vehicle_sales_order_rules import OrderUnitError, check_ordered_unit
 
 
 class VehicleSalesOrder(Document):
@@ -17,8 +18,10 @@ class VehicleSalesOrder(Document):
 		self._compute_accessory_lines()
 		self._compute_totals()
 		self._validate_vehicle_unit_status()
+		self._check_ordered_unit()
 
 	def on_submit(self):
+		self._check_ordered_unit()
 		self.db_set("status", self._compute_overall_status())
 		self._reserve_vehicle_unit()
 
@@ -79,6 +82,23 @@ class VehicleSalesOrder(Document):
 			row.total = flt(taxable + total, 2)
 			row.base_total = flt(row.total * flt(self.conversion_rate or 1), 2)
 		return flt(total, 2)
+
+	def _check_ordered_unit(self):
+		"""Reject another company's unit or a customer-owned unit. Write nothing on the unit."""
+		name = (self.vehicle_unit or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Vehicle Unit", name, ["ownership", "company"], as_dict=True)
+		try:
+			check_ordered_unit(
+				name,
+				row.ownership if row else None,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except OrderUnitError as exc:
+			frappe.throw(_(str(exc)))
 
 	def _validate_vehicle_unit_status(self):
 		if not self.vehicle_unit:
