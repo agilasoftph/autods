@@ -20,7 +20,7 @@ One DocType name, `Vehicle Unit`. Two JSON files. One table, `tabVehicle Unit`.
 
 `autods/modules.txt` lists AutoDS, then Vehicle Sales, Service, Spareparts, and Sales and Pricing. Both folders are inside the app, so a migrate imports both definitions of the same name. ADR-002 names the Vehicle Sales file as the record. ADR-003 leaves the stub on disk until the procedure in `docs/autods/MIGRATION_PLAN.md` is run on a copy and approved. The stub's fields are a subset of the canonical list, except `variant` as Data rather than a Link.
 
-Vehicle Receiving creates the row the sale uses. On submit, when no unit is linked and `auto_create_vehicle_unit` is on, it inserts a Vehicle Unit whose `code` and `chassis_number` are the receiving chassis number, and sets status Available (`autods/vehicle_sales/doctype/vehicle_receiving/vehicle_receiving.py`).
+Vehicle Receiving creates the row the sale uses. On submit, when no unit is linked and `auto_create_vehicle_unit` is on, it inserts a Dealership-owned Vehicle Unit for the receiving company, with customer cleared, whose `code` and `chassis_number` are the receiving chassis number, and sets status Available (`autods/vehicle_sales/doctype/vehicle_receiving/vehicle_receiving.py`). A unit already linked is not given an ownership by that insert.
 
 The sellable product is ERPNext Item with `custom_vehicle_item`. `validators.validate_vehicle_item` rejects Maintain Stock and batch tracking on that Item. Quantity is the Vehicle Unit row. `autods/service/onboarding_step/vehicle_unit/vehicle_unit.json` is an Onboarding Step whose `reference_document` is Vehicle Unit. It is not a third DocType.
 

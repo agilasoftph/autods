@@ -21,6 +21,7 @@ from autods.vehicle_sales.journal_account_rules import (
 )
 from autods.vehicle_sales.journal_post_rules import run_journal_post
 from autods.vehicle_sales.mapper_permissions import require_source_read
+from autods.vehicle_sales.vehicle_receiving_create import new_received_unit, receiving_total_cost
 from autods.vehicle_sales.vehicle_receiving_rules import ReceivingUnitError, check_received_unit
 
 
@@ -78,7 +79,7 @@ class VehicleReceiving(Document):
 			)
 
 	def _compute_total_cost(self):
-		self.total_cost = flt(self.base_cost, 2) + flt(self.freight, 2) + flt(self.other_landed_cost, 2)
+		self.total_cost = float(receiving_total_cost(self.base_cost, self.freight, self.other_landed_cost))
 
 	def _apply_company_defaults(self):
 		if not self.company:
@@ -153,6 +154,10 @@ class VehicleReceiving(Document):
 		vu.purchase_date = self.posting_date
 		vu.purchase_price = self.base_cost
 		vu.status = "Available"
+		created = new_received_unit(self.company)
+		vu.ownership = created.ownership
+		vu.company = created.company
+		vu.customer = created.customer
 		vu.flags.ignore_permissions = True
 		vu.insert(ignore_permissions=True)
 		self.db_set("vehicle_unit", vu.name)
