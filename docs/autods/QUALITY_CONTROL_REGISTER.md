@@ -275,4 +275,4 @@ ADR-093. A shared Service Template warehouse is copied onto a Repair Estimate or
 
 `python3 -m unittest autods.service.test_template_warehouse`
 
-6 tests, 0 failures.
+7 tests, 0 failures.
