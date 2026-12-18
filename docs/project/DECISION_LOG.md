@@ -1002,3 +1002,13 @@ A unit already selected or resolved from the chassis is not given an ownership o
 Total cost remains base cost plus freight plus other landed cost. This record does not post a second ledger.
 
 No new DocType. No new field. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-092 — One submitted order per Vehicle Unit
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-091 is the automatic Vehicle Receiving ownership. This record is ADR-092.
+
+A Vehicle Unit has at most one submitted Vehicle Sales Order. Submit locks that Vehicle Unit row, then rejects the order when another submitted Vehicle Sales Order already names the unit, when the unit status is Reserved, or when the unit status is Sold. The same customer and a different customer are both rejected. A draft that names the unit is rejected on those same conflicts. A draft is not itself an active reservation. A cancelled order is not an active reservation. The first submitted order sets the unit to Reserved and stores that order's customer when the status is empty or Available. A status other than empty, Available, Reserved, or Sold, including In Service, is left unchanged when no other submitted order names the unit. Cancelling the submitted order sets a Reserved unit back to Available, and a later order may reserve it. The check does not write a company, an ownership, or a cost. It does not insert a ledger.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
