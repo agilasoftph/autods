@@ -111,22 +111,26 @@ class TestOrderReservationController(unittest.TestCase):
 		doc.customer = "CUST-1"
 		return doc
 
-	def _run_release(self, doc, status, other=None):
+	def _run_release(self, doc, status, holders=None):
 		import frappe
 
+		holders = list(holders or [])
 		calls = []
 
-		def get_value(*args, **kwargs):
-			calls.append(("lock", args, kwargs))
+		def get_value(doctype, name, fieldname="name", for_update=False, **kwargs):
+			calls.append(("lock", (doctype, name, fieldname), {"for_update": for_update}))
 			return status
 
-		def exists(*args, **kwargs):
-			calls.append(("orders", args, kwargs))
-			return other
+		def sql(query, values, *args, **kwargs):
+			calls.append(("orders", query, values))
+			unit, own = values
+			self.assertEqual(unit, doc.vehicle_unit)
+			found = [order for order in holders if order != own]
+			return [(found[0],)] if found else []
 
 		with (
 			patch.object(frappe.db, "get_value", side_effect=get_value),
-			patch.object(frappe.db, "exists", side_effect=exists),
+			patch.object(frappe.db, "sql", side_effect=sql),
 			patch.object(frappe.db, "set_value") as set_value,
 		):
 			VehicleSalesOrder._release_vehicle_unit(doc)
@@ -146,80 +150,46 @@ class TestOrderReservationController(unittest.TestCase):
 		set_value.assert_not_called()
 
 	def test_sole_reservation_is_released_after_the_lock(self):
-		calls, set_value = self._run_release(self._order(), "Reserved", None)
-		self.assertEqual([name for name, _args, _kwargs in calls], ["lock", "orders"])
+		calls, set_value = self._run_release(self._order(), "Reserved")
+		self.assertEqual([name for name, _query, _payload in calls], ["lock", "orders"])
 		_name, args, kwargs = calls[0]
 		self.assertEqual(args, ("Vehicle Unit", "VU-1", "status"))
 		self.assertTrue(kwargs.get("for_update"))
-		self.assertEqual(
-			calls[1][1],
-			(
-				"Vehicle Sales Order",
-				{
-					"vehicle_unit": "VU-1",
-					"docstatus": 1,
-					"name": ["!=", "VSO-CANCEL"],
-				},
-			),
-		)
+		self.assertTrue(calls[1][1].endswith(" for update"))
+		self.assertEqual(calls[1][2], ("VU-1", "VSO-CANCEL"))
 		set_value.assert_called_once_with("Vehicle Unit", "VU-1", {"status": "Available"})
 
 	def test_surviving_submitted_order_is_not_released(self):
-		calls, set_value = self._run_release(self._order(), "Reserved", "VSO-KEEP")
-		self.assertEqual([name for name, _args, _kwargs in calls], ["lock", "orders"])
+		calls, set_value = self._run_release(self._order(), "Reserved", ["VSO-KEEP"])
+		self.assertEqual([name for name, _query, _payload in calls], ["lock", "orders"])
 		set_value.assert_not_called()
 
 	def test_sold_status_is_preserved_without_reading_orders(self):
-		calls, set_value = self._run_release(self._order(), "Sold", None)
-		self.assertEqual([name for name, _args, _kwargs in calls], ["lock"])
+		calls, set_value = self._run_release(self._order(), "Sold")
+		self.assertEqual([name for name, _query, _payload in calls], ["lock"])
 		self.assertTrue(calls[0][2].get("for_update"))
 		set_value.assert_not_called()
 
-	def test_reserve_locks_the_unit_before_it_writes(self):
-		import frappe
-
-		doc = self._order()
-		calls = []
-
-		def get_value(*args, **kwargs):
-			calls.append(("lock", kwargs))
-			return "Available"
-
-		def set_value(*args, **kwargs):
-			calls.append(("write", args))
-
-		with (
-			patch.object(frappe.db, "get_value", side_effect=get_value),
-			patch.object(frappe.db, "set_value", side_effect=set_value),
-		):
-			VehicleSalesOrder._reserve_vehicle_unit(doc)
-		self.assertEqual([name for name, _payload in calls], ["lock", "write"])
-		self.assertTrue(calls[0][1].get("for_update"))
-		self.assertEqual(
-			calls[1][1],
-			("Vehicle Unit", "VU-1", {"status": "Reserved", "customer": "CUST-1"}),
-		)
-
-	def test_controller_uses_the_rule_and_the_lock(self):
+	def test_controller_keeps_the_submit_guard_and_the_cancel_rule(self):
 		source = ORDER_PY.read_text(encoding="utf-8")
+		self.assertIn("reservation_action", source)
 		self.assertIn("status_after_order_cancel", source)
-		self.assertEqual(source.count("for_update=True"), 1)
-		self.assertIn("def _locked_unit_status", source)
-		release = source.split("def _release_vehicle_unit", 1)[1].split("def _locked_unit_status", 1)[0]
+		release = source.split("def _release_vehicle_unit", 1)[1].split("def _compute_overall_status", 1)[0]
 		reserve = source.split("def _reserve_vehicle_unit", 1)[1].split("def _release_vehicle_unit", 1)[0]
-		self.assertIn("_locked_unit_status", release)
-		self.assertIn("_locked_unit_status", reserve)
+		self.assertIn("other_submitted_order_query(True)", release)
+		self.assertIn("for_update=True", release)
+		self.assertIn("_assert_vehicle_reservation", reserve)
 		self.assertNotIn('"customer"', release)
 
-	def test_adr_092_follows_the_receiving_unit(self):
+	def test_adr_093_follows_one_order_per_unit(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
-			self.assertLess(text.index("## ADR-091"), text.index("## ADR-092"))
-			section = text[text.index("## ADR-092") :]
+			self.assertLess(text.index("## ADR-092"), text.index("## ADR-093"))
+			self.assertIn("## ADR-092 — One submitted order per Vehicle Unit", text)
+			section = text[text.index("## ADR-093") :]
 			self.assertIn("no other submitted Vehicle Sales Order", section)
 			self.assertIn("Sold", section)
-			self.assertIn("lock the Vehicle Unit row", section)
-			self.assertIn("Vehicle Receiving creates a dealership unit", text)
+			self.assertIn("locks the Vehicle Unit row", section)
 
 
 if __name__ == "__main__":
