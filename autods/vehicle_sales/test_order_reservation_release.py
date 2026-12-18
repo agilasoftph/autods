@@ -211,14 +211,15 @@ class TestOrderReservationController(unittest.TestCase):
 		self.assertIn("_locked_unit_status", reserve)
 		self.assertNotIn('"customer"', release)
 
-	def test_adr_091_follows_the_unit_company_check(self):
+	def test_adr_092_follows_the_receiving_unit(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
-			self.assertLess(text.index("## ADR-090"), text.index("## ADR-091"))
-			section = text[text.index("## ADR-091") :]
+			self.assertLess(text.index("## ADR-091"), text.index("## ADR-092"))
+			section = text[text.index("## ADR-092") :]
 			self.assertIn("no other submitted Vehicle Sales Order", section)
 			self.assertIn("Sold", section)
 			self.assertIn("lock the Vehicle Unit row", section)
+			self.assertIn("Vehicle Receiving creates a dealership unit", text)
 
 
 if __name__ == "__main__":

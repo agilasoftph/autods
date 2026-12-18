@@ -832,11 +832,25 @@ A Vehicle Sales Order that names a Vehicle Unit checks that unit before the orde
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
-## ADR-091 — Vehicle Sales Order cancel keeps a surviving reservation
+## ADR-091 — Vehicle Receiving creates a dealership unit
 
 Date: 18 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
 
 ADR-090 is the Vehicle Sales Order unit company check. This record is ADR-091.
+
+When Vehicle Receiving submits with no Vehicle Unit, and auto-create is on, the new Vehicle Unit is Dealership-owned by the company already stored on that receiving. Customer is cleared before insert. A blank company is not filled from a user default, a warehouse, or another company. Vehicle Unit ownership validation still runs on insert. That validation is not skipped.
+
+A unit already selected or resolved from the chassis is not given an ownership or a company by this creation. ADR-063 still rejects a customer-owned unit and a Dealership unit of another company. A blank ownership on an existing unit is not written. Cancel clears the receiving link on the unit and does not write ownership or company.
+
+Total cost remains base cost plus freight plus other landed cost. This record does not post a second ledger.
+
+No new DocType. No new field. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-092 — Vehicle Sales Order cancel keeps a surviving reservation
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-091 is the Vehicle Receiving dealership unit. This record is ADR-092.
 
 Cancelling a Vehicle Sales Order sets a Vehicle Unit from Reserved to Available only when no other submitted Vehicle Sales Order still names that unit. Those submitted orders are the reservation source. A second submitted order keeps the unit Reserved. Sold, In Service, and Available are not rewritten. The customer stored on the unit is not rewritten. Reserve and release lock the Vehicle Unit row before reading its status, so a cancel and a reserve of the same unit cannot pass each other. This does not stop a second order from being submitted. Vehicle Delivery Note cancel is unchanged: that path still reserves only while the order named on the delivery is submitted.
 

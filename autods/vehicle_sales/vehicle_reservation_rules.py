@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Vehicle Sales Order cancel rule for ADR-091.
+"""Vehicle Sales Order cancel rule for ADR-092.
 
 This module does not import Frappe. It does not write a status. The submitted
 orders that name a unit are the reservation source. This function only says
