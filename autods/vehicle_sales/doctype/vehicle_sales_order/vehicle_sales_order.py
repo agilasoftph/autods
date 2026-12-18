@@ -14,6 +14,7 @@ from autods.vehicle_sales.vehicle_reservation_rules import (
 	ReservationError,
 	other_submitted_order_query,
 	reservation_action,
+	status_after_order_cancel,
 )
 from autods.vehicle_sales.vehicle_sales_order_rules import OrderUnitError, check_ordered_unit
 
@@ -146,11 +147,30 @@ class VehicleSalesOrder(Document):
 			frappe.throw(_(str(exc)))
 
 	def _release_vehicle_unit(self):
+		"""Release this order's hold only when no other submitted order remains.
+
+		Submitted Vehicle Sales Orders that name the unit are the reservation
+		source. Sold and every status other than Reserved stay as they are.
+		The customer on the unit is left in place.
+		"""
 		if not self.vehicle_unit:
 			return
-		current = frappe.db.get_value("Vehicle Unit", self.vehicle_unit, "status")
+		current = frappe.db.get_value(
+			"Vehicle Unit",
+			self.vehicle_unit,
+			"status",
+			for_update=True,
+		)
+		other_submitted_order = False
 		if current == "Reserved":
-			frappe.db.set_value("Vehicle Unit", self.vehicle_unit, {"status": "Available"})
+			rows = frappe.db.sql(
+				other_submitted_order_query(True),
+				(self.vehicle_unit, getattr(self, "name", None) or ""),
+			)
+			other_submitted_order = bool(rows)
+		next_status = status_after_order_cancel(current, other_submitted_order)
+		if next_status:
+			frappe.db.set_value("Vehicle Unit", self.vehicle_unit, {"status": next_status})
 
 	def _compute_overall_status(self):
 		"""Compute overall status from delivery_status + billing_status."""

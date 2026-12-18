@@ -1,10 +1,12 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""One submitted Vehicle Sales Order may reserve a Vehicle Unit.
+"""Vehicle Unit reservation for one submitted Vehicle Sales Order.
 
-This module does not import Frappe. It does not write a company, an ownership,
-or a cost. The caller locks the Vehicle Unit row before the locking query.
+ADR-092 decides whether submit may reserve. ADR-093 decides whether cancel
+may change Reserved to Available. This module does not import Frappe. It does
+not write a company, an ownership, a cost, or a status. The caller locks the
+Vehicle Unit row before the locking query.
 """
 
 RESERVE = "reserve"
@@ -24,7 +26,7 @@ class ReservationError(Exception):
 def other_submitted_order_query(lock):
 	"""Return the query for another submitted order on the same unit.
 
-	The locking form is used on submit. A draft check does not lock.
+	The locking form is used on submit and on cancel. A draft check does not lock.
 	"""
 	if lock:
 		return _OTHER_SUBMITTED_ORDER + " for update"
@@ -61,3 +63,17 @@ def reservation_action(unit_name, unit_status, other_submitted_orders):
 	if status == "Available":
 		return RESERVE
 	return LEAVE
+
+
+def status_after_order_cancel(current_status, other_submitted_order):
+	"""Return Available, or None when the unit must stay as it is.
+
+	Reserved becomes Available only when no other submitted Vehicle Sales
+	Order still names the unit. Sold, In Service, Available, and a missing
+	status are not rewritten. A surviving submitted order keeps Reserved.
+	"""
+	if current_status != "Reserved":
+		return None
+	if other_submitted_order:
+		return None
+	return "Available"
