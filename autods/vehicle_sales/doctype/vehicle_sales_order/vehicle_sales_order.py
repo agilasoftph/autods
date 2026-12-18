@@ -9,6 +9,7 @@ from frappe.utils.data import flt, getdate
 
 from autods.vehicle_sales.mapper_permissions import require_source_read
 from autods.vehicle_sales.sales_reporting import SALES_INVOICE_FOR_VSO, billing_status_for_amounts
+from autods.vehicle_sales.vehicle_reservation_rules import status_after_order_cancel
 from autods.vehicle_sales.vehicle_sales_order_rules import OrderUnitError, check_ordered_unit
 
 
@@ -113,16 +114,43 @@ class VehicleSalesOrder(Document):
 	def _reserve_vehicle_unit(self):
 		if not self.vehicle_unit:
 			frappe.throw(_("Select a Vehicle Unit before reserving this order."))
-		current = frappe.db.get_value("Vehicle Unit", self.vehicle_unit, "status")
+		current = self._locked_unit_status()
 		if current in (None, "Available"):
 			frappe.db.set_value("Vehicle Unit", self.vehicle_unit, {"status": "Reserved", "customer": self.customer})
 
 	def _release_vehicle_unit(self):
+		"""Release this order's hold only when no other submitted order remains.
+
+		Submitted Vehicle Sales Orders that name the unit are the reservation
+		source. Sold and every status other than Reserved stay as they are.
+		The customer on the unit is left in place.
+		"""
 		if not self.vehicle_unit:
 			return
-		current = frappe.db.get_value("Vehicle Unit", self.vehicle_unit, "status")
+		current = self._locked_unit_status()
+		other_submitted_order = False
 		if current == "Reserved":
-			frappe.db.set_value("Vehicle Unit", self.vehicle_unit, {"status": "Available"})
+			other_submitted_order = bool(
+				frappe.db.exists(
+					"Vehicle Sales Order",
+					{
+						"vehicle_unit": self.vehicle_unit,
+						"docstatus": 1,
+						"name": ["!=", self.name or ""],
+					},
+				)
+			)
+		next_status = status_after_order_cancel(current, other_submitted_order)
+		if next_status:
+			frappe.db.set_value("Vehicle Unit", self.vehicle_unit, {"status": next_status})
+
+	def _locked_unit_status(self):
+		"""Lock the unit row, then return its status.
+
+		Cancel and reserve of the same unit take this lock before they read
+		or write status, so one cannot release a reservation the other just kept.
+		"""
+		return frappe.db.get_value("Vehicle Unit", self.vehicle_unit, "status", for_update=True)
 
 	def _compute_overall_status(self):
 		"""Compute overall status from delivery_status + billing_status."""

@@ -988,3 +988,13 @@ ADR-089 is the Material Receipt comparison. This record is ADR-090.
 A Vehicle Sales Order that names a Vehicle Unit checks that unit before the order is saved and again before the unit is reserved. A customer-owned unit cannot be reserved. A Dealership unit whose stored company differs from the company already stored on the order cannot be ordered for that company. A blank ownership is not treated as Dealership. A blank company is not filled from the unit or from the order. The check does not write a company, an ownership, or a cost.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-091 — Vehicle Sales Order cancel keeps a surviving reservation
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-090 is the Vehicle Sales Order unit company check. This record is ADR-091.
+
+Cancelling a Vehicle Sales Order sets a Vehicle Unit from Reserved to Available only when no other submitted Vehicle Sales Order still names that unit. Those submitted orders are the reservation source. A second submitted order keeps the unit Reserved. Sold, In Service, and Available are not rewritten. The customer stored on the unit is not rewritten. Reserve and release lock the Vehicle Unit row before reading its status, so a cancel and a reserve of the same unit cannot pass each other. This does not stop a second order from being submitted. Vehicle Delivery Note cancel is unchanged: that path still reserves only while the order named on the delivery is submitted.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
