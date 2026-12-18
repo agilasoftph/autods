@@ -17,6 +17,8 @@ from autods.service.spareparts_company_rules import (
 	check_warehouses,
 	service_company,
 )
+from autods.service.template_charges import warehouse_state
+from autods.service.template_warehouse_rules import TemplateWarehouseError, check_charge_warehouses
 from autods.service.vehicle_schedule_utils import (
 	intervals_overlap,
 	job_card_schedule_window,
@@ -803,7 +805,8 @@ def _create_material_request_from_repair_order(repair_order, job_card, items):
 		if _line_without_warehouse(items):
 			default_warehouse = settings_default(company, raw_default, _warehouse_company(raw_default))
 		company = check_warehouses(company, _material_request_warehouses(items, default_warehouse))
-	except (SparepartsCompanyError, SettingsDefaultError) as exc:
+		check_charge_warehouses(company, _material_request_warehouse_states(items, default_warehouse))
+	except (SparepartsCompanyError, SettingsDefaultError, TemplateWarehouseError) as exc:
 		frappe.throw(_(str(exc)))
 	material_request.company = company
 
@@ -846,6 +849,17 @@ def _material_request_warehouses(items, default_warehouse):
 			continue
 		company = frappe.db.get_value("Warehouse", warehouse, "company")
 		rows.append((warehouse, company if isinstance(company, str) else None))
+	return rows
+
+
+def _material_request_warehouse_states(items, default_warehouse):
+	rows = []
+	for row in items or []:
+		warehouse = getattr(row, "warehouse", None) or default_warehouse
+		if not isinstance(warehouse, str) or not warehouse.strip():
+			continue
+		owner, disabled, is_group = warehouse_state(warehouse)
+		rows.append((warehouse.strip(), owner, disabled, is_group))
 	return rows
 
 

@@ -11,6 +11,8 @@ from autods.service.spareparts_company_rules import (
 	check_warehouses,
 	service_company,
 )
+from autods.service.template_charges import warehouse_state
+from autods.service.template_warehouse_rules import TemplateWarehouseError, check_charge_warehouses
 
 
 class SparepartsRequest(Document):
@@ -61,7 +63,8 @@ def create_material_request_from_spareparts_request(spareparts_request, job_card
 			_linked_company("Job Card", material_request.job_card),
 		)
 		company = check_warehouses(company, _warehouse_companies(spareparts_request.items))
-	except SparepartsCompanyError as exc:
+		check_charge_warehouses(company, _warehouse_states(spareparts_request.items))
+	except (SparepartsCompanyError, TemplateWarehouseError) as exc:
 		frappe.throw(_(str(exc)))
 	material_request.company = company
 
@@ -94,4 +97,15 @@ def _warehouse_companies(items):
 			continue
 		company = frappe.db.get_value("Warehouse", warehouse, "company")
 		rows.append((warehouse, company if isinstance(company, str) else None))
+	return rows
+
+
+def _warehouse_states(items):
+	rows = []
+	for item in items or []:
+		warehouse = item.get("warehouse") if hasattr(item, "get") else None
+		if not isinstance(warehouse, str) or not warehouse.strip():
+			continue
+		owner, disabled, is_group = warehouse_state(warehouse)
+		rows.append((warehouse.strip(), owner, disabled, is_group))
 	return rows
