@@ -8,6 +8,7 @@ from frappe.utils.data import flt
 
 from autods.vehicle_sales.vehicle_unit_ownership_rules import (
 	OwnershipError,
+	company_after_insert_default,
 	resolve_vehicle_unit_ownership,
 )
 
@@ -21,8 +22,23 @@ class VehicleUnit(Document):
 		self.update_current_cost()
 		self.update_cost_summary()
 
+	def _set_defaults(self):
+		"""Drop a Company filled only because a customer-owned insert omitted it.
+
+		An empty string was sent on purpose. A named Company stays so validation
+		can reject it. Dealership still keeps a Company filled for a missing value.
+		"""
+		company_before = self.get("company")
+		ownership = self.get("ownership")
+		super()._set_defaults()
+		self.company = company_after_insert_default(
+			ownership,
+			company_before,
+			self.get("company"),
+		)
+
 	def _apply_ownership(self):
-		"""Store dealership or customer ownership. Never copy a site default company."""
+		"""Store dealership or customer ownership."""
 		company = (self.get("company") or "").strip()
 		customer = (self.get("customer") or "").strip()
 		try:

@@ -1,11 +1,11 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Vehicle Unit ownership follows ADR-062.
+"""Vehicle Unit ownership follows ADR-062 and ADR-093.
 
 This file reads the DocType JSON, the client script, the patch, and the
 controller source. It imports ``vehicle_unit_ownership_rules``, which does
-not import Frappe.
+not import Frappe. The insert cases load the controller with a stub Document.
 """
 
 import ast
@@ -19,6 +19,7 @@ from autods.vehicle_sales.vehicle_unit_ownership_rules import (
 	DEALERSHIP,
 	OwnershipError,
 	blank_ownership,
+	company_after_insert_default,
 	resolve_vehicle_unit_ownership,
 )
 
@@ -44,6 +45,16 @@ def _meta(path):
 
 def _field(meta, fieldname):
 	return next(field for field in meta["fields"] if field["fieldname"] == fieldname)
+
+
+def _method(source, name):
+	marker = f"def {name}("
+	start = source.index(marker)
+	rest = source[start:]
+	nxt = rest.find("\n\tdef ")
+	if nxt == -1:
+		nxt = len(rest)
+	return rest[:nxt]
 
 
 def _resolve(ownership="", company="", company_exists=False, customer="", customer_exists=False):
@@ -160,6 +171,31 @@ class TestVehicleUnitOwnershipDocument(unittest.TestCase):
 			self.assertIn("## ADR-062 — Vehicle Unit ownership", text)
 			self.assertIn("AUTODS-002 through AUTODS-011", text)
 
+	def test_adr_093_records_the_customer_insert_rule(self):
+		for path in DECISION_LOGS:
+			text = path.read_text(encoding="utf-8")
+			self.assertIn("## ADR-091 — Vehicle Receiving creates a dealership unit", text)
+			self.assertIn("## ADR-093 — Customer Vehicle Unit company default", text)
+			self.assertLess(text.index("## ADR-091"), text.index("## ADR-093"))
+			self.assertIn("A null Company is the same as an omitted Company.", text)
+			self.assertIn("Customer ownership still rejects it.", text)
+			self.assertIn("the ownership check still rejects it.", text)
+
+	def test_insert_defaults_run_before_ownership_validation(self):
+		source = UNIT_PY.read_text(encoding="utf-8")
+		defaults = _method(source, "_set_defaults")
+		validate = _method(source, "validate")
+		self.assertIn("company_after_insert_default", defaults)
+		self.assertIn("super()._set_defaults()", defaults)
+		self.assertLess(
+			defaults.index("super()._set_defaults()"),
+			defaults.index("company_after_insert_default"),
+		)
+		self.assertNotIn("company_after_insert_default", validate)
+		self.assertNotIn("default_company", source)
+		self.assertNotIn("Global Defaults", source)
+		self.assertNotIn("get_single_value", source)
+
 
 class TestVehicleUnitOwnershipRules(unittest.TestCase):
 	def test_blank_ownership_saves_without_a_company_and_is_flagged(self):
@@ -231,6 +267,203 @@ class TestVehicleUnitOwnershipRules(unittest.TestCase):
 		with self.assertRaises(OwnershipError) as raised:
 			_resolve(ownership="Stock", customer="Ada", customer_exists=True)
 		self.assertEqual(str(raised.exception), "Ownership must be Dealership or Customer.")
+
+	def test_customer_insert_drops_only_an_omitted_company(self):
+		self.assertEqual(company_after_insert_default(CUSTOMER, None, "Site Default Co"), "")
+		self.assertEqual(company_after_insert_default(" Customer ", None, "Site Default Co"), "")
+		self.assertEqual(company_after_insert_default(CUSTOMER, None, None), "")
+		self.assertEqual(company_after_insert_default(CUSTOMER, "", ""), "")
+		self.assertEqual(company_after_insert_default(CUSTOMER, "", "Site Default Co"), "")
+		self.assertEqual(company_after_insert_default(CUSTOMER, "Acme", "Acme"), "Acme")
+		self.assertEqual(company_after_insert_default(CUSTOMER, "Acme", "Site Default Co"), "Acme")
+		self.assertEqual(
+			company_after_insert_default(CUSTOMER, "Site Default Co", "Site Default Co"),
+			"Site Default Co",
+		)
+		self.assertEqual(
+			company_after_insert_default(DEALERSHIP, None, "Site Default Co"),
+			"Site Default Co",
+		)
+		self.assertEqual(company_after_insert_default(DEALERSHIP, "", ""), "")
+		self.assertEqual(company_after_insert_default(DEALERSHIP, "", "Site Default Co"), "")
+		self.assertEqual(company_after_insert_default(DEALERSHIP, "Acme", "Acme"), "Acme")
+		self.assertEqual(company_after_insert_default("", None, "Site Default Co"), "Site Default Co")
+		self.assertEqual(company_after_insert_default(None, None, "Site Default Co"), "Site Default Co")
+
+
+def _install_import_stubs():
+	import sys
+	import types
+	from unittest.mock import MagicMock
+
+	frappe_mod = sys.modules.get("frappe")
+	if frappe_mod is not None and getattr(frappe_mod, "__file__", None):
+		return
+
+	def _module(name, **attrs):
+		mod = sys.modules.get(name)
+		if mod is None:
+			mod = types.ModuleType(name)
+			sys.modules[name] = mod
+		for key, value in attrs.items():
+			setattr(mod, key, value)
+		return mod
+
+	def _flt(value, precision=None):
+		if value in (None, ""):
+			return 0.0
+		return float(value)
+
+	class ValidationError(Exception):
+		pass
+
+	def throw(message, exc=ValidationError, **kwargs):
+		raise exc(message)
+
+	_module(
+		"frappe",
+		_=lambda message, *args, **kwargs: message,
+		throw=throw,
+		bold=lambda value: value,
+		ValidationError=ValidationError,
+		db=MagicMock(),
+	)
+
+	class Document:
+		def is_new(self):
+			return True
+
+		def get(self, key, default=None):
+			return getattr(self, key, default)
+
+	_module("frappe.model", Document=Document)
+	_module("frappe.model.document", Document=Document)
+	_module("frappe.utils", flt=_flt)
+	_module("frappe.utils.data", flt=_flt)
+
+
+class TestVehicleUnitInsertDefaults(unittest.TestCase):
+	"""Insert fills a missing Company, then Customer ownership drops that fill.
+
+	Omitted and null are None. Empty is the Desk value after the form script
+	clears Company. A named Company is explicit, including when it matches the
+	user default.
+	"""
+
+	SITE_COMPANY = "Site Default Co"
+
+	@classmethod
+	def setUpClass(cls):
+		_install_import_stubs()
+		from autods.vehicle_sales.doctype.vehicle_unit.vehicle_unit import VehicleUnit
+
+		cls.VehicleUnit = VehicleUnit
+
+	def _doc(self, **values):
+		doc = self.VehicleUnit.__new__(self.VehicleUnit)
+		doc.customer = "Ada"
+		for key, value in values.items():
+			setattr(doc, key, value)
+		return doc
+
+	def _insert_defaults(self, doc):
+		base = type(doc).__mro__[1]
+		site_company = self.SITE_COMPANY
+
+		def fill_missing_company(document):
+			if document.get("company") is None:
+				document.company = site_company
+
+		from unittest.mock import patch
+
+		with patch.object(base, "_set_defaults", fill_missing_company, create=True):
+			type(doc)._set_defaults(doc)
+
+	def _apply(self, doc):
+		import frappe
+		from unittest.mock import patch
+
+		def exists(doctype, name):
+			return (doctype, name) in {
+				("Customer", "Ada"),
+				("Company", "Site Default Co"),
+				("Company", "Acme"),
+			}
+
+		with patch.object(frappe.db, "exists", side_effect=exists):
+			type(doc)._apply_ownership(doc)
+
+	def _save(self, doc):
+		self._insert_defaults(doc)
+		self._apply(doc)
+		return doc
+
+	def test_api_omitted_company_saves_a_customer_unit(self):
+		doc = self._save(self._doc(ownership="Customer"))
+		self.assertEqual(doc.ownership, CUSTOMER)
+		self.assertEqual(doc.company, "")
+		self.assertEqual(doc.customer, "Ada")
+
+	def test_api_null_company_saves_a_customer_unit(self):
+		doc = self._save(self._doc(ownership="Customer", company=None))
+		self.assertEqual(doc.company, "")
+		self.assertEqual(doc.ownership, CUSTOMER)
+
+	def test_desk_empty_company_is_not_replaced(self):
+		doc = self._save(self._doc(ownership="Customer", company=""))
+		self.assertEqual(doc.company, "")
+		self.assertEqual(doc.ownership, CUSTOMER)
+
+	def test_explicit_company_is_rejected(self):
+		import frappe
+
+		doc = self._doc(ownership="Customer", company="Acme")
+		self._insert_defaults(doc)
+		self.assertEqual(doc.company, "Acme")
+		with self.assertRaises(frappe.ValidationError) as raised:
+			self._apply(doc)
+		self.assertEqual(str(raised.exception), "A customer-owned unit cannot name a Company.")
+
+	def test_explicit_company_matching_the_user_default_is_rejected(self):
+		import frappe
+
+		doc = self._doc(ownership=" Customer ", company=self.SITE_COMPANY)
+		self._insert_defaults(doc)
+		self.assertEqual(doc.company, self.SITE_COMPANY)
+		with self.assertRaises(frappe.ValidationError) as raised:
+			self._apply(doc)
+		self.assertEqual(str(raised.exception), "A customer-owned unit cannot name a Company.")
+
+	def test_dealership_omitted_company_keeps_the_filled_company(self):
+		doc = self._save(self._doc(ownership="Dealership"))
+		self.assertEqual(doc.ownership, DEALERSHIP)
+		self.assertEqual(doc.company, self.SITE_COMPANY)
+		self.assertEqual(doc.customer, "Ada")
+
+	def test_dealership_empty_company_is_not_filled(self):
+		import frappe
+
+		doc = self._doc(ownership=DEALERSHIP, company="")
+		self._insert_defaults(doc)
+		self.assertEqual(doc.company, "")
+		with self.assertRaises(frappe.ValidationError) as raised:
+			self._apply(doc)
+		self.assertEqual(str(raised.exception), "Dealership ownership requires a Company.")
+
+	def test_dealership_named_company_stays(self):
+		doc = self._save(self._doc(ownership=DEALERSHIP, company="Acme"))
+		self.assertEqual(doc.company, "Acme")
+		self.assertEqual(doc.ownership, DEALERSHIP)
+
+	def test_blank_ownership_still_rejects_a_filled_company(self):
+		import frappe
+
+		doc = self._doc(ownership="")
+		self._insert_defaults(doc)
+		self.assertEqual(doc.company, self.SITE_COMPANY)
+		with self.assertRaises(frappe.ValidationError) as raised:
+			self._apply(doc)
+		self.assertEqual(str(raised.exception), "A unit with no ownership cannot name a Company.")
 
 
 if __name__ == "__main__":

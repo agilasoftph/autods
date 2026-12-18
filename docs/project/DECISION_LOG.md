@@ -1002,3 +1002,13 @@ A unit already selected or resolved from the chassis is not given an ownership o
 Total cost remains base cost plus freight plus other landed cost. This record does not post a second ledger.
 
 No new DocType. No new field. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-093 — Customer Vehicle Unit company default
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-091 is the dealership unit Vehicle Receiving creates. This record is ADR-093.
+
+Creating a Vehicle Unit whose Ownership is Customer leaves Company unset when the caller omits it. A null Company is the same as an omitted Company. Frappe fills a missing Company from the signed-in user's default before validation. That filled value is removed for Customer ownership before the ownership check runs. An empty Company is kept empty. The form script still clears Company when Ownership is not Dealership, and insert accepts that empty Company. A Company the caller named is kept, and Customer ownership still rejects it. Dealership ownership still keeps a Company that was filled because the caller omitted it. A blank Ownership still keeps that filled Company, and the ownership check still rejects it. The check does not read Global Defaults. It does not clear a Company while saving an existing Vehicle Unit.
+
+No new DocType. No new field. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
