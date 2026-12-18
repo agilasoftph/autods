@@ -70,7 +70,7 @@ Paper release is `paper_release_date` on Registration. `financing` and `vehicle_
 
 **Target:** Kits, min, and max are ERPNext Item reorder and product bundle features first. A new DocType is justified only when those do not cover the dealer case. That case is not specified here as a built design.
 
-**Class:** RETAIN compatibility. ENHANCE supersession (master only, empty extra behavior).
+**Class:** RETAIN compatibility. ENHANCE supersession (master validation only; ADR-094).
 
 ## WTY — warranty and recall
 

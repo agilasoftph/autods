@@ -1003,11 +1003,45 @@ Total cost remains base cost plus freight plus other landed cost. This record do
 
 No new DocType. No new field. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
-## ADR-092 — Repair Estimate approval saves status only
+## ADR-092 — One submitted order per Vehicle Unit
 
 Date: 18 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
 
-ADR-091 is the Vehicle Receiving dealership unit. This record is ADR-092. ADR-015 still decides who may set Approved: Administrator, Service Manager, or System Manager. The Select options stay Draft, Submitted, Approved, Rejected, and Converted to RO.
+ADR-091 is the automatic Vehicle Receiving ownership. This record is ADR-092.
+
+A Vehicle Unit has at most one submitted Vehicle Sales Order. Submit locks that Vehicle Unit row, then rejects the order when another submitted Vehicle Sales Order already names the unit, when the unit status is Reserved, or when the unit status is Sold. The same customer and a different customer are both rejected. A draft that names the unit is rejected on those same conflicts. A draft is not itself an active reservation. A cancelled order is not an active reservation. The first submitted order sets the unit to Reserved and stores that order's customer when the status is empty or Available. A status other than empty, Available, Reserved, or Sold, including In Service, is left unchanged when no other submitted order names the unit. Cancelling the submitted order sets a Reserved unit back to Available, and a later order may reserve it. The check does not write a company, an ownership, or a cost. It does not insert a ledger.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-093 — Vehicle Sales Order cancel keeps a surviving reservation
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-092 is one submitted order per Vehicle Unit. This record is ADR-093.
+
+ADR-092 stops a new order from submitting while another submitted Vehicle Sales Order names the same Vehicle Unit. A unit that already has two submitted orders, from before that rule or from older data, is not rewritten by this record. Cancelling one of those orders sets the unit from Reserved to Available only when no other submitted Vehicle Sales Order still names that unit. A surviving submitted order keeps the unit Reserved. Sold, In Service, and Available are not rewritten. The customer stored on the unit is not rewritten. Release locks the Vehicle Unit row before reading its status. Vehicle Delivery Note cancel is unchanged.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-094 — Parts Supersession chain
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-093 is the Vehicle Sales Order cancel that keeps a surviving reservation. This record is ADR-094.
+
+Parts Supersession save rejects a blank Original Part, a blank Superseded Part, and the same item in both fields. The message names both fields. Desk and the API both use this check.
+
+An Active Direct Replacement that is not Two-Way is a directed edge from Original Part to Superseded Part. Save reads the other Active Direct Replacement rows that are not Two-Way. It rejects the edge when the Superseded Part leads back to the Original Part. The message shows that cycle. An Inactive row is not an edge. A Two-Way row is not an edge. Upgrade, Downgrade, and Alternative are not edges. A chain that ends at a part with no further direct replacement is saved. A Two-Way alternative is saved. A mutual Alternative is saved.
+
+The check does not choose a part on a quotation, a sales order, a delivery, or a stock transaction. It does not change Item quantity. It does not rewrite a supersession that is already saved. A self-reference saved before this check fails on the next save. Delete that row.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-095 — Repair Estimate approval saves status only
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-094 is the Parts Supersession chain. This record is ADR-095. ADR-015 still decides who may set Approved: Administrator, Service Manager, or System Manager. The Select options stay Draft, Submitted, Approved, Rejected, and Converted to RO.
 
 `RepairEstimate.approve` reloads the stored estimate, then saves status from Submitted to Approved. `docstatus` stays 1. `status` is the only Repair Estimate field with `allow_on_submit`. Frappe does not call `validate` on that save. `before_update_after_submit` allows that one transition, and only when `approve` set it. A direct edit of status on a submitted estimate is rejected, including Rejected, Draft, Converted to RO, and Approved typed into the Select. An unchanged status still saves. A draft may still be saved as Rejected. A draft or cancelled estimate is not approved. Approving an estimate that is already Approved does not save again.
 
