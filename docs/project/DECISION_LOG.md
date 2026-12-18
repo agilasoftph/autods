@@ -1002,3 +1002,17 @@ A unit already selected or resolved from the chassis is not given an ownership o
 Total cost remains base cost plus freight plus other landed cost. This record does not post a second ledger.
 
 No new DocType. No new field. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-093 — Service Template warehouse follows the transaction company
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-091 is Vehicle Receiving creating a dealership unit. ADR-092 is the submitted Repair Estimate approval on open pull request 273. This record is ADR-093.
+
+A shared Service Template may name a warehouse on a parts row. Loading that template onto a Repair Estimate or a Repair Order copies the warehouse only when it is an enabled leaf warehouse of the company already stored on that document. A warehouse of another company is not copied. A disabled warehouse is not copied. A group warehouse is not copied. A warehouse is not copied when the document has no company. The load tells the user to set a warehouse of the document company. The omitted warehouse is not replaced with a different warehouse.
+
+Saving a Repair Estimate or a Repair Order rejects a charge warehouse that is not an enabled leaf of the document company. A blank warehouse stays blank. A company change does not keep a warehouse of the previous company. A manual warehouse of another company is rejected. Creating a Repair Order from an estimate copies the estimate warehouse, and the order check rejects one that does not belong to the order company.
+
+A Material Request created from those parts still takes its company from the Repair Order or the Job Card. `check_warehouses` still rejects a warehouse of another company. A disabled warehouse and a group warehouse are also rejected. A missing line warehouse is still filled only from Service Settings default warehouse when that default belongs to the service company. A disabled or group default is not used. A missing warehouse is not filled from another company.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

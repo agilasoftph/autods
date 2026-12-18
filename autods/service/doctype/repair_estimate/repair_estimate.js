@@ -50,6 +50,19 @@ function autods_charges_item_query(doc, row) {
 	};
 }
 
+function autods_charge_warehouse_query(doc) {
+	if (!doc.company) {
+		return { filters: { name: ['in', []] } };
+	}
+	return {
+		filters: {
+			company: doc.company,
+			is_group: 0,
+			disabled: 0,
+		},
+	};
+}
+
 function autods_clear_charge_item_row(row) {
 	row.item = '';
 	row.item_name = '';
@@ -175,6 +188,9 @@ frappe.ui.form.on('Repair Estimate', {
 		if (frm.fields_dict.charges) {
 			frm.set_query('item', 'charges', function(doc, cdt, cdn) {
 				return autods_charges_item_query(doc, locals[cdt][cdn]);
+			});
+			frm.set_query('warehouse', 'charges', function(doc) {
+				return autods_charge_warehouse_query(doc);
 			});
 		}
 		// Load Service Template (same as Repair Order)
