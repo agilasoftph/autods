@@ -54,7 +54,10 @@ PURPOSES = {
 		"Records a suggested quantity for one Item. "
 		"The quantity is a count. The quantity on hand stays on the Item."
 	),
-	"Parts Supersession": "Which part replaces another. The quantity on hand stays on the Item.",
+	"Parts Supersession": (
+		"Which part replaces another. The two parts have to be different items. "
+		"The quantity on hand stays on the Item."
+	),
 	"Pre-Delivery Inspection": (
 		"The inspection a salesperson fills before delivery. "
 		"The workshop inspection is Service Inspection."
@@ -151,6 +154,18 @@ MODULE_NOTES = {
 	"Spareparts": "Which part fits a vehicle. The quantity on hand stays on the Item.",
 	"Sales and Pricing": "Insurance companies and the name of a pricing approach.",
 	"Principal Management": "The vehicle make and the unit quantity for that make.",
+}
+
+CHECKS = {
+	"Parts Supersession": (
+		"Original Part and Superseded Part are both required.",
+		"Original Part and Superseded Part must be different items. A part cannot replace itself.",
+		"An Active Direct Replacement that is not Two-Way cannot close a cycle. "
+		"The chain has to end on a part that does not lead back to the original part.",
+		"Upgrade, Downgrade, and Alternative are saved without that chain check. "
+		"A Two-Way record is saved without that chain check. "
+		"An Inactive record is saved without that chain check.",
+	),
 }
 
 EXTRAS = {
@@ -607,6 +622,17 @@ def names_sales_invoice(meta) -> bool:
 	return False
 
 
+def check_lines(name: str) -> list[str]:
+	rows = CHECKS.get(name)
+	if not rows:
+		return []
+	lines = ["## Checks", ""]
+	for row in rows:
+		lines.append(row)
+		lines.append("")
+	return lines
+
+
 def related_lines(meta, parents, known: set[str]) -> list[str]:
 	items = []
 	seen = set()
@@ -672,6 +698,7 @@ def render_page(name, metas, parents, known: set[str]) -> str:
 	lines.extend(prerequisite_lines(primary, known))
 	lines.extend(procedure_lines(primary, parents.get(name) or []))
 	append_fields(lines, primary, known, legacy=False)
+	lines.extend(check_lines(name))
 	lines.extend(related_lines(primary, parents.get(name) or [], known))
 	if others:
 		lines.extend(legacy_lines(others, known))

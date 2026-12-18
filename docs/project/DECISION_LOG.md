@@ -1002,3 +1002,17 @@ A unit already selected or resolved from the chassis is not given an ownership o
 Total cost remains base cost plus freight plus other landed cost. This record does not post a second ledger.
 
 No new DocType. No new field. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-094 — Parts Supersession chain
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-091 is the Vehicle Receiving dealership unit. Open changes already use ADR-092 for Repair Estimate approval and ADR-093 for the Vehicle Unit company default and the Service Template warehouse. This record is ADR-094.
+
+Parts Supersession save rejects a blank Original Part, a blank Superseded Part, and the same item in both fields. The message names both fields. Desk and the API both use this check.
+
+An Active Direct Replacement that is not Two-Way is a directed edge from Original Part to Superseded Part. Save reads the other Active Direct Replacement rows that are not Two-Way. It rejects the edge when the Superseded Part leads back to the Original Part. The message shows that cycle. An Inactive row is not an edge. A Two-Way row is not an edge. Upgrade, Downgrade, and Alternative are not edges. A chain that ends at a part with no further direct replacement is saved. A Two-Way alternative is saved. A mutual Alternative is saved.
+
+The check does not choose a part on a quotation, a sales order, a delivery, or a stock transaction. It does not change Item quantity. It does not rewrite a supersession that is already saved. A self-reference saved before this check fails on the next save. Delete that row.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
