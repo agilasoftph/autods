@@ -1022,3 +1022,17 @@ ADR-092 is one submitted order per Vehicle Unit. This record is ADR-093.
 ADR-092 stops a new order from submitting while another submitted Vehicle Sales Order names the same Vehicle Unit. A unit that already has two submitted orders, from before that rule or from older data, is not rewritten by this record. Cancelling one of those orders sets the unit from Reserved to Available only when no other submitted Vehicle Sales Order still names that unit. A surviving submitted order keeps the unit Reserved. Sold, In Service, and Available are not rewritten. The customer stored on the unit is not rewritten. Release locks the Vehicle Unit row before reading its status. Vehicle Delivery Note cancel is unchanged.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-094 — Parts Supersession chain
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-093 is the Vehicle Sales Order cancel that keeps a surviving reservation. This record is ADR-094.
+
+Parts Supersession save rejects a blank Original Part, a blank Superseded Part, and the same item in both fields. The message names both fields. Desk and the API both use this check.
+
+An Active Direct Replacement that is not Two-Way is a directed edge from Original Part to Superseded Part. Save reads the other Active Direct Replacement rows that are not Two-Way. It rejects the edge when the Superseded Part leads back to the Original Part. The message shows that cycle. An Inactive row is not an edge. A Two-Way row is not an edge. Upgrade, Downgrade, and Alternative are not edges. A chain that ends at a part with no further direct replacement is saved. A Two-Way alternative is saved. A mutual Alternative is saved.
+
+The check does not choose a part on a quotation, a sales order, a delivery, or a stock transaction. It does not change Item quantity. It does not rewrite a supersession that is already saved. A self-reference saved before this check fails on the next save. Delete that row.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

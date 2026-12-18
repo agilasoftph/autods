@@ -77,7 +77,7 @@ Two files are both named Vehicle Unit. The Vehicle Sales file is canonical. The 
 | Technician Skills Group | Service | Master | `field:skill_group_name` | RETAIN | — |
 | Work Area | Service | Master | `field:work_area_name` | RETAIN | — |
 | Parts Compatibility | Spareparts | Master | `naming_series:` | RETAIN | `part` → Item, `vehicle_make` → Vehicle Make, `vehicle_model` → Vehicle Model, `vehicle_variant` → Vehicle Variant, `transmission_type` → Transmission Type |
-| Parts Supersession | Spareparts | Master | `naming_series:` | ENHANCE. Controller is empty. | `original_part` → Item, `superseded_part` → Item |
+| Parts Supersession | Spareparts | Master | `naming_series:` | ENHANCE. Save rejects a self-replacement and a directed cycle (ADR-094). | `original_part` → Item, `superseded_part` → Item |
 | Spareparts Settings | Spareparts | Single | `—` | RETAIN | `default_spareparts_warehouse` → Warehouse, `default_spareparts_cost_center` → Cost Center, `default_spareparts_income_account` → Account, `default_spareparts_expense_account` → Account |
 | Compatible Vehicle Models | Vehicle Sales | Child table | `—` | RETAIN | `vehicle_make` → Vehicle Make, `vehicle_model` → Vehicle Model, `vehicle_variant` → Vehicle Variant |
 | Delivery Checklist Item | Vehicle Sales | Master | `field:code` | RETAIN | — |
