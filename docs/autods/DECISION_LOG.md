@@ -846,11 +846,31 @@ Total cost remains base cost plus freight plus other landed cost. This record do
 
 No new DocType. No new field. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
+## ADR-092 — One submitted order per Vehicle Unit
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-091 is the automatic Vehicle Receiving ownership. This record is ADR-092.
+
+A Vehicle Unit has at most one submitted Vehicle Sales Order. Submit locks that Vehicle Unit row, then rejects the order when another submitted Vehicle Sales Order already names the unit, when the unit status is Reserved, or when the unit status is Sold. The same customer and a different customer are both rejected. A draft that names the unit is rejected on those same conflicts. A draft is not itself an active reservation. A cancelled order is not an active reservation. The first submitted order sets the unit to Reserved and stores that order's customer when the status is empty or Available. A status other than empty, Available, Reserved, or Sold, including In Service, is left unchanged when no other submitted order names the unit. Cancelling the submitted order sets a Reserved unit back to Available, and a later order may reserve it. The check does not write a company, an ownership, or a cost. It does not insert a ledger.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-093 — Vehicle Sales Order cancel keeps a surviving reservation
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-092 is one submitted order per Vehicle Unit. This record is ADR-093.
+
+ADR-092 stops a new order from submitting while another submitted Vehicle Sales Order names the same Vehicle Unit. A unit that already has two submitted orders, from before that rule or from older data, is not rewritten by this record. Cancelling one of those orders sets the unit from Reserved to Available only when no other submitted Vehicle Sales Order still names that unit. A surviving submitted order keeps the unit Reserved. Sold, In Service, and Available are not rewritten. The customer stored on the unit is not rewritten. Release locks the Vehicle Unit row before reading its status. Vehicle Delivery Note cancel is unchanged.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
 ## ADR-094 — Parts Supersession chain
 
 Date: 18 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
 
-ADR-091 is the Vehicle Receiving dealership unit. Open changes already use ADR-092 for Repair Estimate approval and ADR-093 for the Vehicle Unit company default and the Service Template warehouse. This record is ADR-094.
+ADR-093 is the Vehicle Sales Order cancel that keeps a surviving reservation. This record is ADR-094.
 
 Parts Supersession save rejects a blank Original Part, a blank Superseded Part, and the same item in both fields. The message names both fields. Desk and the API both use this check.
 

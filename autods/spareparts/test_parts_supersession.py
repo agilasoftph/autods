@@ -123,6 +123,7 @@ class TestPartsSupersessionDocument(unittest.TestCase):
 	def test_adr_094_is_in_both_logs(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
+			self.assertLess(text.index("## ADR-093"), text.index("## ADR-094"))
 			self.assertIn("## ADR-094 — Parts Supersession chain", text)
 
 	def test_hooks_do_not_register_a_second_script(self):
