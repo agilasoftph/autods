@@ -1,7 +1,12 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Approved is set only by RepairEstimate.approve. The status Select cannot set it."""
+"""Approved is set only by RepairEstimate.approve. The status Select cannot set it.
+
+A submitted estimate may change status only from Submitted to Approved, and only
+through that method. Status is the only allow_on_submit field, so charge edits
+stay under Frappe's submitted-document check. docstatus stays 1.
+"""
 
 import json
 import sys
@@ -145,6 +150,7 @@ def _estimate(**values):
 	doc.flags = _Flags()
 	doc.is_new = lambda: False
 	doc.save = MagicMock()
+	doc.reload = MagicMock()
 	for key, value in values.items():
 		setattr(doc, key, value)
 	return doc
@@ -171,8 +177,19 @@ class TestEstimateApproval(unittest.TestCase):
 		with patch.object(frappe.db, "get_value", return_value="Approved"):
 			RepairEstimate._reject_manual_approval(_estimate(status="Approved"))
 
-	def test_other_statuses_are_not_blocked(self):
-		RepairEstimate._reject_manual_approval(_estimate(status="Rejected"))
+	def test_a_draft_may_still_be_saved_as_rejected(self):
+		RepairEstimate._reject_manual_approval(_estimate(status="Rejected", docstatus=0))
+
+	def test_status_is_the_only_field_allowed_on_submit(self):
+		meta = json.loads(_ESTIMATE_JSON.read_text())
+		flagged = [field["fieldname"] for field in meta["fields"] if field.get("allow_on_submit")]
+		self.assertEqual(flagged, ["status"])
+		charges = next(field for field in meta["fields"] if field["fieldname"] == "charges")
+		self.assertNotIn("allow_on_submit", charges)
+		child_path = _ESTIMATE_JSON.parent.parent / "repair_estimate_charges" / "repair_estimate_charges.json"
+		child = json.loads(child_path.read_text())
+		child_flagged = [field["fieldname"] for field in child["fields"] if field.get("allow_on_submit")]
+		self.assertEqual(child_flagged, [])
 
 	def test_user_without_the_role_cannot_approve(self):
 		import frappe
@@ -199,7 +216,23 @@ class TestEstimateApproval(unittest.TestCase):
 		):
 			self.assertEqual(RepairEstimate.approve(doc), "RE-1")
 			self.assertEqual(doc.status, "Approved")
+			self.assertEqual(doc.docstatus, 1)
 			self.assertTrue(doc.flags.get("via_approve_method"))
+			self.assertFalse(doc.flags.get("ignore_validate_update_after_submit"))
+			doc.reload.assert_called_once_with()
+			doc.save.assert_called_once_with()
+
+	def test_service_manager_approve_sets_status_through_the_method(self):
+		import frappe
+
+		doc = _estimate()
+		with (
+			_session_user("lead@example.com"),
+			patch.object(frappe, "get_roles", lambda user=None: ["Service Manager"]),
+		):
+			self.assertEqual(RepairEstimate.approve(doc), "RE-1")
+			self.assertEqual(doc.status, "Approved")
+			self.assertEqual(doc.docstatus, 1)
 			doc.save.assert_called_once_with()
 
 	def test_service_manager_can_approve(self):
@@ -212,5 +245,77 @@ class TestEstimateApproval(unittest.TestCase):
 			self.assertTrue(user_can_approve_estimate())
 
 	def test_approve_method_is_not_rejected_as_a_select_edit(self):
+		import frappe
+
 		doc = _estimate(status="Approved", flags=_Flags(via_approve_method=True))
-		RepairEstimate._reject_manual_approval(doc)
+		with patch.object(frappe.db, "get_value", return_value="Submitted"):
+			RepairEstimate._reject_manual_approval(doc)
+			RepairEstimate.before_update_after_submit(doc)
+
+	def test_draft_estimate_cannot_be_approved(self):
+		import frappe
+
+		doc = _estimate(docstatus=0, status="Draft")
+		with (
+			_session_user("manager@example.com"),
+			patch.object(frappe, "get_roles", lambda user=None: ["System Manager"]),
+		):
+			with self.assertRaises(frappe.ValidationError) as raised:
+				RepairEstimate.approve(doc)
+			self.assertIn("Submit the Repair Estimate", str(raised.exception))
+			self.assertEqual(doc.status, "Draft")
+			self.assertEqual(doc.docstatus, 0)
+			doc.save.assert_not_called()
+
+	def test_cancelled_estimate_cannot_be_approved(self):
+		import frappe
+
+		doc = _estimate(docstatus=2, status="Submitted")
+		with (
+			_session_user("manager@example.com"),
+			patch.object(frappe, "get_roles", lambda user=None: ["System Manager"]),
+		):
+			with self.assertRaises(frappe.ValidationError) as raised:
+				RepairEstimate.approve(doc)
+			self.assertIn("cancelled", str(raised.exception))
+			self.assertEqual(doc.status, "Submitted")
+			self.assertEqual(doc.docstatus, 2)
+			doc.save.assert_not_called()
+
+	def test_repeat_approval_does_not_save_again(self):
+		import frappe
+
+		doc = _estimate(status="Approved")
+		with (
+			_session_user("manager@example.com"),
+			patch.object(frappe, "get_roles", lambda user=None: ["System Manager"]),
+		):
+			self.assertEqual(RepairEstimate.approve(doc), "RE-1")
+			self.assertEqual(doc.status, "Approved")
+			self.assertEqual(doc.docstatus, 1)
+			doc.save.assert_not_called()
+
+	def test_direct_submitted_status_edits_are_rejected(self):
+		import frappe
+
+		for new_status in ("Approved", "Rejected", "Draft", "Converted to RO"):
+			doc = _estimate(status=new_status)
+			with patch.object(frappe.db, "get_value", return_value="Submitted"):
+				with self.assertRaises(frappe.PermissionError) as raised:
+					RepairEstimate.before_update_after_submit(doc)
+			self.assertIn("Approve Estimate", str(raised.exception))
+
+	def test_submitted_status_that_did_not_change_can_be_saved(self):
+		import frappe
+
+		doc = _estimate(status="Submitted")
+		with patch.object(frappe.db, "get_value", return_value="Submitted"):
+			RepairEstimate.before_update_after_submit(doc)
+
+	def test_approve_flag_does_not_allow_a_different_transition(self):
+		import frappe
+
+		doc = _estimate(status="Approved", flags=_Flags(via_approve_method=True))
+		with patch.object(frappe.db, "get_value", return_value="Rejected"):
+			with self.assertRaises(frappe.PermissionError):
+				RepairEstimate.before_update_after_submit(doc)

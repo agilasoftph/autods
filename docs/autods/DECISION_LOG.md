@@ -879,3 +879,15 @@ An Active Direct Replacement that is not Two-Way is a directed edge from Origina
 The check does not choose a part on a quotation, a sales order, a delivery, or a stock transaction. It does not change Item quantity. It does not rewrite a supersession that is already saved. A self-reference saved before this check fails on the next save. Delete that row.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-095 — Repair Estimate approval saves status only
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-094 is the Parts Supersession chain. This record is ADR-095. ADR-015 still decides who may set Approved: Administrator, Service Manager, or System Manager. The Select options stay Draft, Submitted, Approved, Rejected, and Converted to RO.
+
+`RepairEstimate.approve` reloads the stored estimate, then saves status from Submitted to Approved. `docstatus` stays 1. `status` is the only Repair Estimate field with `allow_on_submit`. Frappe does not call `validate` on that save. `before_update_after_submit` allows that one transition, and only when `approve` set it. A direct edit of status on a submitted estimate is rejected, including Rejected, Draft, Converted to RO, and Approved typed into the Select. An unchanged status still saves. A draft may still be saved as Rejected. A draft or cancelled estimate is not approved. Approving an estimate that is already Approved does not save again.
+
+Charge lines stay locked. Repair Estimate Charges has no `allow_on_submit`. The approval save does not set `ignore_validate_update_after_submit`. Submit still stores Submitted with `db.set_value` in `on_submit`. Creating a Repair Order still stores Converted to RO with `db.set_value`.
+
+No new DocType. No new field. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
