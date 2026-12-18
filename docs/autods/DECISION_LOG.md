@@ -905,3 +905,13 @@ Saving a Repair Estimate or a Repair Order rejects a charge warehouse that is no
 A Material Request created from those parts still takes its company from the Repair Order or the Job Card. `check_warehouses` still rejects a warehouse of another company. A disabled warehouse and a group warehouse are also rejected. A missing line warehouse is still filled only from Service Settings default warehouse when that default belongs to the service company. A disabled or group default is not used. A missing warehouse is not filled from another company.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-097 — Customer Vehicle Unit company default
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-096 is the Service Template warehouse that follows the transaction company. This record is ADR-097.
+
+Creating a Vehicle Unit whose Ownership is Customer leaves Company unset when the caller omits it. A null Company is the same as an omitted Company. Frappe fills a missing Company from the signed-in user's default before validation. That filled value is removed for Customer ownership before the ownership check runs. An empty Company is kept empty. The form script still clears Company when Ownership is not Dealership, and insert accepts that empty Company. A Company the caller named is kept, and Customer ownership still rejects it. Dealership ownership still keeps a Company that was filled because the caller omitted it. A blank Ownership still keeps that filled Company, and the ownership check still rejects it. The check does not read Global Defaults. It does not clear a Company while saving an existing Vehicle Unit.
+
+No new DocType. No new field. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
