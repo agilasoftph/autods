@@ -21,7 +21,7 @@ Included:
 - Inventory status left as the current Select until ownership and condition are specified
 - Procurement posting rule agreed with finance before any Journal Entry change
 - Workshop: estimate approval, repair-order status, Material Request submit or a documented manual step
-- Parts: supersession applied nowhere until a rule exists; compatibility stays
+- Parts: the supersession master rejects an invalid chain (ADR-094) and is still not applied on a selling or stock document; compatibility stays
 - Financial integration repairs listed as high in the risk register
 - Permissions for sales and service roles, after the matrix is approved
 - Reports and the three workspaces only

@@ -132,6 +132,7 @@ class TestUnallocatedQuote(unittest.TestCase):
 		doc.customer = "CUST-1"
 		with (
 			patch.object(frappe.db, "get_value", return_value="Available"),
+			patch.object(frappe.db, "sql", return_value=[]),
 			patch.object(frappe.db, "set_value") as set_value,
 		):
 			VehicleSalesOrder._reserve_vehicle_unit(doc)

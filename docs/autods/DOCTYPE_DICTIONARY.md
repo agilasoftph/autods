@@ -237,6 +237,7 @@ Links: repair_order → Repair Order; items → Spareparts Request Item
 ### Parts Supersession
 - status: Active / Inactive
 Links: original_part → Item; superseded_part → Item
+ADR-094 rejects the same item on both links and a cycle of active one-way direct replacements.
 
 ### Financing
 - status: Draft / Submitted

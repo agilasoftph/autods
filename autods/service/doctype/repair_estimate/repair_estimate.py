@@ -267,8 +267,15 @@ class RepairEstimate(Document):
 		if has_warranty and not self.warranty:
 			frappe.throw(_("Warranty is required when any line has Bill To = Warranty."))
 
+	def before_update_after_submit(self):
+		"""Frappe does not call validate() when saving a submitted estimate."""
+		self._reject_submitted_status_change()
+
 	def _reject_manual_approval(self):
 		"""Approved comes from approve(), not from the status Select."""
+		if cint(self.docstatus) == 1:
+			self._reject_submitted_status_change()
+			return
 		if self.status != "Approved":
 			return
 		if self.flags.get("via_approve_method"):
@@ -279,6 +286,24 @@ class RepairEstimate(Document):
 				return
 		frappe.throw(
 			_("Approved is set only by Approve Estimate."),
+			frappe.PermissionError,
+		)
+
+	def _reject_submitted_status_change(self):
+		"""After submit, the only status save is Submitted to Approved via approve()."""
+		previous = None
+		if self.name and not self.is_new():
+			previous = frappe.db.get_value("Repair Estimate", self.name, "status")
+		if previous == self.status:
+			return
+		if (
+			self.flags.get("via_approve_method")
+			and previous == "Submitted"
+			and self.status == "Approved"
+		):
+			return
+		frappe.throw(
+			_("Status after submission changes only through Approve Estimate."),
 			frappe.PermissionError,
 		)
 
@@ -361,10 +386,19 @@ class RepairEstimate(Document):
 
 	@frappe.whitelist()
 	def approve(self):
-		"""Set status to Approved. Editing the status Select cannot do this."""
+		"""Set status to Approved. Editing the status Select cannot do this.
+
+		Reloads the stored estimate first so this save changes status only.
+		docstatus stays 1. Frappe still rejects every other field, including charges.
+		"""
 		if not user_can_approve_estimate():
 			frappe.throw(_("Not permitted to approve a Repair Estimate."), frappe.PermissionError)
-		if self.docstatus != 1:
+		if not self.name or self.is_new():
+			frappe.throw(_("Submit the Repair Estimate before approving it."))
+		self.reload()
+		if cint(self.docstatus) == 2:
+			frappe.throw(_("A cancelled Repair Estimate cannot be approved."))
+		if cint(self.docstatus) != 1:
 			frappe.throw(_("Submit the Repair Estimate before approving it."))
 		if self.status == "Approved":
 			return self.name

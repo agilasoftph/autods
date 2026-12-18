@@ -267,11 +267,11 @@ ADR-060. Principal Management is a Frappe module. The desktop icon opens its sid
 
 10 tests, 0 failures.
 
-## ADR-093 Service Template warehouse
+## ADR-096 Service Template warehouse
 
 Recorded 18 December 2026 (Asia/Manila).
 
-ADR-093. A shared Service Template warehouse is copied onto a Repair Estimate or a Repair Order only when it is an enabled leaf of the company stored on that document. A warehouse of another company, a disabled warehouse, a group warehouse, or a warehouse loaded with no company is omitted, and the load names the warehouse to set. Saving the estimate or the order rejects any other warehouse. A blank warehouse stays blank and is not replaced. Material Request creation still rejects another company's warehouse, and also rejects a disabled or group warehouse. No new DocType. No new field. `hooks.py` is not edited. Offline test, no site. The test imports `template_warehouse_rules`, which does not import Frappe.
+ADR-096. A shared Service Template warehouse is copied onto a Repair Estimate or a Repair Order only when it is an enabled leaf of the company stored on that document. A warehouse of another company, a disabled warehouse, a group warehouse, or a warehouse loaded with no company is omitted, and the load names the warehouse to set. Saving the estimate or the order rejects any other warehouse. A blank warehouse stays blank and is not replaced. Material Request creation still rejects another company's warehouse, and also rejects a disabled or group warehouse. No new DocType. No new field. `hooks.py` is not edited. Offline test, no site. The test imports `template_warehouse_rules`, which does not import Frappe.
 
 `python3 -m unittest autods.service.test_template_warehouse`
 

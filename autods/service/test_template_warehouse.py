@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Service Template warehouses follow ADR-093.
+"""Service Template warehouses follow ADR-096.
 
 This file reads controller source and imports ``template_warehouse_rules``,
 which does not import Frappe. It does not patch ``frappe.session.user``.
@@ -139,13 +139,15 @@ class TestTemplateWarehouse(unittest.TestCase):
 			for banned in ("get_default_company", "get_user_default", "default_company", "Global Defaults"):
 				self.assertNotIn(banned, create)
 
-	def test_adr_093_records_the_template_warehouse(self):
+	def test_adr_096_records_the_template_warehouse(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
-			self.assertIn("## ADR-093", text)
-			self.assertIn("open pull request 273", text)
-			self.assertIn("enabled leaf", text)
-			self.assertIn("not replaced", text)
+			self.assertLess(text.index("## ADR-095"), text.index("## ADR-096"))
+			section = text[text.index("## ADR-096") :]
+			self.assertIn("Service Template warehouse", section)
+			self.assertIn("enabled leaf", section)
+			self.assertIn("not replaced", section)
+			self.assertIn("ADR-095", section.split("## ADR-097")[0])
 
 
 def _method(source, name, class_name=None):

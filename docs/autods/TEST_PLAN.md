@@ -45,7 +45,7 @@ These are not written as tests in this pull request.
 | T-02 | Quotation with a vehicle item is rejected when the block flag is on | Integration |
 | T-03 | Receiving creates a unit whose `code` equals chassis, status Available, and one Base cost-ledger row | Integration |
 | T-04 | With `auto_post_je`, one Journal Entry is linked, debit inventory, credit stock received not billed | Integration |
-| T-05 | Order submit sets Reserved. Cancel with no delivery returns Available | Integration |
+| T-05 | Order submit sets Reserved. Cancel with no delivery returns Available. A second submitted order for that unit is rejected for the same customer and for a different customer. Concurrent submit keeps one reservation. Cancel permits a later reservation | Unit (`test_vehicle_reservation`) and integration |
 | T-06 | Delivery submit sets Sold and a COGS ledger row. Cancel follows the approved B-12 rule | Integration |
 | T-07 | Sales Invoice billing status uses `vehicle_sales_order` on the header | Unit (`test_sales_reporting`) and one integration invoice |
 | T-08 | Repair Order invoice totals equal the charge lines for customer, insurance, and warranty | Extend `test_repair_order_invoice.py` |

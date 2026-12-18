@@ -38,7 +38,7 @@ Service Appointment, Repair Estimate, Repair Order, Job Card, Gate Pass, ShopFlo
 
 ### Parts
 
-Parts Compatibility has a matching engine (`autods/spareparts/compatibility.py`) and reports. Parts Supersession is a master with an empty controller. Counter sales use ERPNext Quotation, Sales Order, Delivery Note, and Sales Invoice from the Spareparts workspace. There is no parts-kit, min-max, or backorder DocType.
+Parts Compatibility has a matching engine (`autods/spareparts/compatibility.py`) and reports. Parts Supersession rejects the same item on both sides and a cycle of active one-way direct replacements (ADR-094). Counter sales use ERPNext Quotation, Sales Order, Delivery Note, and Sales Invoice from the Spareparts workspace. There is no parts-kit, min-max, or backorder DocType.
 
 ### CRM
 
