@@ -16,7 +16,7 @@ Implemented path:
 6. `make_vehicle_delivery_note` builds Vehicle Delivery Note. Submit sets the unit Sold, writes COGS on the cost ledger, and can post the COGS journal.
 7. `make_sales_invoice` on the order builds a Sales Invoice. `si_integration.on_si_submit` maintains links. Billing status on the order follows the invoice grand total.
 
-Cancel of the order releases Reserved to Available. Cancel of the delivery sets the unit to Reserved when the delivery link matches. It does not look for another submitted order before choosing Reserved. That behavior is in `_unlink_from_vehicle_unit`.
+Cancel of the order releases Reserved to Available only when no other submitted Vehicle Sales Order still names the unit. A surviving submitted order keeps the unit Reserved. Cancel of the delivery sets the unit to Reserved when the delivery link matches. It does not look for another submitted order before choosing Reserved. That behavior is in `_unlink_from_vehicle_unit`.
 
 Implemented slice (ADR-034, ADR-037, ADR-044): Registration links a Vehicle Unit whose status is Sold. Status is Draft, then Submitted. filing_date, filed_by (User), receipt_number, and certificate_number are already optional. The Sales Invoice link is the fee. The registration does not store a fee amount. LTO, OR, and CR are not labels, links, or statuses. It does not post a ledger and does not copy the unit.
 

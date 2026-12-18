@@ -9,6 +9,13 @@ from frappe.utils.data import flt, getdate
 
 from autods.vehicle_sales.mapper_permissions import require_source_read
 from autods.vehicle_sales.sales_reporting import SALES_INVOICE_FOR_VSO, billing_status_for_amounts
+from autods.vehicle_sales.vehicle_reservation_rules import (
+	RESERVE,
+	ReservationError,
+	other_submitted_order_query,
+	reservation_action,
+	status_after_order_cancel,
+)
 from autods.vehicle_sales.vehicle_sales_order_rules import OrderUnitError, check_ordered_unit
 
 
@@ -105,24 +112,65 @@ class VehicleSalesOrder(Document):
 			if self.docstatus == 1:
 				frappe.throw(_("Select a Vehicle Unit before reserving this order."))
 			return
-		if self.docstatus == 0:
-			status = frappe.db.get_value("Vehicle Unit", self.vehicle_unit, "status")
-			if status == "Sold":
-				frappe.throw(_("Vehicle Unit {0} is already sold.").format(self.vehicle_unit))
+		self._assert_vehicle_reservation(lock=self.docstatus == 1)
 
 	def _reserve_vehicle_unit(self):
 		if not self.vehicle_unit:
 			frappe.throw(_("Select a Vehicle Unit before reserving this order."))
-		current = frappe.db.get_value("Vehicle Unit", self.vehicle_unit, "status")
-		if current in (None, "Available"):
-			frappe.db.set_value("Vehicle Unit", self.vehicle_unit, {"status": "Reserved", "customer": self.customer})
+		action = self._assert_vehicle_reservation(lock=True)
+		if action == RESERVE:
+			frappe.db.set_value(
+				"Vehicle Unit",
+				self.vehicle_unit,
+				{"status": "Reserved", "customer": self.customer},
+			)
+
+	def _assert_vehicle_reservation(self, lock):
+		"""Reject a second submitted order for this Vehicle Unit.
+
+		Submit locks the unit row first, then locks the other submitted order
+		row when one exists. A concurrent submit waits and then sees that order.
+		"""
+		status = frappe.db.get_value(
+			"Vehicle Unit",
+			self.vehicle_unit,
+			"status",
+			for_update=lock,
+		)
+		rows = frappe.db.sql(
+			other_submitted_order_query(lock),
+			(self.vehicle_unit, getattr(self, "name", None) or ""),
+		)
+		try:
+			return reservation_action(self.vehicle_unit, status, [row[0] for row in rows])
+		except ReservationError as exc:
+			frappe.throw(_(str(exc)))
 
 	def _release_vehicle_unit(self):
+		"""Release this order's hold only when no other submitted order remains.
+
+		Submitted Vehicle Sales Orders that name the unit are the reservation
+		source. Sold and every status other than Reserved stay as they are.
+		The customer on the unit is left in place.
+		"""
 		if not self.vehicle_unit:
 			return
-		current = frappe.db.get_value("Vehicle Unit", self.vehicle_unit, "status")
+		current = frappe.db.get_value(
+			"Vehicle Unit",
+			self.vehicle_unit,
+			"status",
+			for_update=True,
+		)
+		other_submitted_order = False
 		if current == "Reserved":
-			frappe.db.set_value("Vehicle Unit", self.vehicle_unit, {"status": "Available"})
+			rows = frappe.db.sql(
+				other_submitted_order_query(True),
+				(self.vehicle_unit, getattr(self, "name", None) or ""),
+			)
+			other_submitted_order = bool(rows)
+		next_status = status_after_order_cancel(current, other_submitted_order)
+		if next_status:
+			frappe.db.set_value("Vehicle Unit", self.vehicle_unit, {"status": next_status})
 
 	def _compute_overall_status(self):
 		"""Compute overall status from delivery_status + billing_status."""

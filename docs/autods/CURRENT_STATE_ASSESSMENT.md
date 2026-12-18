@@ -84,7 +84,7 @@ Open Repair Orders (`autods/service/report/open_repair_orders/open_repair_orders
 
 ## Parts (present)
 
-**Parts Compatibility** validates and is queried by `autods/spareparts/compatibility.py` (`get_compatible_parts`, `is_part_compatible`). **Parts Supersession** is a master (Active / Inactive, types Direct Replacement, Upgrade, Downgrade, Alternative). The Spareparts workspace links Item, Material Request, Stock Entry, Purchase Receipt, Stock Reconciliation, and the standard selling chain (Quotation through Sales Invoice) for counter sales.
+**Parts Compatibility** validates and is queried by `autods/spareparts/compatibility.py` (`get_compatible_parts`, `is_part_compatible`). **Parts Supersession** is a master (Active / Inactive, types Direct Replacement, Upgrade, Downgrade, Alternative). Save rejects the same item on both sides and a cycle of active one-way direct replacements (ADR-094). The Spareparts workspace links Item, Material Request, Stock Entry, Purchase Receipt, Stock Reconciliation, and the standard selling chain (Quotation through Sales Invoice) for counter sales.
 
 No kit, bin minimum, or backorder DocType was found.
 

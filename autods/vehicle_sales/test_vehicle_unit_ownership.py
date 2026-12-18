@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Vehicle Unit ownership follows ADR-062 and ADR-093.
+"""Vehicle Unit ownership follows ADR-062 and ADR-097.
 
 This file reads the DocType JSON, the client script, the patch, and the
 controller source. It imports ``vehicle_unit_ownership_rules``, which does
@@ -171,12 +171,12 @@ class TestVehicleUnitOwnershipDocument(unittest.TestCase):
 			self.assertIn("## ADR-062 — Vehicle Unit ownership", text)
 			self.assertIn("AUTODS-002 through AUTODS-011", text)
 
-	def test_adr_093_records_the_customer_insert_rule(self):
+	def test_adr_097_records_the_customer_insert_rule(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
-			self.assertIn("## ADR-091 — Vehicle Receiving creates a dealership unit", text)
-			self.assertIn("## ADR-093 — Customer Vehicle Unit company default", text)
-			self.assertLess(text.index("## ADR-091"), text.index("## ADR-093"))
+			self.assertIn("## ADR-096 — Service Template warehouse follows the transaction company", text)
+			self.assertIn("## ADR-097 — Customer Vehicle Unit company default", text)
+			self.assertLess(text.index("## ADR-096"), text.index("## ADR-097"))
 			self.assertIn("A null Company is the same as an omitted Company.", text)
 			self.assertIn("Customer ownership still rejects it.", text)
 			self.assertIn("the ownership check still rejects it.", text)

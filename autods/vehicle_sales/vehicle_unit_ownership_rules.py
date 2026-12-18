@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Vehicle Unit ownership for ADR-062 and ADR-093.
+"""Vehicle Unit ownership for ADR-062 and ADR-097.
 
 This module does not import Frappe. The DocType controller checks that a
 Company or a Customer exists and passes that in. A blank ownership stores no
