@@ -1200,3 +1200,13 @@ ADR-109 is the Sales Invoice delivery unit. This record is ADR-110.
 Principal Settings is a Single in Principal Management. The only field is `brand`, a required Data with default Principal Management. The desk icon name is that brand. A blank brand keeps Principal Management. Saving Principal Settings writes the brand onto the existing Desktop Icon named Principal Management, as `label`. The record name stays Principal Management, so migrate still finds `autods/desktop_icon/principal_management.json` and does not add a second icon. The icon still opens the Principal Management sidebar. `read_desk_icon_name` reads `brand` from Principal Settings. After install and after migrate, `apply_desk_icon_name` writes that name onto the icon, because migrate reimports the shipped label.
 
 Vehicle Make and Principal Target stay in Vehicle Sales. No warranty claim, order management, advisory, or ERPNext sync. No amount. No dock button. No second ledger.
+
+## ADR-111 — Sales Invoice delivery order
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-109 is the Sales Invoice delivery unit. ADR-110 is recorded on open pull request 296. This record is ADR-111.
+
+A Sales Invoice that names a Vehicle Delivery Note checks that delivery's Vehicle Sales Order before the invoice is saved and again before the invoice link is written on the unit or the delivery. A delivery whose stored Vehicle Sales Order differs from the Vehicle Sales Order already stored on the invoice cannot be invoiced as that order. An invoice with no Vehicle Delivery Note is left as it is. A repair invoice that is not a vehicle sale is left as it is. A blank order is not filled from the delivery or from the invoice. The check does not write an order, a delivery, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
