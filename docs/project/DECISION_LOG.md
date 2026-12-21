@@ -1072,3 +1072,13 @@ ADR-096 is the Service Template warehouse that follows the transaction company. 
 Creating a Vehicle Unit whose Ownership is Customer leaves Company unset when the caller omits it. A null Company is the same as an omitted Company. Frappe fills a missing Company from the signed-in user's default before validation. That filled value is removed for Customer ownership before the ownership check runs. An empty Company is kept empty. The form script still clears Company when Ownership is not Dealership, and insert accepts that empty Company. A Company the caller named is kept, and Customer ownership still rejects it. Dealership ownership still keeps a Company that was filled because the caller omitted it. A blank Ownership still keeps that filled Company, and the ownership check still rejects it. The check does not read Global Defaults. It does not clear a Company while saving an existing Vehicle Unit.
 
 No new DocType. No new field. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-098 — Vehicle Sales Quote unit company
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-097 is the Customer Vehicle Unit company default. This record is ADR-098.
+
+A Vehicle Sales Quote that names a Vehicle Unit checks that unit before the quote is saved and again before the quote is submitted. A customer-owned unit cannot be quoted. A Dealership unit whose stored company differs from the company already stored on the quote cannot be quoted for that company. A quote with no Vehicle Unit is left as it is. A blank ownership is not treated as Dealership. A blank company is not filled from the unit or from the quote. The check does not reserve the unit. It does not write a company, an ownership, or a cost.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
