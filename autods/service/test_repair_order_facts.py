@@ -30,6 +30,7 @@ CLAIM_FIELDNAMES = (
 	"column_break_status",
 	"status",
 	"sales_invoice",
+	"connections_tab",
 )
 CURRENCY_FIELDS = 38
 

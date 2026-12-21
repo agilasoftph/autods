@@ -31,7 +31,8 @@
   "driver_contact",
   "driver_id_number",
   "purpose",
-  "notes"
+  "notes",
+  "connections_tab"
  ],
  "fields": [
   {
@@ -168,6 +169,12 @@
    "fieldname": "notes",
    "fieldtype": "Text Editor",
    "label": "Notes"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
   }
  ],
  "index_web_pages_for_search": 1,

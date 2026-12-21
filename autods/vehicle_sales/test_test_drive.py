@@ -120,6 +120,7 @@ class TestTestDriveDocument(unittest.TestCase):
 				"starts_on",
 				"column_break_status",
 				"status",
+				"connections_tab",
 			],
 		)
 

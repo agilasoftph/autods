@@ -23,7 +23,8 @@
   "journal_entry",
   "is_opening",
   "remarks",
-  "amended_from"
+  "amended_from",
+  "connections_tab"
  ],
  "fields": [
   {
@@ -142,12 +143,29 @@
    "options": "Vehicle Cost Ledger",
    "print_hide": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
   }
  ],
  "in_create": 0,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
- "links": [],
+ "links": [
+  {
+   "group": "Vehicle Sales",
+   "link_doctype": "Vehicle Receiving",
+   "link_fieldname": "vehicle_cost_ledger"
+  },
+  {
+   "group": "Vehicle Sales",
+   "link_doctype": "Vehicle Delivery Note",
+   "link_fieldname": "vehicle_cost_ledger"
+  }
+ ],
  "modified": "2026-06-13 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Vehicle Sales",

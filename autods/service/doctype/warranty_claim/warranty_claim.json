@@ -11,7 +11,8 @@
   "repair_order",
   "column_break_status",
   "status",
-  "sales_invoice"
+  "sales_invoice",
+  "connections_tab"
  ],
  "fields": [
   {
@@ -61,6 +62,12 @@
    "label": "Sales Invoice",
    "options": "Sales Invoice",
    "description": "Warranty money stays on this Sales Invoice. This claim stores no amount and posts no ledger."
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
   }
  ],
  "grid_page_length": 50,

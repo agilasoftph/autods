@@ -79,7 +79,8 @@
   "language",
   "column_break_m1",
   "salesperson",
-  "opportunity"
+  "opportunity",
+  "connections_tab"
  ],
  "fields": [
   {
@@ -545,6 +546,12 @@
    "options": "Opportunity",
    "read_only": 1,
    "no_copy": 1
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
   }
  ],
  "is_submittable": 1,
@@ -552,6 +559,11 @@
   {
    "group": "Reference",
    "link_doctype": "Vehicle Sales Order",
+   "link_fieldname": "vehicle_sales_quote"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Discount Approval",
    "link_fieldname": "vehicle_sales_quote"
   }
  ],

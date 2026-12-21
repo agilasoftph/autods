@@ -175,5 +175,7 @@ Other pages for this form.
 - [Vehicle Delivery Note Accessory](/autods-docs/vehicle-delivery-note-accessory)
 - [Vehicle Delivery Checklist](/autods-docs/vehicle-delivery-checklist)
 - [Vehicle Cost Ledger](/autods-docs/vehicle-cost-ledger)
+- [Vehicle Unit](/autods-docs/vehicle-unit)
+- [Registration](/autods-docs/registration)
 - Sales Invoice
 - [AutoDS documentation index](/autods-docs)

@@ -147,7 +147,8 @@
   "amended_from",
   "total_net_customer",
   "total_net_insurance",
-  "total_net_warranty"
+  "total_net_warranty",
+  "connections_tab"
  ],
  "fields": [
   {
@@ -1037,12 +1038,72 @@
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
- "links": [],
+ "links": [
+  {
+   "group": "Reference",
+   "link_doctype": "Job Card",
+   "link_fieldname": "repair_order"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Gate Pass",
+   "link_fieldname": "repair_order"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "ShopFloor Schedule",
+   "link_fieldname": "repair_order"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Spareparts Request",
+   "link_fieldname": "repair_order"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Service Inspection",
+   "link_fieldname": "repair_order"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Repair Estimate",
+   "link_fieldname": "repair_order"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Service Appointment",
+   "link_fieldname": "repair_order"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Warranty Claim",
+   "link_fieldname": "repair_order"
+  },
+  {
+   "group": "Billing",
+   "link_doctype": "Sales Invoice",
+   "link_fieldname": "repair_order"
+  },
+  {
+   "group": "Reference",
+   "is_child_table": 1,
+   "link_doctype": "Repair Order Service Inspection",
+   "link_fieldname": "quality_inspection",
+   "parent_doctype": "Service Inspection",
+   "table_fieldname": "quality_inspections"
+  }
+ ],
  "modified": "2026-12-11 08:40:00",
  "modified_by": "ejay.sambrano@agilasoft.com",
  "module": "Service",

@@ -273,4 +273,6 @@ Other pages for this form.
 - [Repair Estimate Service Inspection](/autods-docs/repair-estimate-service-inspection)
 - [Repair Estimate Charges](/autods-docs/repair-estimate-charges)
 - [Repair Estimate Photos](/autods-docs/repair-estimate-photos)
+- [Service Appointment](/autods-docs/service-appointment)
+- [Repair Order](/autods-docs/repair-order)
 - [AutoDS documentation index](/autods-docs)

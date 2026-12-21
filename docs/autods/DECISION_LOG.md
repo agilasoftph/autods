@@ -925,3 +925,11 @@ ADR-097 is the Customer Vehicle Unit company default. This record is ADR-098.
 A Vehicle Sales Quote that names a Vehicle Unit checks that unit before the quote is saved and again before the quote is submitted. A customer-owned unit cannot be quoted. A Dealership unit whose stored company differs from the company already stored on the quote cannot be quoted for that company. A quote with no Vehicle Unit is left as it is. A blank ownership is not treated as Dealership. A blank company is not filled from the unit or from the quote. The check does not reserve the unit. It does not write a company, an ownership, or a cost.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-099 — Connections tab on transaction documents
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-098 is the Vehicle Sales Quote unit company. This record is ADR-099.
+
+Each AutoDS transaction document gains the standard Frappe Connections tab: a Tab Break named `connections_tab`, labeled Connections, with Show Dashboard on. The tab is the last field. Dashboard links name only relationships already stored as a Link field, a Dynamic Link, or a child-table Link. A document with no such stored relationship still has the tab, and the links list stays empty. Masters, child tables, settings, Vehicle Unit, and VINCheck are unchanged. Existing dashboard links stay. Legacy child tables stay. No business field is added. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

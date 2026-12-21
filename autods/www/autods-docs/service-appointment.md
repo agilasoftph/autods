@@ -90,4 +90,7 @@ Cancellation Reason is filled on this form.
 
 Other pages for this form.
 
+- [Repair Estimate](/autods-docs/repair-estimate)
+- [Repair Order](/autods-docs/repair-order)
+- [Customer Notice](/autods-docs/customer-notice)
 - [AutoDS documentation index](/autods-docs)

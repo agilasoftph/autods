@@ -12,7 +12,8 @@
   "customer_name",
   "vehicle_unit",
   "column_break_status",
-  "status"
+  "status",
+  "connections_tab"
  ],
  "fields": [
   {
@@ -75,6 +76,12 @@
    "no_copy": 1,
    "options": "Draft\nSubmitted",
    "read_only": 1
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
   }
  ],
  "grid_page_length": 50,

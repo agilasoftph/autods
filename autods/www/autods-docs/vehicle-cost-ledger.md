@@ -65,4 +65,6 @@ Amended From is read only. It names [Vehicle Cost Ledger](/autods-docs/vehicle-c
 
 Other pages for this form.
 
+- [Vehicle Receiving](/autods-docs/vehicle-receiving)
+- [Vehicle Delivery Note](/autods-docs/vehicle-delivery-note)
 - [AutoDS documentation index](/autods-docs)

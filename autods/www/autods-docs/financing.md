@@ -49,5 +49,6 @@ Sales Invoice. Financing money stays on this Sales Invoice. This record stores n
 
 Other pages for this form.
 
+- [Registration](/autods-docs/registration)
 - Sales Invoice
 - [AutoDS documentation index](/autods-docs)

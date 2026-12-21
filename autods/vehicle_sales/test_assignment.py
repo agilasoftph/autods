@@ -118,6 +118,7 @@ class TestAssignmentDocument(unittest.TestCase):
 				"vehicle_unit",
 				"column_break_status",
 				"status",
+				"connections_tab",
 			],
 		)
 

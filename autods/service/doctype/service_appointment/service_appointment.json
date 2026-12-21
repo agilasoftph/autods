@@ -38,7 +38,8 @@
   "repair_order",
   "other_section",
   "notes",
-  "cancellation_reason"
+  "cancellation_reason",
+  "connections_tab"
  ],
  "fields": [
   {
@@ -235,11 +236,33 @@
    "in_standard_filter": 1,
    "label": "Expected Completion Date",
    "reqd": 1
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
- "links": [],
+ "links": [
+  {
+   "group": "Reference",
+   "link_doctype": "Repair Estimate",
+   "link_fieldname": "service_appointment"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Repair Order",
+   "link_fieldname": "service_appointment"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Customer Notice",
+   "link_fieldname": "service_appointment"
+  }
+ ],
  "modified": "2026-07-01 11:56:01.500881",
  "modified_by": "ejay.sambrano@agilasoft.com",
  "module": "Service",

@@ -170,4 +170,5 @@ Other pages for this form.
 
 - [Vehicle Sales Quote Accessory](/autods-docs/vehicle-sales-quote-accessory)
 - [Vehicle Sales Order](/autods-docs/vehicle-sales-order)
+- [Discount Approval](/autods-docs/discount-approval)
 - [AutoDS documentation index](/autods-docs)

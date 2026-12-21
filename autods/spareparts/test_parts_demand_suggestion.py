@@ -105,7 +105,7 @@ class TestPartsDemandSuggestionDocument(unittest.TestCase):
 	def test_fields_are_the_adr_053_list(self):
 		self.assertEqual(
 			_meta()["field_order"],
-			["naming_series", "item", "suggested_quantity", "column_break_status", "status"],
+			["naming_series", "item", "suggested_quantity", "column_break_status", "status", "connections_tab"],
 		)
 
 	def test_item_and_quantity_are_the_desk_fields(self):

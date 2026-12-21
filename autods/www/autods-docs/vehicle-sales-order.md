@@ -171,5 +171,11 @@ Other pages for this form.
 
 - [Vehicle Sales Order Accessory](/autods-docs/vehicle-sales-order-accessory)
 - [Vehicle Delivery Note](/autods-docs/vehicle-delivery-note)
+- [Assignment](/autods-docs/assignment)
+- [Discount Approval](/autods-docs/discount-approval)
+- [Financing](/autods-docs/financing)
+- [Pre-Delivery Inspection](/autods-docs/pre-delivery-inspection)
+- [Release Authorization](/autods-docs/release-authorization)
+- [Trade In](/autods-docs/trade-in)
 - Sales Invoice
 - [AutoDS documentation index](/autods-docs)
