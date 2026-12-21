@@ -8,6 +8,7 @@ from frappe.model.mapper import get_mapped_doc
 from frappe.utils.data import flt, getdate
 
 from autods.vehicle_sales.mapper_permissions import require_source_read
+from autods.vehicle_sales.vehicle_sales_quote_rules import QuoteUnitError, check_quoted_unit
 
 
 class VehicleSalesQuote(Document):
@@ -17,12 +18,14 @@ class VehicleSalesQuote(Document):
 		self._compute_accessory_lines()
 		self._compute_totals()
 		self._set_status_on_validate()
+		self._check_quoted_unit()
 
 	def _set_allocation_status(self):
 		"""Unallocated until a Vehicle Unit is chosen. The order still reserves a unit."""
 		self.allocation_status = "Allocated" if self.vehicle_unit else "Unallocated"
 
 	def on_submit(self):
+		self._check_quoted_unit()
 		self.db_set("status", "Open")
 		self._update_opportunity_status("Quotation")
 
@@ -35,6 +38,23 @@ class VehicleSalesQuote(Document):
 			return
 		opp = frappe.get_doc("Opportunity", self.opportunity)
 		opp.set_status(status=status, update=True)
+
+	def _check_quoted_unit(self):
+		"""Reject another company's unit or a customer-owned unit. Write nothing on the unit."""
+		name = (self.vehicle_unit or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Vehicle Unit", name, ["ownership", "company"], as_dict=True)
+		try:
+			check_quoted_unit(
+				name,
+				row.ownership if row else None,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except QuoteUnitError as exc:
+			frappe.throw(_(str(exc)))
 
 	def _set_currency_defaults(self):
 		if not self.currency and self.company:

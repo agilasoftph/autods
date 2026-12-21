@@ -86,6 +86,11 @@ EXPECTED_LINKS = {
 		("Service Appointment", "repair_order"),
 		("Warranty Claim", "repair_order"),
 		("Sales Invoice", "repair_order"),
+		("Repair Order Service Inspection", "quality_inspection"),
+	},
+	"Service Inspection": {
+		("Repair Estimate Service Inspection", "quality_inspection"),
+		("Repair Order Service Inspection", "quality_inspection"),
 	},
 	"Job Card": {
 		("Gate Pass", "job_card"),
@@ -119,6 +124,57 @@ class TestConnectionsTabs(unittest.TestCase):
 			meta = _meta(TRANSACTIONS[name])
 			got = {(row["link_doctype"], row["link_fieldname"]) for row in meta.get("links") or []}
 			self.assertEqual(got, expected, name)
+
+	def test_tabs_list_documents_that_store_a_link_back(self):
+		"""Each tab lists AutoDS documents whose stored Link or child Link points here."""
+		metas = {}
+		for path in APP.rglob("doctype/*/*.json"):
+			try:
+				data = json.loads(path.read_text(encoding="utf-8"))
+			except (OSError, json.JSONDecodeError):
+				continue
+			if data.get("doctype") == "DocType" and data.get("name"):
+				metas[data["name"]] = data
+
+		parents_of = {}
+		for name, data in metas.items():
+			if data.get("istable"):
+				continue
+			for field in data.get("fields") or []:
+				if field.get("fieldtype") == "Table" and field.get("options"):
+					parents_of[field["options"]] = (name, field["fieldname"])
+
+		for target, path in TRANSACTIONS.items():
+			listed = {
+				(row["link_doctype"], row["link_fieldname"])
+				for row in (_meta(path).get("links") or [])
+			}
+			listed_parents = {
+				row.get("parent_doctype")
+				for row in (_meta(path).get("links") or [])
+				if row.get("is_child_table")
+			}
+			for source, data in metas.items():
+				for field in data.get("fields") or []:
+					if field.get("fieldtype") != "Link" or field.get("options") != target:
+						continue
+					if field.get("fieldname") == "amended_from":
+						continue
+					if data.get("istable"):
+						parent = parents_of.get(source)
+						if not parent:
+							continue
+						parent_name, table_fieldname = parent
+						self.assertTrue(
+							(source, field["fieldname"]) in listed or parent_name in listed_parents,
+							f"{target} is missing {parent_name}.{table_fieldname} -> {source}.{field['fieldname']}",
+						)
+					elif source in TRANSACTIONS or source == "Vehicle Unit":
+						self.assertIn(
+							(source, field["fieldname"]),
+							listed,
+							f"{target} is missing {source}.{field['fieldname']}",
+						)
 
 	def test_hooks_stay_unedited(self):
 		hooks = (APP / "hooks.py").read_text(encoding="utf-8")

@@ -1094,6 +1094,14 @@
    "group": "Billing",
    "link_doctype": "Sales Invoice",
    "link_fieldname": "repair_order"
+  },
+  {
+   "group": "Reference",
+   "is_child_table": 1,
+   "link_doctype": "Repair Order Service Inspection",
+   "link_fieldname": "quality_inspection",
+   "parent_doctype": "Service Inspection",
+   "table_fieldname": "quality_inspections"
   }
  ],
  "modified": "2026-12-11 08:40:00",

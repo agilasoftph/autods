@@ -68,4 +68,6 @@ Attachments is a file on this form.
 Other pages for this form.
 
 - [Service Inspection Item](/autods-docs/service-inspection-item)
+- [Repair Estimate Service Inspection](/autods-docs/repair-estimate-service-inspection)
+- [Repair Order Service Inspection](/autods-docs/repair-order-service-inspection)
 - [AutoDS documentation index](/autods-docs)
