@@ -11,6 +11,10 @@ from autods.service.charge_service_row import (
 	sparepart_rows_for_material_request,
 )
 from autods.service.gate_pass_utils import require_entry_gate_pass
+from autods.service.job_card_order_company_rules import (
+	JobCardOrderCompanyError,
+	check_job_card_order_company,
+)
 from autods.service.settings_default_rules import SettingsDefaultError, settings_default
 from autods.service.spareparts_company_rules import (
 	SparepartsCompanyError,
@@ -38,6 +42,7 @@ class JobCard(Document):
 		self.validate_entry_gate_pass()
 		self.validate_unique_job_card_per_service_line()
 		validate_vehicle_job_card_conflict(self)
+		self._check_job_card_order_company()
 
 	def sync_expected_completion_from_repair_order(self):
 		if not self.repair_order:
@@ -157,6 +162,7 @@ class JobCard(Document):
 				frappe.throw(_("End Time must be greater than Start Time"))
 
 	def before_submit(self):
+		self._check_job_card_order_company()
 		self.mark_completed_for_close()
 
 	def on_submit(self):
@@ -170,6 +176,22 @@ class JobCard(Document):
 		if not self.end_time:
 			frappe.db.set_value("Job Card", self.name, "end_time", self.actual_completion_date)
 			self.end_time = self.actual_completion_date
+
+	def _check_job_card_order_company(self):
+		"""Reject a Repair Order of another company. Write nothing on the Job Card or the order."""
+		name = (self.repair_order or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Repair Order", name, ["company"], as_dict=True)
+		try:
+			check_job_card_order_company(
+				name,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except JobCardOrderCompanyError as exc:
+			frappe.throw(_(str(exc)))
 
 	def on_cancel(self):
 		frappe.db.set_value("Job Card", self.name, "status", "Cancelled")

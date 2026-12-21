@@ -1053,3 +1053,13 @@ ADR-109 is the Sales Invoice delivery unit. ADR-110 is recorded on open pull req
 A Sales Invoice that names a Vehicle Delivery Note checks that delivery's Vehicle Sales Order before the invoice is saved and again before the invoice link is written on the unit or the delivery. A delivery whose stored Vehicle Sales Order differs from the Vehicle Sales Order already stored on the invoice cannot be invoiced as that order. An invoice with no Vehicle Delivery Note is left as it is. A repair invoice that is not a vehicle sale is left as it is. A blank order is not filled from the delivery or from the invoice. The check does not write an order, a delivery, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-112 — Job Card Repair Order company
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-111 is the Sales Invoice delivery order. ADR-110 is recorded on open pull request 296. This record is ADR-112.
+
+A Job Card that names a Repair Order checks that order's company before the Job Card is saved and again before submit marks the Job Card completed. A Repair Order whose stored company differs from the company already stored on the Job Card cannot be used on a Job Card for that company. A Job Card with no Repair Order is left as it is. A blank company is not filled from the Repair Order or from the Job Card. The check does not write a company, a Repair Order, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
