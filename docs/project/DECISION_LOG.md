@@ -1130,3 +1130,13 @@ ADR-102 is the Vehicle Receiving purchase order company. This record is ADR-103.
 A Sales Invoice that names a Vehicle Sales Order checks that order before the invoice is saved and again before the invoice link is written on the unit or the delivery. An order whose stored company differs from the company already stored on the invoice cannot be invoiced for that company. An invoice with no Vehicle Sales Order is left as it is. A blank company is not filled from the order or from the invoice. The check does not write a company, an order, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-104 — Sales Invoice delivery company
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-103 is the Sales Invoice order company. This record is ADR-104.
+
+A Sales Invoice that names a Vehicle Delivery Note checks that delivery before the invoice is saved and again before the invoice link is written on the unit or the delivery. A delivery whose stored company differs from the company already stored on the invoice cannot be invoiced for that company. An invoice with no Vehicle Delivery Note is left as it is. A blank company is not filled from the delivery or from the invoice. The check does not write a company, a delivery, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
