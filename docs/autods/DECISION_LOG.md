@@ -1013,3 +1013,13 @@ ADR-106 is the Vehicle Delivery Note order unit. This record is ADR-107.
 A Vehicle Sales Order that names a Vehicle Sales Quote checks that quote's Vehicle Unit before the order is saved and again before the unit is reserved. A quote whose stored Vehicle Unit differs from the Vehicle Unit already stored on the order cannot be ordered as that unit. An order with no Vehicle Sales Quote is left as it is. A quote with no Vehicle Unit is left as it is. A blank unit is not filled from the quote or from the order. The check does not write a unit, a quote, or a cost.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-108 — Sales Invoice order unit
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-107 is the Vehicle Sales Order quote unit. This record is ADR-108.
+
+A Sales Invoice that names a Vehicle Sales Order checks that order's Vehicle Unit before the invoice is saved and again before the invoice link is written on the unit or the delivery. An order whose stored Vehicle Unit differs from the Vehicle Unit already stored on the invoice cannot be invoiced as that unit. An invoice with no Vehicle Sales Order is left as it is. A repair invoice that is not a vehicle sale is left as it is. A blank unit is not filled from the order or from the invoice. The check does not write a unit, an order, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
