@@ -1,7 +1,7 @@
 {
  "app": "autods",
  "charts": [],
- "content": "[{\"id\":\"pm_h_tx\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Principal</b></span>\",\"col\":12}},{\"id\":\"pm_sc1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Make\",\"col\":6}},{\"id\":\"pm_sc2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Principal Target\",\"col\":6}},{\"id\":\"pm_h_ms\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Existing records</b></span>\",\"col\":12}},{\"id\":\"pm_c1\",\"type\":\"card\",\"data\":{\"card_name\":\"Records\",\"col\":12}}]",
+ "content": "[{\"id\":\"pm_h_tx\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Principal</b></span>\",\"col\":12}},{\"id\":\"pm_sc1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Make\",\"col\":6}},{\"id\":\"pm_sc2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Principal Target\",\"col\":6}},{\"id\":\"pm_sc3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Principal Settings\",\"col\":12}},{\"id\":\"pm_h_ms\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Existing records</b></span>\",\"col\":12}},{\"id\":\"pm_c1\",\"type\":\"card\",\"data\":{\"card_name\":\"Records\",\"col\":12}}]",
  "creation": "2026-12-13 00:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -18,7 +18,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Records",
-   "link_count": 2,
+   "link_count": 3,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -44,9 +44,20 @@
    "link_type": "DocType",
    "onboard": 1,
    "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Principal Settings",
+   "link_count": 0,
+   "link_to": "Principal Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-21 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Principal Management",
  "name": "Principal Management",
@@ -71,6 +82,14 @@
    "doc_view": "List",
    "label": "Principal Target",
    "link_to": "Principal Target",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Principal Settings",
+   "link_to": "Principal Settings",
    "stats_filter": "[]",
    "type": "DocType"
   }

@@ -145,6 +145,7 @@ PURPOSES = {
 	"Workshop Load Suggestion": (
 		"Records a suggested job count for one date. " "The count is a number of jobs. It is not an amount."
 	),
+	"Principal Settings": "The brand shown as the Principal Management desk icon name.",
 }
 
 MODULE_NOTES = {
@@ -153,7 +154,7 @@ MODULE_NOTES = {
 	"Service": "The workshop visit, from the appointment to the gate pass.",
 	"Spareparts": "Which part fits a vehicle. The quantity on hand stays on the Item.",
 	"Sales and Pricing": "Insurance companies and the name of a pricing approach.",
-	"Principal Management": "The vehicle make and the unit quantity for that make.",
+	"Principal Management": "The vehicle make, the unit quantity for that make, and the brand on the desk icon.",
 }
 
 CHECKS = {

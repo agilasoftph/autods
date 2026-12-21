@@ -125,11 +125,12 @@ class TestVehicleSalesInvoiceDeliveryOrderHook(unittest.TestCase):
 	def test_adr_111_follows_the_invoice_delivery_unit_check(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
-			self.assertLess(text.index("## ADR-109"), text.index("## ADR-111"))
+			self.assertLess(text.index("## ADR-109"), text.index("## ADR-110"))
+			self.assertLess(text.index("## ADR-110"), text.index("## ADR-111"))
+			self.assertIn("## ADR-110 — Principal Settings brand", text)
 			self.assertIn("## ADR-111 — Sales Invoice delivery order", text)
 			self.assertIn("cannot be invoiced as", text)
 			self.assertIn("blank order is not filled", text)
-			self.assertNotIn("## ADR-110", text)
 
 
 if __name__ == "__main__":
