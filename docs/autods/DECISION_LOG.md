@@ -1064,11 +1064,21 @@ A Job Card that names a Repair Order checks that order's company before the Job 
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
+## ADR-113 — Job Card Repair Order unit
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-110 is the Principal Settings brand. ADR-111 is the Sales Invoice delivery order. ADR-112 is the Job Card Repair Order company. This record is ADR-113.
+
+A Job Card that names a Repair Order checks that order's Vehicle Unit before the Job Card is saved and again before submit marks the Job Card completed. A Repair Order whose stored Vehicle Unit differs from the Vehicle Unit already stored on the Job Card cannot be used on a Job Card for Vehicle Unit other than the order unit. A Job Card with no Repair Order is left as it is. A blank unit is not filled from the Repair Order or from the Job Card. The check does not write a unit, a Repair Order, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
 ## ADR-114 — Principal Management connection
 
 Date: 21 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
 
-ADR-113 is the Job Card Repair Order unit check on open pull request 301. ADR-112 is the Job Card Repair Order company. ADR-110 is Principal Settings brand. This record is ADR-114.
+ADR-113 is the Job Card Repair Order unit. ADR-112 is the Job Card Repair Order company. ADR-110 is Principal Settings brand. This record is ADR-114.
 
 Principal Management holds the dealer connection to the principal ERPNext. Principal Settings keeps `brand` as the desk icon name and adds `auto_sync` and a table of Principal Connection. Each connection names Company, Vehicle Make, Supplier, an HTTPS remote URL, Remote Company, Password API Key and API Secret, and the remote claim, order, and advisory DocType names. Company is typed. It is never filled from the user default or Global Defaults. Secrets stay on the site. Connect uses token auth, refuses a redirect to another host, confirms the remote company, and writes Principal Sync Log with secrets redacted.
 

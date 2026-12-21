@@ -115,7 +115,7 @@ class TestJobCardOrderCompanyController(unittest.TestCase):
 			self.assertIn("## ADR-112 — Job Card Repair Order company", text)
 			self.assertIn("cannot be used on a Job Card for", text)
 			self.assertIn("blank company is not filled", text)
-			self.assertNotIn("## ADR-110 — Job Card Repair Order company", text)
+			self.assertIn("## ADR-110 — Principal Settings brand", text)
 
 
 if __name__ == "__main__":
