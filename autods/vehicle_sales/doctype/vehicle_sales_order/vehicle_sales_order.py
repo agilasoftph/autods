@@ -16,6 +16,7 @@ from autods.vehicle_sales.vehicle_reservation_rules import (
 	reservation_action,
 	status_after_order_cancel,
 )
+from autods.vehicle_sales.vehicle_sales_order_quote_rules import OrderQuoteError, check_order_quote
 from autods.vehicle_sales.vehicle_sales_order_rules import OrderUnitError, check_ordered_unit
 
 
@@ -26,9 +27,11 @@ class VehicleSalesOrder(Document):
 		self._compute_totals()
 		self._validate_vehicle_unit_status()
 		self._check_ordered_unit()
+		self._check_order_quote()
 
 	def on_submit(self):
 		self._check_ordered_unit()
+		self._check_order_quote()
 		self.db_set("status", self._compute_overall_status())
 		self._reserve_vehicle_unit()
 
@@ -105,6 +108,22 @@ class VehicleSalesOrder(Document):
 				bool(row),
 			)
 		except OrderUnitError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_order_quote(self):
+		"""Reject a quote of another company. Write nothing on the order or the quote."""
+		name = (self.vehicle_sales_quote or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Vehicle Sales Quote", name, ["company"], as_dict=True)
+		try:
+			check_order_quote(
+				name,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except OrderQuoteError as exc:
 			frappe.throw(_(str(exc)))
 
 	def _validate_vehicle_unit_status(self):

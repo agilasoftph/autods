@@ -933,3 +933,13 @@ Date: 21 December 2026 (Asia/Manila). The same section is in `docs/project/DECIS
 ADR-098 is the Vehicle Sales Quote unit company. This record is ADR-099.
 
 Each AutoDS transaction document gains the standard Frappe Connections tab: a Tab Break named `connections_tab`, labeled Connections, with Show Dashboard on. The tab is the last field. Dashboard links name only relationships already stored as a Link field, a Dynamic Link, or a child-table Link. A document with no such stored relationship still has the tab, and the links list stays empty. Masters, child tables, settings, Vehicle Unit, and VINCheck are unchanged. Existing dashboard links stay. Legacy child tables stay. No business field is added. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-100 — Vehicle Sales Order quote company
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-099 is the Connections tab on transaction documents. This record is ADR-100.
+
+A Vehicle Sales Order that names a Vehicle Sales Quote checks that quote before the order is saved and again before the unit is reserved. A quote whose stored company differs from the company already stored on the order cannot be ordered for that company. An order with no Vehicle Sales Quote is left as it is. A blank company is not filled from the quote or from the order. The check does not write a company, a quote, or a cost.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
