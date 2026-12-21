@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Vehicle Sales Quote unit check for ADR-091.
+"""Vehicle Sales Quote unit check for ADR-098.
 
 This module does not import Frappe. It does not return a company to write on
 the quote or the unit. A quote with no Vehicle Unit is left alone. Blank

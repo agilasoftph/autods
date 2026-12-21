@@ -50,6 +50,19 @@ function autods_charges_item_query(doc, row) {
 	};
 }
 
+function autods_charge_warehouse_query(doc) {
+	if (!doc.company) {
+		return { filters: { name: ['in', []] } };
+	}
+	return {
+		filters: {
+			company: doc.company,
+			is_group: 0,
+			disabled: 0,
+		},
+	};
+}
+
 function autods_open_repair_order_sales_invoice(frm) {
 	frappe.call({
 		method: 'autods.service.doctype.repair_order.repair_order.get_sales_invoice_payers',
@@ -370,6 +383,9 @@ frappe.ui.form.on('Repair Order', {
 		if (frm.fields_dict.charges) {
 			frm.set_query('item', 'charges', function(doc, cdt, cdn) {
 				return autods_charges_item_query(doc, locals[cdt][cdn]);
+			});
+			frm.set_query('warehouse', 'charges', function(doc) {
+				return autods_charge_warehouse_query(doc);
 			});
 		}
 		autods_load_locked_charge_rows(frm);

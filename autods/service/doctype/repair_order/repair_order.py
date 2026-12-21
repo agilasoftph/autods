@@ -106,10 +106,12 @@ class RepairOrder(Document):
 			validate_charges_not_locked,
 			validate_no_new_links_to_locked_services,
 		)
+		from autods.service.template_charges import validate_document_warehouses
 
 		validate_charges_not_locked(self)
 		validate_charge_service_links(self)
 		validate_no_new_links_to_locked_services(self)
+		validate_document_warehouses(self.company, self._charge_rows())
 
 	def after_insert(self):
 		persist_charge_service_links(self, "Repair Order Charges")
@@ -308,21 +310,19 @@ class RepairOrder(Document):
 	@frappe.whitelist()
 	def fetch_template_items(self, service_template=None):
 		"""Fetch charges and service inspections from Service Template (Actions → Load Service Template)."""
-		from autods.service.template_charges import apply_template_terms, charge_row_from_template
+		from autods.service.template_charges import apply_template_terms, template_charge_rows
 
 		if not service_template:
 			frappe.throw(_("Please select a Service Template"))
 		template_name = service_template
 		try:
 			template = frappe.get_doc("Service Template", template_name)
+			charge_rows, notices = template_charge_rows(template, self.company)
 			self.service_template = template_name
 			apply_template_terms(self, template)
 			self.charges = []
 
-			for row in template.charges or []:
-				charge_row = charge_row_from_template(row.as_dict(), template_name)
-				if getattr(row, "item_tax_template", None):
-					charge_row["item_tax_template"] = row.item_tax_template
+			for charge_row in charge_rows:
 				self.append("charges", charge_row)
 
 			resolve_charge_parent_service_links(self)
@@ -351,6 +351,12 @@ class RepairOrder(Document):
 			self.calculate_bill_to_summaries()
 			ch = self.charges or []
 			frappe.msgprint(_("Items fetched from Service Template {0}").format(frappe.bold(template_name)))
+			if notices:
+				frappe.msgprint(
+					"\n".join(notices),
+					title=_("Service Template warehouse"),
+					indicator="orange",
+				)
 			if self.name:
 				self.save(ignore_permissions=True)
 			return {

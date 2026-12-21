@@ -10,13 +10,13 @@ Implemented path:
 
 1. Item is flagged `custom_vehicle_item` and is non-stock (`validators.validate_vehicle_item`).
 2. Purchase Order that contains such an item is flagged `is_vehicle_po`. Receiving status on the PO is Pending, Partially Received, or Fully Received, counted from submitted Vehicle Receiving documents.
-3. Vehicle Receiving posts. If no unit is linked, and `auto_create_vehicle_unit` is on, the controller creates Vehicle Unit with `code = chassis_number`, status Available, and a cost ledger Base row. Optional Journal Entry when `auto_post_je` is on.
+3. Vehicle Receiving posts. If no unit is linked, and `auto_create_vehicle_unit` is on, the controller creates a Dealership-owned Vehicle Unit for the receiving company, with customer cleared, `code = chassis_number`, status Available, and a cost ledger Base row for base cost plus freight plus other landed cost. Optional Journal Entry when `auto_post_je` is on. An existing customer-owned unit, or a Dealership unit of another company, is rejected.
 4. Vehicle Sales Quote requires a Vehicle Unit today (`reqd` on the field). Submit path exists. Mappers can start a quote from Opportunity, Lead, Prospect, or Customer.
 5. `make_sales_order` builds Vehicle Sales Order. Submit sets the unit Reserved when it was Available, and sets customer.
 6. `make_vehicle_delivery_note` builds Vehicle Delivery Note. Submit sets the unit Sold, writes COGS on the cost ledger, and can post the COGS journal.
 7. `make_sales_invoice` on the order builds a Sales Invoice. `si_integration.on_si_submit` maintains links. Billing status on the order follows the invoice grand total.
 
-Cancel of the order releases Reserved to Available. Cancel of the delivery sets the unit to Reserved when the delivery link matches. It does not look for another submitted order before choosing Reserved. That behavior is in `_unlink_from_vehicle_unit`.
+Cancel of the order releases Reserved to Available only when no other submitted Vehicle Sales Order still names the unit. A surviving submitted order keeps the unit Reserved. Cancel of the delivery sets the unit to Reserved when the delivery link matches. It does not look for another submitted order before choosing Reserved. That behavior is in `_unlink_from_vehicle_unit`.
 
 Implemented slice (ADR-034, ADR-037, ADR-044): Registration links a Vehicle Unit whose status is Sold. Status is Draft, then Submitted. filing_date, filed_by (User), receipt_number, and certificate_number are already optional. The Sales Invoice link is the fee. The registration does not store a fee amount. LTO, OR, and CR are not labels, links, or statuses. It does not post a ledger and does not copy the unit.
 

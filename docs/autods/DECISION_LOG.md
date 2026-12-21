@@ -832,11 +832,95 @@ A Vehicle Sales Order that names a Vehicle Unit checks that unit before the orde
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
-## ADR-091 — Vehicle Sales Quote unit company
+## ADR-091 — Vehicle Receiving creates a dealership unit
 
-Date: 17 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
 
-ADR-090 is the Vehicle Sales Order unit check. This record is ADR-091.
+ADR-090 is the Vehicle Sales Order unit company check. This record is ADR-091.
+
+When Vehicle Receiving submits with no Vehicle Unit, and auto-create is on, the new Vehicle Unit is Dealership-owned by the company already stored on that receiving. Customer is cleared before insert. A blank company is not filled from a user default, a warehouse, or another company. Vehicle Unit ownership validation still runs on insert. That validation is not skipped.
+
+A unit already selected or resolved from the chassis is not given an ownership or a company by this creation. ADR-063 still rejects a customer-owned unit and a Dealership unit of another company. A blank ownership on an existing unit is not written. Cancel clears the receiving link on the unit and does not write ownership or company.
+
+Total cost remains base cost plus freight plus other landed cost. This record does not post a second ledger.
+
+No new DocType. No new field. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-092 — One submitted order per Vehicle Unit
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-091 is the automatic Vehicle Receiving ownership. This record is ADR-092.
+
+A Vehicle Unit has at most one submitted Vehicle Sales Order. Submit locks that Vehicle Unit row, then rejects the order when another submitted Vehicle Sales Order already names the unit, when the unit status is Reserved, or when the unit status is Sold. The same customer and a different customer are both rejected. A draft that names the unit is rejected on those same conflicts. A draft is not itself an active reservation. A cancelled order is not an active reservation. The first submitted order sets the unit to Reserved and stores that order's customer when the status is empty or Available. A status other than empty, Available, Reserved, or Sold, including In Service, is left unchanged when no other submitted order names the unit. Cancelling the submitted order sets a Reserved unit back to Available, and a later order may reserve it. The check does not write a company, an ownership, or a cost. It does not insert a ledger.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-093 — Vehicle Sales Order cancel keeps a surviving reservation
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-092 is one submitted order per Vehicle Unit. This record is ADR-093.
+
+ADR-092 stops a new order from submitting while another submitted Vehicle Sales Order names the same Vehicle Unit. A unit that already has two submitted orders, from before that rule or from older data, is not rewritten by this record. Cancelling one of those orders sets the unit from Reserved to Available only when no other submitted Vehicle Sales Order still names that unit. A surviving submitted order keeps the unit Reserved. Sold, In Service, and Available are not rewritten. The customer stored on the unit is not rewritten. Release locks the Vehicle Unit row before reading its status. Vehicle Delivery Note cancel is unchanged.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-094 — Parts Supersession chain
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-093 is the Vehicle Sales Order cancel that keeps a surviving reservation. This record is ADR-094.
+
+Parts Supersession save rejects a blank Original Part, a blank Superseded Part, and the same item in both fields. The message names both fields. Desk and the API both use this check.
+
+An Active Direct Replacement that is not Two-Way is a directed edge from Original Part to Superseded Part. Save reads the other Active Direct Replacement rows that are not Two-Way. It rejects the edge when the Superseded Part leads back to the Original Part. The message shows that cycle. An Inactive row is not an edge. A Two-Way row is not an edge. Upgrade, Downgrade, and Alternative are not edges. A chain that ends at a part with no further direct replacement is saved. A Two-Way alternative is saved. A mutual Alternative is saved.
+
+The check does not choose a part on a quotation, a sales order, a delivery, or a stock transaction. It does not change Item quantity. It does not rewrite a supersession that is already saved. A self-reference saved before this check fails on the next save. Delete that row.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-095 — Repair Estimate approval saves status only
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-094 is the Parts Supersession chain. This record is ADR-095. ADR-015 still decides who may set Approved: Administrator, Service Manager, or System Manager. The Select options stay Draft, Submitted, Approved, Rejected, and Converted to RO.
+
+`RepairEstimate.approve` reloads the stored estimate, then saves status from Submitted to Approved. `docstatus` stays 1. `status` is the only Repair Estimate field with `allow_on_submit`. Frappe does not call `validate` on that save. `before_update_after_submit` allows that one transition, and only when `approve` set it. A direct edit of status on a submitted estimate is rejected, including Rejected, Draft, Converted to RO, and Approved typed into the Select. An unchanged status still saves. A draft may still be saved as Rejected. A draft or cancelled estimate is not approved. Approving an estimate that is already Approved does not save again.
+
+Charge lines stay locked. Repair Estimate Charges has no `allow_on_submit`. The approval save does not set `ignore_validate_update_after_submit`. Submit still stores Submitted with `db.set_value` in `on_submit`. Creating a Repair Order still stores Converted to RO with `db.set_value`.
+
+No new DocType. No new field. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-096 — Service Template warehouse follows the transaction company
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-095 is the Repair Estimate approval that saves status only. This record is ADR-096.
+
+A shared Service Template may name a warehouse on a parts row. Loading that template onto a Repair Estimate or a Repair Order copies the warehouse only when it is an enabled leaf warehouse of the company already stored on that document. A warehouse of another company is not copied. A disabled warehouse is not copied. A group warehouse is not copied. A warehouse is not copied when the document has no company. The load tells the user to set a warehouse of the document company. The omitted warehouse is not replaced with a different warehouse.
+
+Saving a Repair Estimate or a Repair Order rejects a charge warehouse that is not an enabled leaf of the document company. A blank warehouse stays blank. A company change does not keep a warehouse of the previous company. A manual warehouse of another company is rejected. Creating a Repair Order from an estimate copies the estimate warehouse, and the order check rejects one that does not belong to the order company.
+
+A Material Request created from those parts still takes its company from the Repair Order or the Job Card. `check_warehouses` still rejects a warehouse of another company. A disabled warehouse and a group warehouse are also rejected. A missing line warehouse is still filled only from Service Settings default warehouse when that default belongs to the service company. A disabled or group default is not used. A missing warehouse is not filled from another company.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-097 — Customer Vehicle Unit company default
+
+Date: 18 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-096 is the Service Template warehouse that follows the transaction company. This record is ADR-097.
+
+Creating a Vehicle Unit whose Ownership is Customer leaves Company unset when the caller omits it. A null Company is the same as an omitted Company. Frappe fills a missing Company from the signed-in user's default before validation. That filled value is removed for Customer ownership before the ownership check runs. An empty Company is kept empty. The form script still clears Company when Ownership is not Dealership, and insert accepts that empty Company. A Company the caller named is kept, and Customer ownership still rejects it. Dealership ownership still keeps a Company that was filled because the caller omitted it. A blank Ownership still keeps that filled Company, and the ownership check still rejects it. The check does not read Global Defaults. It does not clear a Company while saving an existing Vehicle Unit.
+
+No new DocType. No new field. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-098 — Vehicle Sales Quote unit company
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-097 is the Customer Vehicle Unit company default. This record is ADR-098.
 
 A Vehicle Sales Quote that names a Vehicle Unit checks that unit before the quote is saved and again before the quote is submitted. A customer-owned unit cannot be quoted. A Dealership unit whose stored company differs from the company already stored on the quote cannot be quoted for that company. A quote with no Vehicle Unit is left as it is. A blank ownership is not treated as Dealership. A blank company is not filled from the unit or from the quote. The check does not reserve the unit. It does not write a company, an ownership, or a cost.
 

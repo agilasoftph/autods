@@ -1,11 +1,12 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Vehicle Unit ownership for ADR-062.
+"""Vehicle Unit ownership for ADR-062 and ADR-097.
 
 This module does not import Frappe. The DocType controller checks that a
 Company or a Customer exists and passes that in. A blank ownership stores no
-company. Nothing in this module reads a site default company.
+company. Nothing in this module reads a user or site company. The insert
+helper only chooses which Company value already on the document to keep.
 """
 
 from typing import NamedTuple
@@ -34,6 +35,22 @@ class OwnershipDecision(NamedTuple):
 
 def blank_ownership(value) -> bool:
 	return not (value or "").strip()
+
+
+def company_after_insert_default(ownership, company_before, company_after):
+	"""Return the Company to keep after missing values have been filled.
+
+	None means the caller omitted Company, which is the same as null. An empty
+	string was sent on purpose and is not missing. Customer ownership does not
+	keep a Company the caller left unset. Any other explicit value is restored
+	so validation can still reject it. Any other ownership keeps a filled value
+	only when the caller omitted Company.
+	"""
+	if company_before is not None:
+		return company_before
+	if (ownership or "").strip() == CUSTOMER:
+		return ""
+	return company_after
 
 
 def resolve_vehicle_unit_ownership(ownership, company, company_exists, customer, customer_exists):

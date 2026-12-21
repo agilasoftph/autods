@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Vehicle Sales Quote follows ADR-091.
+"""Vehicle Sales Quote follows ADR-098.
 
 This file reads the controller source and imports ``vehicle_sales_quote_rules``,
 which does not import Frappe.
@@ -125,10 +125,11 @@ class TestVehicleSalesQuoteController(unittest.TestCase):
 			self.assertNotIn(banned, check)
 		self.assertNotIn("vehicle_sales_quote_rules", HOOKS_PY.read_text(encoding="utf-8"))
 
-	def test_adr_091_follows_the_order_check(self):
+	def test_adr_098_follows_the_customer_unit_default(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
-			self.assertLess(text.index("## ADR-090"), text.index("## ADR-091"))
+			self.assertLess(text.index("## ADR-097"), text.index("## ADR-098"))
+			self.assertIn("## ADR-098 — Vehicle Sales Quote unit company", text)
 			self.assertIn("cannot be quoted", text)
 			self.assertIn("blank company is not filled", text)
 

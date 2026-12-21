@@ -50,7 +50,7 @@ Status is read only. It is Draft, Received, and Cancelled.
 
 ## Vehicle
 
-Vehicle Unit (VIN/Serial). Leave blank to auto-create from chassis/VIN.
+Vehicle Unit (VIN/Serial). Leave blank to auto-create a Dealership-owned unit for this Company from the chassis/VIN.
 
 Vehicle Item is required. It names Item.
 

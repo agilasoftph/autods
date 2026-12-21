@@ -123,6 +123,13 @@ class TestVehicleSalesOrderController(unittest.TestCase):
 		for banned in ("set_value", "get_user_default", "self.company =", "ownership ="):
 			self.assertNotIn(banned, check)
 		self.assertNotIn("vehicle_sales_order_rules", HOOKS_PY.read_text(encoding="utf-8"))
+		reserve = _method(source, "_reserve_vehicle_unit")
+		self.assertLess(reserve.index("_assert_vehicle_reservation"), reserve.index("set_value"))
+		guard_reservation = _method(source, "_assert_vehicle_reservation")
+		self.assertLess(
+			guard_reservation.index("for_update=lock"),
+			guard_reservation.index("other_submitted_order_query"),
+		)
 
 	def test_adr_090_follows_material_receipt(self):
 		for path in DECISION_LOGS:
