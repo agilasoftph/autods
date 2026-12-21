@@ -21,7 +21,8 @@
   "approved_date",
   "items_tab",
   "items",
-  "notes"
+  "notes",
+  "connections_tab"
  ],
  "fields": [
   {
@@ -109,6 +110,12 @@
    "fieldname": "notes",
    "fieldtype": "Text Editor",
    "label": "Notes"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
   }
  ],
  "index_web_pages_for_search": 1,

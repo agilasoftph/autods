@@ -363,7 +363,7 @@ class TestCustomerNoticeSend(unittest.TestCase):
 		fieldnames = [field["fieldname"] for field in _meta()["fields"]]
 		self.assertEqual(
 			fieldnames,
-			["naming_series", "service_appointment", "sales_invoice", "column_break_status", "status"],
+			["naming_series", "service_appointment", "sales_invoice", "column_break_status", "status", "connections_tab"],
 		)
 
 	def test_submit_queues_one_email_and_cancel_does_not(self):

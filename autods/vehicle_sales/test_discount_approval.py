@@ -163,6 +163,7 @@ class TestDiscountApprovalDocument(unittest.TestCase):
 				"column_break_status",
 				"status",
 				"sales_invoice",
+				"connections_tab",
 			],
 		)
 

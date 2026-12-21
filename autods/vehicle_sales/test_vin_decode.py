@@ -122,6 +122,7 @@ class TestVinDecodeDocument(unittest.TestCase):
 				"decoded_year",
 				"column_break_status",
 				"status",
+				"connections_tab",
 			],
 		)
 

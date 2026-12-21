@@ -915,3 +915,11 @@ ADR-096 is the Service Template warehouse that follows the transaction company. 
 Creating a Vehicle Unit whose Ownership is Customer leaves Company unset when the caller omits it. A null Company is the same as an omitted Company. Frappe fills a missing Company from the signed-in user's default before validation. That filled value is removed for Customer ownership before the ownership check runs. An empty Company is kept empty. The form script still clears Company when Ownership is not Dealership, and insert accepts that empty Company. A Company the caller named is kept, and Customer ownership still rejects it. Dealership ownership still keeps a Company that was filled because the caller omitted it. A blank Ownership still keeps that filled Company, and the ownership check still rejects it. The check does not read Global Defaults. It does not clear a Company while saving an existing Vehicle Unit.
 
 No new DocType. No new field. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-098 — Connections tab on transaction documents
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-097 is the Customer Vehicle Unit company default. This record is ADR-098.
+
+Each AutoDS transaction document gains the standard Frappe Connections tab: a Tab Break named `connections_tab`, labeled Connections, with Show Dashboard on. The tab is the last field. Dashboard links name only relationships already stored as a Link field, a Dynamic Link, or a child-table Link. A document with no such stored relationship still has the tab, and the links list stays empty. Masters, child tables, settings, Vehicle Unit, and VINCheck are unchanged. Existing dashboard links stay. Legacy child tables stay. No business field is added. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

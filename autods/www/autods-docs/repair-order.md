@@ -293,4 +293,13 @@ Other pages for this form.
 - [RO Customer Bill](/autods-docs/ro-customer-bill)
 - [RO Insurance Bill](/autods-docs/ro-insurance-bill)
 - [Repair Order Photos](/autods-docs/repair-order-photos)
+- [Job Card](/autods-docs/job-card)
+- [Gate Pass](/autods-docs/gate-pass)
+- [ShopFloor Schedule](/autods-docs/shopfloor-schedule)
+- [Spareparts Request](/autods-docs/spareparts-request)
+- [Service Inspection](/autods-docs/service-inspection)
+- [Repair Estimate](/autods-docs/repair-estimate)
+- [Service Appointment](/autods-docs/service-appointment)
+- [Warranty Claim](/autods-docs/warranty-claim)
+- Sales Invoice
 - [AutoDS documentation index](/autods-docs)

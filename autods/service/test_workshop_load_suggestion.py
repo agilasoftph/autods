@@ -102,7 +102,7 @@ class TestWorkshopLoadSuggestionDocument(unittest.TestCase):
 	def test_fields_are_the_adr_054_list(self):
 		self.assertEqual(
 			_meta()["field_order"],
-			["naming_series", "load_date", "suggested_job_count", "column_break_status", "status"],
+			["naming_series", "load_date", "suggested_job_count", "column_break_status", "status", "connections_tab"],
 		)
 
 	def test_date_and_count_are_the_desk_fields(self):

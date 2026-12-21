@@ -39,7 +39,8 @@
   "start_time",
   "end_time",
   "total_hours",
-  "notes"
+  "notes",
+  "connections_tab"
  ],
  "fields": [
   {
@@ -230,11 +231,54 @@
    "fieldname": "details_tab",
    "fieldtype": "Tab Break",
    "label": "Details"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
- "links": [],
+ "links": [
+  {
+   "group": "Reference",
+   "link_doctype": "Gate Pass",
+   "link_fieldname": "job_card"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "ShopFloor Schedule",
+   "link_fieldname": "job_card"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Spareparts Request",
+   "link_fieldname": "job_card"
+  },
+  {
+   "group": "Cost",
+   "link_doctype": "Vehicle Cost Ledger",
+   "link_fieldname": "voucher_no"
+  },
+  {
+   "group": "Stock",
+   "is_child_table": 1,
+   "link_doctype": "Job Card Spareparts Request",
+   "link_fieldname": "material_request",
+   "parent_doctype": "Material Request",
+   "table_fieldname": "spareparts_requests"
+  },
+  {
+   "group": "Stock",
+   "is_child_table": 1,
+   "link_doctype": "Job Card Spareparts Request",
+   "link_fieldname": "stock_entry",
+   "parent_doctype": "Stock Entry",
+   "table_fieldname": "spareparts_requests"
+  }
+ ],
  "modified": "2026-07-04 16:10:00.000000",
  "modified_by": "ejay.sambrano@agilasoft.com",
  "module": "Service",

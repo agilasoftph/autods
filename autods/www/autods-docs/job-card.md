@@ -90,4 +90,8 @@ Other pages for this form.
 
 - [Job Card Work Detail](/autods-docs/job-card-work-detail)
 - [Job Card Spareparts Request](/autods-docs/job-card-spareparts-request)
+- [Gate Pass](/autods-docs/gate-pass)
+- [ShopFloor Schedule](/autods-docs/shopfloor-schedule)
+- [Spareparts Request](/autods-docs/spareparts-request)
+- [Vehicle Cost Ledger](/autods-docs/vehicle-cost-ledger)
 - [AutoDS documentation index](/autods-docs)

@@ -82,7 +82,8 @@
   "language",
   "column_break_m1",
   "salesperson",
-  "remarks"
+  "remarks",
+  "connections_tab"
  ],
  "fields": [
   {
@@ -570,6 +571,12 @@
    "fieldname": "remarks",
    "fieldtype": "Small Text",
    "label": "Remarks"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
   }
  ],
  "is_submittable": 1,
@@ -582,6 +589,36 @@
   {
    "group": "Reference",
    "link_doctype": "Sales Invoice",
+   "link_fieldname": "vehicle_sales_order"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Assignment",
+   "link_fieldname": "vehicle_sales_order"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Discount Approval",
+   "link_fieldname": "vehicle_sales_order"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Financing",
+   "link_fieldname": "vehicle_sales_order"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Pre-Delivery Inspection",
+   "link_fieldname": "vehicle_sales_order"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Release Authorization",
+   "link_fieldname": "vehicle_sales_order"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Trade In",
    "link_fieldname": "vehicle_sales_order"
   }
  ],

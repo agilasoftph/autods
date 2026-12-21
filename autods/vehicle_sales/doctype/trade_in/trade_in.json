@@ -16,7 +16,8 @@
   "transfer_document",
   "column_break_status",
   "status",
-  "sales_invoice"
+  "sales_invoice",
+  "connections_tab"
  ],
  "fields": [
   {
@@ -99,6 +100,12 @@
    "in_list_view": 1,
    "label": "Sales Invoice",
    "options": "Sales Invoice"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
   }
  ],
  "grid_page_length": 50,
