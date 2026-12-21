@@ -3,7 +3,7 @@
 
 """Principal Management is the desk module for the existing principal records.
 
-ADR-060. Vehicle Make and Principal Target stay in Vehicle Sales. ADR-109
+ADR-060. Vehicle Make and Principal Target stay in Vehicle Sales. ADR-110
 adds Principal Settings. Brand is the desk icon name. This file does not
 import Frappe.
 """
@@ -219,6 +219,7 @@ class TestPrincipalManagement(unittest.TestCase):
 			self.assertIn("## ADR-060 — Principal Management", text)
 			self.assertIn("Vehicle Make", text)
 			self.assertIn("Principal Target", text)
-			self.assertIn("## ADR-109 — Principal Settings brand", text)
+			self.assertIn("## ADR-110 — Principal Settings brand", text)
+			self.assertNotIn("## ADR-109 — Principal Settings brand", text)
 			self.assertIn("Principal Settings", text)
 			self.assertIn("brand", text)

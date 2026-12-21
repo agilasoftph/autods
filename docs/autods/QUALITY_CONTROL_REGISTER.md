@@ -277,11 +277,11 @@ ADR-096. A shared Service Template warehouse is copied onto a Repair Estimate or
 
 7 tests, 0 failures.
 
-## ADR-109 Principal Settings brand
+## ADR-110 Principal Settings brand
 
 Recorded 21 December 2026 (Asia/Manila).
 
-ADR-109. Principal Settings holds Brand. The desk icon name is that brand. The existing Desktop Icon stays named Principal Management and still opens the Principal Management sidebar. No second icon. Vehicle Make and Principal Target stay in Vehicle Sales. No amount. Offline test, no site. The test reads the JSON and imports `principal_settings_rules`, which does not import Frappe.
+ADR-110. Principal Settings holds Brand. The desk icon name is that brand. The existing Desktop Icon stays named Principal Management and still opens the Principal Management sidebar. No second icon. Vehicle Make and Principal Target stay in Vehicle Sales. No amount. Offline test, no site. The test reads the JSON and imports `principal_settings_rules`, which does not import Frappe.
 
 `python3 -m unittest autods.test_principal_management autods.test_desk_layout autods.test_desk_documentation`
 

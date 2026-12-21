@@ -1181,11 +1181,11 @@ A Sales Invoice that names a Vehicle Sales Order checks that order's Vehicle Uni
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
-## ADR-109 — Principal Settings brand
+## ADR-110 — Principal Settings brand
 
 Date: 21 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
 
-ADR-108 is the Sales Invoice order unit. This record is ADR-109.
+ADR-108 is the Sales Invoice order unit. ADR-109 is the Sales Invoice delivery unit on open pull request 295. This record is ADR-110.
 
 Principal Settings is a Single in Principal Management. The only field is `brand`, a required Data with default Principal Management. The desk icon name is that brand. A blank brand keeps Principal Management. Saving Principal Settings writes the brand onto the existing Desktop Icon named Principal Management, as `label`. The record name stays Principal Management, so migrate still finds `autods/desktop_icon/principal_management.json` and does not add a second icon. The icon still opens the Principal Management sidebar. `read_desk_icon_name` reads `brand` from Principal Settings. After install and after migrate, `apply_desk_icon_name` writes that name onto the icon, because migrate reimports the shipped label.
 
