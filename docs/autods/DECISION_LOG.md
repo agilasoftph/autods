@@ -1073,3 +1073,13 @@ ADR-110 is the Principal Settings brand. ADR-111 is the Sales Invoice delivery o
 A Job Card that names a Repair Order checks that order's Vehicle Unit before the Job Card is saved and again before submit marks the Job Card completed. A Repair Order whose stored Vehicle Unit differs from the Vehicle Unit already stored on the Job Card cannot be used on a Job Card for Vehicle Unit other than the order unit. A Job Card with no Repair Order is left as it is. A blank unit is not filled from the Repair Order or from the Job Card. The check does not write a unit, a Repair Order, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-115 — Repair Estimate appointment company
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-110 is the Principal Settings brand. ADR-111 is the Sales Invoice delivery order. ADR-112 is the Job Card Repair Order company. ADR-113 is the Job Card Repair Order unit. ADR-114 is recorded on open pull request 302. This record is ADR-115.
+
+A Repair Estimate that names a Service Appointment checks that appointment's company before the estimate is saved and again before submit. A Service Appointment whose stored company differs from the company already stored on the estimate cannot be used on a Repair Estimate for that company. An estimate with no Service Appointment is left as it is. A blank company is not filled from the Service Appointment or from the estimate. The check does not write a company, a Service Appointment, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
