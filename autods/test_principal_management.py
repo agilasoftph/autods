@@ -243,4 +243,5 @@ class TestPrincipalManagement(unittest.TestCase):
 			self.assertNotIn("## ADR-109 — Principal Settings brand", text)
 			self.assertIn("Principal Settings", text)
 			self.assertIn("brand", text)
-			self.assertIn("## ADR-113 — Principal Management connection", text)
+			self.assertIn("## ADR-114 — Principal Management connection", text)
+			self.assertNotIn("## ADR-113 — Principal Management connection", text)

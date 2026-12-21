@@ -1221,11 +1221,11 @@ A Job Card that names a Repair Order checks that order's company before the Job 
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
-## ADR-113 — Principal Management connection
+## ADR-114 — Principal Management connection
 
 Date: 21 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
 
-ADR-112 is the Job Card Repair Order company. ADR-110 is Principal Settings brand. This record is ADR-113.
+ADR-113 is the Job Card Repair Order unit check on open pull request 301. ADR-112 is the Job Card Repair Order company. ADR-110 is Principal Settings brand. This record is ADR-114.
 
 Principal Management holds the dealer connection to the principal ERPNext. Principal Settings keeps `brand` as the desk icon name and adds `auto_sync` and a table of Principal Connection. Each connection names Company, Vehicle Make, Supplier, an HTTPS remote URL, Remote Company, Password API Key and API Secret, and the remote claim, order, and advisory DocType names. Company is typed. It is never filled from the user default or Global Defaults. Secrets stay on the site. Connect uses token auth, refuses a redirect to another host, confirms the remote company, and writes Principal Sync Log with secrets redacted.
 
