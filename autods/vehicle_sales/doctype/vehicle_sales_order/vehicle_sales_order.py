@@ -17,6 +17,10 @@ from autods.vehicle_sales.vehicle_reservation_rules import (
 	status_after_order_cancel,
 )
 from autods.vehicle_sales.vehicle_sales_order_quote_rules import OrderQuoteError, check_order_quote
+from autods.vehicle_sales.vehicle_sales_order_quote_unit_rules import (
+	OrderQuoteUnitError,
+	check_order_quote_unit,
+)
 from autods.vehicle_sales.vehicle_sales_order_rules import OrderUnitError, check_ordered_unit
 
 
@@ -28,10 +32,12 @@ class VehicleSalesOrder(Document):
 		self._validate_vehicle_unit_status()
 		self._check_ordered_unit()
 		self._check_order_quote()
+		self._check_order_quote_unit()
 
 	def on_submit(self):
 		self._check_ordered_unit()
 		self._check_order_quote()
+		self._check_order_quote_unit()
 		self.db_set("status", self._compute_overall_status())
 		self._reserve_vehicle_unit()
 
@@ -124,6 +130,22 @@ class VehicleSalesOrder(Document):
 				bool(row),
 			)
 		except OrderQuoteError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_order_quote_unit(self):
+		"""Reject a quote that names another unit. Write nothing on the order or the quote."""
+		name = (self.vehicle_sales_quote or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Vehicle Sales Quote", name, ["vehicle_unit"], as_dict=True)
+		try:
+			check_order_quote_unit(
+				name,
+				row.vehicle_unit if row else None,
+				self.vehicle_unit,
+				bool(row),
+			)
+		except OrderQuoteUnitError as exc:
 			frappe.throw(_(str(exc)))
 
 	def _validate_vehicle_unit_status(self):
