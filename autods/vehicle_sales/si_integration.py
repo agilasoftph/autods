@@ -15,6 +15,8 @@
 import frappe
 from frappe import _
 
+from autods.vehicle_sales.vehicle_sales_invoice_order_rules import InvoiceOrderError, check_invoice_order
+
 
 def _meta_has(dt, field):
 	try:
@@ -106,11 +108,34 @@ def set_vehicle_links(doc, event=None):
 			_("Sales Invoice for a Vehicle Sale must have 'Update Stock' unchecked. Stock movement is handled by the Vehicle Delivery Note.")
 		)
 
+	_check_invoice_order(doc)
+
+
+def _check_invoice_order(doc):
+	"""Reject an order of another company. Write nothing on the invoice or the order."""
+	if not _meta_has("Sales Invoice", "vehicle_sales_order"):
+		return
+	name = (doc.get("vehicle_sales_order") or "").strip()
+	if not name:
+		return
+	row = frappe.db.get_value("Vehicle Sales Order", name, ["company"], as_dict=True)
+	try:
+		check_invoice_order(
+			name,
+			row.company if row else None,
+			doc.get("company"),
+			bool(row),
+		)
+	except InvoiceOrderError as exc:
+		frappe.throw(_(str(exc)))
+
 
 def on_si_submit(doc, event=None):
 	"""On submit: write the SI link onto Vehicle Unit / Vehicle Delivery Note and recompute VSO billing."""
 	if not _is_vehicle_sale(doc):
 		return
+
+	_check_invoice_order(doc)
 
 	# Update Vehicle Unit
 	if doc.get("vehicle_unit") and frappe.db.exists("Vehicle Unit", doc.vehicle_unit):
