@@ -22,6 +22,7 @@ from autods.vehicle_sales.journal_account_rules import (
 from autods.vehicle_sales.journal_post_rules import run_journal_post
 from autods.vehicle_sales.mapper_permissions import require_source_read
 from autods.vehicle_sales.vehicle_receiving_create import new_received_unit, receiving_total_cost
+from autods.vehicle_sales.vehicle_receiving_order_rules import ReceivingOrderError, check_receiving_order
 from autods.vehicle_sales.vehicle_receiving_rules import ReceivingUnitError, check_received_unit
 
 
@@ -42,12 +43,14 @@ class VehicleReceiving(Document):
 		self._apply_company_defaults()
 		self._validate_or_link_vehicle_unit()
 		self._check_received_unit()
+		self._check_receiving_order()
 
 	def before_submit(self):
 		self._check_journal_accounts()
 		self.status = "Received"
 
 	def on_submit(self):
+		self._check_receiving_order()
 		self._ensure_vehicle_unit()
 		self._check_received_unit()
 		ledger = self._post_cost_ledger()
@@ -122,6 +125,22 @@ class VehicleReceiving(Document):
 				bool(row),
 			)
 		except ReceivingUnitError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_receiving_order(self):
+		"""Reject a purchase order of another company. Write nothing on the receiving or the order."""
+		name = (self.purchase_order or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Purchase Order", name, ["company"], as_dict=True)
+		try:
+			check_receiving_order(
+				name,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except ReceivingOrderError as exc:
 			frappe.throw(_(str(exc)))
 
 	def _ensure_vehicle_unit(self):

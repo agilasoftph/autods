@@ -953,3 +953,13 @@ ADR-100 is the Vehicle Sales Order quote company. This record is ADR-101.
 A Vehicle Delivery Note that names a Vehicle Sales Order checks that order before the delivery is saved and again before cost is posted. An order whose stored company differs from the company already stored on the delivery cannot be delivered for that company. A delivery with no Vehicle Sales Order is left as it is. A blank company is not filled from the order or from the delivery. The check does not write a company, an order, or a cost.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-102 — Vehicle Receiving purchase order company
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-101 is the Vehicle Delivery Note order company. This record is ADR-102.
+
+A Vehicle Receiving that names a Purchase Order checks that order before the receiving is saved and again before a unit is created or cost is posted. A purchase order whose stored company differs from the company already stored on the receiving cannot be received for that company. A receiving with no Purchase Order is left as it is. A blank company is not filled from the purchase order or from the receiving. The check does not write a company, a purchase order, or a cost.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
