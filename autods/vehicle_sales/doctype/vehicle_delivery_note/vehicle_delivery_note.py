@@ -21,6 +21,7 @@ from autods.vehicle_sales.journal_account_rules import (
 	check_posting_accounts,
 )
 from autods.vehicle_sales.journal_post_rules import run_journal_post
+from autods.vehicle_sales.vehicle_delivery_order_rules import DeliveryOrderError, check_delivery_order
 from autods.vehicle_sales.vehicle_delivery_rules import DeliveryUnitError, check_delivered_unit
 
 
@@ -37,6 +38,7 @@ class VehicleDeliveryNote(Document):
 		self._apply_company_defaults()
 		self._validate_vehicle_unit()
 		self._check_delivered_unit()
+		self._check_delivery_order()
 
 	def before_submit(self):
 		self._check_journal_accounts()
@@ -48,6 +50,7 @@ class VehicleDeliveryNote(Document):
 
 	def on_submit(self):
 		self._check_delivered_unit()
+		self._check_delivery_order()
 		ledger = self._post_cogs_cost_ledger()
 		je = self._post_cogs_journal_entry(ledger)
 		if ledger:
@@ -133,6 +136,22 @@ class VehicleDeliveryNote(Document):
 				bool(row),
 			)
 		except DeliveryUnitError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_delivery_order(self):
+		"""Reject an order of another company. Write nothing on the delivery or the order."""
+		name = (self.vehicle_sales_order or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Vehicle Sales Order", name, ["company"], as_dict=True)
+		try:
+			check_delivery_order(
+				name,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except DeliveryOrderError as exc:
 			frappe.throw(_(str(exc)))
 
 	def _get_vehicle_cost(self):

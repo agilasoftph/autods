@@ -943,3 +943,13 @@ ADR-099 is the Connections tab on transaction documents. This record is ADR-100.
 A Vehicle Sales Order that names a Vehicle Sales Quote checks that quote before the order is saved and again before the unit is reserved. A quote whose stored company differs from the company already stored on the order cannot be ordered for that company. An order with no Vehicle Sales Quote is left as it is. A blank company is not filled from the quote or from the order. The check does not write a company, a quote, or a cost.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-101 — Vehicle Delivery Note order company
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-100 is the Vehicle Sales Order quote company. This record is ADR-101.
+
+A Vehicle Delivery Note that names a Vehicle Sales Order checks that order before the delivery is saved and again before cost is posted. An order whose stored company differs from the company already stored on the delivery cannot be delivered for that company. A delivery with no Vehicle Sales Order is left as it is. A blank company is not filled from the order or from the delivery. The check does not write a company, an order, or a cost.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
