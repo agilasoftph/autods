@@ -1,0 +1,85 @@
+{
+ "actions": [],
+ "creation": "2026-12-21 16:30:00.000000",
+ "doctype": "DocType",
+ "documentation": "/autods-docs/principal-sync-log",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "direction",
+  "document_type",
+  "local_name",
+  "remote_name",
+  "outcome",
+  "message"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "PSL-.YYYY.-",
+   "reqd": 1,
+   "default": "PSL-.YYYY.-"
+  },
+  {
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "label": "Direction",
+   "options": "Out\nIn\nConnect",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Data",
+   "label": "Document Type",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "local_name",
+   "fieldtype": "Data",
+   "label": "Local Name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remote_name",
+   "fieldtype": "Data",
+   "label": "Remote Name"
+  },
+  {
+   "fieldname": "outcome",
+   "fieldtype": "Select",
+   "label": "Outcome",
+   "options": "Success\nFailed",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "Message"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-21 16:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Principal Management",
+ "name": "Principal Sync Log",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "permissions": [
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 0
+  }
+ ]
+}

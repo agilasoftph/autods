@@ -92,9 +92,9 @@ class TestWarrantyClaimDocument(unittest.TestCase):
 		self.assertIn("evaluate_warranty_claim", source)
 		self.assertNotIn("sys.modules", RULES_PY.read_text(encoding="utf-8"))
 
-	def test_permission_is_system_manager_submit_and_cancel(self):
+	def test_permission_is_service_submit_and_cancel(self):
 		roles = [row["role"] for row in _meta()["permissions"]]
-		self.assertEqual(roles, ["System Manager"])
+		self.assertEqual(roles, ["System Manager", "Service User", "Service Manager"])
 		row = _meta()["permissions"][0]
 		self.assertEqual(row["submit"], 1)
 		self.assertEqual(row["cancel"], 1)

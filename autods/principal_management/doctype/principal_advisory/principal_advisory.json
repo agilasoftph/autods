@@ -1,0 +1,156 @@
+{
+ "actions": [],
+ "creation": "2026-12-21 16:30:00.000000",
+ "doctype": "DocType",
+ "documentation": "/autods-docs/principal-advisory",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "advisory_type",
+  "vehicle_make",
+  "notice_code",
+  "title",
+  "column_break_status",
+  "status",
+  "effective_from",
+  "effective_to",
+  "message",
+  "remote_name",
+  "units",
+  "connections_tab"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "PA-.YYYY.-",
+   "reqd": 1,
+   "default": "PA-.YYYY.-"
+  },
+  {
+   "fieldname": "advisory_type",
+   "fieldtype": "Select",
+   "label": "Advisory Type",
+   "options": "Recall\nCampaign\nBulletin\nCircular",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "vehicle_make",
+   "fieldtype": "Link",
+   "label": "Vehicle Make",
+   "options": "Vehicle Make",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "notice_code",
+   "fieldtype": "Data",
+   "label": "Notice Code",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title"
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSubmitted",
+   "default": "Draft",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From"
+  },
+  {
+   "fieldname": "effective_to",
+   "fieldtype": "Date",
+   "label": "Effective To"
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Long Text",
+   "label": "Message"
+  },
+  {
+   "fieldname": "remote_name",
+   "fieldtype": "Data",
+   "label": "Remote Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "units",
+   "fieldtype": "Table",
+   "label": "Units",
+   "options": "Principal Advisory Unit"
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-21 16:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Principal Management",
+ "name": "Principal Advisory",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "is_submittable": 1,
+ "permissions": [
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Service User",
+   "share": 1,
+   "write": 0
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Service Manager",
+   "share": 1,
+   "write": 0
+  }
+ ]
+}

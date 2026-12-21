@@ -145,7 +145,18 @@ PURPOSES = {
 	"Workshop Load Suggestion": (
 		"Records a suggested job count for one date. " "The count is a number of jobs. It is not an amount."
 	),
-	"Principal Settings": "The brand shown as the Principal Management desk icon name.",
+	"Principal Settings": (
+		"The brand shown as the Principal Management desk icon name, "
+		"and the connections to the principal site."
+	),
+	"Principal Order": (
+		"The dealer request to the principal. "
+		"Rates stay on the Purchase Order."
+	),
+	"Principal Advisory": "A recall, campaign, bulletin, or circular from the principal.",
+	"Principal Coverage Rule": "Coverage text for a vehicle make. The repair order keeps the coverage used on the job.",
+	"Principal Catalog Row": "An inbound make, model, variant, or item waiting for the desk to accept.",
+	"Principal Sync Log": "One handshake or sync attempt. The log stores no secret.",
 }
 
 MODULE_NOTES = {
@@ -154,7 +165,9 @@ MODULE_NOTES = {
 	"Service": "The workshop visit, from the appointment to the gate pass.",
 	"Spareparts": "Which part fits a vehicle. The quantity on hand stays on the Item.",
 	"Sales and Pricing": "Insurance companies and the name of a pricing approach.",
-	"Principal Management": "The vehicle make, the unit quantity for that make, and the brand on the desk icon.",
+	"Principal Management": (
+		"The dealer connection to the principal, with orders, advisories, and the brand on the desk icon."
+	),
 }
 
 CHECKS = {

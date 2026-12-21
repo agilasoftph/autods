@@ -78,9 +78,9 @@ Paper release is `paper_release_date` on Registration. `financing` and `vehicle_
 
 **Evidence:** Repair Order header field `warranty` links to Customer. `make_sales_invoice` can build a warranty payer invoice from charges. VINCheck (`autods/autods/doctype/vincheck`) stores a notice message and has no recall campaign parent.
 
-**Built slice (ADR-031):** Warranty Claim in Service. Fields are `vehicle_unit` (required, unit status Sold), `repair_order` (required, same unit), `sales_invoice` (optional link; no amount on the claim), and `status` Draft then Submitted. Series `WC-.YYYY.-`. The claim does not post a ledger. Warranty billing is still the Repair Order Sales Invoice.
+**Built slice (ADR-031, ADR-113):** Warranty Claim in Service. Fields are `vehicle_unit` (required, unit status Sold), `repair_order` (required, same unit), `sales_invoice` (optional link; no amount on the claim), and `status` Draft then Submitted. Series `WC-.YYYY.-`. The claim does not post a ledger. Warranty billing is still the Repair Order Sales Invoice. ADR-113 shows Repair Order `principal_decision` and company on the claim, and stores `remote_name` and `last_synced_on` after sync.
 
-Failure date, coverage, campaign, failed-part return, and principal decision live on Repair Order (`failure_date`, `coverage`, `campaign`, `failed_part_return`, `principal_decision`). Partial adds no amount. **Still open:** recall. VINCheck stays a shell.
+Failure date, coverage, campaign, failed-part return, and principal decision live on Repair Order (`failure_date`, `coverage`, `campaign`, `failed_part_return`, `principal_decision`). Partial adds no amount. ADR-113 lets a submitted recall open or create a Repair Order. VINCheck stays a shell.
 
 **Class:** ENHANCE the slice. CREATE the rest when those fields are decided.
 
@@ -126,6 +126,8 @@ Incoming registration is `incoming_registration` on Trade In. The transfer docum
 **Built slice (ADR-060):** Principal Management is the desk module. The desktop icon opens its sidebar and its 12-column workspace. The shortcuts and the card link Vehicle Make and Principal Target. Those DocTypes stay in Vehicle Sales. No new DocType. No amount. No dock button.
 
 **Built slice (ADR-110):** Principal Settings is a Single. Brand is the desk icon name. The existing icon record stays Principal Management.
+
+**Built slice (ADR-113):** Principal Management holds Principal Connection, Principal Order, Principal Advisory, Principal Coverage Rule, Principal Catalog Row, and Principal Sync Log. Connect uses HTTPS token auth. Auto-sync posts a submitted Warranty Claim and Principal Order, and pulls advisories, coverage, catalog rows, and Draft Principal Target quantity. Catalog Accept writes the existing master. Rates stay on Purchase Order. Warranty Claim stays in Service.
 
 **Class:** ENHANCE the slice. RETAIN the make master.
 

@@ -41,6 +41,16 @@ Status is Draft and Submitted.
 
 Sales Invoice. Warranty money stays on this Sales Invoice. This claim stores no amount and posts no ledger.
 
+Principal Decision is read only. Shown from the Repair Order. The decision is stored on that order.
+
+Company is read only. Shown from the Repair Order.
+
+Connection is read only. It is filled on this form.
+
+Remote Name is read only. It is filled on this form.
+
+Last Synced On is read only. It is filled on this form.
+
 ## Related
 
 Other pages for this form.

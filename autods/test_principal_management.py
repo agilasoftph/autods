@@ -120,10 +120,13 @@ class TestPrincipalManagement(unittest.TestCase):
 			for row in sidebar["items"]
 			if row["link_type"] == "DocType"
 		}
-		self.assertEqual(
-			linked,
-			{(name, "DocType", name) for name in LINKED} | {("Settings", "DocType", SETTINGS)},
-		)
+		self.assertTrue({(name, "DocType", name) for name in LINKED}.issubset(linked))
+		self.assertIn(("Settings", "DocType", SETTINGS), linked)
+		self.assertIn(("Principal Order", "DocType", "Principal Order"), linked)
+		self.assertIn(("Principal Advisory", "DocType", "Principal Advisory"), linked)
+		self.assertIn(("Principal Catalog Row", "DocType", "Principal Catalog Row"), linked)
+		self.assertIn(("Principal Sync Log", "DocType", "Principal Sync Log"), linked)
+		self.assertIn(("Purchase Order", "DocType", "Purchase Order"), linked)
 
 		page = _load(APP / "principal_management/workspace/principal_management/principal_management.json")
 		self.assertEqual(page["doctype"], "Workspace")
@@ -132,13 +135,15 @@ class TestPrincipalManagement(unittest.TestCase):
 		self.assertEqual(page["public"], 1)
 		self.assertEqual(page["standard"], 1)
 		shortcuts = {row["label"]: row["link_to"] for row in page["shortcuts"]}
-		self.assertEqual(shortcuts, {name: name for name in (*LINKED, SETTINGS)})
+		for name in (*LINKED, SETTINGS, "Principal Order", "Principal Advisory", "Principal Catalog Row"):
+			self.assertEqual(shortcuts[name], name)
 		card_links = [
 			row["link_to"]
 			for row in page["links"]
 			if row.get("type") == "Link" and row.get("link_type") == "DocType"
 		]
-		self.assertEqual(card_links, [*LINKED, SETTINGS])
+		for name in (*LINKED, SETTINGS, "Principal Order", "Purchase Order", "Principal Advisory"):
+			self.assertIn(name, card_links)
 		blocks = json.loads(page["content"])
 		rows = list(_rows(blocks))
 		self.assertTrue(rows)
@@ -156,19 +161,32 @@ class TestPrincipalManagement(unittest.TestCase):
 			self.assertEqual(meta["name"], name)
 			self.assertEqual(meta["module"], "Vehicle Sales")
 		sales = (APP / "vehicle_sales/workspace/vehicle_sales/vehicle_sales.json").read_text(encoding="utf-8")
-		self.assertNotIn("Principal Target", sales)
+		self.assertIn("Principal Target", sales)
 		self.assertFalse((APP / "desktop_icon/principal_target.json").exists())
 		doctypes = sorted(
 			path.name
 			for path in (APP / "principal_management/doctype").iterdir()
 			if path.is_dir() and (path / f"{path.name}.json").exists()
 		)
-		self.assertEqual(doctypes, ["principal_settings"])
+		self.assertEqual(
+			doctypes,
+			[
+				"principal_advisory",
+				"principal_advisory_unit",
+				"principal_catalog_row",
+				"principal_connection",
+				"principal_coverage_rule",
+				"principal_order",
+				"principal_order_item",
+				"principal_settings",
+				"principal_sync_log",
+			],
+		)
 		self.assertFalse(list(APP.glob("**/*dealer_management*")))
 		self.assertFalse(list(APP.glob("**/*commission*")))
-		self.assertFalse((APP / "principal_management/doctype/order_management").exists())
-		self.assertFalse((APP / "principal_management/doctype/advisory").exists())
 		self.assertFalse((APP / "principal_management/doctype/warranty_claim").exists())
+		claim = _load(APP / "service/doctype/warranty_claim/warranty_claim.json")
+		self.assertEqual(claim["module"], "Service")
 
 	def test_brand_is_the_desk_icon_name(self):
 		meta = _load(APP / "principal_management/doctype/principal_settings/principal_settings.json")
@@ -176,7 +194,9 @@ class TestPrincipalManagement(unittest.TestCase):
 		self.assertEqual(meta["module"], "Principal Management")
 		self.assertEqual(meta["issingle"], 1)
 		fields = {row["fieldname"]: row for row in meta["fields"]}
-		self.assertEqual(list(fields), ["brand"])
+		self.assertEqual(fields["brand"]["fieldname"], "brand")
+		self.assertIn("auto_sync", fields)
+		self.assertIn("connections", fields)
 		self.assertEqual(fields["brand"]["fieldtype"], "Data")
 		self.assertEqual(fields["brand"]["label"], "Brand")
 		self.assertEqual(fields["brand"]["default"], DEFAULT_DESK_ICON_NAME)
@@ -223,3 +243,4 @@ class TestPrincipalManagement(unittest.TestCase):
 			self.assertNotIn("## ADR-109 — Principal Settings brand", text)
 			self.assertIn("Principal Settings", text)
 			self.assertIn("brand", text)
+			self.assertIn("## ADR-113 — Principal Management connection", text)

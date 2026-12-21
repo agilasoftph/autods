@@ -286,3 +286,13 @@ ADR-110. Principal Settings holds Brand. The desk icon name is that brand. The e
 `python3 -m unittest autods.test_principal_management autods.test_desk_layout autods.test_desk_documentation`
 
 19 tests, 0 failures.
+
+## ADR-113 Principal Management connection
+
+Recorded 21 December 2026 (Asia/Manila).
+
+ADR-113. Principal Management connects to the principal ERPNext. Warranty Claim stays in Service. Principal Order stores no rate. Catalog Accept writes the existing master. Recall create leaves Repair Order company blank. No second ledger. No dock button. Offline test, no site. The tests read JSON and controller source and import `principal_sync_rules`, which does not import Frappe. Bench tests were not run. The feature is not marked complete.
+
+`python3 -m unittest autods.test_principal_management autods.principal_management.test_principal_sync autods.vehicle_sales.test_principal_target autods.service.test_warranty_claim autods.service.test_repair_order_facts autods.test_desk_layout autods.test_desk_documentation autods.test_connections_tabs autods.vehicle_sales.test_discount_approval autods.vehicle_sales.test_vin_decode autods.vehicle_sales.test_test_drive autods.vehicle_sales.test_assignment autods.vehicle_sales.test_pre_delivery_inspection autods.vehicle_sales.test_release_authorization autods.service.test_workshop_load_suggestion autods.spareparts.test_parts_demand_suggestion autods.service.test_customer_notice autods.service.test_next_pms autods.service.test_customer_portal autods.service.test_job_card_order_company autods.vehicle_sales.test_vehicle_unit_ownership autods.test_master_code_rename autods.service.test_warranty_details autods.service.test_warranty_claim_invoice_reconciliation`
+
+463 tests, 0 failures.
