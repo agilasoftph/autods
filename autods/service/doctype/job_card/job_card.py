@@ -15,6 +15,10 @@ from autods.service.job_card_order_company_rules import (
 	JobCardOrderCompanyError,
 	check_job_card_order_company,
 )
+from autods.service.job_card_order_unit_rules import (
+	JobCardOrderUnitError,
+	check_job_card_order_unit,
+)
 from autods.service.settings_default_rules import SettingsDefaultError, settings_default
 from autods.service.spareparts_company_rules import (
 	SparepartsCompanyError,
@@ -43,6 +47,7 @@ class JobCard(Document):
 		self.validate_unique_job_card_per_service_line()
 		validate_vehicle_job_card_conflict(self)
 		self._check_job_card_order_company()
+		self._check_job_card_order_unit()
 
 	def sync_expected_completion_from_repair_order(self):
 		if not self.repair_order:
@@ -163,6 +168,7 @@ class JobCard(Document):
 
 	def before_submit(self):
 		self._check_job_card_order_company()
+		self._check_job_card_order_unit()
 		self.mark_completed_for_close()
 
 	def on_submit(self):
@@ -191,6 +197,22 @@ class JobCard(Document):
 				bool(row),
 			)
 		except JobCardOrderCompanyError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_job_card_order_unit(self):
+		"""Reject a Repair Order that names another unit. Write nothing on the Job Card or the order."""
+		name = (self.repair_order or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Repair Order", name, ["vehicle_unit"], as_dict=True)
+		try:
+			check_job_card_order_unit(
+				name,
+				row.vehicle_unit if row else None,
+				self.vehicle_unit,
+				bool(row),
+			)
+		except JobCardOrderUnitError as exc:
 			frappe.throw(_(str(exc)))
 
 	def on_cancel(self):
