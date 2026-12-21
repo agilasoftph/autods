@@ -150,3 +150,9 @@ Insurance companies and the name of a pricing approach.
 - [Insurance Types Offered](/autods-docs/insurance-types-offered) — row on Insurance Company
 - [Pricing Strategy](/autods-docs/pricing-strategy)
 - [Sales and Pricing Settings](/autods-docs/sales-and-pricing-settings) (settings)
+
+## Principal Management
+
+The vehicle make, the unit quantity for that make, and the brand on the desk icon.
+
+- [Principal Settings](/autods-docs/principal-settings) (settings)

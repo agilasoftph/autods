@@ -3,13 +3,21 @@
 
 """Principal Management is the desk module for the existing principal records.
 
-ADR-060. Vehicle Make and Principal Target stay in Vehicle Sales. This file
-does not import Frappe.
+ADR-060. Vehicle Make and Principal Target stay in Vehicle Sales. ADR-109
+adds Principal Settings. Brand is the desk icon name. This file does not
+import Frappe.
 """
 
 import json
 import unittest
 from pathlib import Path
+
+from autods.principal_management.principal_settings_rules import (
+	DEFAULT_DESK_ICON_NAME,
+	PrincipalSettingsError,
+	desk_icon_name,
+	evaluate_brand,
+)
 
 APP = Path(__file__).resolve().parent
 MODULES = [
@@ -27,6 +35,7 @@ DOCKED = (
 	"Sales and Pricing",
 )
 LINKED = ("Vehicle Make", "Principal Target")
+SETTINGS = "Principal Settings"
 
 
 def _load(path):
@@ -66,7 +75,7 @@ class TestPrincipalManagement(unittest.TestCase):
 		self.assertNotIn("Principal Management", titles)
 		hooks = (APP / "hooks.py").read_text(encoding="utf-8")
 		self.assertNotIn("Principal Management", hooks)
-		self.assertNotIn("principal_management", hooks)
+		self.assertIn("autods.principal_management.desk_icon.apply_desk_icon_name", hooks)
 
 	def test_desk_icon_opens_the_sidebar(self):
 		icon = _load(APP / "desktop_icon/principal_management.json")
@@ -81,6 +90,19 @@ class TestPrincipalManagement(unittest.TestCase):
 		self.assertEqual(icon.get("parent_icon"), "")
 		self.assertNotIn("logo_url", icon)
 		self.assertNotEqual(icon.get("parent_icon"), "ERPNext")
+		self.assertFalse((APP / "desktop_icon/principal_settings.json").exists())
+		icons = list((APP / "desktop_icon").glob("*.json"))
+		self.assertEqual(
+			sorted(path.name for path in icons),
+			[
+				"autods.json",
+				"principal_management.json",
+				"sales_and_pricing.json",
+				"service.json",
+				"spareparts.json",
+				"vehicle_sales.json",
+			],
+		)
 
 	def test_sidebar_and_workspace_link_the_existing_records(self):
 		sidebar = _load(APP / "principal_management/sidebar/principal_management/principal_management.json")
@@ -98,7 +120,10 @@ class TestPrincipalManagement(unittest.TestCase):
 			for row in sidebar["items"]
 			if row["link_type"] == "DocType"
 		}
-		self.assertEqual(linked, {(name, "DocType", name) for name in LINKED})
+		self.assertEqual(
+			linked,
+			{(name, "DocType", name) for name in LINKED} | {("Settings", "DocType", SETTINGS)},
+		)
 
 		page = _load(APP / "principal_management/workspace/principal_management/principal_management.json")
 		self.assertEqual(page["doctype"], "Workspace")
@@ -107,13 +132,13 @@ class TestPrincipalManagement(unittest.TestCase):
 		self.assertEqual(page["public"], 1)
 		self.assertEqual(page["standard"], 1)
 		shortcuts = {row["label"]: row["link_to"] for row in page["shortcuts"]}
-		self.assertEqual(shortcuts, {name: name for name in LINKED})
+		self.assertEqual(shortcuts, {name: name for name in (*LINKED, SETTINGS)})
 		card_links = [
 			row["link_to"]
 			for row in page["links"]
 			if row.get("type") == "Link" and row.get("link_type") == "DocType"
 		]
-		self.assertEqual(card_links, list(LINKED))
+		self.assertEqual(card_links, [*LINKED, SETTINGS])
 		blocks = json.loads(page["content"])
 		rows = list(_rows(blocks))
 		self.assertTrue(rows)
@@ -133,9 +158,56 @@ class TestPrincipalManagement(unittest.TestCase):
 		sales = (APP / "vehicle_sales/workspace/vehicle_sales/vehicle_sales.json").read_text(encoding="utf-8")
 		self.assertNotIn("Principal Target", sales)
 		self.assertFalse((APP / "desktop_icon/principal_target.json").exists())
-		self.assertFalse((APP / "principal_management/doctype").exists())
+		doctypes = sorted(
+			path.name
+			for path in (APP / "principal_management/doctype").iterdir()
+			if path.is_dir() and (path / f"{path.name}.json").exists()
+		)
+		self.assertEqual(doctypes, ["principal_settings"])
 		self.assertFalse(list(APP.glob("**/*dealer_management*")))
 		self.assertFalse(list(APP.glob("**/*commission*")))
+		self.assertFalse((APP / "principal_management/doctype/order_management").exists())
+		self.assertFalse((APP / "principal_management/doctype/advisory").exists())
+		self.assertFalse((APP / "principal_management/doctype/warranty_claim").exists())
+
+	def test_brand_is_the_desk_icon_name(self):
+		meta = _load(APP / "principal_management/doctype/principal_settings/principal_settings.json")
+		self.assertEqual(meta["name"], SETTINGS)
+		self.assertEqual(meta["module"], "Principal Management")
+		self.assertEqual(meta["issingle"], 1)
+		fields = {row["fieldname"]: row for row in meta["fields"]}
+		self.assertEqual(list(fields), ["brand"])
+		self.assertEqual(fields["brand"]["fieldtype"], "Data")
+		self.assertEqual(fields["brand"]["label"], "Brand")
+		self.assertEqual(fields["brand"]["default"], DEFAULT_DESK_ICON_NAME)
+		self.assertEqual(fields["brand"]["reqd"], 1)
+		self.assertNotIn("amount", json.dumps(meta).lower())
+
+		self.assertEqual(desk_icon_name(None), DEFAULT_DESK_ICON_NAME)
+		self.assertEqual(desk_icon_name("  "), DEFAULT_DESK_ICON_NAME)
+		self.assertEqual(desk_icon_name(" Northwind "), "Northwind")
+		self.assertEqual(evaluate_brand("Northwind", ["Vehicle Sales", "Service"]), "Northwind")
+		with self.assertRaises(PrincipalSettingsError):
+			evaluate_brand("Service", ["Vehicle Sales", "Service"])
+
+		reader = (APP / "principal_management/desk_icon.py").read_text(encoding="utf-8")
+		self.assertIn('get_single_value("Principal Settings", "brand")', reader)
+		self.assertIn("desk_icon_name(brand)", reader)
+		self.assertIn('frappe.db.set_value("Desktop Icon", ICON, "label", name', reader)
+		self.assertIn("def read_desk_icon_name", reader)
+		controller = (
+			APP / "principal_management/doctype/principal_settings/principal_settings.py"
+		).read_text(encoding="utf-8")
+		self.assertIn("apply_desk_icon_name()", controller)
+		self.assertIn("evaluate_brand", controller)
+		patch = (APP / "patches/post_model_sync/apply_principal_desk_icon_brand.py").read_text(
+			encoding="utf-8"
+		)
+		self.assertIn("apply_desk_icon_name()", patch)
+		patches = (APP / "patches.txt").read_text(encoding="utf-8")
+		self.assertIn("autods.patches.post_model_sync.apply_principal_desk_icon_brand", patches)
+		hooks = (APP / "hooks.py").read_text(encoding="utf-8")
+		self.assertEqual(hooks.count("autods.principal_management.desk_icon.apply_desk_icon_name"), 2)
 
 	def test_adr_060_is_in_both_logs(self):
 		repo = APP.parent
@@ -147,3 +219,6 @@ class TestPrincipalManagement(unittest.TestCase):
 			self.assertIn("## ADR-060 — Principal Management", text)
 			self.assertIn("Vehicle Make", text)
 			self.assertIn("Principal Target", text)
+			self.assertIn("## ADR-109 — Principal Settings brand", text)
+			self.assertIn("Principal Settings", text)
+			self.assertIn("brand", text)

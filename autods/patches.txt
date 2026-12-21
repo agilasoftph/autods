@@ -28,3 +28,4 @@ autods.patches.post_model_sync.migrate_service_charge_qty_from_hours
 autods.patches.post_model_sync.remove_item_applicable_all_vehicle_units
 autods.patches.post_model_sync.set_vehicle_unit_ownership_ambiguous
 autods.patches.post_model_sync.sync_repair_order_status
+autods.patches.post_model_sync.apply_principal_desk_icon_brand

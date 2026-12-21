@@ -125,6 +125,8 @@ Incoming registration is `incoming_registration` on Trade In. The transfer docum
 
 **Built slice (ADR-060):** Principal Management is the desk module. The desktop icon opens its sidebar and its 12-column workspace. The shortcuts and the card link Vehicle Make and Principal Target. Those DocTypes stay in Vehicle Sales. No new DocType. No amount. No dock button.
 
+**Built slice (ADR-109):** Principal Settings is a Single. Brand is the desk icon name. The existing icon record stays Principal Management.
+
 **Class:** ENHANCE the slice. RETAIN the make master.
 
 ## CEX — customer experience
