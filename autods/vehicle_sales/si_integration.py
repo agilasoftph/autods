@@ -19,6 +19,10 @@ from autods.vehicle_sales.vehicle_sales_invoice_delivery_rules import (
 	InvoiceDeliveryError,
 	check_invoice_delivery,
 )
+from autods.vehicle_sales.vehicle_sales_invoice_delivery_unit_rules import (
+	InvoiceDeliveryUnitError,
+	check_invoice_delivery_unit,
+)
 from autods.vehicle_sales.vehicle_sales_invoice_order_rules import InvoiceOrderError, check_invoice_order
 from autods.vehicle_sales.vehicle_sales_invoice_order_unit_rules import (
 	InvoiceOrderUnitError,
@@ -121,6 +125,7 @@ def set_vehicle_links(doc, event=None):
 	_check_invoice_delivery(doc)
 	_check_invoice_unit(doc)
 	_check_invoice_order_unit(doc)
+	_check_invoice_delivery_unit(doc)
 
 
 def _check_invoice_order(doc):
@@ -200,6 +205,25 @@ def _check_invoice_order_unit(doc):
 		frappe.throw(_(str(exc)))
 
 
+def _check_invoice_delivery_unit(doc):
+	"""Reject a delivery that names another unit. Write nothing on the invoice or the delivery."""
+	if not _meta_has("Sales Invoice", "vehicle_delivery_note"):
+		return
+	name = (doc.get("vehicle_delivery_note") or "").strip()
+	if not name:
+		return
+	row = frappe.db.get_value("Vehicle Delivery Note", name, ["vehicle_unit"], as_dict=True)
+	try:
+		check_invoice_delivery_unit(
+			name,
+			row.vehicle_unit if row else None,
+			doc.get("vehicle_unit"),
+			bool(row),
+		)
+	except InvoiceDeliveryUnitError as exc:
+		frappe.throw(_(str(exc)))
+
+
 def on_si_submit(doc, event=None):
 	"""On submit: write the SI link onto Vehicle Unit / Vehicle Delivery Note and recompute VSO billing."""
 	if not _is_vehicle_sale(doc):
@@ -209,6 +233,7 @@ def on_si_submit(doc, event=None):
 	_check_invoice_delivery(doc)
 	_check_invoice_unit(doc)
 	_check_invoice_order_unit(doc)
+	_check_invoice_delivery_unit(doc)
 
 	# Update Vehicle Unit
 	if doc.get("vehicle_unit") and frappe.db.exists("Vehicle Unit", doc.vehicle_unit):
