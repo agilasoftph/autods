@@ -1140,3 +1140,13 @@ ADR-103 is the Sales Invoice order company. This record is ADR-104.
 A Sales Invoice that names a Vehicle Delivery Note checks that delivery before the invoice is saved and again before the invoice link is written on the unit or the delivery. A delivery whose stored company differs from the company already stored on the invoice cannot be invoiced for that company. An invoice with no Vehicle Delivery Note is left as it is. A blank company is not filled from the delivery or from the invoice. The check does not write a company, a delivery, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-105 — Sales Invoice unit company
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-104 is the Sales Invoice delivery company. This record is ADR-105.
+
+A Sales Invoice that names a Vehicle Unit checks that unit before the invoice is saved and again before the invoice link is written on the unit or the delivery. A customer-owned unit cannot be invoiced. A Dealership unit whose stored company differs from the company already stored on the invoice cannot be invoiced for that company. An invoice with no Vehicle Unit is left as it is. A repair invoice that is not a vehicle sale is left as it is. A blank ownership is not treated as Dealership. A blank company is not filled from the unit or from the invoice. The check does not write a company, a unit, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
