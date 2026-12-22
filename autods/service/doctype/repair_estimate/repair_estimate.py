@@ -6,6 +6,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils.data import cint, flt, getdate, today
 
+from autods.service.appointment_repair_order_rules import existing_appointment_repair_order
 from autods.service.charge_service_row import (
 	persist_charge_service_links,
 	resolve_charge_parent_service_links,
@@ -464,6 +465,9 @@ class RepairEstimate(Document):
 			frappe.throw(_("Only a Submitted or Approved estimate can be converted to a Repair Order"))
 		if self.repair_order:
 			frappe.throw(_("This estimate is already converted to Repair Order {0}").format(self.repair_order))
+		existing_order = self._existing_appointment_repair_order()
+		if existing_order:
+			frappe.throw(_("Repair Order already linked: {0}").format(existing_order))
 
 		ch = self.charges or []
 		if not ch:
@@ -619,10 +623,41 @@ class RepairEstimate(Document):
 		# Update estimate: status and link to RO
 		frappe.db.set_value("Repair Estimate", self.name, "status", "Converted to RO")
 		frappe.db.set_value("Repair Estimate", self.name, "repair_order", ro.name)
+		self._link_appointment_repair_order(ro.name)
 		frappe.db.commit()
 
 		frappe.msgprint(_("Repair Order {0} created from estimate").format(frappe.bold(ro.name)))
 		return ro.name
+
+	def _existing_appointment_repair_order(self):
+		"""Return a Repair Order the linked appointment already has. Write nothing."""
+		appointment_name = (self.service_appointment or "").strip()
+		if not appointment_name:
+			return None
+		appointment_order = frappe.db.get_value("Service Appointment", appointment_name, "repair_order")
+		order_names = []
+		if frappe.db.has_column("Repair Order", "service_appointment"):
+			order_names = frappe.get_all(
+				"Repair Order",
+				filters={"service_appointment": appointment_name, "docstatus": ["<", 2]},
+				pluck="name",
+				order_by="creation asc",
+				limit_page_length=20,
+			)
+		return existing_appointment_repair_order(appointment_order, None, order_names)
+
+	def _link_appointment_repair_order(self, repair_order):
+		"""Store the new Repair Order on the appointment when that link is still blank."""
+		appointment_name = (self.service_appointment or "").strip()
+		order_name = (repair_order or "").strip()
+		if not appointment_name or not order_name:
+			return
+		if not frappe.db.exists("Service Appointment", appointment_name):
+			return
+		current = frappe.db.get_value("Service Appointment", appointment_name, "repair_order")
+		if (current or "").strip():
+			return
+		frappe.db.set_value("Service Appointment", appointment_name, "repair_order", order_name)
 
 
 @frappe.whitelist()

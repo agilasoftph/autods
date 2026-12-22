@@ -27,7 +27,7 @@ Implemented slice (ADR-034, ADR-037, ADR-044): Registration links a Vehicle Unit
 Implemented path:
 
 1. Service Appointment (Scheduled, Confirmed, In Progress, Completed, No-show, Cancelled). Creating an estimate or a repair order requires the appointment to be submitted and Confirmed or In Progress, with customer and vehicle.
-2. Repair Estimate can load a Service Template into charges and can create a Repair Order.
+2. Repair Estimate can load a Service Template into charges and can create a Repair Order. That order is written onto the appointment. The appointment refuses a second Repair Order for the same visit.
 3. Repair Order validate sums charges into service, parts, sundry, and bill-type nets, and computes insurance collectibles from participation, depreciation, and other fee fields. Sales taxes use the ERPNext tax row validator when the import is available.
 4. Job cards are created from selected service lines (`create_job_cards_from_plan`). One card is tied to a service charge row.
 5. Gate Pass (Entry, Exit, Both) can be created from the repair order. Job Card validate checks an entry gate pass.

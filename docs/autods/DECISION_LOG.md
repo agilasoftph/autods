@@ -1269,3 +1269,13 @@ ADR-133 is the Gate Pass Job Card Repair Order on develop. ADR-132 is the Gate P
 A Spareparts Request that names a Job Card and a Repair Order checks that Job Card's Repair Order before the request is saved and again before submit. A Job Card whose stored Repair Order differs from the Repair Order already stored on the request cannot be used on a Spareparts Request for that Repair Order. A request with no Job Card is left as it is. A request with no Repair Order is left as it is. A blank Repair Order is not filled from the Job Card or from the request. The check does not write a Job Card, a Repair Order, a company, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-135 — One Repair Order per Service Appointment
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. This record is ADR-135. It closes GitHub issue 118.
+
+A Service Appointment keeps one Repair Order. Creating a Repair Order from a Repair Estimate writes that Repair Order onto the appointment when the appointment link is still blank. A second Repair Order from the same appointment is refused when the appointment already stores one, when the linked estimate already stores one, or when a Repair Order that is not cancelled already names the appointment. The desk hides Create Repair Order in those cases and offers Open Repair Order. The appointment Repair Order field is read only. A walk-in Repair Order with no appointment stays allowed. Existing duplicate orders are not rewritten. A blank appointment link is filled only when the estimate creates the order, or when the appointment later finds the order that already exists and then refuses a second create.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
