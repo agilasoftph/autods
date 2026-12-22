@@ -35,7 +35,7 @@ website_context = {
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/autods/css/autods.css"
+app_include_css = "/assets/autods/css/vehicle_unit_form.css"
 # app_include_js = "/assets/autods/js/autods.js"
 
 # include js, css files in header of web template
@@ -85,6 +85,7 @@ doctype_js = {
 	"Customer": "public/js/customer.js",
 	"Prospect": "public/js/prospect.js",
 	"Lead": "public/js/lead.js",
+	"Vehicle Unit": "public/js/vehicle_unit_form.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
