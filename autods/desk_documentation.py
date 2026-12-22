@@ -153,10 +153,7 @@ PURPOSES = {
 		"The brand shown as the Principal Management desk icon name, "
 		"and the connections to the principal site."
 	),
-	"Principal Order": (
-		"The dealer request to the principal. "
-		"Rates stay on the Purchase Order."
-	),
+	"Principal Order": ("The dealer request to the principal. " "Rates stay on the Purchase Order."),
 	"Principal Advisory": "A recall, campaign, bulletin, or circular from the principal.",
 	"Principal Coverage Rule": "Coverage text for a vehicle make. The repair order keeps the coverage used on the job.",
 	"Principal Catalog Row": "An inbound make, model, variant, or item waiting for the desk to accept.",
