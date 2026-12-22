@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Repair Estimate follows ADR-117.
+"""Repair Estimate follows ADR-119.
 
 This file reads the Repair Estimate controller source and imports
 ``estimate_appointment_company_rules``, which does not import Frappe.
@@ -108,7 +108,7 @@ class TestEstimateAppointmentCompanyController(unittest.TestCase):
 			self.assertNotIn(banned, check)
 		self.assertNotIn("estimate_appointment_company_rules", HOOKS_PY.read_text(encoding="utf-8"))
 
-	def test_adr_117_follows_the_vehicle_unit_gallery(self):
+	def test_adr_119_follows_the_principal_webhook(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
 			self.assertLess(text.index("## ADR-110"), text.index("## ADR-111"))
@@ -118,6 +118,8 @@ class TestEstimateAppointmentCompanyController(unittest.TestCase):
 			self.assertLess(text.index("## ADR-114"), text.index("## ADR-115"))
 			self.assertLess(text.index("## ADR-115"), text.index("## ADR-116"))
 			self.assertLess(text.index("## ADR-116"), text.index("## ADR-117"))
+			self.assertLess(text.index("## ADR-117"), text.index("## ADR-118"))
+			self.assertLess(text.index("## ADR-118"), text.index("## ADR-119"))
 			self.assertIn("## ADR-110 — Principal Settings brand", text)
 			self.assertIn("## ADR-111 — Sales Invoice delivery order", text)
 			self.assertIn("## ADR-112 — Job Card Repair Order company", text)
@@ -125,7 +127,9 @@ class TestEstimateAppointmentCompanyController(unittest.TestCase):
 			self.assertIn("## ADR-114 — Principal Management connection", text)
 			self.assertIn("## ADR-115 — Pre-Delivery Inspection checklist", text)
 			self.assertIn("## ADR-116 — Vehicle Unit photo gallery", text)
-			self.assertIn("## ADR-117 — Repair Estimate appointment company", text)
+			self.assertIn("## ADR-117 — Principal app API and webhook", text)
+			self.assertIn("## ADR-118 — Principal webhook replaces generic claim upsert", text)
+			self.assertIn("## ADR-119 — Repair Estimate appointment company", text)
 			self.assertIn("cannot be used on a Repair Estimate for", text)
 			self.assertIn("blank company is not filled", text)
 

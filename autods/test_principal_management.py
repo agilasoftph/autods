@@ -249,3 +249,7 @@ class TestPrincipalManagement(unittest.TestCase):
 			self.assertIn("## ADR-114 — Principal Management connection", text)
 			self.assertNotIn("## ADR-113 — Principal Management connection", text)
 			self.assertLess(text.index("## ADR-113"), text.index("## ADR-114"))
+			self.assertIn("## ADR-117 — Principal app API and webhook", text)
+			self.assertLess(text.index("## ADR-116"), text.index("## ADR-117"))
+			self.assertIn("## ADR-118 — Principal webhook replaces generic claim upsert", text)
+			self.assertLess(text.index("## ADR-117"), text.index("## ADR-118"))
