@@ -13,9 +13,7 @@ class SparepartsJobCardCompanyError(Exception):
 	"""This Job Card cannot be used on this Spareparts Request."""
 
 
-def check_spareparts_job_card_company(
-	job_card_name, job_card_company, request_company, job_card_found
-):
+def check_spareparts_job_card_company(job_card_name, job_card_company, request_company, job_card_found):
 	"""Raise SparepartsJobCardCompanyError when the named Job Card must not be used.
 
 	Return None when the request may continue. A blank Job Card name returns None.
