@@ -205,6 +205,7 @@ EXTRAS = {
 		"When the checklist is empty, the form loads every Delivery Checklist Item. "
 		"Load Checklist adds any master line that is not already on the inspection.",
 	),
+	"Service Appointment": ("Cancel asks for the reason.",),
 }
 
 
