@@ -1269,3 +1269,13 @@ ADR-133 is the Gate Pass Job Card Repair Order on develop. ADR-132 is the Gate P
 A Spareparts Request that names a Job Card and a Repair Order checks that Job Card's Repair Order before the request is saved and again before submit. A Job Card whose stored Repair Order differs from the Repair Order already stored on the request cannot be used on a Spareparts Request for that Repair Order. A request with no Job Card is left as it is. A request with no Repair Order is left as it is. A blank Repair Order is not filled from the Job Card or from the request. The check does not write a Job Card, a Repair Order, a company, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-145 — ShopFloor Schedule Job Card company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-130 is the ShopFloor Schedule Job Card Repair Order. ADR-112 is the Job Card Repair Order company. ADR-135 is the Repair Estimate Repair Order company on open pull request 332. ADR-136 is the Service Appointment Repair Order company on open pull request 333. ADR-137 is the Repair Order Vehicle Unit company on open pull request 334. ADR-138 is the Job Card Vehicle Unit company on open pull request 335. ADR-139 is the Warranty Claim Vehicle Unit company on open pull request 336. ADR-140 is the ShopFloor Schedule Vehicle Unit company on open pull request 337. ADR-141 is the Service Appointment Vehicle Unit company on open pull request 338. ADR-142 is the Repair Estimate Vehicle Unit company on open pull request 339. ADR-143 is the Gate Pass Vehicle Unit company on open pull request 341. ADR-144 is the Gate Pass Job Card company on open pull request 342. ShopFloor Schedule has no company field. This record is ADR-145.
+
+A ShopFloor Schedule that names a Job Card and a Repair Order checks that Job Card's stored company against that Repair Order's stored company before the schedule is saved and again before submit. A Job Card whose stored company differs from the Repair Order's stored company cannot be used on a ShopFloor Schedule for that company. A schedule with no Job Card is left as it is. A schedule with no Repair Order is left as it is. A blank company is not filled from the Job Card, the Repair Order, or the schedule. The check does not write a company, a Job Card, a Repair Order, or an amount. ShopFloor Schedule has no company field, so the companies this check reads are the companies already stored on the Job Card and the Repair Order.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
