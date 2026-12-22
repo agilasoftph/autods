@@ -108,12 +108,12 @@ class TestOrderUnitCompanyController(unittest.TestCase):
 			self.assertNotIn(banned, check)
 		self.assertNotIn("order_unit_company_rules", HOOKS_PY.read_text(encoding="utf-8"))
 
-	def test_adr_137_follows_the_spareparts_job_card_order(self):
+	def test_adr_137_follows_the_warranty_claim_unit_company(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
-			self.assertLess(text.index("## ADR-133"), text.index("## ADR-134"))
-			self.assertLess(text.index("## ADR-134"), text.index("## ADR-137"))
-			self.assertIn("## ADR-134 — Spareparts Request Job Card Repair Order", text)
+			self.assertLess(text.index("## ADR-134"), text.index("## ADR-139"))
+			self.assertLess(text.index("## ADR-139"), text.index("## ADR-137"))
+			self.assertIn("## ADR-139 — Warranty Claim Vehicle Unit company", text)
 			self.assertIn("## ADR-137 — Repair Order Vehicle Unit company", text)
 			self.assertIn("cannot be used on a Repair Order for", text)
 			self.assertIn("blank company is not filled", text)
