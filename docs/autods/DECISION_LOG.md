@@ -1270,6 +1270,16 @@ A Spareparts Request that names a Job Card and a Repair Order checks that Job Ca
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
+## ADR-135 — Repair Estimate Repair Order company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-133 is the Gate Pass Job Card Repair Order. ADR-124 is the Repair Order estimate company. This record is ADR-135.
+
+A Repair Estimate that names a Repair Order checks that order's company before the estimate is saved and again before submit. A Repair Order whose stored company differs from the company already stored on the estimate cannot be used on a Repair Estimate for that company. An estimate with no Repair Order is left as it is. A blank company is not filled from the Repair Order or from the estimate. The check does not write a company, a Repair Order, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
 ## ADR-139 — Warranty Claim Vehicle Unit company
 
 Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
