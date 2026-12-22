@@ -344,3 +344,13 @@ ADR-127. A cancelled Service Appointment can be amended. Amended From names the 
 `python3 -m unittest autods.service.test_service_appointment_amend autods.test_desk_documentation`
 
 14 tests, 0 failures.
+
+## ADR-128 Service Appointment cancel reason
+
+Recorded 22 December 2026 (Asia/Manila).
+
+ADR-128. Cancel of a submitted Service Appointment asks for Cancellation Reason, stores it, and shows it read only after cancel. A blank reason is rejected. The field stays hidden on draft and submitted appointments. No-show stays a separate status. No new DocType. No new field. Offline test, no site. The test reads the JSON, the controller, and the form script, and it imports `service_appointment_cancel_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_service_appointment_cancel`
+
+7 tests, 0 failures.

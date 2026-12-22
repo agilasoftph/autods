@@ -84,7 +84,7 @@ Repair Order names [Repair Order](/autods-docs/repair-order).
 
 Notes is filled on this form.
 
-Cancellation Reason is filled on this form.
+Cancellation Reason is shown after the appointment is cancelled. Cancel asks for the reason.
 
 Amended From is read only. It names [Service Appointment](/autods-docs/service-appointment).
 

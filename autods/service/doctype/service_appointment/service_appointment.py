@@ -14,6 +14,10 @@ from autods.service.service_appointment_amend_rules import (
 	amended_draft_cancellation_reason,
 	amended_draft_status,
 )
+from autods.service.service_appointment_cancel_rules import (
+	ServiceAppointmentCancelError,
+	cleaned_cancellation_reason,
+)
 from autods.service.service_appointment_utils import get_expected_completion_datetime
 from autods.service.vehicle_schedule_utils import validate_vehicle_service_appointment_conflict
 
@@ -60,8 +64,32 @@ class ServiceAppointment(Document):
 		if self.status == "Scheduled":
 			self.db_set("status", "Confirmed")
 
+	def before_cancel(self):
+		try:
+			self.cancellation_reason = cleaned_cancellation_reason(self.cancellation_reason)
+		except ServiceAppointmentCancelError as exc:
+			frappe.throw(_(str(exc)))
+
 	def on_cancel(self):
 		self.db_set("status", "Cancelled")
+
+	@frappe.whitelist()
+	def set_cancellation_reason(self, reason):
+		"""Store the cancellation reason on a submitted appointment before cancel.
+
+		Desk cancel sends only the document name, so the reason is written here
+		first. Cancel itself still requires that stored reason.
+		"""
+		if self.docstatus != 1:
+			frappe.throw(_("Only a submitted Service Appointment can be cancelled"))
+		self.check_permission("cancel")
+		try:
+			cleaned = cleaned_cancellation_reason(reason)
+		except ServiceAppointmentCancelError as exc:
+			frappe.throw(_(str(exc)))
+		self.db_set("cancellation_reason", cleaned)
+		self.cancellation_reason = cleaned
+		return cleaned
 
 	@frappe.whitelist()
 	def create_repair_estimate(self):

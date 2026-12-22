@@ -1358,3 +1358,11 @@ ADR-126 is the ShopFloor Schedule Job Card unit. This record is ADR-127.
 A cancelled Service Appointment can be amended. The form has Amended From, a read-only link to the cancelled appointment. Status and Cancellation Reason are not copied. A new amended draft starts as Scheduled, with a blank Cancellation Reason. Repair Estimate and Repair Order stay uncopied. The cancelled appointment stays cancelled. Submit of the replacement still moves Scheduled to Confirmed.
 
 No new DocType. One new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-128 — Service Appointment cancel reason
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-127 is the Service Appointment amend. ADR-125 is the Repair Order estimate unit. This record is ADR-128.
+
+A submitted Service Appointment is cancelled from Cancel. The desk asks for Cancellation Reason, stores that text, and then cancels. A blank reason is rejected. The field stays hidden on a draft and on a submitted appointment. After cancel, Cancellation Reason is shown read only, and status is Cancelled. No-show stays a separate status. No new DocType. No new field. `hooks.py` is not edited.
