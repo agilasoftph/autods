@@ -1556,3 +1556,13 @@ ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-133 is t
 A Gate Pass that names a Job Card and a Repair Order checks that Job Card's stored company against that Repair Order's stored company before the Gate Pass is saved and again before submit. A Job Card whose stored company differs from the Repair Order's stored company cannot be used on a Gate Pass for that company. A Gate Pass with no Job Card is left as it is. A Gate Pass with no Repair Order is left as it is. A blank company is not filled from the Job Card, the Repair Order, or the Gate Pass. The check does not write a company, a Job Card, a Repair Order, or an amount. Gate Pass has no company field, so the companies this check reads are the companies already stored on the Job Card and the Repair Order.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-140 — ShopFloor Schedule Vehicle Unit company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-129 is the ShopFloor Schedule Repair Order unit. ADR-126 is the ShopFloor Schedule Job Card unit. ADR-135 is the Repair Estimate Repair Order company on open pull request 332. ADR-136 is the Service Appointment Repair Order company on open pull request 333. ADR-137 is the Repair Order Vehicle Unit company on open pull request 334. ADR-138 is the Job Card Vehicle Unit company on open pull request 335. ADR-139 is the Warranty Claim Vehicle Unit company on open pull request 336. This record is ADR-140.
+
+A ShopFloor Schedule that names a Vehicle Unit and a Repair Order checks that unit's stored company against that Repair Order's stored company before the schedule is saved and again before submit. A Vehicle Unit whose stored company differs from the Repair Order's stored company cannot be used on a ShopFloor Schedule for that company. A schedule with no Vehicle Unit is left as it is. A schedule with no Repair Order is left as it is. A blank company is not filled from the Vehicle Unit, the Repair Order, or the schedule. The check does not write a company, a Vehicle Unit, a Repair Order, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
