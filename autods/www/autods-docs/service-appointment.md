@@ -28,6 +28,10 @@ Add the record, save it, and submit it.
 4. Save.
 5. Submit.
 
+### Also on this form
+
+Cancel asks for the reason.
+
 ## Dashboard
 
 Dashboard (dashboard_html) is shown on the form.

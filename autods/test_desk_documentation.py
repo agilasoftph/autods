@@ -262,6 +262,8 @@ class TestDeskDocumentation(unittest.TestCase):
 		self.assertIn("draft", spare_steps)
 		self.assertIn("the same company", spare_steps)
 		self.assertNotRegex(spare_steps, r"(?m)^\d+\. Submit\.")
+		appointment = pages["service-appointment.md"]
+		self.assertIn("Cancel asks for the reason.", procedure_text(appointment))
 		order = pages["repair-order.md"]
 		self.assertIn("**Repair Order is the workshop order.**", order)
 		self.assertIn("Draft, Submitted, Completed, and Cancelled", order)
