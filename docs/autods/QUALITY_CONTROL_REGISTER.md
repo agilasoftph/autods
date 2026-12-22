@@ -318,3 +318,13 @@ ADR-116. Vehicle Unit Details shows attachment photos on the left, with previous
 4 tests, 0 failures.
 
 Browser pass on a local Frappe 16 / ERPNext 16 desk: MRC1129 with photos, NOPHOTO placeholder, field save, gallery flip, lightbox, Add Photo, live attach and remove, Comments and Activity, and the other Vehicle Unit tabs. Bench integration tests were not run.
+
+## ADR-117 Principal app API and webhook
+
+Recorded 22 December 2026 (Asia/Manila).
+
+ADR-117. Principal Management publishes a least-privilege export and posts delivery and claim webhooks to a separate AutoDS Principal site. Principal Settings keeps Brand and adds Site Identifier and Dealer Code. A principal decision writes Repair Order `principal_decision`. A target writes a Draft Principal Target quantity. Warranty Claim stays in Service. No second ledger. Offline test, no site. The test imports `principal_export_rules`, which does not import Frappe. Bench tests were not run. The feature is not marked complete.
+
+`python3 -m unittest autods.principal_management.test_principal_export autods.principal_management.test_principal_sync autods.test_principal_management autods.test_desk_documentation`
+
+24 tests, 0 failures.

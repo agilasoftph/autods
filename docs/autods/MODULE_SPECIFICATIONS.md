@@ -129,6 +129,8 @@ Incoming registration is `incoming_registration` on Trade In. The transfer docum
 
 **Built slice (ADR-114):** Principal Management holds Principal Connection, Principal Order, Principal Advisory, Principal Coverage Rule, Principal Catalog Row, and Principal Sync Log. Connect uses HTTPS token auth. Auto-sync posts a submitted Warranty Claim and Principal Order, and pulls advisories, coverage, catalog rows, and Draft Principal Target quantity. Catalog Accept writes the existing master. Rates stay on Purchase Order. Warranty Claim stays in Service.
 
+**Built slice (ADR-117):** Principal Settings stores Site Identifier and Dealer Code. The dealer site publishes `get_export` and posts delivery and claim webhooks to a separate AutoDS Principal site. The principal writes a decision or a Draft Principal Target quantity through `receive`.
+
 **Class:** ENHANCE the slice. RETAIN the make master.
 
 ## CEX — customer experience

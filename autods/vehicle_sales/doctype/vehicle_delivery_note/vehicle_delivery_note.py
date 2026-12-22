@@ -67,6 +67,9 @@ class VehicleDeliveryNote(Document):
 				frappe.db.set_value("Vehicle Cost Ledger", ledger.name, "journal_entry", je)
 		self._update_vehicle_unit_links()
 		self._update_sales_order_status()
+		from autods.principal_management.principal_export import notify_delivery
+
+		notify_delivery(self.name)
 
 	def before_cancel(self):
 		finish_source_cancel(self._cancel_journal_entry, self._cancel_cost_ledger)
@@ -75,6 +78,9 @@ class VehicleDeliveryNote(Document):
 	def on_cancel(self):
 		self._unlink_from_vehicle_unit()
 		self._update_sales_order_status()
+		from autods.principal_management.principal_export import notify_delivery
+
+		notify_delivery(self.name)
 
 	def _set_currency_defaults(self):
 		if not self.currency and self.company:

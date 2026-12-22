@@ -1103,3 +1103,13 @@ Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECIS
 ADR-115 is the Pre-Delivery Inspection checklist. ADR-114 is the Principal Management connection. This record is ADR-116.
 
 The Vehicle Unit desk form keeps the same DocType fields, status strings Available, Reserved, Sold, and In Service, and the Vehicle Sales workspace link. Details shows attachment photos on the left, with previous, next, a larger view, and Add Photo. An empty gallery shows a car placeholder. The right side shows plate, status, a short make-model summary, and the existing fields in a Vehicle Information card. Comments and Activity stay under the form, full width. Specifications, Vehicle Sales, Configurations & Accessories, and Insurance stay as they are. No new DocType. No new field. The hidden Image field is filled from the first added photo when it is blank, so existing photo readers still find a picture. `hooks.py` loads the Vehicle Unit form script and stylesheet.
+
+## ADR-117 — Principal app API and webhook
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-116 is the Vehicle Unit photo gallery. ADR-114 is the Principal Management connection. This record is ADR-117.
+
+Principal Management talks to a separate site that runs the AutoDS Principal app. Principal Settings keeps `brand` and adds `site_identifier` and `dealer_code`. Those two values are typed. Company is still typed on each connection. Connect still uses HTTPS token auth and now also calls the principal ping method.
+
+The dealer site publishes `get_export`. The payload holds submitted or cancelled Vehicle Delivery Note and Warranty Claim rows only: name, docstatus, dates, chassis, make, Repair Order warranty facts. Customer contact, plate, cost, and ledger lines stay off. After a delivery or claim submit or cancel, Auto Sync posts that row to the principal webhook `receive_export`. The principal writes a decision or a target quantity through `receive`. A decision writes Repair Order `principal_decision`. A target writes a Draft Principal Target quantity. Warranty Claim stays in Service. Money stays on ERPNext documents. No second ledger. No dock button.
