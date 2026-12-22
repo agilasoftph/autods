@@ -99,10 +99,14 @@ class TestWarrantyClaimUnitCompanyController(unittest.TestCase):
 		source = CLAIM_PY.read_text(encoding="utf-8")
 		validate = _method(source, "validate")
 		self.assertIn("_check_warranty_claim_unit_company", validate)
-		self.assertLess(validate.index("_show_principal_fields"), validate.index("_check_warranty_claim_unit_company"))
+		self.assertLess(
+			validate.index("_show_principal_fields"), validate.index("_check_warranty_claim_unit_company")
+		)
 		submit = _method(source, "before_submit")
 		self.assertIn("_check_warranty_claim_unit_company", submit)
-		self.assertLess(submit.index("_show_principal_fields"), submit.index("_check_warranty_claim_unit_company"))
+		self.assertLess(
+			submit.index("_show_principal_fields"), submit.index("_check_warranty_claim_unit_company")
+		)
 		check = _method(source, "_check_warranty_claim_unit_company")
 		for banned in ("set_value", "get_user_default", "self.company =", "self.vehicle_unit ="):
 			self.assertNotIn(banned, check)
