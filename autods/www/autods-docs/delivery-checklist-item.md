@@ -8,7 +8,7 @@ no_cache: 1
 
 # Delivery Checklist Item
 
-**Delivery Checklist Item is a checklist line the delivery can tick.**
+**Delivery Checklist Item is a checklist line the delivery and the pre-delivery inspection can tick.**
 
 The desk opens the Delivery Checklist Item list to add or update the record.
 

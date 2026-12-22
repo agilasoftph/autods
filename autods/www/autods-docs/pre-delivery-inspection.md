@@ -10,7 +10,7 @@ no_cache: 1
 
 **Pre-Delivery Inspection is the inspection a salesperson fills before delivery.**
 
-The workshop inspection is Service Inspection.
+The workshop inspection is Service Inspection. The checklist is loaded from Delivery Checklist Item.
 
 ## Prerequisites
 
@@ -28,6 +28,10 @@ Add the record, save it, and submit it.
 4. Save.
 5. Submit.
 
+### Also on this form
+
+When the checklist is empty, the form loads every Delivery Checklist Item. Load Checklist adds any master line that is not already on the inspection.
+
 ## Fields
 
 Series is required. It is PDI-.YYYY.-.
@@ -40,8 +44,13 @@ Vehicle Unit is read only. Copied from the order. Plate, chassis, engine, and co
 
 Status is read only. It is Draft and Submitted.
 
+## Checklist
+
+Checklist names [Pre-Delivery Inspection Checklist](/autods-docs/pre-delivery-inspection-checklist).
+
 ## Related
 
 Other pages for this form.
 
+- [Pre-Delivery Inspection Checklist](/autods-docs/pre-delivery-inspection-checklist)
 - [AutoDS documentation index](/autods-docs)
