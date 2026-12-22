@@ -10,6 +10,10 @@ from frappe.model.document import Document
 from frappe.utils.data import get_time, getdate, today
 
 from autods.service.appointment_company_rules import appointment_company, child_company
+from autods.service.appointment_repair_order_company_rules import (
+	AppointmentRepairOrderCompanyError,
+	check_appointment_repair_order_company,
+)
 from autods.service.service_appointment_amend_rules import (
 	amended_draft_cancellation_reason,
 	amended_draft_status,
@@ -29,6 +33,10 @@ class ServiceAppointment(Document):
 		self.validate_expected_completion()
 		self.validate_time_range()
 		self.validate_vehicle_schedule()
+		self._check_appointment_repair_order_company()
+
+	def before_submit(self):
+		self._check_appointment_repair_order_company()
 
 	def _reset_amended_draft(self):
 		self.status = amended_draft_status(self.docstatus, self.amended_from, self.status)
@@ -59,6 +67,22 @@ class ServiceAppointment(Document):
 		if self.vehicle_unit:
 			self.plate_no = frappe.db.get_value("Vehicle Unit", self.vehicle_unit, "plate_no")
 		validate_vehicle_service_appointment_conflict(self)
+
+	def _check_appointment_repair_order_company(self):
+		"""Reject a Repair Order of another company. Write nothing on the appointment or the order."""
+		name = (self.repair_order or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Repair Order", name, ["company"], as_dict=True)
+		try:
+			check_appointment_repair_order_company(
+				name,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except AppointmentRepairOrderCompanyError as exc:
+			frappe.throw(_(str(exc)))
 
 	def on_submit(self):
 		if self.status == "Scheduled":
