@@ -1132,11 +1132,21 @@ A Repair Estimate that names a Service Appointment checks that appointment's com
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
+## ADR-120 — Repair Estimate appointment unit
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-119 is the Repair Estimate appointment company. ADR-113 is the Job Card Repair Order unit. This record is ADR-120.
+
+A Repair Estimate that names a Service Appointment checks that appointment's Vehicle Unit before the estimate is saved and again before submit. A Service Appointment whose stored Vehicle Unit differs from the Vehicle Unit already stored on the estimate cannot be used on a Repair Estimate for that Vehicle Unit. An estimate with no Service Appointment is left as it is. A blank unit is not filled from the Service Appointment or from the estimate. The check does not write a unit, a Service Appointment, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
 ## ADR-121 — Repair Order appointment company
 
 Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
 
-ADR-119 is the Repair Estimate appointment company. ADR-120 is the Repair Estimate appointment unit, recorded on open pull request 316. This record is ADR-121.
+ADR-119 is the Repair Estimate appointment company. ADR-120 is the Repair Estimate appointment unit. This record is ADR-121.
 
 A Repair Order that names a Service Appointment checks that appointment's company before the order is saved and again before submit. A Service Appointment whose stored company differs from the company already stored on the order cannot be used on a Repair Order for that company. An order with no Service Appointment is left as it is. A blank company is not filled from the Service Appointment or from the order. The check does not write a company, a Service Appointment, or an amount.
 

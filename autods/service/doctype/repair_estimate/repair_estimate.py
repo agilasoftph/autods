@@ -15,6 +15,10 @@ from autods.service.estimate_appointment_company_rules import (
 	EstimateAppointmentCompanyError,
 	check_estimate_appointment_company,
 )
+from autods.service.estimate_appointment_unit_rules import (
+	EstimateAppointmentUnitError,
+	check_estimate_appointment_unit,
+)
 from autods.service.service_appointment_utils import get_expected_completion_datetime
 
 # Service Manager and System Manager may approve. The Service Manager record
@@ -45,6 +49,7 @@ class RepairEstimate(Document):
 		if self.validity_date and self.estimate_date and getdate(self.validity_date) < getdate(self.estimate_date):
 			frappe.throw(_("Validity Date cannot be before Estimate Date"))
 		self._check_estimate_appointment_company()
+		self._check_estimate_appointment_unit()
 
 	def set_expected_completion_from_appointment(self):
 		if not self.service_appointment:
@@ -328,8 +333,25 @@ class RepairEstimate(Document):
 		except EstimateAppointmentCompanyError as exc:
 			frappe.throw(_(str(exc)))
 
+	def _check_estimate_appointment_unit(self):
+		"""Reject a Service Appointment of another Vehicle Unit. Write nothing on the estimate or the appointment."""
+		name = (self.service_appointment or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Service Appointment", name, ["vehicle_unit"], as_dict=True)
+		try:
+			check_estimate_appointment_unit(
+				name,
+				row.vehicle_unit if row else None,
+				self.vehicle_unit,
+				bool(row),
+			)
+		except EstimateAppointmentUnitError as exc:
+			frappe.throw(_(str(exc)))
+
 	def before_submit(self):
 		self._check_estimate_appointment_company()
+		self._check_estimate_appointment_unit()
 		if not self._charge_rows():
 			frappe.throw(_("Add at least one charge line before submitting the Repair Estimate."))
 
