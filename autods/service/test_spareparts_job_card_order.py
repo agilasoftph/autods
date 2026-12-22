@@ -50,7 +50,9 @@ class TestSparepartsRequestRemoved(unittest.TestCase):
 		self.assertNotIn('"Spareparts Request"', workspace)
 		self.assertNotIn('"Spareparts Request"', sidebar)
 		self.assertNotIn('"link_doctype": "Spareparts Request"', JOB_CARD_JSON.read_text(encoding="utf-8"))
-		self.assertNotIn('"link_doctype": "Spareparts Request"', REPAIR_ORDER_JSON.read_text(encoding="utf-8"))
+		self.assertNotIn(
+			'"link_doctype": "Spareparts Request"', REPAIR_ORDER_JSON.read_text(encoding="utf-8")
+		)
 		self.assertIn("Job Card Spareparts Request", JOB_CARD_JSON.read_text(encoding="utf-8"))
 		self.assertNotIn("spareparts_request", HOOKS_PY.read_text(encoding="utf-8"))
 
@@ -62,7 +64,9 @@ class TestSparepartsRequestRemoved(unittest.TestCase):
 		self.assertIn("ignore_permissions=True", source)
 		self.assertNotIn("material_request.submit", source)
 		self.assertIn('frappe.delete_doc("DocType", name, force=True, ignore_on_trash=True)', source)
-		self.assertLess(source.index("_copy_open_requests_to_material_request"), source.index("frappe.delete_doc"))
+		self.assertLess(
+			source.index("_copy_open_requests_to_material_request"), source.index("frappe.delete_doc")
+		)
 
 	def test_adr_135_follows_the_spareparts_request_job_card_repair_order(self):
 		for path in DECISION_LOGS:

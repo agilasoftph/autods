@@ -6,7 +6,6 @@
 import frappe
 from frappe.utils.data import getdate, nowdate
 
-
 SKIP_STATUSES = frozenset({"Cancelled", "Rejected"})
 
 
@@ -38,9 +37,7 @@ def _copy_open_requests_to_material_request():
 		status = (row.status or "").strip()
 		if status in SKIP_STATUSES:
 			continue
-		if has_spareparts_request and frappe.db.exists(
-			"Material Request", {"spareparts_request": row.name}
-		):
+		if has_spareparts_request and frappe.db.exists("Material Request", {"spareparts_request": row.name}):
 			continue
 		job_card = (row.job_card or "").strip()
 		if has_job_card and job_card and frappe.db.exists("Material Request", {"job_card": job_card}):
@@ -104,8 +101,6 @@ def _linked_company(row):
 
 
 def _delete_spareparts_request_link():
-	custom = frappe.db.exists(
-		"Custom Field", {"dt": "Material Request", "fieldname": "spareparts_request"}
-	)
+	custom = frappe.db.exists("Custom Field", {"dt": "Material Request", "fieldname": "spareparts_request"})
 	if custom:
 		frappe.delete_doc("Custom Field", custom, force=True, ignore_on_trash=True)
