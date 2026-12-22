@@ -102,7 +102,7 @@ Child tables have no permission rows. `issingle` is the Frappe single-document f
 | Spareparts | Parts Supersession | Main | No | `naming_series:` | System Manager | 10 | `autods/spareparts/doctype/parts_supersession/parts_supersession.json` |
 | Spareparts | Spareparts Settings | Single | No | `—` | System Manager | 10 | `autods/spareparts/doctype/spareparts_settings/spareparts_settings.json` |
 | Vehicle Sales | Compatible Vehicle Models | Child | No | `—` | — | 3 | `autods/vehicle_sales/doctype/compatible_vehicle_models/compatible_vehicle_models.json` |
-| Vehicle Sales | Delivery Checklist Item | Main | No | `field:code` | System Manager | 3 | `autods/vehicle_sales/doctype/delivery_checklist_item/delivery_checklist_item.json` |
+| Vehicle Sales | Delivery Checklist Item | Main | No | `field:code` | Sales User, System Manager | 3 | `autods/vehicle_sales/doctype/delivery_checklist_item/delivery_checklist_item.json` |
 | Vehicle Sales | Financing | Main | Yes | `naming_series:` | Sales User, System Manager | 6 | `autods/vehicle_sales/doctype/financing/financing.json` |
 | Vehicle Sales | Principal Target | Main | Yes | `naming_series:` | Sales User, System Manager | 5 | `autods/vehicle_sales/doctype/principal_target/principal_target.json` |
 | Vehicle Sales | Edition Features | Child | No | `—` | — | 2 | `autods/vehicle_sales/doctype/edition_features/edition_features.json` |
@@ -110,6 +110,7 @@ Child tables have no permission rows. `issingle` is the Frappe single-document f
 | Vehicle Sales | Trade In | Main | Yes | `naming_series:` | Sales User, System Manager | 9 | `autods/vehicle_sales/doctype/trade_in/trade_in.json` |
 | Vehicle Sales | Vehicle Accessory | Main | No | `field:accessory_code` | System Manager | 8 | `autods/vehicle_sales/doctype/vehicle_accessory/vehicle_accessory.json` |
 | Vehicle Sales | Vehicle Cost Ledger | Main | Yes | `naming_series:` | Accounts User, System Manager | 17 | `autods/vehicle_sales/doctype/vehicle_cost_ledger/vehicle_cost_ledger.json` |
+| Vehicle Sales | Pre-Delivery Inspection Checklist | Child | No | `—` | — | 4 | `autods/vehicle_sales/doctype/pre_delivery_inspection_checklist/pre_delivery_inspection_checklist.json` |
 | Vehicle Sales | Vehicle Delivery Checklist | Child | No | `—` | — | 4 | `autods/vehicle_sales/doctype/vehicle_delivery_checklist/vehicle_delivery_checklist.json` |
 | Vehicle Sales | Vehicle Delivery Note | Main | Yes | `naming_series:` | Sales User, Stock User, System Manager | 77 | `autods/vehicle_sales/doctype/vehicle_delivery_note/vehicle_delivery_note.json` |
 | Vehicle Sales | Vehicle Delivery Note Accessory | Child | No | `—` | — | 8 | `autods/vehicle_sales/doctype/vehicle_delivery_note_accessory/vehicle_delivery_note_accessory.json` |

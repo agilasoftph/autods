@@ -297,11 +297,21 @@ ADR-114. Principal Management connects to the principal ERPNext. Warranty Claim 
 
 463 tests, 0 failures.
 
-## ADR-115 Vehicle Unit photo gallery
+## ADR-115 Pre-Delivery Inspection checklist
 
 Recorded 22 December 2026 (Asia/Manila).
 
-ADR-115. Vehicle Unit Details shows attachment photos on the left, with previous, next, a larger view, and Add Photo. An empty gallery shows a car placeholder. Plate, status, summary, and the existing fields stay on the right. Comments and Activity stay under the form. Status strings stay Available, Reserved, Sold, and In Service. No new DocType. No new field.
+ADR-115. Pre-Delivery Inspection has a Checklist table loaded from Delivery Checklist Item. Sales User may read that master. The delivery checklist stays on Vehicle Delivery Note. Submit does not require every line ticked. No amount. Offline test, no site. The test reads the JSON, the controller, and the form script, and it imports `pre_delivery_inspection_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.test_principal_management autods.principal_management.test_principal_sync autods.vehicle_sales.test_principal_target autods.service.test_warranty_claim autods.service.test_repair_order_facts autods.test_desk_layout autods.test_desk_documentation autods.test_connections_tabs autods.vehicle_sales.test_discount_approval autods.vehicle_sales.test_vin_decode autods.vehicle_sales.test_test_drive autods.vehicle_sales.test_assignment autods.vehicle_sales.test_pre_delivery_inspection autods.vehicle_sales.test_release_authorization autods.service.test_workshop_load_suggestion autods.spareparts.test_parts_demand_suggestion autods.service.test_customer_notice autods.service.test_next_pms autods.service.test_customer_portal autods.service.test_job_card_order_company autods.vehicle_sales.test_vehicle_unit_ownership autods.test_master_code_rename autods.service.test_warranty_details autods.service.test_warranty_claim_invoice_reconciliation`
+
+473 tests, 0 failures.
+
+## ADR-116 Vehicle Unit photo gallery
+
+Recorded 22 December 2026 (Asia/Manila).
+
+ADR-116. Vehicle Unit Details shows attachment photos on the left, with previous, next, a larger view, and Add Photo. An empty gallery shows a car placeholder. Plate, status, summary, and the existing fields stay on the right. Comments and Activity stay under the form. Status strings stay Available, Reserved, Sold, and In Service. No new DocType. No new field.
 
 `python3 -m unittest autods.vehicle_sales.test_vehicle_unit_form`
 

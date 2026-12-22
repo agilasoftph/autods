@@ -1243,10 +1243,20 @@ Warranty Claim stays in Service. After submit, sync posts the claim, the Vehicle
 
 Vehicle Make and Principal Target stay in Vehicle Sales. Warranty Claim stays in Service. Money stays on ERPNext documents. No second ledger. No second Vehicle Unit. No second Warranty Claim. No dock button. No hardcoded brand. `hooks.py` adds the hourly sync job and the Repair Order and Job Card notice script.
 
-## ADR-115 — Vehicle Unit photo gallery
+## ADR-115 — Pre-Delivery Inspection checklist
 
 Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
 
-ADR-114 is the Principal Management connection. This record is ADR-115.
+ADR-047 is the Pre-Delivery Inspection field list. ADR-114 is the Principal Management connection. This record is ADR-115.
+
+Pre-Delivery Inspection gains a Checklist table. Each row is Pre-Delivery Inspection Checklist. The row names Delivery Checklist Item. Description is copied from that item and is read only. The salesperson ticks Checked and may write Remarks. When the table is empty, save and the form load every Delivery Checklist Item, ordered by code. Load Checklist adds a master line that is not already on the inspection. A blank item, a missing item, and a duplicate item are rejected. Submit does not require every line to be ticked. An empty master leaves the table empty. Sales User may read Delivery Checklist Item. Sales User may not create, write, or delete that master. System Manager keeps those rights.
+
+The delivery checklist, odometer reading, and gate pass stay on Vehicle Delivery Note. Service Inspection stays the workshop inspection. No checklist line is hardcoded. No Currency, percent, or amount. No new role. No new module. `hooks.py` is not edited. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row, and it does not create a Vehicle Delivery Note.
+
+## ADR-116 — Vehicle Unit photo gallery
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-115 is the Pre-Delivery Inspection checklist. ADR-114 is the Principal Management connection. This record is ADR-116.
 
 The Vehicle Unit desk form keeps the same DocType fields, status strings Available, Reserved, Sold, and In Service, and the Vehicle Sales workspace link. Details shows attachment photos on the left, with previous, next, a larger view, and Add Photo. An empty gallery shows a car placeholder. The right side shows plate, status, a short make-model summary, and the existing fields in a Vehicle Information card. Comments and Activity stay under the form, full width. Specifications, Vehicle Sales, Configurations & Accessories, and Insurance stay as they are. No new DocType. No new field. The hidden Image field is filled from the first added photo when it is blank, so existing photo readers still find a picture. `hooks.py` loads the Vehicle Unit form script and stylesheet.

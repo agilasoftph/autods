@@ -34,7 +34,7 @@ Job Card (Open, Work In Progress, On Hold, Completed, Cancelled), Service Appoin
 - Charges UI is `autods/public/js/charges_overview.js`, included for Repair Estimate, Repair Order, and Service Template.
 - Dates and times use `autods/public/js/service_datetime.js`.
 - `docs/ro_dashboard_css_style_guide.md` is the existing note for the repair dashboard CSS. New dashboard CSS follows that note rather than inventing a second palette in an assessment.
-- Vehicle Unit Details uses a photo gallery from the document attachments, then the existing fields. Status strings stay Available, Reserved, Sold, and In Service. The Vehicle Sales workspace still opens Vehicle Unit. See ADR-115.
+- Vehicle Unit Details uses a photo gallery from the document attachments, then the existing fields. Status strings stay Available, Reserved, Sold, and In Service. The Vehicle Sales workspace still opens Vehicle Unit. See ADR-116.
 
 ## Customer and salesperson fields
 
