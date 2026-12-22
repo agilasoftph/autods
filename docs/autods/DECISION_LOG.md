@@ -1085,3 +1085,11 @@ Principal Management holds the dealer connection to the principal ERPNext. Princ
 Warranty Claim stays in Service. After submit, sync posts the claim, the Vehicle Unit chassis (`code`), and the Repair Order warranty facts. Inbound sync writes only Repair Order `principal_decision`. The claim shows that decision and the Repair Order company. It stores no amount. Principal Order is the dealer request. Rates stay on Purchase Order. Create Purchase Order copies item and quantity. Rate comes from the buying Item Price when one exists, otherwise buying types the rate. Principal Advisory, Principal Coverage Rule, and Principal Catalog Row stage inbound records. Catalog Accept writes the existing make, model, variant, or Item and does not write `base_price`. A submitted recall may open or create a Repair Order with company left blank. Principal Target stays in Vehicle Sales. Inbound quantity writes a Draft.
 
 Vehicle Make and Principal Target stay in Vehicle Sales. Warranty Claim stays in Service. Money stays on ERPNext documents. No second ledger. No second Vehicle Unit. No second Warranty Claim. No dock button. No hardcoded brand. `hooks.py` adds the hourly sync job and the Repair Order and Job Card notice script.
+
+## ADR-115 — Vehicle Unit photo gallery
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-114 is the Principal Management connection. This record is ADR-115.
+
+The Vehicle Unit desk form keeps the same DocType fields, status strings Available, Reserved, Sold, and In Service, and the Vehicle Sales workspace link. Details shows attachment photos on the left, with previous, next, a larger view, and Add Photo. An empty gallery shows a car placeholder. The right side shows plate, status, a short make-model summary, and the existing fields in a Vehicle Information card. Comments and Activity stay under the form, full width. Specifications, Vehicle Sales, Configurations & Accessories, and Insurance stay as they are. No new DocType. No new field. The hidden Image field is filled from the first added photo when it is blank, so existing photo readers still find a picture. `hooks.py` loads the Vehicle Unit form script and stylesheet.
