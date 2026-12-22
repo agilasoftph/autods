@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Repair Order Service Appointment company check for ADR-121.
+"""Repair Order Service Appointment company check for ADR-123.
 
 This module does not import Frappe. It does not return a company to write on
 the order or the appointment. An order with no Service Appointment is left

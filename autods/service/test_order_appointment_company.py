@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Repair Order follows ADR-121.
+"""Repair Order follows ADR-123.
 
 This file reads the Repair Order controller source and imports
 ``order_appointment_company_rules``, which does not import Frappe.
@@ -108,16 +108,18 @@ class TestOrderAppointmentCompanyController(unittest.TestCase):
 			self.assertNotIn(banned, check)
 		self.assertNotIn("order_appointment_company_rules", HOOKS_PY.read_text(encoding="utf-8"))
 
-	def test_adr_121_follows_the_estimate_appointment_company(self):
+	def test_adr_123_follows_the_repair_order_appointment_unit(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
 			self.assertLess(text.index("## ADR-118"), text.index("## ADR-119"))
 			self.assertLess(text.index("## ADR-119"), text.index("## ADR-120"))
-			self.assertLess(text.index("## ADR-120"), text.index("## ADR-121"))
+			self.assertLess(text.index("## ADR-120"), text.index("## ADR-122"))
+			self.assertLess(text.index("## ADR-122"), text.index("## ADR-123"))
 			self.assertIn("## ADR-119 — Repair Estimate appointment company", text)
 			self.assertIn("## ADR-120 — Repair Estimate appointment unit", text)
-			self.assertIn("## ADR-121 — Repair Order appointment company", text)
-			self.assertIn("ADR-120 is the Repair Estimate appointment unit", text)
+			self.assertIn("## ADR-122 — Repair Order appointment unit", text)
+			self.assertIn("## ADR-123 — Repair Order appointment company", text)
+			self.assertIn("ADR-122 is the Repair Order appointment unit", text)
 			self.assertIn("cannot be used on a Repair Order for", text)
 			self.assertIn("blank company is not filled", text)
 
