@@ -134,7 +134,9 @@ class TestOrderAppointmentUnitController(unittest.TestCase):
 			self.assertIn("## ADR-119 — Repair Estimate appointment company", text)
 			self.assertIn("## ADR-120 — Repair Estimate appointment unit", text)
 			self.assertIn("## ADR-122 — Repair Order appointment unit", text)
-			self.assertIn("ADR-121 is the Repair Order appointment company", text)
+			self.assertIn("ADR-123 is the Repair Order appointment company", text)
+			self.assertIn("The Repair Order appointment company check is on develop", text)
+			self.assertNotIn("ADR-121 is the Repair Order appointment company", text)
 			self.assertIn("cannot be used on a Repair Order for that Vehicle Unit", text)
 			self.assertIn("blank unit is not filled", text)
 
