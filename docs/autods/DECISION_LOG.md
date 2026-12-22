@@ -1269,3 +1269,13 @@ ADR-133 is the Gate Pass Job Card Repair Order on develop. ADR-132 is the Gate P
 A Spareparts Request that names a Job Card and a Repair Order checks that Job Card's Repair Order before the request is saved and again before submit. A Job Card whose stored Repair Order differs from the Repair Order already stored on the request cannot be used on a Spareparts Request for that Repair Order. A request with no Job Card is left as it is. A request with no Repair Order is left as it is. A blank Repair Order is not filled from the Job Card or from the request. The check does not write a Job Card, a Repair Order, a company, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-141 — Service Appointment Vehicle Unit company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-135 through ADR-140 stay on open pull requests 332 through 337. This record is ADR-141.
+
+A Service Appointment that names a Vehicle Unit checks that unit's stored company before the appointment is saved and again before submit. A Vehicle Unit whose stored company differs from the company already stored on the appointment cannot be used on a Service Appointment for that company. An appointment with no Vehicle Unit is left as it is. A blank company is not filled from the Vehicle Unit or from the appointment. The check does not write a company, a Vehicle Unit, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
