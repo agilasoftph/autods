@@ -1298,3 +1298,13 @@ ADR-119 is the Repair Estimate appointment company. ADR-113 is the Job Card Repa
 A Repair Estimate that names a Service Appointment checks that appointment's Vehicle Unit before the estimate is saved and again before submit. A Service Appointment whose stored Vehicle Unit differs from the Vehicle Unit already stored on the estimate cannot be used on a Repair Estimate for that Vehicle Unit. An estimate with no Service Appointment is left as it is. A blank unit is not filled from the Service Appointment or from the estimate. The check does not write a unit, a Service Appointment, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-122 — Repair Order appointment unit
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-120 is the Repair Estimate appointment unit. ADR-121 is the Repair Order appointment company on the open Repair Order company pull request. This record is ADR-122.
+
+A Repair Order that names a Service Appointment checks that appointment's Vehicle Unit before the order is saved and again before submit. A Service Appointment whose stored Vehicle Unit differs from the Vehicle Unit already stored on the order cannot be used on a Repair Order for that Vehicle Unit. An order with no Service Appointment is left as it is. A blank unit is not filled from the Service Appointment or from the order. The check does not write a unit, a Service Appointment, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
