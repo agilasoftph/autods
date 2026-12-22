@@ -354,3 +354,14 @@ ADR-128. Cancel of a submitted Service Appointment asks for Cancellation Reason,
 `python3 -m unittest autods.service.test_service_appointment_cancel`
 
 7 tests, 0 failures.
+
+## ADR-149 Repair Estimate Repair Order unit
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-149. A Repair Estimate that names a Repair Order checks that Repair Order's Vehicle Unit on save and again before submit. A mismatch is rejected. A blank unit is not filled from the Repair Order. ADR-148 is taken by open pull request 349, so this change records ADR-149. Spareparts Request was left unchanged. Offline test, no site. The test reads the controller and the decision logs, and it imports `estimate_repair_order_unit_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_estimate_repair_order_unit`
+
+8 tests, 0 failures.
+
