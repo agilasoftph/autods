@@ -9,12 +9,21 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils.data import cint, get_datetime, get_time, getdate
 
+from autods.service.shopfloor_job_card_unit_rules import (
+	ShopFloorJobCardUnitError,
+	check_shopfloor_job_card_unit,
+)
+
 
 class ShopFloorSchedule(Document):
 	def validate(self):
 		self.validate_time_range()
 		self.validate_overlap_rules()
 		self.validate_work_area_capacity()
+		self._check_shopfloor_job_card_unit()
+
+	def before_submit(self):
+		self._check_shopfloor_job_card_unit()
 
 	def on_submit(self):
 		if self.status in (None, "", "Scheduled", "In Progress"):
@@ -24,6 +33,22 @@ class ShopFloorSchedule(Document):
 	def on_cancel(self):
 		frappe.db.set_value("ShopFloor Schedule", self.name, "status", "Cancelled")
 		self.status = "Cancelled"
+
+	def _check_shopfloor_job_card_unit(self):
+		"""Reject a Job Card of another Vehicle Unit. Write nothing on the schedule or the Job Card."""
+		name = (self.job_card or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Job Card", name, ["vehicle_unit"], as_dict=True)
+		try:
+			check_shopfloor_job_card_unit(
+				name,
+				row.vehicle_unit if row else None,
+				self.vehicle_unit,
+				bool(row),
+			)
+		except ShopFloorJobCardUnitError as exc:
+			frappe.throw(_(str(exc)))
 
 	def validate_time_range(self):
 		start_dt, end_dt = schedule_window(self)
