@@ -364,3 +364,13 @@ ADR-150. A Service Appointment that names a Repair Order checks that Repair Orde
 `python3 -m unittest autods.service.test_appointment_repair_order_unit`
 
 8 tests, 0 failures.
+
+## ADR-153 Service Appointment Repair Estimate company
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-153. A Service Appointment that names a Repair Estimate checks that Repair Estimate's company on save and again before submit. A mismatch is rejected. A blank company is not filled from the Repair Estimate. ADR-151 is taken by open pull request 352 and ADR-152 is taken by open pull request 353, so this change records ADR-153. Spareparts Request was left unchanged. Offline test, no site. The test reads the controller and the decision logs, and it imports `appointment_repair_estimate_company_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_appointment_repair_estimate_company`
+
+8 tests, 0 failures.
