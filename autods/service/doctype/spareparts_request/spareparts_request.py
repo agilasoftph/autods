@@ -11,6 +11,10 @@ from autods.service.spareparts_company_rules import (
 	check_warehouses,
 	service_company,
 )
+from autods.service.spareparts_job_card_order_rules import (
+	SparepartsJobCardOrderError,
+	check_spareparts_job_card_order,
+)
 from autods.service.template_charges import warehouse_state
 from autods.service.template_warehouse_rules import TemplateWarehouseError, check_charge_warehouses
 
@@ -22,6 +26,27 @@ class SparepartsRequest(Document):
 		if not self.requested_by:
 			self.requested_by = frappe.session.user
 		self._set_service_company()
+		self._check_spareparts_job_card_order()
+
+	def before_submit(self):
+		self._check_spareparts_job_card_order()
+
+	def _check_spareparts_job_card_order(self):
+		"""Reject a Job Card of another Repair Order. Write nothing on the request or the Job Card."""
+		job_card = (self.job_card or "").strip()
+		repair_order = (self.repair_order or "").strip()
+		if not job_card or not repair_order:
+			return
+		row = frappe.db.get_value("Job Card", job_card, ["repair_order"], as_dict=True)
+		try:
+			check_spareparts_job_card_order(
+				job_card,
+				row.repair_order if row else None,
+				repair_order,
+				bool(row),
+			)
+		except SparepartsJobCardOrderError as exc:
+			frappe.throw(_(str(exc)))
 
 	def _set_service_company(self):
 		try:
