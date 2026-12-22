@@ -1259,3 +1259,13 @@ ADR-131 is the Gate Pass Job Card unit on develop. ADR-130 is the ShopFloor Sche
 A Gate Pass that names a Job Card and a Repair Order checks that Job Card's Repair Order before the Gate Pass is saved and again before submit. A Job Card whose stored Repair Order differs from the Repair Order already stored on the Gate Pass cannot be used on a Gate Pass for that Repair Order. A Gate Pass with no Job Card is left as it is. A Gate Pass with no Repair Order is left as it is. A blank Repair Order is not filled from the Job Card or from the Gate Pass. The check does not write a Job Card, a Repair Order, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-134 — Spareparts Request Job Card Repair Order
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-133 is the Gate Pass Job Card Repair Order on develop. ADR-132 is the Gate Pass Repair Order unit. ADR-131 is the Gate Pass Job Card unit. This record is ADR-134.
+
+A Spareparts Request that names a Job Card and a Repair Order checks that Job Card's Repair Order before the request is saved and again before submit. A Job Card whose stored Repair Order differs from the Repair Order already stored on the request cannot be used on a Spareparts Request for that Repair Order. A request with no Job Card is left as it is. A request with no Repair Order is left as it is. A blank Repair Order is not filled from the Job Card or from the request. The check does not write a Job Card, a Repair Order, a company, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
