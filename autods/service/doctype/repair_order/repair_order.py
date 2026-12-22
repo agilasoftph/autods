@@ -25,6 +25,10 @@ from autods.service.order_estimate_company_rules import (
 	OrderEstimateCompanyError,
 	check_order_estimate_company,
 )
+from autods.service.order_estimate_unit_rules import (
+	OrderEstimateUnitError,
+	check_order_estimate_unit,
+)
 from autods.service.repair_order_rules import RepairOrderRulesError, check_repair_order_facts
 from autods.service.repair_order_status_rules import (
 	RepairOrderStatusError,
@@ -68,11 +72,13 @@ class RepairOrder(Document):
 		self._check_order_appointment_company()
 		self._check_order_appointment_unit()
 		self._check_order_estimate_company()
+		self._check_order_estimate_unit()
 
 	def before_submit(self):
 		self._check_order_appointment_company()
 		self._check_order_appointment_unit()
 		self._check_order_estimate_company()
+		self._check_order_estimate_unit()
 		require_entry_gate_pass(
 			vehicle_unit=self.vehicle_unit,
 			repair_order=self.name,
@@ -141,6 +147,22 @@ class RepairOrder(Document):
 				bool(row),
 			)
 		except OrderEstimateCompanyError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_order_estimate_unit(self):
+		"""Reject a Repair Estimate of another Vehicle Unit. Write nothing on the order or the estimate."""
+		name = (self.repair_estimate or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Repair Estimate", name, ["vehicle_unit"], as_dict=True)
+		try:
+			check_order_estimate_unit(
+				name,
+				row.vehicle_unit if row else None,
+				self.vehicle_unit,
+				bool(row),
+			)
+		except OrderEstimateUnitError as exc:
 			frappe.throw(_(str(exc)))
 
 	def set_expected_completion_from_appointment(self):

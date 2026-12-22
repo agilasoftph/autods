@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Service Appointment cancel asks for a reason. ADR-125.
+"""Service Appointment cancel asks for a reason. ADR-128.
 
 This file reads controller source, the DocType JSON, and the form script,
 and it imports ``service_appointment_cancel_rules``, which does not import
@@ -83,11 +83,12 @@ class TestServiceAppointmentCancel(unittest.TestCase):
 		docs = DOCS.read_text(encoding="utf-8")
 		self.assertIn("Cancel asks for the reason.", docs)
 
-	def test_adr_125_records_the_cancel_reason(self):
+	def test_adr_128_records_the_cancel_reason(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
-			self.assertIn("## ADR-125 — Service Appointment cancel reason", text)
-			self.assertLess(text.index("## ADR-124"), text.index("## ADR-125"))
+			self.assertIn("## ADR-128 — Service Appointment cancel reason", text)
+			self.assertLess(text.index("## ADR-127"), text.index("## ADR-128"))
+			self.assertIn("## ADR-125 — Repair Order estimate unit", text)
 			self.assertIn("## ADR-117 — Principal app API and webhook", text)
 
 

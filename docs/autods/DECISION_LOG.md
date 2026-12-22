@@ -1172,10 +1172,40 @@ A Repair Order that names a Repair Estimate checks that estimate's company befor
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
-## ADR-125 — Service Appointment cancel reason
+## ADR-125 — Repair Order estimate unit
 
 Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
 
-ADR-124 is the Repair Order estimate company. ADR-116 is the Vehicle Unit photo gallery. This record is ADR-125.
+ADR-122 is the Repair Order appointment unit. ADR-123 is the Repair Order appointment company. ADR-124 is the Repair Order estimate company. This record is ADR-125.
+
+A Repair Order that names a Repair Estimate checks that estimate's Vehicle Unit before the order is saved and again before submit. A Repair Estimate whose stored Vehicle Unit differs from the Vehicle Unit already stored on the order cannot be used on a Repair Order for that Vehicle Unit. An order with no Repair Estimate is left as it is. A blank unit is not filled from the Repair Estimate or from the order. The check does not write a unit, a Repair Estimate, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-126 — ShopFloor Schedule Job Card unit
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-125 is the Repair Order estimate unit on develop. ADR-113 is the Job Card Repair Order unit. ADR-124 is the Repair Order estimate company. This record is ADR-126.
+
+A ShopFloor Schedule that names a Job Card checks that Job Card's Vehicle Unit before the schedule is saved and again before submit. A Job Card whose stored Vehicle Unit differs from the Vehicle Unit already stored on the schedule cannot be used on a ShopFloor Schedule for that Vehicle Unit. A schedule with no Job Card is left as it is. A blank unit is not filled from the Job Card or from the schedule. The check does not write a unit, a Job Card, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-127 — Service Appointment amend
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-126 is the ShopFloor Schedule Job Card unit. This record is ADR-127.
+
+A cancelled Service Appointment can be amended. The form has Amended From, a read-only link to the cancelled appointment. Status and Cancellation Reason are not copied. A new amended draft starts as Scheduled, with a blank Cancellation Reason. Repair Estimate and Repair Order stay uncopied. The cancelled appointment stays cancelled. Submit of the replacement still moves Scheduled to Confirmed.
+
+No new DocType. One new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-128 — Service Appointment cancel reason
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-127 is the Service Appointment amend. ADR-125 is the Repair Order estimate unit. This record is ADR-128.
 
 A submitted Service Appointment is cancelled from Cancel. The desk asks for Cancellation Reason, stores that text, and then cancels. A blank reason is rejected. The field stays hidden on a draft and on a submitted appointment. After cancel, Cancellation Reason is shown read only, and status is Cancelled. No-show stays a separate status. No new DocType. No new field. `hooks.py` is not edited.
