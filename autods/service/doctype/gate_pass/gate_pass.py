@@ -5,6 +5,10 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from autods.service.gate_pass_job_card_unit_rules import (
+	GatePassJobCardUnitError,
+	check_gate_pass_job_card_unit,
+)
 from autods.service.gate_pass_utils import EXIT_STATUSES, is_exit_gate_pass, require_completed_job_cards_for_exit
 
 
@@ -12,6 +16,26 @@ class GatePass(Document):
 	def validate(self):
 		self.set_missing_vehicle_details()
 		self.validate_entry_exit_status()
+		self._check_gate_pass_job_card_unit()
+
+	def before_submit(self):
+		self._check_gate_pass_job_card_unit()
+
+	def _check_gate_pass_job_card_unit(self):
+		"""Reject a Job Card of another Vehicle Unit. Write nothing on the Gate Pass or the Job Card."""
+		name = (self.job_card or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Job Card", name, ["vehicle_unit"], as_dict=True)
+		try:
+			check_gate_pass_job_card_unit(
+				name,
+				row.vehicle_unit if row else None,
+				self.vehicle_unit,
+				bool(row),
+			)
+		except GatePassJobCardUnitError as exc:
+			frappe.throw(_(str(exc)))
 
 	def set_missing_vehicle_details(self):
 		if self.job_card:
