@@ -1456,3 +1456,13 @@ ADR-139 is the Warranty Claim Vehicle Unit company on develop. ADR-122 is the Re
 A Service Appointment that names a Repair Order checks that Repair Order's Vehicle Unit before the appointment is saved and again before submit. A Repair Order whose stored Vehicle Unit differs from the Vehicle Unit already stored on the appointment cannot be used on a Service Appointment for that Vehicle Unit. An appointment with no Repair Order is left as it is. A blank unit is not filled from the Repair Order or from the appointment. The check does not write a unit, a Repair Order, a company, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-142 — Repair Estimate Vehicle Unit company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-135 through ADR-141 stay on open pull requests 332 through 338. This record is ADR-142.
+
+A Repair Estimate that names a Vehicle Unit checks that unit's stored company before the estimate is saved and again before submit. A Vehicle Unit whose stored company differs from the company already stored on the estimate cannot be used on a Repair Estimate for that company. An estimate with no Vehicle Unit is left as it is. A blank company is not filled from the Vehicle Unit or from the estimate. The check does not write a company, a Vehicle Unit, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
