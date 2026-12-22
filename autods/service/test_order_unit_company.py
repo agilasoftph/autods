@@ -108,14 +108,18 @@ class TestOrderUnitCompanyController(unittest.TestCase):
 			self.assertNotIn(banned, check)
 		self.assertNotIn("order_unit_company_rules", HOOKS_PY.read_text(encoding="utf-8"))
 
-	def test_adr_137_follows_the_estimate_unit_company(self):
+	def test_adr_137_follows_the_appointment_repair_order_unit(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
 			self.assertLess(text.index("## ADR-134"), text.index("## ADR-135"))
-			self.assertLess(text.index("## ADR-150"), text.index("## ADR-142"))
-			self.assertLess(text.index("## ADR-142"), text.index("## ADR-137"))
+			self.assertLess(text.index("## ADR-135"), text.index("## ADR-138"))
+			self.assertLess(text.index("## ADR-142"), text.index("## ADR-147"))
+			self.assertLess(text.index("## ADR-147"), text.index("## ADR-150"))
+			self.assertLess(text.index("## ADR-150"), text.index("## ADR-137"))
 			self.assertIn("## ADR-135 — Repair Estimate Repair Order company", text)
+			self.assertIn("## ADR-138 — Job Card Vehicle Unit company", text)
 			self.assertIn("## ADR-142 — Repair Estimate Vehicle Unit company", text)
+			self.assertIn("## ADR-147 — Spareparts Request Repair Order company", text)
 			self.assertIn("## ADR-150 — Service Appointment Repair Order unit", text)
 			self.assertIn("## ADR-137 — Repair Order Vehicle Unit company", text)
 			self.assertIn("cannot be used on a Repair Order for", text)
