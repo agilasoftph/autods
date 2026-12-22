@@ -1426,3 +1426,15 @@ ADR-133 is the Gate Pass Job Card Repair Order on develop. ADR-132 is the Gate P
 A Spareparts Request that names a Job Card and a Repair Order checks that Job Card's Repair Order before the request is saved and again before submit. A Job Card whose stored Repair Order differs from the Repair Order already stored on the request cannot be used on a Spareparts Request for that Repair Order. A request with no Job Card is left as it is. A request with no Repair Order is left as it is. A blank Repair Order is not filled from the Job Card or from the request. The check does not write a Job Card, a Repair Order, a company, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-135 — Workshop parts demand uses Material Request
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-075 is the Spareparts Request company. Issue 110 asked to delete Spareparts Request because Material Request already asks stock for the parts. This record is ADR-135. The user approved that removal.
+
+Workshop parts demand is a Material Request. Job Card `create_material_request` stays the workshop path. Spareparts Request and Spareparts Request Item are removed. Job Card Spareparts Request stays: those rows are the Job Card parts list that Material Request and Stock Entry update. Service navigation points at Material Request in place of Spareparts Request. Repair Order and Job Card no longer link Spareparts Request.
+
+Migrate copies an open Spareparts Request that still has items onto a draft Material Request of type Material Issue, unless that request is Cancelled or Rejected, a Material Request already names that Spareparts Request, or a Material Request already names the same Job Card. The copy does not submit the Material Request and does not issue stock. Then the Spareparts Request DocTypes are deleted. ADR-075 and ADR-134 stay as the earlier Spareparts Request rules.
+
+No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

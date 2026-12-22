@@ -253,11 +253,6 @@
    "link_fieldname": "job_card"
   },
   {
-   "group": "Reference",
-   "link_doctype": "Spareparts Request",
-   "link_fieldname": "job_card"
-  },
-  {
    "group": "Cost",
    "link_doctype": "Vehicle Cost Ledger",
    "link_fieldname": "voucher_no"

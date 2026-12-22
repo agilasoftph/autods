@@ -44,7 +44,7 @@ Implemented path:
 1. Item is the part. Compatibility rows restrict make, model, variant, transmission, and year.
 2. `get_compatible_parts` and `is_part_compatible` are the whitelisted lookups.
 3. Supersession records an original part, a replacement, a type, and dates.
-4. Workshop demand becomes a Material Request from the job card or from Spareparts Request.`make_material_request`.
+4. Workshop demand becomes a Material Request from the job card.
 5. Counter sale uses ERPNext Quotation, Sales Order, Delivery Note, and Sales Invoice. Those documents allow items that are not vehicle-tagged.
 
 **Target:** backorder and min/max specified against ERPNext reorder rules before any new DocType.

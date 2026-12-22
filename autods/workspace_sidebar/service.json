@@ -104,8 +104,8 @@
    "icon": "",
    "indent": 0,
    "keep_closed": 0,
-   "label": "Spareparts Request",
-   "link_to": "Spareparts Request",
+   "label": "Material Request",
+   "link_to": "Material Request",
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link"

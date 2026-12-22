@@ -354,3 +354,13 @@ ADR-128. Cancel of a submitted Service Appointment asks for Cancellation Reason,
 `python3 -m unittest autods.service.test_service_appointment_cancel`
 
 7 tests, 0 failures.
+
+## ADR-135 Workshop parts demand uses Material Request
+
+Recorded 22 December 2026 (Asia/Manila).
+
+ADR-135. Spareparts Request and Spareparts Request Item are removed. Workshop parts demand stays on Material Request. Job Card `create_material_request` stays. Job Card Spareparts Request stays. Service navigation points at Material Request. Migrate copies an open Spareparts Request with items onto a draft Material Request, then deletes the Spareparts Request DocTypes. The copy does not submit the Material Request and does not issue stock. Offline test, no site. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.test_principal_management autods.principal_management.test_principal_sync autods.vehicle_sales.test_principal_target autods.service.test_warranty_claim autods.service.test_repair_order_facts autods.test_desk_layout autods.test_desk_documentation autods.test_connections_tabs autods.vehicle_sales.test_discount_approval autods.vehicle_sales.test_vin_decode autods.vehicle_sales.test_test_drive autods.vehicle_sales.test_assignment autods.vehicle_sales.test_pre_delivery_inspection autods.vehicle_sales.test_release_authorization autods.service.test_workshop_load_suggestion autods.spareparts.test_parts_demand_suggestion autods.service.test_customer_notice autods.service.test_next_pms autods.service.test_customer_portal autods.service.test_job_card_order_company autods.vehicle_sales.test_vehicle_unit_ownership autods.test_master_code_rename autods.service.test_warranty_details autods.service.test_warranty_claim_invoice_reconciliation autods.service.test_spareparts_job_card_order autods.service.test_spareparts_company autods.service.test_template_warehouse autods.service.test_job_card_material_request autods.vehicle_sales.test_sales_reporting`
+
+503 tests, 0 failures.

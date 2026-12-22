@@ -56,7 +56,6 @@ Document events, not whitelisted, in `hooks.py`: Item validate, Purchase Order v
 | `job_card.complete_job_card` | Job Card |
 | `service_inspection.load_from_template` | Inspection |
 | `shopfloor_schedule.get_events` | Calendar |
-| `spareparts_request.make_material_request` | Spareparts Request |
 
 Link queries in `autods/service/queries.py`: `repair_type_link_query`, `charges_item_link_query`, `spareparts_item_link_query`.
 
