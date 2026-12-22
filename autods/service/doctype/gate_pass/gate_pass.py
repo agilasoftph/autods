@@ -5,6 +5,10 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from autods.service.gate_pass_job_card_order_rules import (
+	GatePassJobCardOrderError,
+	check_gate_pass_job_card_order,
+)
 from autods.service.gate_pass_job_card_unit_rules import (
 	GatePassJobCardUnitError,
 	check_gate_pass_job_card_unit,
@@ -17,9 +21,11 @@ class GatePass(Document):
 		self.set_missing_vehicle_details()
 		self.validate_entry_exit_status()
 		self._check_gate_pass_job_card_unit()
+		self._check_gate_pass_job_card_order()
 
 	def before_submit(self):
 		self._check_gate_pass_job_card_unit()
+		self._check_gate_pass_job_card_order()
 
 	def _check_gate_pass_job_card_unit(self):
 		"""Reject a Job Card of another Vehicle Unit. Write nothing on the Gate Pass or the Job Card."""
@@ -35,6 +41,23 @@ class GatePass(Document):
 				bool(row),
 			)
 		except GatePassJobCardUnitError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_gate_pass_job_card_order(self):
+		"""Reject a Job Card of another Repair Order. Write nothing on the Gate Pass or the Job Card."""
+		job_card = (self.job_card or "").strip()
+		repair_order = (self.repair_order or "").strip()
+		if not job_card or not repair_order:
+			return
+		row = frappe.db.get_value("Job Card", job_card, ["repair_order"], as_dict=True)
+		try:
+			check_gate_pass_job_card_order(
+				job_card,
+				row.repair_order if row else None,
+				repair_order,
+				bool(row),
+			)
+		except GatePassJobCardOrderError as exc:
 			frappe.throw(_(str(exc)))
 
 	def set_missing_vehicle_details(self):

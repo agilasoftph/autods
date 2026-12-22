@@ -1396,3 +1396,13 @@ ADR-130 is the ShopFloor Schedule Job Card Repair Order on develop. ADR-126 is t
 A Gate Pass that names a Job Card checks that Job Card's Vehicle Unit before the Gate Pass is saved and again before submit. A Job Card whose stored Vehicle Unit differs from the Vehicle Unit already stored on the Gate Pass cannot be used on a Gate Pass for that Vehicle Unit. A Gate Pass with no Job Card is left as it is. A blank unit is not filled from the Job Card or from the Gate Pass. The check does not write a unit, a Job Card, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-133 — Gate Pass Job Card Repair Order
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-131 is the Gate Pass Job Card unit on develop. ADR-130 is the ShopFloor Schedule Job Card Repair Order. ADR-132 is the Gate Pass Repair Order unit on open pull request 329. This record is ADR-133.
+
+A Gate Pass that names a Job Card and a Repair Order checks that Job Card's Repair Order before the Gate Pass is saved and again before submit. A Job Card whose stored Repair Order differs from the Repair Order already stored on the Gate Pass cannot be used on a Gate Pass for that Repair Order. A Gate Pass with no Job Card is left as it is. A Gate Pass with no Repair Order is left as it is. A blank Repair Order is not filled from the Job Card or from the Gate Pass. The check does not write a Job Card, a Repair Order, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
