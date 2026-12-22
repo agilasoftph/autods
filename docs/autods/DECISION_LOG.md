@@ -1121,3 +1121,13 @@ Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECIS
 ADR-117 is the principal app API and webhook. This record is ADR-118.
 
 A successful Connect now requires the AutoDS Principal ping method, so the remote site is that app. Warranty Claim submit posts the least-privilege webhook. It does not upsert a generic remote claim DocType. Hourly Auto Sync posts the current export, grouped by company and make. `get_export` may return empty delivery and claim lists so the principal site can pull. Principal Order sync stays on ADR-114. Warranty Claim stays in Service. No second ledger. No dock button.
+
+## ADR-119 — Repair Estimate appointment company
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-110 is the Principal Settings brand. ADR-111 is the Sales Invoice delivery order. ADR-112 is the Job Card Repair Order company. ADR-113 is the Job Card Repair Order unit. ADR-114 is the Principal Management connection. ADR-115 is the Pre-Delivery Inspection checklist. ADR-116 is the Vehicle Unit photo gallery. ADR-117 is the principal app API and webhook. ADR-118 is the principal webhook that replaces the generic claim upsert. This record is ADR-119.
+
+A Repair Estimate that names a Service Appointment checks that appointment's company before the estimate is saved and again before submit. A Service Appointment whose stored company differs from the company already stored on the estimate cannot be used on a Repair Estimate for that company. An estimate with no Service Appointment is left as it is. A blank company is not filled from the Service Appointment or from the estimate. The check does not write a company, a Service Appointment, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

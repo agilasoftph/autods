@@ -11,6 +11,10 @@ from autods.service.charge_service_row import (
 	resolve_charge_parent_service_links,
 	validate_charge_service_links,
 )
+from autods.service.estimate_appointment_company_rules import (
+	EstimateAppointmentCompanyError,
+	check_estimate_appointment_company,
+)
 from autods.service.service_appointment_utils import get_expected_completion_datetime
 
 # Service Manager and System Manager may approve. The Service Manager record
@@ -40,6 +44,7 @@ class RepairEstimate(Document):
 		self.validate_charges()
 		if self.validity_date and self.estimate_date and getdate(self.validity_date) < getdate(self.estimate_date):
 			frappe.throw(_("Validity Date cannot be before Estimate Date"))
+		self._check_estimate_appointment_company()
 
 	def set_expected_completion_from_appointment(self):
 		if not self.service_appointment:
@@ -307,7 +312,24 @@ class RepairEstimate(Document):
 			frappe.PermissionError,
 		)
 
+	def _check_estimate_appointment_company(self):
+		"""Reject a Service Appointment of another company. Write nothing on the estimate or the appointment."""
+		name = (self.service_appointment or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Service Appointment", name, ["company"], as_dict=True)
+		try:
+			check_estimate_appointment_company(
+				name,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except EstimateAppointmentCompanyError as exc:
+			frappe.throw(_(str(exc)))
+
 	def before_submit(self):
+		self._check_estimate_appointment_company()
 		if not self._charge_rows():
 			frappe.throw(_("Add at least one charge line before submitting the Repair Estimate."))
 
