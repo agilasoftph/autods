@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""ShopFloor Schedule Repair Order unit check for ADR-128.
+"""ShopFloor Schedule Repair Order unit check for ADR-129.
 
 This module does not import Frappe. It does not return a unit to write on
 the schedule or the Repair Order. A schedule with no Repair Order is left alone.

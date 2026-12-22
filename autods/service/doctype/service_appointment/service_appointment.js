@@ -13,12 +13,70 @@ function autods_set_repair_type_query(frm) {
 	});
 }
 
+function autods_show_cancellation_reason(frm) {
+	frm.toggle_display('cancellation_reason', frm.doc.docstatus === 2);
+	frm.set_df_property('cancellation_reason', 'read_only', 1);
+}
+
+function autods_collect_cancellation_reason(frm) {
+	if (frm.doc.docstatus !== 1) {
+		return;
+	}
+	if ((frm.doc.cancellation_reason || '').trim()) {
+		return;
+	}
+	frappe.dom.unfreeze();
+	return new Promise(function(resolve, reject) {
+		var submitted = false;
+		var dialog = frappe.prompt(
+			[
+				{
+					fieldname: 'cancellation_reason',
+					fieldtype: 'Small Text',
+					label: __('Cancellation Reason'),
+					reqd: 1,
+				},
+			],
+			function(values) {
+				submitted = true;
+				frm.call({
+					doc: frm.doc,
+					method: 'set_cancellation_reason',
+					args: { reason: values.cancellation_reason },
+					callback: function(r) {
+						if (r.exc) {
+							frappe.validated = false;
+							reject();
+							return;
+						}
+						frm.doc.cancellation_reason = r.message || values.cancellation_reason;
+						resolve();
+					},
+					error: function() {
+						frappe.validated = false;
+						reject();
+					},
+				});
+			},
+			__('Cancel Service Appointment'),
+			__('Cancel Appointment')
+		);
+		dialog.onhide = function() {
+			if (!submitted) {
+				frappe.validated = false;
+				reject();
+			}
+		};
+	});
+}
+
 frappe.ui.form.on('Service Appointment', {
 	setup: function(frm) {
 		autods_set_repair_type_query(frm);
 	},
 	refresh: function(frm) {
 		autods_set_repair_type_query(frm);
+		autods_show_cancellation_reason(frm);
 
 		if (frm.doc.__islocal) return;
 
@@ -82,5 +140,8 @@ frappe.ui.form.on('Service Appointment', {
 	},
 	appointment_date: function(frm) {
 		// Optional: set default start/end time for new appointments
+	},
+	before_cancel: function(frm) {
+		return autods_collect_cancellation_reason(frm);
 	}
 });

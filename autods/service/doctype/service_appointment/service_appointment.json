@@ -205,10 +205,12 @@
    "label": "Notes"
   },
   {
+   "depends_on": "eval:doc.docstatus==2",
    "fieldname": "cancellation_reason",
    "fieldtype": "Small Text",
    "label": "Cancellation Reason",
-   "no_copy": 1
+   "no_copy": 1,
+   "read_only": 1
   },
   {
    "fieldname": "amended_from",
@@ -276,7 +278,7 @@
    "link_fieldname": "service_appointment"
   }
  ],
- "modified": "2026-07-01 11:56:01.500881",
+ "modified": "2026-12-22 18:11:00.000000",
  "modified_by": "ejay.sambrano@agilasoft.com",
  "module": "Service",
  "name": "Service Appointment",
