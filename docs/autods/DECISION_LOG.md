@@ -1370,11 +1370,21 @@ A Service Appointment that names a Repair Order checks that Repair Order's compa
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
+## ADR-148 — Warranty Claim Repair Order company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-136 is the Service Appointment Repair Order company on develop. ADR-153 is the Service Appointment Repair Estimate company. ADR-152 is the Service Appointment Repair Estimate unit. ADR-149 is the Repair Estimate Repair Order unit. ADR-147 is the Spareparts Request Repair Order company. ADR-142 is the Repair Estimate Vehicle Unit company. ADR-138 is the Job Card Vehicle Unit company. ADR-135 is the Repair Estimate Repair Order company. ADR-150 is the Service Appointment Repair Order unit. ADR-139 is the Warranty Claim Vehicle Unit company. ADR-134 is the Spareparts Request Job Card Repair Order. ADR-031 is the Warranty Claim. This record is ADR-148.
+
+A Warranty Claim that names a Repair Order checks that Repair Order's company before the claim is saved and again before submit. A Repair Order whose stored company differs from the company already stored on the Warranty Claim cannot be used on a Warranty Claim for that company. The check runs before the claim copies a company from the Repair Order. A Warranty Claim with no Repair Order is left as it is. A blank company is not filled from the Repair Order or from the Warranty Claim. The check does not write a Repair Order, a company, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
 ## ADR-137 — Repair Order Vehicle Unit company
 
 Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
 
-ADR-136 is the Service Appointment Repair Order company on develop. ADR-153 is the Service Appointment Repair Estimate company. ADR-125 is the Repair Order estimate unit. ADR-105 is the Sales Invoice unit company. This record is ADR-137.
+ADR-148 is the Warranty Claim Repair Order company on develop. ADR-136 is the Service Appointment Repair Order company. ADR-125 is the Repair Order estimate unit. ADR-105 is the Sales Invoice unit company. This record is ADR-137.
 
 A Repair Order that names a Vehicle Unit checks that unit's company before the Repair Order is saved and again before submit. A Vehicle Unit whose stored company differs from the company already stored on the Repair Order cannot be used on a Repair Order for that company. A Repair Order with no Vehicle Unit is left as it is. A blank company is not filled from the Vehicle Unit or from the Repair Order. The check does not write a company, a Vehicle Unit, or an amount.
 
