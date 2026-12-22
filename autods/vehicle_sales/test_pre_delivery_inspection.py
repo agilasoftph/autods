@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Pre-Delivery Inspection follows ADR-047.
+"""Pre-Delivery Inspection follows ADR-047 and ADR-115.
 
 This file reads the DocType JSON, the controller, and the form script, and it
 imports ``pre_delivery_inspection_rules``, which does not import Frappe. A bench
@@ -16,7 +16,10 @@ from autods.vehicle_sales.pre_delivery_inspection_rules import (
 	DRAFT,
 	SUBMITTED,
 	PreDeliveryInspectionError,
+	checklist_rows_from_items,
+	evaluate_checklist,
 	evaluate_pre_delivery_inspection,
+	missing_checklist_rows,
 )
 
 VEHICLE_SALES = Path(__file__).resolve().parent
@@ -24,6 +27,10 @@ APP = VEHICLE_SALES.parent
 INSPECTION_JSON = VEHICLE_SALES / "doctype" / "pre_delivery_inspection" / "pre_delivery_inspection.json"
 INSPECTION_PY = VEHICLE_SALES / "doctype" / "pre_delivery_inspection" / "pre_delivery_inspection.py"
 INSPECTION_JS = VEHICLE_SALES / "doctype" / "pre_delivery_inspection" / "pre_delivery_inspection.js"
+CHECKLIST_JSON = (
+	VEHICLE_SALES / "doctype" / "pre_delivery_inspection_checklist" / "pre_delivery_inspection_checklist.json"
+)
+ITEM_JSON = VEHICLE_SALES / "doctype" / "delivery_checklist_item" / "delivery_checklist_item.json"
 RULES_PY = VEHICLE_SALES / "pre_delivery_inspection_rules.py"
 DELIVERY_JSON = VEHICLE_SALES / "doctype" / "vehicle_delivery_note" / "vehicle_delivery_note.json"
 MODULES_TXT = APP / "modules.txt"
@@ -100,7 +107,7 @@ class TestPreDeliveryInspectionDocument(unittest.TestCase):
 		self.assertEqual(series["options"], "PDI-.YYYY.-")
 		self.assertEqual(series["reqd"], 1)
 
-	def test_fields_are_the_adr_047_list(self):
+	def test_fields_are_the_adr_047_and_adr_115_list(self):
 		self.assertEqual(
 			_meta()["field_order"],
 			[
@@ -110,6 +117,8 @@ class TestPreDeliveryInspectionDocument(unittest.TestCase):
 				"vehicle_unit",
 				"column_break_status",
 				"status",
+				"checklist_section",
+				"inspection_checklist",
 				"connections_tab",
 			],
 		)
@@ -139,10 +148,38 @@ class TestPreDeliveryInspectionDocument(unittest.TestCase):
 		self.assertEqual(status.get("no_copy"), 1)
 		self.assertFalse(status.get("allow_on_submit"))
 
-	def test_money_and_delivery_checklist_are_not_fields(self):
+	def test_checklist_table_names_the_inspection_row(self):
+		meta = _meta()
+		section = _field(meta, "checklist_section")
+		self.assertEqual(section["fieldtype"], "Section Break")
+		self.assertEqual(section["label"], "Checklist")
+		table = _field(meta, "inspection_checklist")
+		self.assertEqual(table["fieldtype"], "Table")
+		self.assertEqual(table["label"], "Checklist")
+		self.assertEqual(table["options"], "Pre-Delivery Inspection Checklist")
+		self.assertFalse(table.get("reqd"))
+		child = json.loads(CHECKLIST_JSON.read_text(encoding="utf-8"))
+		self.assertEqual(child["name"], "Pre-Delivery Inspection Checklist")
+		self.assertTrue(child.get("istable"))
+		self.assertEqual(child["module"], "Vehicle Sales")
+		self.assertEqual(
+			child["field_order"],
+			["checklist_item", "description", "checked", "remarks"],
+		)
+		item = next(field for field in child["fields"] if field["fieldname"] == "checklist_item")
+		self.assertEqual(item["fieldtype"], "Link")
+		self.assertEqual(item["options"], "Delivery Checklist Item")
+		self.assertEqual(item.get("reqd"), 1)
+		description = next(field for field in child["fields"] if field["fieldname"] == "description")
+		self.assertEqual(description.get("fetch_from"), "checklist_item.description")
+		self.assertEqual(description.get("read_only"), 1)
+		checked = next(field for field in child["fields"] if field["fieldname"] == "checked")
+		self.assertEqual(checked["fieldtype"], "Check")
+
+	def test_money_stays_off_and_delivery_checklist_stays_on_the_note(self):
 		meta = _meta()
 		fieldtypes = {field["fieldtype"] for field in meta["fields"]}
-		for fieldtype in ("Currency", "Percent", "Float", "Table"):
+		for fieldtype in ("Currency", "Percent", "Float"):
 			self.assertNotIn(fieldtype, fieldtypes)
 		fieldnames = {field["fieldname"] for field in meta["fields"]}
 		for forbidden in FORBIDDEN_FIELDS:
@@ -155,20 +192,34 @@ class TestPreDeliveryInspectionDocument(unittest.TestCase):
 		self.assertIn("odometer_reading", delivery_names)
 		self.assertIn("gate_pass", delivery_names)
 
-	def test_controller_copies_the_party_and_cancel_sets_status(self):
+	def test_sales_user_can_read_delivery_checklist_item(self):
+		item = json.loads(ITEM_JSON.read_text(encoding="utf-8"))
+		by_role = {row["role"]: row for row in item["permissions"]}
+		self.assertEqual(by_role["System Manager"]["write"], 1)
+		self.assertEqual(by_role["Sales User"]["read"], 1)
+		self.assertFalse(by_role["Sales User"].get("write"))
+		self.assertFalse(by_role["Sales User"].get("create"))
+		self.assertFalse(by_role["Sales User"].get("delete"))
+
+	def test_controller_copies_the_party_and_fills_an_empty_checklist(self):
 		source = INSPECTION_PY.read_text(encoding="utf-8")
 		self.assertIn("def validate(self):", source)
 		self.assertIn("def before_submit(self):", source)
 		self.assertIn("self._apply(submitting=False)", source)
 		self.assertIn("self._apply(submitting=True)", source)
 		self.assertIn("evaluate_pre_delivery_inspection", source)
+		self.assertIn("evaluate_checklist", source)
+		self.assertIn("checklist_rows_from_items", source)
 		self.assertIn("self.status = decision.status", source)
 		self.assertIn("self.customer_name = decision.customer_name", source)
 		self.assertIn("self.vehicle_unit = decision.vehicle_unit", source)
+		self.assertIn("frappe.get_list", source)
+		self.assertIn("Delivery Checklist Item", source)
 		self.assertIn('db_set("status"', source)
 		cancel_body = source.split("def on_cancel", 1)[1].split("def _apply", 1)[0]
 		self.assertNotIn("self.customer_name", cancel_body)
 		self.assertNotIn("self.vehicle_unit", cancel_body)
+		self.assertNotIn("inspection_checklist", cancel_body)
 		for word in CONTROLLER_BANNED:
 			self.assertNotIn(word, source)
 
@@ -221,7 +272,7 @@ class TestPreDeliveryInspectionDocument(unittest.TestCase):
 		self.assertEqual([by_id[key]["data"]["col"] for key in ("vs_sc4", "vs_sc5")], [6, 6])
 		self.assertEqual(by_id["vs_h_ms"]["data"]["col"], 12)
 
-	def test_form_script_copies_the_party_and_does_not_save(self):
+	def test_form_script_copies_the_party_and_loads_the_checklist(self):
 		script = INSPECTION_JS.read_text(encoding="utf-8")
 		for snippet in (
 			"frappe.db.get_value",
@@ -230,6 +281,10 @@ class TestPreDeliveryInspectionDocument(unittest.TestCase):
 			"customer_name",
 			"vehicle_unit",
 			"frm.doc.vehicle_sales_order",
+			"Delivery Checklist Item",
+			"inspection_checklist",
+			"Load Checklist",
+			"add_child",
 		):
 			self.assertIn(snippet, script)
 		self.assertIn('frm.set_value("customer_name", "")', script)
@@ -316,3 +371,76 @@ class TestPreDeliveryInspectionRules(unittest.TestCase):
 		rules = RULES_PY.read_text(encoding="utf-8")
 		self.assertNotIn("import frappe", rules)
 		self.assertNotIn("sys.modules", rules)
+
+
+class TestPreDeliveryInspectionChecklistRules(unittest.TestCase):
+	def test_masters_become_unchecked_rows(self):
+		rows = checklist_rows_from_items(
+			[
+				{"name": "LIGHTS", "description": "Lights"},
+				{"name": "SPARE", "description": "Spare tire"},
+			]
+		)
+		self.assertEqual([row.checklist_item for row in rows], ["LIGHTS", "SPARE"])
+		self.assertEqual(rows[0].description, "Lights")
+		self.assertEqual(rows[0].checked, 0)
+		self.assertEqual(rows[1].remarks, "")
+
+	def test_blank_and_duplicate_masters_are_skipped(self):
+		rows = checklist_rows_from_items(
+			[
+				{"name": "LIGHTS", "description": "Lights"},
+				{"name": " ", "description": "Blank"},
+				{"name": "LIGHTS", "description": "Again"},
+			]
+		)
+		self.assertEqual([row.checklist_item for row in rows], ["LIGHTS"])
+
+	def test_missing_rows_are_the_masters_not_already_present(self):
+		rows = missing_checklist_rows(
+			["LIGHTS"],
+			[
+				{"name": "LIGHTS", "description": "Lights"},
+				{"name": "SPARE", "description": "Spare tire"},
+			],
+		)
+		self.assertEqual([row.checklist_item for row in rows], ["SPARE"])
+
+	def test_saved_rows_keep_the_tick_and_remarks(self):
+		rows = evaluate_checklist(
+			[
+				{
+					"checklist_item": " LIGHTS ",
+					"description": " Lights ",
+					"checked": 1,
+					"remarks": " OK ",
+				}
+			],
+			["LIGHTS"],
+		)
+		self.assertEqual(rows[0].checklist_item, "LIGHTS")
+		self.assertEqual(rows[0].description, "Lights")
+		self.assertEqual(rows[0].checked, 1)
+		self.assertEqual(rows[0].remarks, "OK")
+
+	def test_blank_item_raises(self):
+		with self.assertRaises(PreDeliveryInspectionError) as raised:
+			evaluate_checklist([{"checklist_item": " "}], ["LIGHTS"])
+		self.assertEqual(str(raised.exception), "Checklist Item is required.")
+
+	def test_missing_item_raises(self):
+		with self.assertRaises(PreDeliveryInspectionError) as raised:
+			evaluate_checklist([{"checklist_item": "MISSING"}], ["LIGHTS"])
+		self.assertEqual(str(raised.exception), "Delivery Checklist Item was not found.")
+
+	def test_duplicate_item_raises(self):
+		with self.assertRaises(PreDeliveryInspectionError) as raised:
+			evaluate_checklist(
+				[{"checklist_item": "LIGHTS"}, {"checklist_item": "LIGHTS"}],
+				["LIGHTS"],
+			)
+		self.assertEqual(str(raised.exception), "Checklist Item is already on this inspection.")
+
+	def test_empty_checklist_is_allowed(self):
+		self.assertEqual(evaluate_checklist([], []), [])
+		self.assertEqual(evaluate_checklist(None, None), [])

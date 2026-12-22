@@ -43,7 +43,7 @@ Repair Order and Repair Estimate, which create invoices, list System Manager onl
 
 ## Masters
 
-Body Type, Drive Type, Fuel Type, Transmission Type, Vehicle Make, Model, Variant, Edition, Accessory, Delivery Checklist Item, Insurance, Financing Institution, Insurance Company, Pricing Strategy, and the settings singles other than Vehicle Sales Settings list System Manager.
+Body Type, Drive Type, Fuel Type, Transmission Type, Vehicle Make, Model, Variant, Edition, Accessory, Insurance, Financing Institution, Insurance Company, Pricing Strategy, and the settings singles other than Vehicle Sales Settings list System Manager. Delivery Checklist Item lists System Manager, and Sales User may read it so the pre-delivery checklist can load.
 
 Child tables have empty permission arrays. They inherit the parent.
 

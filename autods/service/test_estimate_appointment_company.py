@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Repair Estimate follows ADR-115.
+"""Repair Estimate follows ADR-116.
 
 This file reads the Repair Estimate controller source and imports
 ``estimate_appointment_company_rules``, which does not import Frappe.
@@ -108,7 +108,7 @@ class TestEstimateAppointmentCompanyController(unittest.TestCase):
 			self.assertNotIn(banned, check)
 		self.assertNotIn("estimate_appointment_company_rules", HOOKS_PY.read_text(encoding="utf-8"))
 
-	def test_adr_115_follows_the_job_card_unit_check(self):
+	def test_adr_116_follows_the_pre_delivery_checklist(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
 			self.assertLess(text.index("## ADR-110"), text.index("## ADR-111"))
@@ -116,12 +116,14 @@ class TestEstimateAppointmentCompanyController(unittest.TestCase):
 			self.assertLess(text.index("## ADR-112"), text.index("## ADR-113"))
 			self.assertLess(text.index("## ADR-113"), text.index("## ADR-114"))
 			self.assertLess(text.index("## ADR-114"), text.index("## ADR-115"))
+			self.assertLess(text.index("## ADR-115"), text.index("## ADR-116"))
 			self.assertIn("## ADR-110 — Principal Settings brand", text)
 			self.assertIn("## ADR-111 — Sales Invoice delivery order", text)
 			self.assertIn("## ADR-112 — Job Card Repair Order company", text)
 			self.assertIn("## ADR-113 — Job Card Repair Order unit", text)
 			self.assertIn("## ADR-114 — Principal Management connection", text)
-			self.assertIn("## ADR-115 — Repair Estimate appointment company", text)
+			self.assertIn("## ADR-115 — Pre-Delivery Inspection checklist", text)
+			self.assertIn("## ADR-116 — Repair Estimate appointment company", text)
 			self.assertIn("cannot be used on a Repair Estimate for", text)
 			self.assertIn("blank company is not filled", text)
 

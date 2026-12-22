@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Repair Estimate Service Appointment company check for ADR-115.
+"""Repair Estimate Service Appointment company check for ADR-116.
 
 This module does not import Frappe. It does not return a company to write on
 the estimate or the appointment. An estimate with no Service Appointment is
