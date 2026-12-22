@@ -8,7 +8,7 @@ no_cache: 1
 
 # Principal Settings
 
-**Principal Settings is the brand shown as the Principal Management desk icon name, and the connections to the principal site.**
+**Principal Settings is the brand shown as the Principal Management desk icon name, the dealer site identity, and the connections to the principal site.**
 
 ## Prerequisites
 
@@ -25,6 +25,10 @@ Open the form, then save it.
 ## Fields
 
 Brand is required. The desk icon name. Blank keeps Principal Management.
+
+Site Identifier. The dealer site name stored on the principal Network Dealer.
+
+Dealer Code. The Network Dealer code on the principal site.
 
 Auto Sync. When checked, and Connect has succeeded, the dealer site syncs with the principal.
 

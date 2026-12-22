@@ -319,11 +319,27 @@ ADR-116. Vehicle Unit Details shows attachment photos on the left, with previous
 
 Browser pass on a local Frappe 16 / ERPNext 16 desk: MRC1129 with photos, NOPHOTO placeholder, field save, gallery flip, lightbox, Add Photo, live attach and remove, Comments and Activity, and the other Vehicle Unit tabs. Bench integration tests were not run.
 
-## ADR-117 Service Appointment cancel reason
+## ADR-117 Principal app API and webhook
 
 Recorded 22 December 2026 (Asia/Manila).
 
-ADR-117. Cancel of a submitted Service Appointment asks for Cancellation Reason, stores it, and shows it read only after cancel. A blank reason is rejected. The field stays hidden on draft and submitted appointments. No-show stays a separate status. No new DocType. No new field. Offline test, no site. The test reads the JSON, the controller, and the form script, and it imports `service_appointment_cancel_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+ADR-117. Principal Management publishes a least-privilege export and posts delivery and claim webhooks to a separate AutoDS Principal site. Principal Settings keeps Brand and adds Site Identifier and Dealer Code. A principal decision writes Repair Order `principal_decision`. A target writes a Draft Principal Target quantity. Warranty Claim stays in Service. No second ledger. Offline test, no site. The test imports `principal_export_rules`, which does not import Frappe. Bench tests were not run. The feature is not marked complete.
+
+`python3 -m unittest autods.principal_management.test_principal_export autods.principal_management.test_principal_sync autods.test_principal_management autods.test_desk_documentation`
+
+24 tests, 0 failures.
+
+## ADR-118 Principal webhook replaces generic claim upsert
+
+Recorded 22 December 2026 (Asia/Manila).
+
+ADR-118. Warranty Claim submit posts the principal webhook. Hourly Auto Sync posts the current export. `get_export` may return empty lists. Bench tests were not run. The feature is not marked complete.
+
+## ADR-125 Service Appointment cancel reason
+
+Recorded 22 December 2026 (Asia/Manila).
+
+ADR-125. Cancel of a submitted Service Appointment asks for Cancellation Reason, stores it, and shows it read only after cancel. A blank reason is rejected. The field stays hidden on draft and submitted appointments. No-show stays a separate status. No new DocType. No new field. Offline test, no site. The test reads the JSON, the controller, and the form script, and it imports `service_appointment_cancel_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
 
 `python3 -m unittest autods.service.test_service_appointment_cancel`
 

@@ -7,6 +7,8 @@
  "engine": "InnoDB",
  "field_order": [
   "brand",
+  "site_identifier",
+  "dealer_code",
   "auto_sync",
   "connections"
  ],
@@ -18,6 +20,18 @@
    "fieldtype": "Data",
    "label": "Brand",
    "reqd": 1
+  },
+  {
+   "description": "The dealer site name stored on the principal Network Dealer.",
+   "fieldname": "site_identifier",
+   "fieldtype": "Data",
+   "label": "Site Identifier"
+  },
+  {
+   "description": "The Network Dealer code on the principal site.",
+   "fieldname": "dealer_code",
+   "fieldtype": "Data",
+   "label": "Dealer Code"
   },
   {
    "default": "0",

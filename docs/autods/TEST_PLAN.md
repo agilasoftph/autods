@@ -68,7 +68,9 @@ These are not written as tests in this pull request.
 | T-25 | Principal Management is a module with a desktop icon and a 12-column workspace. The workspace links Vehicle Make and Principal Target, which stay in Vehicle Sales. No dock button and no amount | Unit (`test_principal_management`) |
 | T-26 | Principal Settings is a Single whose Brand is the Principal Management desk icon name. The existing icon record stays Principal Management. No second icon | Unit (`test_principal_management`) |
 | T-27 | Principal Management connection matches a claim by Repair Order company and Vehicle Unit make, and an order by company, make, and supplier. HTTPS is required. Secrets are redacted. New documents store no Currency. Recall create leaves Repair Order company blank | Unit (`test_principal_sync`) |
-| T-28 | Service Appointment cancel asks for Cancellation Reason, stores it, and shows it read only after cancel. A blank reason is rejected. The field stays hidden on draft and submitted appointments | Unit (`test_service_appointment_cancel`) |
+| T-28 | Principal Management publishes a least-privilege export and accepts a principal decision or target through the API. The export matches the principal contract. Site Identifier and Dealer Code are required when a connection exists. Brand stays on Principal Settings | Unit (`test_principal_export`) |
+| T-29 | Warranty Claim submit posts the principal webhook. Hourly Auto Sync posts the current export. `get_export` may return empty lists | Unit (`test_principal_export`, `test_principal_sync`) |
+| T-30 | Service Appointment cancel asks for Cancellation Reason, stores it, and shows it read only after cancel. A blank reason is rejected. The field stays hidden on draft and submitted appointments | Unit (`test_service_appointment_cancel`) |
 
 ## Site rule
 
