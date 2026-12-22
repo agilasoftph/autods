@@ -13,6 +13,10 @@ from autods.service.shopfloor_job_card_unit_rules import (
 	ShopFloorJobCardUnitError,
 	check_shopfloor_job_card_unit,
 )
+from autods.service.shopfloor_repair_order_unit_rules import (
+	ShopFloorRepairOrderUnitError,
+	check_shopfloor_repair_order_unit,
+)
 
 
 class ShopFloorSchedule(Document):
@@ -21,9 +25,11 @@ class ShopFloorSchedule(Document):
 		self.validate_overlap_rules()
 		self.validate_work_area_capacity()
 		self._check_shopfloor_job_card_unit()
+		self._check_shopfloor_repair_order_unit()
 
 	def before_submit(self):
 		self._check_shopfloor_job_card_unit()
+		self._check_shopfloor_repair_order_unit()
 
 	def on_submit(self):
 		if self.status in (None, "", "Scheduled", "In Progress"):
@@ -48,6 +54,22 @@ class ShopFloorSchedule(Document):
 				bool(row),
 			)
 		except ShopFloorJobCardUnitError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_shopfloor_repair_order_unit(self):
+		"""Reject a Repair Order of another Vehicle Unit. Write nothing on the schedule or the Repair Order."""
+		name = (self.repair_order or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Repair Order", name, ["vehicle_unit"], as_dict=True)
+		try:
+			check_shopfloor_repair_order_unit(
+				name,
+				row.vehicle_unit if row else None,
+				self.vehicle_unit,
+				bool(row),
+			)
+		except ShopFloorRepairOrderUnitError as exc:
 			frappe.throw(_(str(exc)))
 
 	def validate_time_range(self):

@@ -1348,3 +1348,13 @@ ADR-125 is the Repair Order estimate unit on develop. ADR-113 is the Job Card Re
 A ShopFloor Schedule that names a Job Card checks that Job Card's Vehicle Unit before the schedule is saved and again before submit. A Job Card whose stored Vehicle Unit differs from the Vehicle Unit already stored on the schedule cannot be used on a ShopFloor Schedule for that Vehicle Unit. A schedule with no Job Card is left as it is. A blank unit is not filled from the Job Card or from the schedule. The check does not write a unit, a Job Card, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-127 — ShopFloor Schedule Repair Order unit
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-126 is the ShopFloor Schedule Job Card unit on develop. ADR-113 is the Job Card Repair Order unit. ADR-125 is the Repair Order estimate unit. This record is ADR-127.
+
+A ShopFloor Schedule that names a Repair Order checks that Repair Order's Vehicle Unit before the schedule is saved and again before submit. A Repair Order whose stored Vehicle Unit differs from the Vehicle Unit already stored on the schedule cannot be used on a ShopFloor Schedule for that Vehicle Unit. A schedule with no Repair Order is left as it is. A blank unit is not filled from the Repair Order or from the schedule. The check does not write a unit, a Repair Order, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
