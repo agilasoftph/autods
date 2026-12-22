@@ -1304,7 +1304,7 @@ No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe
 
 Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
 
-ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-133 is the Gate Pass Job Card Repair Order. ADR-132 is the Gate Pass Repair Order unit. ADR-123 is the Repair Order appointment company. ADR-135 is the Repair Estimate Repair Order company on open pull request 332. This record is ADR-136.
+ADR-150 is the Service Appointment Repair Order unit on develop. ADR-135 is the Repair Estimate Repair Order company. ADR-134 is the Spareparts Request Job Card Repair Order. ADR-123 is the Repair Order appointment company. This record is ADR-136.
 
 A Service Appointment that names a Repair Order checks that Repair Order's company before the appointment is saved and again before submit. A Repair Order whose stored company differs from the company already stored on the appointment cannot be used on a Service Appointment for that company. An appointment with no Repair Order is left as it is. A blank company is not filled from the Repair Order or from the appointment. The check does not write a company, a Repair Order, or an amount.
 
