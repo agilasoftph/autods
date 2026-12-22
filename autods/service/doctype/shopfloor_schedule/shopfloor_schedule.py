@@ -21,6 +21,10 @@ from autods.service.shopfloor_repair_order_unit_rules import (
 	ShopFloorRepairOrderUnitError,
 	check_shopfloor_repair_order_unit,
 )
+from autods.service.shopfloor_unit_company_rules import (
+	ShopFloorUnitCompanyError,
+	check_shopfloor_unit_company,
+)
 
 
 class ShopFloorSchedule(Document):
@@ -31,11 +35,13 @@ class ShopFloorSchedule(Document):
 		self._check_shopfloor_job_card_unit()
 		self._check_shopfloor_repair_order_unit()
 		self._check_shopfloor_job_card_order()
+		self._check_shopfloor_unit_company()
 
 	def before_submit(self):
 		self._check_shopfloor_job_card_unit()
 		self._check_shopfloor_repair_order_unit()
 		self._check_shopfloor_job_card_order()
+		self._check_shopfloor_unit_company()
 
 	def on_submit(self):
 		if self.status in (None, "", "Scheduled", "In Progress"):
@@ -93,6 +99,26 @@ class ShopFloorSchedule(Document):
 				bool(row),
 			)
 		except ShopFloorJobCardOrderError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_shopfloor_unit_company(self):
+		"""Reject a Vehicle Unit of another company. Write nothing on the schedule, the unit, or the Repair Order."""
+		unit_name = (self.vehicle_unit or "").strip()
+		order_name = (self.repair_order or "").strip()
+		if not unit_name or not order_name:
+			return
+		unit_row = frappe.db.get_value("Vehicle Unit", unit_name, ["company"], as_dict=True)
+		order_row = frappe.db.get_value("Repair Order", order_name, ["company"], as_dict=True)
+		try:
+			check_shopfloor_unit_company(
+				unit_name,
+				unit_row.company if unit_row else None,
+				order_name,
+				order_row.company if order_row else None,
+				bool(unit_row),
+				bool(order_row),
+			)
+		except ShopFloorUnitCompanyError as exc:
 			frappe.throw(_(str(exc)))
 
 	def validate_time_range(self):
