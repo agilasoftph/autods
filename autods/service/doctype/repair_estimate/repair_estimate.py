@@ -23,6 +23,10 @@ from autods.service.estimate_repair_order_company_rules import (
 	EstimateRepairOrderCompanyError,
 	check_estimate_repair_order_company,
 )
+from autods.service.estimate_repair_order_unit_rules import (
+	EstimateRepairOrderUnitError,
+	check_estimate_repair_order_unit,
+)
 from autods.service.estimate_unit_company_rules import (
 	EstimateUnitCompanyError,
 	check_estimate_unit_company,
@@ -60,6 +64,7 @@ class RepairEstimate(Document):
 		self._check_estimate_appointment_unit()
 		self._check_estimate_repair_order_company()
 		self._check_estimate_unit_company()
+		self._check_estimate_repair_order_unit()
 
 	def set_expected_completion_from_appointment(self):
 		if not self.service_appointment:
@@ -391,11 +396,28 @@ class RepairEstimate(Document):
 		except EstimateUnitCompanyError as exc:
 			frappe.throw(_(str(exc)))
 
+	def _check_estimate_repair_order_unit(self):
+		"""Reject a Repair Order of another Vehicle Unit. Write nothing on the estimate or the order."""
+		name = (self.repair_order or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Repair Order", name, ["vehicle_unit"], as_dict=True)
+		try:
+			check_estimate_repair_order_unit(
+				name,
+				row.vehicle_unit if row else None,
+				self.vehicle_unit,
+				bool(row),
+			)
+		except EstimateRepairOrderUnitError as exc:
+			frappe.throw(_(str(exc)))
+
 	def before_submit(self):
 		self._check_estimate_appointment_company()
 		self._check_estimate_appointment_unit()
 		self._check_estimate_repair_order_company()
 		self._check_estimate_unit_company()
+		self._check_estimate_repair_order_unit()
 		if not self._charge_rows():
 			frappe.throw(_("Add at least one charge line before submitting the Repair Estimate."))
 
