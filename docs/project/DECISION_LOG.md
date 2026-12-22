@@ -1253,11 +1253,19 @@ Pre-Delivery Inspection gains a Checklist table. Each row is Pre-Delivery Inspec
 
 The delivery checklist, odometer reading, and gate pass stay on Vehicle Delivery Note. Service Inspection stays the workshop inspection. No checklist line is hardcoded. No Currency, percent, or amount. No new role. No new module. `hooks.py` is not edited. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row, and it does not create a Vehicle Delivery Note.
 
-## ADR-116 — Repair Estimate appointment company
+## ADR-116 — Vehicle Unit photo gallery
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-115 is the Pre-Delivery Inspection checklist. ADR-114 is the Principal Management connection. This record is ADR-116.
+
+The Vehicle Unit desk form keeps the same DocType fields, status strings Available, Reserved, Sold, and In Service, and the Vehicle Sales workspace link. Details shows attachment photos on the left, with previous, next, a larger view, and Add Photo. An empty gallery shows a car placeholder. The right side shows plate, status, a short make-model summary, and the existing fields in a Vehicle Information card. Comments and Activity stay under the form, full width. Specifications, Vehicle Sales, Configurations & Accessories, and Insurance stay as they are. No new DocType. No new field. The hidden Image field is filled from the first added photo when it is blank, so existing photo readers still find a picture. `hooks.py` loads the Vehicle Unit form script and stylesheet.
+
+## ADR-117 — Repair Estimate appointment company
 
 Date: 21 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
 
-ADR-110 is the Principal Settings brand. ADR-111 is the Sales Invoice delivery order. ADR-112 is the Job Card Repair Order company. ADR-113 is the Job Card Repair Order unit. ADR-114 is the Principal Management connection. ADR-115 is the Pre-Delivery Inspection checklist. This record is ADR-116.
+ADR-110 is the Principal Settings brand. ADR-111 is the Sales Invoice delivery order. ADR-112 is the Job Card Repair Order company. ADR-113 is the Job Card Repair Order unit. ADR-114 is the Principal Management connection. ADR-115 is the Pre-Delivery Inspection checklist. ADR-116 is the Vehicle Unit photo gallery. This record is ADR-117.
 
 A Repair Estimate that names a Service Appointment checks that appointment's company before the estimate is saved and again before submit. A Service Appointment whose stored company differs from the company already stored on the estimate cannot be used on a Repair Estimate for that company. An estimate with no Service Appointment is left as it is. A blank company is not filled from the Service Appointment or from the estimate. The check does not write a company, a Service Appointment, or an amount.
 

@@ -1,0 +1,382 @@
+/* Vehicle Unit Details layout. Scoped to the form so other desk pages stay unchanged. */
+
+.autods-vu-form .form-tabs-list {
+	margin-bottom: 0.75rem;
+}
+
+.autods-vu-form .std-form-layout .section-head,
+.autods-vu-form .std-form-layout .section-body {
+	max-width: none !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
+.autods-vu-shell {
+	display: grid;
+	grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+	gap: 1rem;
+	align-items: start;
+	padding: 0.25rem 0 0.5rem;
+}
+
+.autods-vu-gallery,
+.autods-vu-card,
+.autods-vu-form .autods-vu-footer .comment-box,
+.autods-vu-form .autods-vu-footer .timeline {
+	background: var(--card-bg, #fff);
+	border: 1px solid var(--border-color, #e5e7eb);
+	border-radius: 14px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.autods-vu-gallery {
+	min-width: 0;
+	overflow: hidden;
+	padding: 0.85rem;
+}
+
+.autods-vu-stage {
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+	border-radius: 12px;
+	background: var(--control-bg, #f4f6f8);
+	aspect-ratio: 4 / 3;
+}
+
+.autods-vu-stage.is-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.autods-vu-open {
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: zoom-in;
+}
+
+.autods-vu-open img,
+.autods-vu-thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.autods-vu-nav {
+	position: absolute;
+	top: 50%;
+	z-index: 2;
+	width: 2rem;
+	height: 2rem;
+	margin-top: -1rem;
+	border: 0;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.92);
+	color: #1f2937;
+	font-size: 1.35rem;
+	line-height: 1;
+	box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16);
+}
+
+.autods-vu-nav:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+.autods-vu-prev {
+	left: 0.65rem;
+}
+
+.autods-vu-next {
+	right: 0.65rem;
+}
+
+.autods-vu-expand {
+	position: absolute;
+	top: 0.65rem;
+	right: 0.65rem;
+	z-index: 2;
+	width: 2rem;
+	height: 2rem;
+	border: 0;
+	border-radius: 8px;
+	background: rgba(17, 24, 39, 0.55);
+	color: #fff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.autods-vu-expand svg,
+.autods-vu-card-icon svg {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.autods-vu-count {
+	position: absolute;
+	right: 0.65rem;
+	bottom: 0.65rem;
+	z-index: 2;
+	padding: 0.15rem 0.5rem;
+	border-radius: 999px;
+	background: rgba(17, 24, 39, 0.62);
+	color: #fff;
+	font-size: 0.72rem;
+	font-weight: 600;
+}
+
+.autods-vu-thumbs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 0.75rem;
+}
+
+.autods-vu-thumb {
+	width: 68px;
+	height: 52px;
+	padding: 0;
+	border: 2px solid transparent;
+	border-radius: 8px;
+	overflow: hidden;
+	background: var(--control-bg, #f4f6f8);
+	cursor: pointer;
+}
+
+.autods-vu-thumb.is-active {
+	border-color: var(--primary, #2490ef);
+}
+
+.autods-vu-add {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.1rem;
+	border: 1px dashed var(--border-color, #d1d5db);
+	color: var(--text-muted, #6b7280);
+	font-size: 0.68rem;
+	font-weight: 600;
+	background: #fff;
+}
+
+.autods-vu-add.is-disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.autods-vu-add-plus {
+	font-size: 1.05rem;
+	line-height: 1;
+	color: var(--primary, #2490ef);
+}
+
+.autods-vu-placeholder {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.65rem;
+	color: var(--text-muted, #6b7280);
+	padding: 1.5rem;
+}
+
+.autods-vu-placeholder svg {
+	width: min(220px, 70%);
+	fill: none;
+	stroke: #94a3b8;
+	stroke-width: 4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.autods-vu-placeholder span {
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+.autods-vu-main {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+	min-width: 0;
+}
+
+.autods-vu-hero {
+	padding: 0.15rem 0.15rem 0;
+}
+
+.autods-vu-hero-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.55rem;
+}
+
+.autods-vu-plate {
+	font-size: 1.55rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--text-color, #1f272e);
+	line-height: 1.2;
+}
+
+.autods-vu-status {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.12rem 0.55rem;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 600;
+}
+
+.autods-vu-status.is-available {
+	background: #e8f8ee;
+	color: #1f7a3a;
+}
+
+.autods-vu-status.is-reserved {
+	background: #fff6db;
+	color: #8a5a00;
+}
+
+.autods-vu-status.is-sold {
+	background: #eef2f6;
+	color: #475569;
+}
+
+.autods-vu-status.is-service {
+	background: #e8f1ff;
+	color: #1d4f91;
+}
+
+.autods-vu-status.is-neutral {
+	background: var(--control-bg, #f4f6f8);
+	color: var(--text-muted, #6b7280);
+}
+
+.autods-vu-summary {
+	margin-top: 0.3rem;
+	color: var(--text-muted, #6b7280);
+	font-size: 0.92rem;
+}
+
+.autods-vu-card {
+	overflow: hidden;
+}
+
+.autods-vu-card-head {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.7rem 1rem;
+	background: #eef5ff;
+	color: #1d4f91;
+	font-weight: 650;
+	font-size: 0.92rem;
+}
+
+.autods-vu-card-icon {
+	display: inline-flex;
+	color: #1d4f91;
+}
+
+.autods-vu-card-body .form-section {
+	border: 0;
+	margin: 0;
+	padding: 0.35rem 0.65rem 0.85rem;
+}
+
+.autods-vu-card-body .section-body {
+	padding-top: 0.35rem;
+}
+
+.autods-vu-form .form-footer,
+.autods-vu-form .autods-vu-footer {
+	max-width: none !important;
+	width: 100%;
+	margin: 1rem 0 0;
+	padding: 0;
+}
+
+.autods-vu-form .autods-vu-footer .after-save {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+}
+
+.autods-vu-form .autods-vu-footer .comment-box,
+.autods-vu-form .autods-vu-footer .timeline {
+	padding: 0.9rem 1rem 1rem;
+}
+
+.autods-vu-footer-title {
+	margin-bottom: 0.65rem;
+	font-size: 0.95rem;
+	font-weight: 650;
+	color: var(--text-color, #1f272e);
+}
+
+.autods-vu-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 1055;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(15, 23, 42, 0.82);
+	padding: 2.5rem;
+}
+
+.autods-vu-lightbox img {
+	width: min(1100px, 92vw);
+	max-width: min(1100px, 92vw);
+	max-height: 86vh;
+	border-radius: 10px;
+	object-fit: contain;
+	background: #111827;
+}
+
+.autods-vu-lightbox .autods-vu-nav {
+	position: absolute;
+	background: rgba(255, 255, 255, 0.95);
+}
+
+.autods-vu-lightbox .autods-vu-count {
+	bottom: 1.25rem;
+	right: 50%;
+	transform: translateX(50%);
+}
+
+.autods-vu-lightbox-close {
+	position: absolute;
+	top: 1rem;
+	right: 1rem;
+	width: 2.25rem;
+	height: 2.25rem;
+	border: 0;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.95);
+	font-size: 1.4rem;
+	line-height: 1;
+}
+
+@media (max-width: 991px) {
+	.autods-vu-shell {
+		grid-template-columns: 1fr;
+	}
+
+	.autods-vu-stage {
+		min-height: 0;
+	}
+}
