@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Service Appointment Repair Estimate unit check for ADR-151.
+"""Service Appointment Repair Estimate unit check for ADR-152.
 
 This module does not import Frappe. It does not return a unit to write on
 the appointment or the Repair Estimate. An appointment with no Repair Estimate

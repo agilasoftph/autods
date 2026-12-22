@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Service Appointment follows ADR-151.
+"""Service Appointment follows ADR-152.
 
 This file reads the Service Appointment controller source and imports
 ``appointment_repair_estimate_unit_rules``, which does not import Frappe.
@@ -122,16 +122,16 @@ class TestAppointmentRepairEstimateUnitController(unittest.TestCase):
 			self.assertNotIn(banned, check)
 		self.assertNotIn("appointment_repair_estimate_unit_rules", HOOKS_PY.read_text(encoding="utf-8"))
 
-	def test_adr_151_follows_the_appointment_repair_order_unit_check(self):
+	def test_adr_152_follows_the_appointment_repair_order_unit_check(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
 			self.assertLess(text.index("## ADR-134"), text.index("## ADR-135"))
 			self.assertLess(text.index("## ADR-135"), text.index("## ADR-139"))
 			self.assertLess(text.index("## ADR-139"), text.index("## ADR-150"))
-			self.assertLess(text.index("## ADR-150"), text.index("## ADR-151"))
+			self.assertLess(text.index("## ADR-150"), text.index("## ADR-152"))
 			self.assertIn("## ADR-135 — Repair Estimate Repair Order company", text)
 			self.assertIn("## ADR-150 — Service Appointment Repair Order unit", text)
-			self.assertIn("## ADR-151 — Service Appointment Repair Estimate unit", text)
+			self.assertIn("## ADR-152 — Service Appointment Repair Estimate unit", text)
 			self.assertIn("cannot be used on a Service Appointment for that Vehicle Unit", text)
 			self.assertIn("blank unit is not filled", text)
 
