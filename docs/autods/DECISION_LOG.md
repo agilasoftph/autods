@@ -1219,3 +1219,13 @@ ADR-128 is the Service Appointment cancel reason on develop. ADR-127 is the Serv
 A ShopFloor Schedule that names a Repair Order checks that Repair Order's Vehicle Unit before the schedule is saved and again before submit. A Repair Order whose stored Vehicle Unit differs from the Vehicle Unit already stored on the schedule cannot be used on a ShopFloor Schedule for that Vehicle Unit. A schedule with no Repair Order is left as it is. A blank unit is not filled from the Repair Order or from the schedule. The check does not write a unit, a Repair Order, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-130 — ShopFloor Schedule Job Card Repair Order
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-129 is the ShopFloor Schedule Repair Order unit on develop. ADR-126 is the ShopFloor Schedule Job Card unit. ADR-113 is the Job Card Repair Order unit. This record is ADR-130.
+
+A ShopFloor Schedule that names a Job Card and a Repair Order checks that Job Card's Repair Order before the schedule is saved and again before submit. A Job Card whose stored Repair Order differs from the Repair Order already stored on the schedule cannot be used on a ShopFloor Schedule for that Repair Order. A schedule with no Job Card is left as it is. A schedule with no Repair Order is left as it is. A blank Repair Order is not filled from the Job Card or from the schedule. The check does not write a Job Card, a Repair Order, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
