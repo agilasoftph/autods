@@ -3,6 +3,11 @@
 
 frappe.ui.form.on('Vehicle Sales Quote', {
 	refresh: function(frm) {
+		if (frm.doc.docstatus === 2) {
+			frm.set_intro(__('This cancelled quote stays. It is not deleted.'), 'blue');
+			return;
+		}
+
 		if (frm.doc.docstatus !== 1) {
 			return;
 		}

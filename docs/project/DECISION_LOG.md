@@ -1426,3 +1426,13 @@ ADR-133 is the Gate Pass Job Card Repair Order on develop. ADR-132 is the Gate P
 A Spareparts Request that names a Job Card and a Repair Order checks that Job Card's Repair Order before the request is saved and again before submit. A Job Card whose stored Repair Order differs from the Repair Order already stored on the request cannot be used on a Spareparts Request for that Repair Order. A request with no Job Card is left as it is. A request with no Repair Order is left as it is. A blank Repair Order is not filled from the Job Card or from the request. The check does not write a Job Card, a Repair Order, a company, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-149 — Vehicle Sales Quote leftover history
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-148 is the Warranty Claim Repair Order company on open pull request 349. This record is ADR-149.
+
+A new Vehicle Sales Quote was opening with submit and cancel lines from an earlier quote that had used the same number. Frappe reuses the last number after delete, and timeline cleanup after delete runs later. A cancelled Vehicle Sales Quote now stays. A draft may still be deleted. Draft delete clears Version, Comment, View Log, Document Follow, and Notification Log for that quote name in the same delete, then keeps the series number so the next quote does not reuse it. A migrate patch removes leftover timeline rows whose Vehicle Sales Quote name is gone. Live quote history stays. The Activity list stays the Frappe timeline. `track_changes` stays on. Naming series stays `VSQ-.YYYY.-`.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

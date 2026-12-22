@@ -354,3 +354,13 @@ ADR-128. Cancel of a submitted Service Appointment asks for Cancellation Reason,
 `python3 -m unittest autods.service.test_service_appointment_cancel`
 
 7 tests, 0 failures.
+
+## ADR-149 Vehicle Sales Quote leftover history
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-149. A cancelled Vehicle Sales Quote stays. A draft may be deleted. Draft delete clears that quote's timeline rows and keeps the series number. A patch removes leftover timeline rows whose quote name is gone. The Activity list stays the Frappe timeline. Offline test, no site. The test reads the JSON, the controller, the form script, and the patch, and it imports `vehicle_sales_quote_history_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.vehicle_sales.test_vehicle_sales_quote_history autods.vehicle_sales.test_vehicle_sales_quote_unit autods.test_desk_documentation`
+
+29 tests, 0 failures.

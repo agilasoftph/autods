@@ -8,6 +8,13 @@ from frappe.model.mapper import get_mapped_doc
 from frappe.utils.data import flt, getdate
 
 from autods.vehicle_sales.mapper_permissions import require_source_read
+from autods.vehicle_sales.vehicle_sales_quote_history_rules import (
+	TIMELINE_LINKS,
+	QuoteHistoryError,
+	check_quote_delete,
+	quote_series_to_keep,
+	series_current_after_delete,
+)
 from autods.vehicle_sales.vehicle_sales_quote_rules import QuoteUnitError, check_quoted_unit
 
 
@@ -32,6 +39,36 @@ class VehicleSalesQuote(Document):
 	def on_cancel(self):
 		self.db_set("status", "Cancelled")
 		self._update_opportunity_status("Open")
+
+	def on_trash(self):
+		"""Keep a cancelled quote. History is cleared only after the delete succeeds."""
+		if frappe.flags.in_migrate or frappe.flags.in_patch:
+			return
+		try:
+			check_quote_delete(self.name, self.docstatus)
+		except QuoteHistoryError as exc:
+			frappe.throw(_(str(exc)))
+
+	def after_delete(self):
+		"""Clear this quote's history and keep the deleted draft number."""
+		self._clear_quote_history()
+		kept = quote_series_to_keep(self.name)
+		if not kept:
+			return
+		prefix, count = kept
+		current = frappe.db.sql("SELECT `current` FROM `tabSeries` WHERE `name`=%s", prefix)
+		if not current:
+			return
+		kept_current = series_current_after_delete(current[0][0], count)
+		if kept_current != current[0][0]:
+			frappe.db.sql("UPDATE `tabSeries` SET `current`=%s WHERE `name`=%s", (kept_current, prefix))
+
+	def _clear_quote_history(self):
+		"""Drop timeline rows for this quote name in the same delete."""
+		for doctype, doctype_field, name_field in TIMELINE_LINKS:
+			if not frappe.db.table_exists(doctype):
+				continue
+			frappe.db.delete(doctype, {doctype_field: self.doctype, name_field: self.name})
 
 	def _update_opportunity_status(self, status):
 		if not self.opportunity or not frappe.db.exists("Opportunity", self.opportunity):
