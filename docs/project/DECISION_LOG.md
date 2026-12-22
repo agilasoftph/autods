@@ -1260,3 +1260,11 @@ Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISI
 ADR-115 is the Pre-Delivery Inspection checklist. ADR-114 is the Principal Management connection. This record is ADR-116.
 
 The Vehicle Unit desk form keeps the same DocType fields, status strings Available, Reserved, Sold, and In Service, and the Vehicle Sales workspace link. Details shows attachment photos on the left, with previous, next, a larger view, and Add Photo. An empty gallery shows a car placeholder. The right side shows plate, status, a short make-model summary, and the existing fields in a Vehicle Information card. Comments and Activity stay under the form, full width. Specifications, Vehicle Sales, Configurations & Accessories, and Insurance stay as they are. No new DocType. No new field. The hidden Image field is filled from the first added photo when it is blank, so existing photo readers still find a picture. `hooks.py` loads the Vehicle Unit form script and stylesheet.
+
+## ADR-117 — Service Appointment cancel reason
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-116 is the Vehicle Unit photo gallery. ADR-115 is the Pre-Delivery Inspection checklist. This record is ADR-117.
+
+A submitted Service Appointment is cancelled from Cancel. The desk asks for Cancellation Reason, stores that text, and then cancels. A blank reason is rejected. The field stays hidden on a draft and on a submitted appointment. After cancel, Cancellation Reason is shown read only, and status is Cancelled. No-show stays a separate status. No new DocType. No new field. `hooks.py` is not edited.

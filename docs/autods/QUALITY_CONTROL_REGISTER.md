@@ -318,3 +318,13 @@ ADR-116. Vehicle Unit Details shows attachment photos on the left, with previous
 4 tests, 0 failures.
 
 Browser pass on a local Frappe 16 / ERPNext 16 desk: MRC1129 with photos, NOPHOTO placeholder, field save, gallery flip, lightbox, Add Photo, live attach and remove, Comments and Activity, and the other Vehicle Unit tabs. Bench integration tests were not run.
+
+## ADR-117 Service Appointment cancel reason
+
+Recorded 22 December 2026 (Asia/Manila).
+
+ADR-117. Cancel of a submitted Service Appointment asks for Cancellation Reason, stores it, and shows it read only after cancel. A blank reason is rejected. The field stays hidden on draft and submitted appointments. No-show stays a separate status. No new DocType. No new field. Offline test, no site. The test reads the JSON, the controller, and the form script, and it imports `service_appointment_cancel_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_service_appointment_cancel`
+
+7 tests, 0 failures.
