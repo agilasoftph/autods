@@ -1,0 +1,136 @@
+{
+ "actions": [],
+ "creation": "2026-12-21 16:30:00.000000",
+ "doctype": "DocType",
+ "documentation": "/autods-docs/principal-coverage-rule",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "vehicle_make",
+  "vehicle_model",
+  "coverage",
+  "column_break_status",
+  "status",
+  "months",
+  "distance",
+  "remote_name",
+  "connections_tab"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "PCR-.YYYY.-",
+   "reqd": 1,
+   "default": "PCR-.YYYY.-"
+  },
+  {
+   "fieldname": "vehicle_make",
+   "fieldtype": "Link",
+   "label": "Vehicle Make",
+   "options": "Vehicle Make",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "vehicle_model",
+   "fieldtype": "Link",
+   "label": "Vehicle Model",
+   "options": "Vehicle Model"
+  },
+  {
+   "fieldname": "coverage",
+   "fieldtype": "Data",
+   "label": "Coverage",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSubmitted",
+   "default": "Draft",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "months",
+   "fieldtype": "Int",
+   "label": "Months",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "distance",
+   "fieldtype": "Int",
+   "label": "Distance",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "remote_name",
+   "fieldtype": "Data",
+   "label": "Remote Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "connections_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connections",
+   "show_dashboard": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-21 16:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Principal Management",
+ "name": "Principal Coverage Rule",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "is_submittable": 1,
+ "permissions": [
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Service User",
+   "share": 1,
+   "write": 0
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Service Manager",
+   "share": 1,
+   "write": 0
+  }
+ ]
+}

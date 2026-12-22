@@ -1,7 +1,7 @@
 {
  "app": "autods",
  "charts": [],
- "content": "[{\"id\":\"pm_h_tx\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Principal</b></span>\",\"col\":12}},{\"id\":\"pm_sc1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Make\",\"col\":6}},{\"id\":\"pm_sc2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Principal Target\",\"col\":6}},{\"id\":\"pm_sc3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Principal Settings\",\"col\":12}},{\"id\":\"pm_h_ms\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Existing records</b></span>\",\"col\":12}},{\"id\":\"pm_c1\",\"type\":\"card\",\"data\":{\"card_name\":\"Records\",\"col\":12}}]",
+ "content": "[{\"id\": \"pm_h_tx\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Principal</b></span>\", \"col\": 12}}, {\"id\": \"pm_sc1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Vehicle Make\", \"col\": 4}}, {\"id\": \"pm_sc2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Principal Target\", \"col\": 4}}, {\"id\": \"pm_sc3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Principal Order\", \"col\": 4}}, {\"id\": \"pm_sc4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Principal Advisory\", \"col\": 4}}, {\"id\": \"pm_sc5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Principal Coverage Rule\", \"col\": 4}}, {\"id\": \"pm_sc6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Principal Catalog Row\", \"col\": 4}}, {\"id\": \"pm_sc7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Order\", \"col\": 4}}, {\"id\": \"pm_sc8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Principal Sync Log\", \"col\": 4}}, {\"id\": \"pm_sc9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Principal Settings\", \"col\": 4}}, {\"id\": \"pm_sc10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Warranty Claim\", \"col\": 12}}, {\"id\": \"pm_h_ms\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Existing records</b></span>\", \"col\": 12}}, {\"id\": \"pm_c1\", \"type\": \"card\", \"data\": {\"card_name\": \"Records\", \"col\": 12}}]",
  "creation": "2026-12-13 00:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -18,7 +18,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Records",
-   "link_count": 3,
+   "link_count": 10,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -31,7 +31,7 @@
    "link_count": 0,
    "link_to": "Vehicle Make",
    "link_type": "DocType",
-   "onboard": 1,
+   "onboard": 0,
    "type": "Link"
   },
   {
@@ -42,7 +42,73 @@
    "link_count": 0,
    "link_to": "Principal Target",
    "link_type": "DocType",
-   "onboard": 1,
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Principal Order",
+   "link_count": 0,
+   "link_to": "Principal Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Purchase Order",
+   "link_count": 0,
+   "link_to": "Purchase Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Principal Advisory",
+   "link_count": 0,
+   "link_to": "Principal Advisory",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Principal Coverage Rule",
+   "link_count": 0,
+   "link_to": "Principal Coverage Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Principal Catalog Row",
+   "link_count": 0,
+   "link_to": "Principal Catalog Row",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Principal Sync Log",
+   "link_count": 0,
+   "link_to": "Principal Sync Log",
+   "link_type": "DocType",
+   "onboard": 0,
    "type": "Link"
   },
   {
@@ -52,6 +118,17 @@
    "label": "Principal Settings",
    "link_count": 0,
    "link_to": "Principal Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Warranty Claim",
+   "link_count": 0,
+   "link_to": "Warranty Claim",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -88,8 +165,64 @@
   {
    "color": "Grey",
    "doc_view": "List",
+   "label": "Principal Order",
+   "link_to": "Principal Order",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Principal Advisory",
+   "link_to": "Principal Advisory",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Principal Coverage Rule",
+   "link_to": "Principal Coverage Rule",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Principal Catalog Row",
+   "link_to": "Principal Catalog Row",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Purchase Order",
+   "link_to": "Purchase Order",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Principal Sync Log",
+   "link_to": "Principal Sync Log",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
    "label": "Principal Settings",
    "link_to": "Principal Settings",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Warranty Claim",
+   "link_to": "Warranty Claim",
    "stats_filter": "[]",
    "type": "DocType"
   }

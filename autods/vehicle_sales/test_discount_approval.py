@@ -308,7 +308,13 @@ class TestDiscountApprovalDocument(unittest.TestCase):
 		self.assertEqual(meta.get("title_field"), "plate_no")
 		self.assertEqual(meta.get("autoname"), "field:code")
 		self.assertEqual(meta["field_order"], UNIT_FIELD_ORDER)
-		self.assertEqual([row["role"] for row in meta["permissions"]], ["System Manager"])
+		self.assertEqual(
+			[row["role"] for row in meta["permissions"]],
+			["System Manager", "Service User", "Service Manager"],
+		)
+		by_role = {row["role"]: row for row in meta["permissions"]}
+		self.assertFalse(by_role["Service User"].get("write"))
+		self.assertFalse(by_role["Service Manager"].get("write"))
 
 	def test_form_script_copies_the_party_and_does_not_save(self):
 		script = APPROVAL_JS.read_text(encoding="utf-8")

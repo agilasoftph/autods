@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "creation": "2026-12-21 16:30:00.000000",
+ "doctype": "DocType",
+ "documentation": "/autods-docs/principal-connection",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "vehicle_make",
+  "supplier",
+  "remote_url",
+  "remote_company",
+  "api_key",
+  "api_secret",
+  "remote_claim_doctype",
+  "remote_order_doctype",
+  "remote_advisory_doctype",
+  "enabled",
+  "last_connect_ok",
+  "last_connect_message"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "vehicle_make",
+   "fieldtype": "Link",
+   "label": "Vehicle Make",
+   "options": "Vehicle Make",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remote_url",
+   "fieldtype": "Data",
+   "label": "Remote URL",
+   "reqd": 1
+  },
+  {
+   "fieldname": "remote_company",
+   "fieldtype": "Data",
+   "label": "Remote Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API Key"
+  },
+  {
+   "fieldname": "api_secret",
+   "fieldtype": "Password",
+   "label": "API Secret"
+  },
+  {
+   "fieldname": "remote_claim_doctype",
+   "fieldtype": "Data",
+   "label": "Remote Claim DocType"
+  },
+  {
+   "fieldname": "remote_order_doctype",
+   "fieldtype": "Data",
+   "label": "Remote Order DocType"
+  },
+  {
+   "fieldname": "remote_advisory_doctype",
+   "fieldtype": "Data",
+   "label": "Remote Advisory DocType"
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "0"
+  },
+  {
+   "fieldname": "last_connect_ok",
+   "fieldtype": "Check",
+   "label": "Last Connect Ok",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "last_connect_message",
+   "fieldtype": "Data",
+   "label": "Last Connect Message",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-21 16:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Principal Management",
+ "name": "Principal Connection",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": []
+}

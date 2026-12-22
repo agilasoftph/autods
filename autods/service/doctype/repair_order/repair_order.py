@@ -91,7 +91,9 @@ class RepairOrder(Document):
 		sync_repair_order_inspection_links(self)
 
 	def set_financial_defaults(self):
-		if not self.company and not self.service_appointment:
+		if frappe.flags.get("autods_recall_blank_company"):
+			self.company = ""
+		elif not self.company and not self.service_appointment:
 			self.company = frappe.defaults.get_user_default("Company")
 		if self.company and not self.currency:
 			self.currency = frappe.get_cached_value("Company", self.company, "default_currency")

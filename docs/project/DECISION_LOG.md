@@ -1230,3 +1230,15 @@ ADR-110 is the Principal Settings brand. ADR-111 is the Sales Invoice delivery o
 A Job Card that names a Repair Order checks that order's Vehicle Unit before the Job Card is saved and again before submit marks the Job Card completed. A Repair Order whose stored Vehicle Unit differs from the Vehicle Unit already stored on the Job Card cannot be used on a Job Card for Vehicle Unit other than the order unit. A Job Card with no Repair Order is left as it is. A blank unit is not filled from the Repair Order or from the Job Card. The check does not write a unit, a Repair Order, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-114 — Principal Management connection
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-113 is the Job Card Repair Order unit. ADR-112 is the Job Card Repair Order company. ADR-110 is Principal Settings brand. This record is ADR-114.
+
+Principal Management holds the dealer connection to the principal ERPNext. Principal Settings keeps `brand` as the desk icon name and adds `auto_sync` and a table of Principal Connection. Each connection names Company, Vehicle Make, Supplier, an HTTPS remote URL, Remote Company, Password API Key and API Secret, and the remote claim, order, and advisory DocType names. Company is typed. It is never filled from the user default or Global Defaults. Secrets stay on the site. Connect uses token auth, refuses a redirect to another host, confirms the remote company, and writes Principal Sync Log with secrets redacted.
+
+Warranty Claim stays in Service. After submit, sync posts the claim, the Vehicle Unit chassis (`code`), and the Repair Order warranty facts. Inbound sync writes only Repair Order `principal_decision`. The claim shows that decision and the Repair Order company. It stores no amount. Principal Order is the dealer request. Rates stay on Purchase Order. Create Purchase Order copies item and quantity. Rate comes from the buying Item Price when one exists, otherwise buying types the rate. Principal Advisory, Principal Coverage Rule, and Principal Catalog Row stage inbound records. Catalog Accept writes the existing make, model, variant, or Item and does not write `base_price`. A submitted recall may open or create a Repair Order with company left blank. Principal Target stays in Vehicle Sales. Inbound quantity writes a Draft.
+
+Vehicle Make and Principal Target stay in Vehicle Sales. Warranty Claim stays in Service. Money stays on ERPNext documents. No second ledger. No second Vehicle Unit. No second Warranty Claim. No dock button. No hardcoded brand. `hooks.py` adds the hourly sync job and the Repair Order and Job Card notice script.

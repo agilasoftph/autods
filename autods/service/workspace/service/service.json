@@ -188,7 +188,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Repair Setup",
-   "link_count": 3,
+   "link_count": 5,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -222,6 +222,28 @@
    "label": "Repair Concern",
    "link_count": 0,
    "link_to": "Repair Concern",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Warranty Claim",
+   "link_count": 0,
+   "link_to": "Warranty Claim",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Principal Advisory",
+   "link_count": 0,
+   "link_to": "Principal Advisory",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"

@@ -153,6 +153,14 @@ Insurance companies and the name of a pricing approach.
 
 ## Principal Management
 
-The vehicle make, the unit quantity for that make, and the brand on the desk icon.
+The dealer connection to the principal, with orders, advisories, and the brand on the desk icon.
 
+- [Principal Advisory](/autods-docs/principal-advisory)
+- [Principal Advisory Unit](/autods-docs/principal-advisory-unit) — row on Principal Advisory
+- [Principal Catalog Row](/autods-docs/principal-catalog-row)
+- [Principal Connection](/autods-docs/principal-connection) — row on Principal Settings
+- [Principal Coverage Rule](/autods-docs/principal-coverage-rule)
+- [Principal Order](/autods-docs/principal-order)
+- [Principal Order Item](/autods-docs/principal-order-item) — row on Principal Order
 - [Principal Settings](/autods-docs/principal-settings) (settings)
+- [Principal Sync Log](/autods-docs/principal-sync-log)
