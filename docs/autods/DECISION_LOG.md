@@ -1085,3 +1085,13 @@ Principal Management holds the dealer connection to the principal ERPNext. Princ
 Warranty Claim stays in Service. After submit, sync posts the claim, the Vehicle Unit chassis (`code`), and the Repair Order warranty facts. Inbound sync writes only Repair Order `principal_decision`. The claim shows that decision and the Repair Order company. It stores no amount. Principal Order is the dealer request. Rates stay on Purchase Order. Create Purchase Order copies item and quantity. Rate comes from the buying Item Price when one exists, otherwise buying types the rate. Principal Advisory, Principal Coverage Rule, and Principal Catalog Row stage inbound records. Catalog Accept writes the existing make, model, variant, or Item and does not write `base_price`. A submitted recall may open or create a Repair Order with company left blank. Principal Target stays in Vehicle Sales. Inbound quantity writes a Draft.
 
 Vehicle Make and Principal Target stay in Vehicle Sales. Warranty Claim stays in Service. Money stays on ERPNext documents. No second ledger. No second Vehicle Unit. No second Warranty Claim. No dock button. No hardcoded brand. `hooks.py` adds the hourly sync job and the Repair Order and Job Card notice script.
+
+## ADR-115 — Pre-Delivery Inspection checklist
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-047 is the Pre-Delivery Inspection field list. ADR-114 is the Principal Management connection. This record is ADR-115.
+
+Pre-Delivery Inspection gains a Checklist table. Each row is Pre-Delivery Inspection Checklist. The row names Delivery Checklist Item. Description is copied from that item and is read only. The salesperson ticks Checked and may write Remarks. When the table is empty, save and the form load every Delivery Checklist Item, ordered by code. Load Checklist adds a master line that is not already on the inspection. A blank item, a missing item, and a duplicate item are rejected. Submit does not require every line to be ticked. An empty master leaves the table empty. Sales User may read Delivery Checklist Item. Sales User may not create, write, or delete that master. System Manager keeps those rights.
+
+The delivery checklist, odometer reading, and gate pass stay on Vehicle Delivery Note. Service Inspection stays the workshop inspection. No checklist line is hardcoded. No Currency, percent, or amount. No new role. No new module. `hooks.py` is not edited. The controller does not insert a Sales Invoice, Journal Entry, Payment Entry, Stock Entry, or Vehicle Cost Ledger row, and it does not create a Vehicle Delivery Note.

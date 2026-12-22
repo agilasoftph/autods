@@ -46,6 +46,7 @@ Service Appointment’s company field was not in the field list read for this as
 | Vehicle Sales Quote | Vehicle Sales Quote Accessory | Priced accessories |
 | Vehicle Sales Order | Vehicle Sales Order Accessory | Priced accessories |
 | Vehicle Delivery Note | Vehicle Delivery Note Accessory, Vehicle Delivery Checklist | Delivery lines and checklist |
+| Pre-Delivery Inspection | Pre-Delivery Inspection Checklist | Inspection lines loaded from Delivery Checklist Item |
 | Vehicle Unit | Vehicle Unit Accessory | Fitted accessories |
 | Vehicle Sales Settings | Vehicle Sales Company Settings | Per-company accounts and warehouse |
 | Repair Order | Repair Order Charges | Service, Spareparts, Overhead lines and bill type |

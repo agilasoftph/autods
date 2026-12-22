@@ -50,6 +50,7 @@ The sale of a vehicle.
 - [Edition Features](/autods-docs/edition-features) — row on Vehicle Edition
 - [Financing](/autods-docs/financing)
 - [Pre-Delivery Inspection](/autods-docs/pre-delivery-inspection)
+- [Pre-Delivery Inspection Checklist](/autods-docs/pre-delivery-inspection-checklist) — row on Pre-Delivery Inspection
 - [Principal Target](/autods-docs/principal-target)
 - [Registration](/autods-docs/registration)
 - [Release Authorization](/autods-docs/release-authorization)

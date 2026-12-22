@@ -36,7 +36,7 @@ PURPOSES = {
 		"The quote, the order, and the delivery keep their own Sales Person link."
 	),
 	"Customer Notice": "Records a notice for one service appointment or one Sales Invoice.",
-	"Delivery Checklist Item": "A checklist line the delivery can tick.",
+	"Delivery Checklist Item": ("A checklist line the delivery and the pre-delivery inspection can tick."),
 	"Discount Approval": (
 		"Records approval of a discount already stored on the quote or the order. "
 		"The Sales Invoice link is where that money is invoiced."
@@ -60,7 +60,11 @@ PURPOSES = {
 	),
 	"Pre-Delivery Inspection": (
 		"The inspection a salesperson fills before delivery. "
-		"The workshop inspection is Service Inspection."
+		"The workshop inspection is Service Inspection. "
+		"The checklist is loaded from Delivery Checklist Item."
+	),
+	"Pre-Delivery Inspection Checklist": (
+		"A checklist line the salesperson ticks on Pre-Delivery Inspection."
 	),
 	"Pricing Strategy": (
 		"Names a pricing approach. Its rules are Pricing Rule records. "
@@ -199,6 +203,10 @@ EXTRAS = {
 	"Spareparts Request": (
 		"Actions → Create Material Request is on the form while the request is a draft and the "
 		"Items table has rows. Item warehouses on that request have to belong to the same company.",
+	),
+	"Pre-Delivery Inspection": (
+		"When the checklist is empty, the form loads every Delivery Checklist Item. "
+		"Load Checklist adds any master line that is not already on the inspection.",
 	),
 }
 
