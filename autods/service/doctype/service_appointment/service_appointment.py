@@ -10,6 +10,10 @@ from frappe.model.document import Document
 from frappe.utils.data import get_time, getdate, today
 
 from autods.service.appointment_company_rules import appointment_company, child_company
+from autods.service.service_appointment_amend_rules import (
+	amended_draft_cancellation_reason,
+	amended_draft_status,
+)
 from autods.service.service_appointment_utils import get_expected_completion_datetime
 from autods.service.vehicle_schedule_utils import validate_vehicle_service_appointment_conflict
 
@@ -17,9 +21,18 @@ from autods.service.vehicle_schedule_utils import validate_vehicle_service_appoi
 class ServiceAppointment(Document):
 	def validate(self):
 		self._set_appointment_company()
+		self._reset_amended_draft()
 		self.validate_expected_completion()
 		self.validate_time_range()
 		self.validate_vehicle_schedule()
+
+	def _reset_amended_draft(self):
+		self.status = amended_draft_status(self.docstatus, self.amended_from, self.status)
+		self.cancellation_reason = amended_draft_cancellation_reason(
+			self.is_new(),
+			self.amended_from,
+			self.cancellation_reason,
+		)
 
 	def _set_appointment_company(self):
 		company = self.company if isinstance(self.company, str) else None

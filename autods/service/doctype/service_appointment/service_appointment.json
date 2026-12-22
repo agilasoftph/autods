@@ -39,6 +39,7 @@
   "other_section",
   "notes",
   "cancellation_reason",
+  "amended_from",
   "connections_tab"
  ],
  "fields": [
@@ -83,6 +84,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Status",
+   "no_copy": 1,
    "options": "Scheduled\nConfirmed\nIn Progress\nCompleted\nNo-show\nCancelled"
   },
   {
@@ -205,7 +207,18 @@
   {
    "fieldname": "cancellation_reason",
    "fieldtype": "Small Text",
-   "label": "Cancellation Reason"
+   "label": "Cancellation Reason",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Service Appointment",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
   },
   {
    "fieldname": "dashboard_tab",
