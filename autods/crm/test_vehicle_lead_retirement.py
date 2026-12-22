@@ -54,10 +54,10 @@ class TestVehicleLeadRetirement(unittest.TestCase):
 
 	def test_vehicle_sales_desk_opens_lead_and_not_vehicle_lead(self):
 		sidebar = json.loads((APP / "vehicle_sales/sidebar/vehicle_sales/vehicle_sales.json").read_text())
-		workspace_sidebar = json.loads((APP / "vehicle_sales/workspace_sidebar/vehicle_sales.json").read_text())
-		workspace = json.loads(
-			(APP / "vehicle_sales/workspace/vehicle_sales/vehicle_sales.json").read_text()
+		workspace_sidebar = json.loads(
+			(APP / "vehicle_sales/workspace_sidebar/vehicle_sales.json").read_text()
 		)
+		workspace = json.loads((APP / "vehicle_sales/workspace/vehicle_sales/vehicle_sales.json").read_text())
 		for page in (sidebar, workspace_sidebar):
 			links = [item.get("link_to") for item in page["items"]]
 			self.assertIn("Lead", links)
