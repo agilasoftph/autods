@@ -68,7 +68,9 @@ class TestShopFloorJobCardCompanyRules(unittest.TestCase):
 
 	def test_schedule_without_a_repair_order_stays(self):
 		self.assertIsNone(_check(repair_order_name="", repair_order_found=False))
-		self.assertIsNone(_check(repair_order_name=None, repair_order_company="Beta", repair_order_found=False))
+		self.assertIsNone(
+			_check(repair_order_name=None, repair_order_company="Beta", repair_order_found=False)
+		)
 
 	def test_other_company_is_rejected(self):
 		with self.assertRaises(ShopFloorJobCardCompanyError) as raised:
