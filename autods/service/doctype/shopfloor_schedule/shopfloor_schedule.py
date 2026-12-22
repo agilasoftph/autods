@@ -9,6 +9,10 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils.data import cint, get_datetime, get_time, getdate
 
+from autods.service.shopfloor_job_card_company_rules import (
+	ShopFloorJobCardCompanyError,
+	check_shopfloor_job_card_company,
+)
 from autods.service.shopfloor_job_card_order_rules import (
 	ShopFloorJobCardOrderError,
 	check_shopfloor_job_card_order,
@@ -31,11 +35,13 @@ class ShopFloorSchedule(Document):
 		self._check_shopfloor_job_card_unit()
 		self._check_shopfloor_repair_order_unit()
 		self._check_shopfloor_job_card_order()
+		self._check_shopfloor_job_card_company()
 
 	def before_submit(self):
 		self._check_shopfloor_job_card_unit()
 		self._check_shopfloor_repair_order_unit()
 		self._check_shopfloor_job_card_order()
+		self._check_shopfloor_job_card_company()
 
 	def on_submit(self):
 		if self.status in (None, "", "Scheduled", "In Progress"):
@@ -93,6 +99,26 @@ class ShopFloorSchedule(Document):
 				bool(row),
 			)
 		except ShopFloorJobCardOrderError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_shopfloor_job_card_company(self):
+		"""Reject a Job Card of another company. Write nothing on the schedule, the Job Card, or the Repair Order."""
+		job_card_name = (self.job_card or "").strip()
+		order_name = (self.repair_order or "").strip()
+		if not job_card_name or not order_name:
+			return
+		job_card_row = frappe.db.get_value("Job Card", job_card_name, ["company"], as_dict=True)
+		order_row = frappe.db.get_value("Repair Order", order_name, ["company"], as_dict=True)
+		try:
+			check_shopfloor_job_card_company(
+				job_card_name,
+				job_card_row.company if job_card_row else None,
+				order_name,
+				order_row.company if order_row else None,
+				bool(job_card_row),
+				bool(order_row),
+			)
+		except ShopFloorJobCardCompanyError as exc:
 			frappe.throw(_(str(exc)))
 
 	def validate_time_range(self):
