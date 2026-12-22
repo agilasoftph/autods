@@ -1269,3 +1269,15 @@ ADR-133 is the Gate Pass Job Card Repair Order on develop. ADR-132 is the Gate P
 A Spareparts Request that names a Job Card and a Repair Order checks that Job Card's Repair Order before the request is saved and again before submit. A Job Card whose stored Repair Order differs from the Repair Order already stored on the request cannot be used on a Spareparts Request for that Repair Order. A request with no Job Card is left as it is. A request with no Repair Order is left as it is. A blank Repair Order is not filled from the Job Card or from the request. The check does not write a Job Card, a Repair Order, a company, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-135 — Lead replaces Vehicle Lead
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. This record is ADR-135. Issue 114 asks to remove Vehicle Lead.
+
+An inquiry stays on ERPNext Lead. AutoDS does not add a Vehicle Lead DocType. Vehicle Sales lists Lead before Vehicle Sales Quote. The Lead form still opens Vehicle Sales Quote through `make_from_lead`.
+
+A site that still has a Vehicle Lead DocType copies each named row onto Lead. A linked Lead, a matching email, or a matching mobile number reuses that Lead. A linked CRM Lead fills a blank name, phone, or email before the copy. Desk links that open Vehicle Lead are removed. The Vehicle Lead DocType is deleted only when it is custom or its module belongs to AutoDS. Another app's Vehicle Lead stays until that app removes it. A row with no name stops the delete.
+
+No new AutoDS DocType. No amount. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
