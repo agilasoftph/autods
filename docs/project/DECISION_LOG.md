@@ -1437,11 +1437,21 @@ A Warranty Claim that names a Vehicle Unit checks that unit's stored company bef
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
+## ADR-150 — Service Appointment Repair Order unit
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-139 is the Warranty Claim Vehicle Unit company on develop. ADR-122 is the Repair Order appointment unit. ADR-149 is the Repair Estimate Repair Order unit on open pull request 350. ADR-136 is the Service Appointment Repair Order company on open pull request 333. This record is ADR-150.
+
+A Service Appointment that names a Repair Order checks that Repair Order's Vehicle Unit before the appointment is saved and again before submit. A Repair Order whose stored Vehicle Unit differs from the Vehicle Unit already stored on the appointment cannot be used on a Service Appointment for that Vehicle Unit. An appointment with no Repair Order is left as it is. A blank unit is not filled from the Repair Order or from the appointment. The check does not write a unit, a Repair Order, a company, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
 ## ADR-137 — Repair Order Vehicle Unit company
 
 Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
 
-ADR-139 is the Warranty Claim Vehicle Unit company on develop. ADR-134 is the Spareparts Request Job Card Repair Order. ADR-125 is the Repair Order estimate unit. ADR-105 is the Sales Invoice unit company. Open pull requests 332 and 333 record ADR-135 and ADR-136. This record is ADR-137.
+ADR-150 is the Service Appointment Repair Order unit on develop. ADR-139 is the Warranty Claim Vehicle Unit company. ADR-125 is the Repair Order estimate unit. ADR-105 is the Sales Invoice unit company. This record is ADR-137.
 
 A Repair Order that names a Vehicle Unit checks that unit's company before the Repair Order is saved and again before submit. A Vehicle Unit whose stored company differs from the company already stored on the Repair Order cannot be used on a Repair Order for that company. A Repair Order with no Vehicle Unit is left as it is. A blank company is not filled from the Vehicle Unit or from the Repair Order. The check does not write a company, a Vehicle Unit, or an amount.
 
