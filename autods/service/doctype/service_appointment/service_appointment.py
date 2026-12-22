@@ -10,6 +10,10 @@ from frappe.model.document import Document
 from frappe.utils.data import get_time, getdate, today
 
 from autods.service.appointment_company_rules import appointment_company, child_company
+from autods.service.appointment_repair_estimate_unit_rules import (
+	AppointmentRepairEstimateUnitError,
+	check_appointment_repair_estimate_unit,
+)
 from autods.service.appointment_repair_order_unit_rules import (
 	AppointmentRepairOrderUnitError,
 	check_appointment_repair_order_unit,
@@ -38,10 +42,12 @@ class ServiceAppointment(Document):
 		self.validate_time_range()
 		self.validate_vehicle_schedule()
 		self._check_appointment_repair_order_unit()
+		self._check_appointment_repair_estimate_unit()
 		self._check_appointment_unit_company()
 
 	def before_submit(self):
 		self._check_appointment_repair_order_unit()
+		self._check_appointment_repair_estimate_unit()
 		self._check_appointment_unit_company()
 
 	def _check_appointment_repair_order_unit(self):
@@ -60,6 +66,22 @@ class ServiceAppointment(Document):
 		except AppointmentRepairOrderUnitError as exc:
 			frappe.throw(_(str(exc)))
 
+	def _check_appointment_repair_estimate_unit(self):
+		"""Reject a Repair Estimate of another Vehicle Unit. Write nothing on the appointment or the estimate."""
+		name = (self.repair_estimate or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Repair Estimate", name, ["vehicle_unit"], as_dict=True)
+		try:
+			check_appointment_repair_estimate_unit(
+				name,
+				row.vehicle_unit if row else None,
+				self.vehicle_unit,
+				bool(row),
+			)
+		except AppointmentRepairEstimateUnitError as exc:
+			frappe.throw(_(str(exc)))
+
 	def _check_appointment_unit_company(self):
 		"""Reject a Vehicle Unit of another company. Write nothing on the appointment or the unit."""
 		name = (self.vehicle_unit or "").strip()
@@ -75,6 +97,7 @@ class ServiceAppointment(Document):
 			)
 		except AppointmentUnitCompanyError as exc:
 			frappe.throw(_(str(exc)))
+
 
 	def _reset_amended_draft(self):
 		self.status = amended_draft_status(self.docstatus, self.amended_from, self.status)
