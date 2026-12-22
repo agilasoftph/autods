@@ -14,6 +14,10 @@ from autods.service.appointment_repair_order_company_rules import (
 	AppointmentRepairOrderCompanyError,
 	check_appointment_repair_order_company,
 )
+from autods.service.appointment_repair_estimate_company_rules import (
+	AppointmentRepairEstimateCompanyError,
+	check_appointment_repair_estimate_company,
+)
 from autods.service.appointment_repair_estimate_unit_rules import (
 	AppointmentRepairEstimateUnitError,
 	check_appointment_repair_estimate_unit,
@@ -42,13 +46,31 @@ class ServiceAppointment(Document):
 		self.validate_time_range()
 		self.validate_vehicle_schedule()
 		self._check_appointment_repair_order_unit()
+		self._check_appointment_repair_estimate_company()
 		self._check_appointment_repair_estimate_unit()
 		self._check_appointment_repair_order_company()
 
 	def before_submit(self):
 		self._check_appointment_repair_order_unit()
+		self._check_appointment_repair_estimate_company()
 		self._check_appointment_repair_estimate_unit()
 		self._check_appointment_repair_order_company()
+
+	def _check_appointment_repair_estimate_company(self):
+		"""Reject a Repair Estimate of another company. Write nothing on the appointment or the estimate."""
+		name = (self.repair_estimate or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Repair Estimate", name, ["company"], as_dict=True)
+		try:
+			check_appointment_repair_estimate_company(
+				name,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except AppointmentRepairEstimateCompanyError as exc:
+			frappe.throw(_(str(exc)))
 
 	def _check_appointment_repair_order_unit(self):
 		"""Reject a Repair Order of another Vehicle Unit. Write nothing on the appointment or the order."""
