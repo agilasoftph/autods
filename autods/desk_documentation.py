@@ -151,7 +151,7 @@ PURPOSES = {
 	),
 	"Principal Settings": (
 		"The brand shown as the Principal Management desk icon name, "
-		"and the connections to the principal site."
+		"the dealer site identity, and the connections to the principal site."
 	),
 	"Principal Order": ("The dealer request to the principal. " "Rates stay on the Purchase Order."),
 	"Principal Advisory": "A recall, campaign, bulletin, or circular from the principal.",

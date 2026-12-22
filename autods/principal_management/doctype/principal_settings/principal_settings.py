@@ -8,6 +8,7 @@ from frappe import _
 from frappe.model.document import Document
 
 from autods.principal_management.desk_icon import ICON, apply_desk_icon_name
+from autods.principal_management.principal_export_rules import require_dealer_code, require_site_identifier
 from autods.principal_management.principal_settings_rules import (
 	PrincipalSettingsError,
 	evaluate_brand,
@@ -26,6 +27,12 @@ class PrincipalSettings(Document):
 			self.brand = evaluate_brand(self.brand, taken)
 		except PrincipalSettingsError as exc:
 			frappe.throw(_(str(exc)))
+		if self.connections:
+			try:
+				self.site_identifier = require_site_identifier(self.site_identifier)
+				self.dealer_code = require_dealer_code(self.dealer_code)
+			except PrincipalSyncError as exc:
+				frappe.throw(_(str(exc)))
 		seen = set()
 		for row in self.connections or []:
 			if not row.company or not row.vehicle_make or not row.supplier:
