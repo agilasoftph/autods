@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Vehicle Sales Quote history rules for ADR-149.
+"""Vehicle Sales Quote history rules for ADR-151.
 
 This module does not import Frappe. A cancelled quote stays. A draft may be
 deleted. After a draft delete, the quote number is kept so the next quote

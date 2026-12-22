@@ -355,11 +355,21 @@ ADR-128. Cancel of a submitted Service Appointment asks for Cancellation Reason,
 
 7 tests, 0 failures.
 
-## ADR-149 Vehicle Sales Quote leftover history
+## ADR-150 Service Appointment Repair Order unit
 
 Recorded 23 December 2026 (Asia/Manila).
 
-ADR-149. A cancelled Vehicle Sales Quote stays. A draft may be deleted. Draft delete clears that quote's timeline rows and keeps the series number. A patch removes leftover timeline rows whose quote name is gone. The Activity list stays the Frappe timeline. Offline test, no site. The test reads the JSON, the controller, the form script, and the patch, and it imports `vehicle_sales_quote_history_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+ADR-150. A Service Appointment that names a Repair Order checks that Repair Order's Vehicle Unit on save and again before submit. A mismatch is rejected. A blank unit is not filled from the Repair Order. ADR-149 is taken by open pull request 350, so this change records ADR-150. Spareparts Request was left unchanged. Offline test, no site. The test reads the controller and the decision logs, and it imports `appointment_repair_order_unit_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_appointment_repair_order_unit`
+
+8 tests, 0 failures.
+
+## ADR-151 Vehicle Sales Quote leftover history
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-151. A cancelled Vehicle Sales Quote stays. A draft may be deleted. Draft delete clears that quote's timeline rows and keeps the series number. A patch removes leftover timeline rows whose quote name is gone. The Activity list stays the Frappe timeline. ADR-149 is taken by open pull request 350, and ADR-150 is the Service Appointment Repair Order unit on develop, so this change records ADR-151. Offline test, no site. The test reads the JSON, the controller, the form script, and the patch, and it imports `vehicle_sales_quote_history_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
 
 `python3 -m unittest autods.vehicle_sales.test_vehicle_sales_quote_history autods.vehicle_sales.test_vehicle_sales_quote_unit autods.test_desk_documentation`
 

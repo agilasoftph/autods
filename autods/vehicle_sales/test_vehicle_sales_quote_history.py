@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Vehicle Sales Quote history follows ADR-149.
+"""Vehicle Sales Quote history follows ADR-151.
 
 This file reads the controller source and imports
 ``vehicle_sales_quote_history_rules``, which does not import Frappe.
@@ -129,11 +129,11 @@ class TestVehicleSalesQuoteHistoryController(unittest.TestCase):
 		self.assertIn("TIMELINE_LINKS", source)
 		self.assertNotIn("DELETE FROM `tabVehicle Sales Quote`", source)
 
-	def test_adr_149_follows_the_spareparts_request_record(self):
+	def test_adr_151_follows_the_appointment_repair_order_unit_record(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
-			self.assertLess(text.index("## ADR-134"), text.index("## ADR-149"))
-			self.assertIn("## ADR-149 — Vehicle Sales Quote leftover history", text)
+			self.assertLess(text.index("## ADR-150"), text.index("## ADR-151"))
+			self.assertIn("## ADR-151 — Vehicle Sales Quote leftover history", text)
 			self.assertIn("cancelled Vehicle Sales Quote now stays", text)
 			self.assertIn("does not reuse", text)
 
