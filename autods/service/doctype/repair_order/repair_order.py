@@ -13,6 +13,10 @@ from autods.service.charge_service_row import (
 )
 from autods.service.gate_pass_utils import has_entry_gate_pass, require_entry_gate_pass
 from autods.service.job_card_planning import get_locked_charge_row_names
+from autods.service.order_appointment_company_rules import (
+	OrderAppointmentCompanyError,
+	check_order_appointment_company,
+)
 from autods.service.repair_order_rules import RepairOrderRulesError, check_repair_order_facts
 from autods.service.repair_order_status_rules import (
 	RepairOrderStatusError,
@@ -53,8 +57,10 @@ class RepairOrder(Document):
 		except RepairOrderRulesError as exc:
 			frappe.throw(_(str(exc)))
 		self._check_repair_order_status()
+		self._check_order_appointment_company()
 
 	def before_submit(self):
+		self._check_order_appointment_company()
 		require_entry_gate_pass(
 			vehicle_unit=self.vehicle_unit,
 			repair_order=self.name,
@@ -75,6 +81,22 @@ class RepairOrder(Document):
 		try:
 			status_for_validate(self.docstatus, self.status, previous_docstatus)
 		except RepairOrderStatusError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_order_appointment_company(self):
+		"""Reject a Service Appointment of another company. Write nothing on the order or the appointment."""
+		name = (self.service_appointment or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Service Appointment", name, ["company"], as_dict=True)
+		try:
+			check_order_appointment_company(
+				name,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except OrderAppointmentCompanyError as exc:
 			frappe.throw(_(str(exc)))
 
 	def set_expected_completion_from_appointment(self):
