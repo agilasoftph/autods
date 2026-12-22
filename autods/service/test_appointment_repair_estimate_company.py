@@ -112,7 +112,9 @@ class TestAppointmentRepairEstimateCompanyController(unittest.TestCase):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
 			self.assertLess(text.index("## ADR-139"), text.index("## ADR-150"))
-			self.assertLess(text.index("## ADR-150"), text.index("## ADR-153"))
+			self.assertLess(text.index("## ADR-150"), text.index("## ADR-142"))
+			self.assertLess(text.index("## ADR-142"), text.index("## ADR-153"))
+			self.assertIn("## ADR-142 — Repair Estimate Vehicle Unit company", text)
 			self.assertIn("## ADR-150 — Service Appointment Repair Order unit", text)
 			self.assertIn("## ADR-153 — Service Appointment Repair Estimate company", text)
 			self.assertIn("cannot be used on a Service Appointment for that company", text)
