@@ -140,7 +140,7 @@ class TestPrincipalTargetDocument(unittest.TestCase):
 			["AutoDS", "Vehicle Sales", "Service", "Spareparts", "Sales and Pricing", "Principal Management"],
 		)
 		workspace = WORKSPACE.read_text(encoding="utf-8")
-		self.assertNotIn("Principal Target", workspace)
+		self.assertIn("Principal Target", workspace)
 		self.assertFalse((APP / "desktop_icon" / "principal_target.json").exists())
 
 

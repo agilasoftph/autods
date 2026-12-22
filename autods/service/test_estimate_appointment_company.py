@@ -114,15 +114,16 @@ class TestEstimateAppointmentCompanyController(unittest.TestCase):
 			self.assertLess(text.index("## ADR-110"), text.index("## ADR-111"))
 			self.assertLess(text.index("## ADR-111"), text.index("## ADR-112"))
 			self.assertLess(text.index("## ADR-112"), text.index("## ADR-113"))
-			self.assertLess(text.index("## ADR-113"), text.index("## ADR-115"))
+			self.assertLess(text.index("## ADR-113"), text.index("## ADR-114"))
+			self.assertLess(text.index("## ADR-114"), text.index("## ADR-115"))
 			self.assertIn("## ADR-110 — Principal Settings brand", text)
 			self.assertIn("## ADR-111 — Sales Invoice delivery order", text)
 			self.assertIn("## ADR-112 — Job Card Repair Order company", text)
 			self.assertIn("## ADR-113 — Job Card Repair Order unit", text)
+			self.assertIn("## ADR-114 — Principal Management connection", text)
 			self.assertIn("## ADR-115 — Repair Estimate appointment company", text)
 			self.assertIn("cannot be used on a Repair Estimate for", text)
 			self.assertIn("blank company is not filled", text)
-			self.assertNotIn("## ADR-114", text)
 
 
 if __name__ == "__main__":

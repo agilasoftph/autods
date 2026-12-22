@@ -57,6 +57,7 @@ doctype_js = {
 	"Job Card": [
 		"public/js/service_datetime.js",
 		"public/js/job_card_dashboard.js",
+		"public/js/principal_notice.js",
 	],
 	"Repair Estimate": [
 		"public/js/service_datetime.js",
@@ -69,6 +70,7 @@ doctype_js = {
 		"public/js/job_card_plan_from_repair_order.js",
 		"public/js/charges_overview.js",
 		"public/js/repair_service_dashboard.js",
+		"public/js/principal_notice.js",
 	],
 	"Service Template": [
 		"public/js/charges_overview.js",
@@ -239,23 +241,9 @@ override_doctype_dashboards = {
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"autods.tasks.all"
-# 	],
-# 	"daily": [
-# 		"autods.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"autods.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"autods.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"autods.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"hourly": ["autods.principal_management.principal_sync.run_auto_sync"],
+}
 
 # Testing
 # -------
@@ -332,4 +320,3 @@ override_whitelisted_methods = {
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
-

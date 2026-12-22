@@ -21,6 +21,8 @@
     {"child": 1, "collapsible": 1, "icon": "list", "indent": 0, "keep_closed": 0, "label": "Service Type", "link_to": "Service Type", "link_type": "DocType", "show_arrow": 0, "type": "Link"},
     {"child": 1, "collapsible": 1, "icon": "file-text", "indent": 0, "keep_closed": 0, "label": "Service Template", "link_to": "Service Template", "link_type": "DocType", "show_arrow": 0, "type": "Link"},
     {"child": 1, "collapsible": 1, "icon": "alert-circle", "indent": 0, "keep_closed": 0, "label": "Repair Concern", "link_to": "Repair Concern", "link_type": "DocType", "show_arrow": 0, "type": "Link"},
+    {"child": 1, "collapsible": 1, "icon": "file", "indent": 0, "keep_closed": 0, "label": "Warranty Claim", "link_to": "Warranty Claim", "link_type": "DocType", "show_arrow": 0, "type": "Link"},
+    {"child": 1, "collapsible": 1, "icon": "notification", "indent": 0, "keep_closed": 0, "label": "Principal Advisory", "link_to": "Principal Advisory", "link_type": "DocType", "show_arrow": 0, "type": "Link"},
     {"child": 1, "collapsible": 1, "icon": "map-pin", "indent": 0, "keep_closed": 0, "label": "Work Area", "link_to": "Work Area", "link_type": "DocType", "show_arrow": 0, "type": "Link"},
     {"child": 1, "collapsible": 1, "icon": "users", "indent": 0, "keep_closed": 0, "label": "Technician Group", "link_to": "Technician Group", "link_type": "DocType", "show_arrow": 0, "type": "Link"},
     {"child": 1, "collapsible": 1, "icon": "check-square", "indent": 0, "keep_closed": 0, "label": "Service Inspection Template", "link_to": "Service Inspection Template", "link_type": "DocType", "show_arrow": 0, "type": "Link"},

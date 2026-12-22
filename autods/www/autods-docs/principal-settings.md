@@ -8,7 +8,7 @@ no_cache: 1
 
 # Principal Settings
 
-**Principal Settings is the brand shown as the Principal Management desk icon name.**
+**Principal Settings is the brand shown as the Principal Management desk icon name, and the connections to the principal site.**
 
 ## Prerequisites
 
@@ -26,8 +26,13 @@ Open the form, then save it.
 
 Brand is required. The desk icon name. Blank keeps Principal Management.
 
+Auto Sync. When checked, and Connect has succeeded, the dealer site syncs with the principal.
+
+Connections names [Principal Connection](/autods-docs/principal-connection).
+
 ## Related
 
 Other pages for this form.
 
+- [Principal Connection](/autods-docs/principal-connection)
 - [AutoDS documentation index](/autods-docs)

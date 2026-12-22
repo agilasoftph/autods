@@ -12,19 +12,37 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from autods.principal_management.principal_sync import preview_claim_connection, sync_claim
+from autods.principal_management.principal_sync_rules import cancel_after_sync_message
 from autods.service.warranty_claim_rules import DRAFT, WarrantyClaimError, evaluate_warranty_claim
 
 
 class WarrantyClaim(Document):
 	def validate(self):
 		self.status = self._evaluate(submitting=False)
+		self._show_principal_fields()
 
 	def before_submit(self):
 		self.status = self._evaluate(submitting=True)
+		self._show_principal_fields()
+
+	def on_submit(self):
+		try:
+			sync_claim(self.name)
+		except Exception:
+			pass
 
 	def on_cancel(self):
 		self.status = DRAFT
 		self.db_set("status", self.status)
+		message = cancel_after_sync_message(self.remote_name, "claim")
+		if message:
+			frappe.msgprint(_(message))
+
+	def _show_principal_fields(self):
+		self.company = self._value("Repair Order", self.repair_order, "company")
+		self.principal_decision = self._value("Repair Order", self.repair_order, "principal_decision")
+		self.connection = preview_claim_connection(self.repair_order, self.vehicle_unit)
 
 	def _evaluate(self, submitting):
 		try:

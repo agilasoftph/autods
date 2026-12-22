@@ -5,7 +5,7 @@
 
 This file reads the DocType JSON and the controller source, and it imports
 ``repair_order_rules``, which does not import Frappe. A bench that has already
-loaded Frappe is left alone. Warranty Claim gains no fields.
+loaded Frappe is left alone. Warranty Claim keeps its Service home.
 """
 
 import json
@@ -30,6 +30,11 @@ CLAIM_FIELDNAMES = (
 	"column_break_status",
 	"status",
 	"sales_invoice",
+	"principal_decision",
+	"company",
+	"connection",
+	"remote_name",
+	"last_synced_on",
 	"connections_tab",
 )
 CURRENCY_FIELDS = 38
@@ -93,7 +98,10 @@ class TestRepairOrderFacts(unittest.TestCase):
 		status = _field(meta, "status")
 		self.assertEqual(status["options"], STATUS_OPTIONS)
 		self.assertFalse(status.get("allow_on_submit"))
-		self.assertEqual([row["role"] for row in meta["permissions"]], ["System Manager"])
+		self.assertEqual(
+			[row["role"] for row in meta["permissions"]],
+			["System Manager", "Service User", "Service Manager"],
+		)
 
 	def test_odometer_stays_data_and_no_currency_or_mileage_is_added(self):
 		meta = _meta()

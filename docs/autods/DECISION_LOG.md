@@ -1074,11 +1074,23 @@ A Job Card that names a Repair Order checks that order's Vehicle Unit before the
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
+## ADR-114 — Principal Management connection
+
+Date: 21 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-113 is the Job Card Repair Order unit. ADR-112 is the Job Card Repair Order company. ADR-110 is Principal Settings brand. This record is ADR-114.
+
+Principal Management holds the dealer connection to the principal ERPNext. Principal Settings keeps `brand` as the desk icon name and adds `auto_sync` and a table of Principal Connection. Each connection names Company, Vehicle Make, Supplier, an HTTPS remote URL, Remote Company, Password API Key and API Secret, and the remote claim, order, and advisory DocType names. Company is typed. It is never filled from the user default or Global Defaults. Secrets stay on the site. Connect uses token auth, refuses a redirect to another host, confirms the remote company, and writes Principal Sync Log with secrets redacted.
+
+Warranty Claim stays in Service. After submit, sync posts the claim, the Vehicle Unit chassis (`code`), and the Repair Order warranty facts. Inbound sync writes only Repair Order `principal_decision`. The claim shows that decision and the Repair Order company. It stores no amount. Principal Order is the dealer request. Rates stay on Purchase Order. Create Purchase Order copies item and quantity. Rate comes from the buying Item Price when one exists, otherwise buying types the rate. Principal Advisory, Principal Coverage Rule, and Principal Catalog Row stage inbound records. Catalog Accept writes the existing make, model, variant, or Item and does not write `base_price`. A submitted recall may open or create a Repair Order with company left blank. Principal Target stays in Vehicle Sales. Inbound quantity writes a Draft.
+
+Vehicle Make and Principal Target stay in Vehicle Sales. Warranty Claim stays in Service. Money stays on ERPNext documents. No second ledger. No second Vehicle Unit. No second Warranty Claim. No dock button. No hardcoded brand. `hooks.py` adds the hourly sync job and the Repair Order and Job Card notice script.
+
 ## ADR-115 — Repair Estimate appointment company
 
 Date: 21 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
 
-ADR-110 is the Principal Settings brand. ADR-111 is the Sales Invoice delivery order. ADR-112 is the Job Card Repair Order company. ADR-113 is the Job Card Repair Order unit. ADR-114 is recorded on open pull request 302. This record is ADR-115.
+ADR-110 is the Principal Settings brand. ADR-111 is the Sales Invoice delivery order. ADR-112 is the Job Card Repair Order company. ADR-113 is the Job Card Repair Order unit. ADR-114 is the Principal Management connection. This record is ADR-115.
 
 A Repair Estimate that names a Service Appointment checks that appointment's company before the estimate is saved and again before submit. A Service Appointment whose stored company differs from the company already stored on the estimate cannot be used on a Repair Estimate for that company. An estimate with no Service Appointment is left as it is. A blank company is not filled from the Service Appointment or from the estimate. The check does not write a company, a Service Appointment, or an amount.
 
