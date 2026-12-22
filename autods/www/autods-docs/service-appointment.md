@@ -86,6 +86,8 @@ Notes is filled on this form.
 
 Cancellation Reason is filled on this form.
 
+Amended From is read only. It names [Service Appointment](/autods-docs/service-appointment).
+
 ## Related
 
 Other pages for this form.

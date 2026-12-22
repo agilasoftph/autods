@@ -334,3 +334,13 @@ ADR-117. Principal Management publishes a least-privilege export and posts deliv
 Recorded 22 December 2026 (Asia/Manila).
 
 ADR-118. Warranty Claim submit posts the principal webhook. Hourly Auto Sync posts the current export. `get_export` may return empty lists. Bench tests were not run. The feature is not marked complete.
+
+## ADR-127 Service Appointment amend
+
+Recorded 22 December 2026 (Asia/Manila).
+
+ADR-127. A cancelled Service Appointment can be amended. Amended From names the cancelled appointment. The new draft starts as Scheduled. Status and Cancellation Reason are not copied. Repair Estimate and Repair Order stay uncopied. Offline test, no site. The test reads the JSON, the controller, and the desk page, and it imports `service_appointment_amend_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_service_appointment_amend autods.test_desk_documentation`
+
+14 tests, 0 failures.

@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""ShopFloor Schedule follows ADR-127.
+"""ShopFloor Schedule follows ADR-128.
 
 This file reads the ShopFloor Schedule controller source and imports
 ``shopfloor_repair_order_unit_rules``, which does not import Frappe.
@@ -110,7 +110,7 @@ class TestShopFloorRepairOrderUnitController(unittest.TestCase):
 			self.assertNotIn(banned, check)
 		self.assertNotIn("shopfloor_repair_order_unit_rules", HOOKS_PY.read_text(encoding="utf-8"))
 
-	def test_adr_127_follows_the_shopfloor_job_card_unit(self):
+	def test_adr_128_follows_the_service_appointment_amend(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
 			self.assertLess(text.index("## ADR-110"), text.index("## ADR-111"))
@@ -129,6 +129,7 @@ class TestShopFloorRepairOrderUnitController(unittest.TestCase):
 			self.assertLess(text.index("## ADR-124"), text.index("## ADR-125"))
 			self.assertLess(text.index("## ADR-125"), text.index("## ADR-126"))
 			self.assertLess(text.index("## ADR-126"), text.index("## ADR-127"))
+			self.assertLess(text.index("## ADR-127"), text.index("## ADR-128"))
 			self.assertIn("## ADR-110 — Principal Settings brand", text)
 			self.assertIn("## ADR-111 — Sales Invoice delivery order", text)
 			self.assertIn("## ADR-112 — Job Card Repair Order company", text)
@@ -145,8 +146,9 @@ class TestShopFloorRepairOrderUnitController(unittest.TestCase):
 			self.assertIn("## ADR-124 — Repair Order estimate company", text)
 			self.assertIn("## ADR-125 — Repair Order estimate unit", text)
 			self.assertIn("## ADR-126 — ShopFloor Schedule Job Card unit", text)
-			self.assertIn("## ADR-127 — ShopFloor Schedule Repair Order unit", text)
-			self.assertIn("ADR-126 is the ShopFloor Schedule Job Card unit on develop", text)
+			self.assertIn("## ADR-127 — Service Appointment amend", text)
+			self.assertIn("## ADR-128 — ShopFloor Schedule Repair Order unit", text)
+			self.assertIn("ADR-127 is the Service Appointment amend on develop", text)
 			self.assertNotIn("open pull request 322", text)
 			self.assertIn("cannot be used on a ShopFloor Schedule for that Vehicle Unit", text)
 			self.assertIn("blank unit is not filled", text)
