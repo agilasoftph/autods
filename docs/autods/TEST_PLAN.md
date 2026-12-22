@@ -69,6 +69,7 @@ These are not written as tests in this pull request.
 | T-26 | Principal Settings is a Single whose Brand is the Principal Management desk icon name. The existing icon record stays Principal Management. No second icon | Unit (`test_principal_management`) |
 | T-27 | Principal Management connection matches a claim by Repair Order company and Vehicle Unit make, and an order by company, make, and supplier. HTTPS is required. Secrets are redacted. New documents store no Currency. Recall create leaves Repair Order company blank | Unit (`test_principal_sync`) |
 | T-28 | Principal Management publishes a least-privilege export and accepts a principal decision or target through the API. The export matches the principal contract. Site Identifier and Dealer Code are required when a connection exists. Brand stays on Principal Settings | Unit (`test_principal_export`) |
+| T-29 | Warranty Claim submit posts the principal webhook. Hourly Auto Sync posts the current export. `get_export` may return empty lists | Unit (`test_principal_export`, `test_principal_sync`) |
 
 ## Site rule
 

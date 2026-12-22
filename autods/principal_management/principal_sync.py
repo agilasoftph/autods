@@ -6,7 +6,6 @@
 from __future__ import annotations
 
 import frappe
-from frappe.utils import now_datetime
 
 from autods.principal_management.principal_remote import (
 	list_remote,
@@ -16,7 +15,6 @@ from autods.principal_management.principal_remote import (
 )
 from autods.principal_management.principal_sync_rules import (
 	PrincipalSyncError,
-	accept_decision,
 	connect_ready,
 	draft_target_action,
 	match_claim_connection,
@@ -188,55 +186,9 @@ def preview_order_connection(company, vehicle_make, supplier):
 
 
 def sync_claim(claim_name):
-	claim = frappe.get_doc("Warranty Claim", claim_name)
-	if claim.docstatus != 1:
-		return
-	connection = _claim_connection(claim)
-	settings = _settings()
-	sync_allowed(auto_sync=settings.auto_sync, last_connect_ok=connection.get("last_connect_ok"))
-	doctype = connection.get("remote_claim_doctype")
-	if not doctype:
-		raise PrincipalSyncError("Remote Claim DocType is required.")
-	repair = frappe.get_doc("Repair Order", claim.repair_order)
-	chassis = frappe.db.get_value("Vehicle Unit", claim.vehicle_unit, "code") or claim.vehicle_unit
-	payload = {
-		"local_name": claim.name,
-		"vehicle_unit": claim.vehicle_unit,
-		"chassis": chassis,
-		"repair_order": claim.repair_order,
-		"failure_date": repair.failure_date,
-		"coverage": repair.coverage,
-		"campaign": repair.campaign,
-		"failed_part_return": repair.failed_part_return,
-	}
-	remote_name = upsert_remote(connection, doctype, reuse_remote_name(claim.remote_name), payload)
-	claim.db_set("remote_name", remote_name)
-	claim.db_set("last_synced_on", now_datetime())
-	write_log(
-		direction="Out",
-		document_type="Warranty Claim",
-		local_name=claim.name,
-		remote_name=remote_name,
-		outcome="Success",
-		message="Claim sent.",
-		secrets=(connection.get("api_key"), connection.get("api_secret")),
-	)
-	decision = None
-	try:
-		from urllib.parse import quote
+	from autods.principal_management.principal_export import notify_claim
 
-		from autods.principal_management.principal_remote import remote_request
-
-		data = remote_request(
-			connection,
-			"GET",
-			f"/api/resource/{quote(doctype, safe='')}/{quote(remote_name, safe='')}",
-		)
-		decision = ((data or {}).get("data") or {}).get("principal_decision")
-	except PrincipalSyncError:
-		decision = None
-	if decision:
-		repair.db_set("principal_decision", accept_decision(decision), update_modified=False)
+	notify_claim(claim_name)
 
 
 def sync_order(order_name):
@@ -472,15 +424,29 @@ def run_auto_sync():
 	settings = _settings()
 	if not settings.auto_sync:
 		return
-	for claim in frappe.get_all("Warranty Claim", filters={"docstatus": 1}, pluck="name"):
+	from autods.principal_management.principal_export import build_export, notify_principal
+
+	try:
+		payload = build_export()
+	except PrincipalSyncError as exc:
+		write_log(
+			direction="Out",
+			document_type="Principal Settings",
+			local_name="",
+			remote_name="",
+			outcome="Failed",
+			message=str(exc),
+		)
+		payload = None
+	if payload and (payload.get("deliveries") or payload.get("claims")):
 		try:
-			sync_claim(claim)
+			notify_principal(deliveries=payload.get("deliveries") or (), claims=payload.get("claims") or ())
 		except PrincipalSyncError as exc:
 			write_log(
 				direction="Out",
-				document_type="Warranty Claim",
-				local_name=claim,
-				remote_name="",
+				document_type="Principal Settings",
+				local_name=payload.get("dealer") or "",
+				remote_name=payload.get("site_identifier") or "",
 				outcome="Failed",
 				message=str(exc),
 			)

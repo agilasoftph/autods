@@ -328,3 +328,9 @@ ADR-117. Principal Management publishes a least-privilege export and posts deliv
 `python3 -m unittest autods.principal_management.test_principal_export autods.principal_management.test_principal_sync autods.test_principal_management autods.test_desk_documentation`
 
 24 tests, 0 failures.
+
+## ADR-118 Principal webhook replaces generic claim upsert
+
+Recorded 22 December 2026 (Asia/Manila).
+
+ADR-118. Warranty Claim submit posts the principal webhook. Hourly Auto Sync posts the current export. `get_export` may return empty lists. Bench tests were not run. The feature is not marked complete.

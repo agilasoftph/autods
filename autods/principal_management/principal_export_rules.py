@@ -106,12 +106,12 @@ def claim_row(
 	}
 
 
-def export_payload(*, site_identifier, dealer, deliveries, claims):
+def export_payload(*, site_identifier, dealer, deliveries, claims, allow_empty=False):
 	site = require_site_identifier(site_identifier)
 	dealer = require_dealer_code(dealer)
 	delivery_rows = list(deliveries or ())
 	claim_rows = list(claims or ())
-	if not delivery_rows and not claim_rows:
+	if not delivery_rows and not claim_rows and not allow_empty:
 		raise PrincipalSyncError("The AutoDS export has no deliveries or claims.")
 	return {
 		"site_identifier": site,

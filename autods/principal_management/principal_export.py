@@ -54,32 +54,40 @@ def _unit_facts(vehicle_unit):
 def collect_delivery(name):
 	doc = frappe.get_doc("Vehicle Delivery Note", name)
 	unit = _unit_facts(doc.vehicle_unit)
-	return delivery_row(
-		name=doc.name,
-		docstatus=doc.docstatus,
-		posting_date=doc.posting_date,
-		chassis_number=doc.chassis_number or unit.get("chassis_number") or unit.get("code"),
-		vehicle_unit=doc.vehicle_unit,
-		make=doc.make or unit.get("make"),
-	), doc.company, doc.make or unit.get("make")
+	return (
+		delivery_row(
+			name=doc.name,
+			docstatus=doc.docstatus,
+			posting_date=doc.posting_date,
+			chassis_number=doc.chassis_number or unit.get("chassis_number") or unit.get("code"),
+			vehicle_unit=doc.vehicle_unit,
+			make=doc.make or unit.get("make"),
+		),
+		doc.company,
+		doc.make or unit.get("make"),
+	)
 
 
 def collect_claim(name):
 	doc = frappe.get_doc("Warranty Claim", name)
 	unit = _unit_facts(doc.vehicle_unit)
 	repair = frappe.get_doc("Repair Order", doc.repair_order)
-	return claim_row(
-		name=doc.name,
-		docstatus=doc.docstatus,
-		repair_order=doc.repair_order,
-		vehicle_unit=doc.vehicle_unit,
-		vehicle_chassis_number=unit.get("chassis_number") or unit.get("code") or doc.vehicle_unit,
-		failure_date=repair.failure_date,
-		odometer=repair.odometer,
-		coverage=repair.coverage,
-		campaign=repair.campaign,
-		failed_part_return=repair.failed_part_return,
-	), repair.company, unit.get("make")
+	return (
+		claim_row(
+			name=doc.name,
+			docstatus=doc.docstatus,
+			repair_order=doc.repair_order,
+			vehicle_unit=doc.vehicle_unit,
+			vehicle_chassis_number=unit.get("chassis_number") or unit.get("code") or doc.vehicle_unit,
+			failure_date=repair.failure_date,
+			odometer=repair.odometer,
+			coverage=repair.coverage,
+			campaign=repair.campaign,
+			failed_part_return=repair.failed_part_return,
+		),
+		repair.company,
+		unit.get("make"),
+	)
 
 
 def build_export():
@@ -101,7 +109,13 @@ def build_export():
 			continue
 		if (company, make) in pairs:
 			claims.append(row)
-	return export_payload(site_identifier=site, dealer=dealer, deliveries=deliveries, claims=claims)
+	return export_payload(
+		site_identifier=site,
+		dealer=dealer,
+		deliveries=deliveries,
+		claims=claims,
+		allow_empty=True,
+	)
 
 
 def _connection_for(company, make):
@@ -120,37 +134,41 @@ def notify_principal(*, deliveries=(), claims=()):
 	if not settings.auto_sync:
 		return
 	site, dealer = _site_and_dealer()
-	payload = export_payload(
-		site_identifier=site,
-		dealer=dealer,
-		deliveries=deliveries,
-		claims=claims,
-	)
-	company = None
-	make = None
-	if deliveries:
-		_row, company, make = collect_delivery(deliveries[0]["name"])
-	elif claims:
-		_row, company, make = collect_claim(claims[0]["name"])
-	connection = _connection_for(company, make)
-	if not connection:
-		raise PrincipalSyncError("No enabled Principal Connection matches this company and make.")
-	sync_allowed(auto_sync=settings.auto_sync, last_connect_ok=connection.get("last_connect_ok"))
-	remote_request(
-		connection,
-		"POST",
-		f"/api/method/{RECEIVE_EXPORT_METHOD}",
-		payload,
-	)
-	write_log(
-		direction="Out",
-		document_type="Principal Settings",
-		local_name=dealer,
-		remote_name=site,
-		outcome="Success",
-		message="Export sent.",
-		secrets=(connection.get("api_key"), connection.get("api_secret")),
-	)
+	groups = {}
+	for row in deliveries or ():
+		_built, company, make = collect_delivery(row["name"])
+		groups.setdefault((company, make), {"deliveries": [], "claims": []})["deliveries"].append(row)
+	for row in claims or ():
+		_built, company, make = collect_claim(row["name"])
+		groups.setdefault((company, make), {"deliveries": [], "claims": []})["claims"].append(row)
+	if not groups:
+		raise PrincipalSyncError("The AutoDS export has no deliveries or claims.")
+	for (company, make), grouped in groups.items():
+		connection = _connection_for(company, make)
+		if not connection:
+			raise PrincipalSyncError("No enabled Principal Connection matches this company and make.")
+		sync_allowed(auto_sync=settings.auto_sync, last_connect_ok=connection.get("last_connect_ok"))
+		payload = export_payload(
+			site_identifier=site,
+			dealer=dealer,
+			deliveries=grouped["deliveries"],
+			claims=grouped["claims"],
+		)
+		remote_request(
+			connection,
+			"POST",
+			f"/api/method/{RECEIVE_EXPORT_METHOD}",
+			payload,
+		)
+		write_log(
+			direction="Out",
+			document_type="Principal Settings",
+			local_name=dealer,
+			remote_name=site,
+			outcome="Success",
+			message="Export sent.",
+			secrets=(connection.get("api_key"), connection.get("api_secret")),
+		)
 
 
 def notify_delivery(name):

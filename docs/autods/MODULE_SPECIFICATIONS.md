@@ -131,6 +131,8 @@ Incoming registration is `incoming_registration` on Trade In. The transfer docum
 
 **Built slice (ADR-117):** Principal Settings stores Site Identifier and Dealer Code. The dealer site publishes `get_export` and posts delivery and claim webhooks to a separate AutoDS Principal site. The principal writes a decision or a Draft Principal Target quantity through `receive`.
 
+**Built slice (ADR-118):** Warranty Claim submit posts that webhook. Hourly Auto Sync posts the current export. `get_export` may return empty lists.
+
 **Class:** ENHANCE the slice. RETAIN the make master.
 
 ## CEX — customer experience

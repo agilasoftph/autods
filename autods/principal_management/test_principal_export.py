@@ -65,6 +65,15 @@ class TestPrincipalExportRules(unittest.TestCase):
 	def test_export_rejects_blank_site_draft_and_bad_odometer(self):
 		with self.assertRaises(PrincipalSyncError):
 			export_payload(site_identifier="", dealer="D-1", deliveries=[{"name": "VDN-1"}], claims=[])
+		empty = export_payload(
+			site_identifier="north.example",
+			dealer="D-1",
+			deliveries=[],
+			claims=[],
+			allow_empty=True,
+		)
+		self.assertEqual(empty["deliveries"], [])
+		self.assertEqual(empty["claims"], [])
 		with self.assertRaises(PrincipalSyncError):
 			delivery_row(
 				name="VDN-1",
@@ -113,6 +122,7 @@ class TestPrincipalExportRules(unittest.TestCase):
 		self.assertIn(INBOUND_METHOD.split(".")[-1], inbound)
 		claim = (APP / "service/doctype/warranty_claim/warranty_claim.py").read_text(encoding="utf-8")
 		self.assertIn("notify_claim", claim)
+		self.assertNotIn("sync_claim", claim)
 		delivery = (APP / "vehicle_sales/doctype/vehicle_delivery_note/vehicle_delivery_note.py").read_text(
 			encoding="utf-8"
 		)

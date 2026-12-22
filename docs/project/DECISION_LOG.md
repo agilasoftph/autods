@@ -1270,3 +1270,11 @@ ADR-116 is the Vehicle Unit photo gallery. ADR-114 is the Principal Management c
 Principal Management talks to a separate site that runs the AutoDS Principal app. Principal Settings keeps `brand` and adds `site_identifier` and `dealer_code`. Those two values are typed. Company is still typed on each connection. Connect still uses HTTPS token auth and now also calls the principal ping method.
 
 The dealer site publishes `get_export`. The payload holds submitted or cancelled Vehicle Delivery Note and Warranty Claim rows only: name, docstatus, dates, chassis, make, Repair Order warranty facts. Customer contact, plate, cost, and ledger lines stay off. After a delivery or claim submit or cancel, Auto Sync posts that row to the principal webhook `receive_export`. The principal writes a decision or a target quantity through `receive`. A decision writes Repair Order `principal_decision`. A target writes a Draft Principal Target quantity. Warranty Claim stays in Service. Money stays on ERPNext documents. No second ledger. No dock button.
+
+## ADR-118 — Principal webhook replaces generic claim upsert
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-117 is the principal app API and webhook. This record is ADR-118.
+
+A successful Connect now requires the AutoDS Principal ping method, so the remote site is that app. Warranty Claim submit posts the least-privilege webhook. It does not upsert a generic remote claim DocType. Hourly Auto Sync posts the current export, grouped by company and make. `get_export` may return empty delivery and claim lists so the principal site can pull. Principal Order sync stays on ADR-114. Warranty Claim stays in Service. No second ledger. No dock button.
