@@ -103,6 +103,11 @@
    "group": "Reference",
    "link_doctype": "Registration",
    "link_fieldname": "financing"
+  },
+  {
+   "group": "Reference",
+   "link_doctype": "Registration",
+   "link_fieldname": "security_interest"
   }
  ],
  "modified": "2026-12-23 09:20:00",
