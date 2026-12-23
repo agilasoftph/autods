@@ -3,7 +3,7 @@
 
 """Spareparts and Vehicle Sales open filtered Principal lists.
 
-ADR-157. This file reads the desk JSON, the list scripts, and the decision
+ADR-158. This file reads the desk JSON, the list scripts, and the decision
 logs. It does not import Frappe.
 """
 
@@ -125,20 +125,21 @@ class TestPrincipalDeskFilters(unittest.TestCase):
 		self.assertNotIn("principal_order_list", hooks)
 		self.assertNotIn("principal_catalog_row_list", hooks)
 
-	def test_adr_157_is_in_both_logs_and_keeps_earlier_rows(self):
+	def test_adr_158_is_in_both_logs_and_keeps_earlier_rows(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
 			self.assertIn("## ADR-114 — Principal Management connection", text)
 			self.assertIn("## ADR-141 — Service Appointment Vehicle Unit company", text)
 			self.assertIn("## ADR-153 — Service Appointment Repair Estimate company", text)
-			self.assertIn("## ADR-157 — Filtered Principal desk links", text)
-			self.assertLess(text.index("## ADR-141"), text.index("## ADR-157"))
+			self.assertIn("## ADR-158 — Filtered Principal desk links", text)
+			self.assertLess(text.index("## ADR-141"), text.index("## ADR-158"))
 			self.assertIn("order_kind", text)
 			self.assertIn("Make, Model, and Variant", text)
 			self.assertNotIn("## ADR-151 — Filtered Principal desk links", text)
 			self.assertNotIn("## ADR-154 — Filtered Principal desk links", text)
 			self.assertNotIn("## ADR-155 — Filtered Principal desk links", text)
 			self.assertNotIn("## ADR-156 — Filtered Principal desk links", text)
+			self.assertNotIn("## ADR-157 — Filtered Principal desk links", text)
 
 
 if __name__ == "__main__":
