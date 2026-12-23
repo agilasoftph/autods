@@ -1,14 +1,15 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Trade In (ADR-032, ADR-035, ADR-045, ADR-154).
+"""Trade In (ADR-032, ADR-035, ADR-045, ADR-154, ADR-157).
 
 The trade-in links a Vehicle Sales Order and the acquired Vehicle Unit. The
 appraisal stores an odometer, a condition, and whether the incoming
 registration is encumbered. Optional text stores the incoming registration
 and the transfer document. Customer is the person selling the used vehicle.
-Blank stays blank. The allowance stays on the linked Sales Invoice.
-This controller does not create that invoice, a journal, a payment, a
+Blank stays blank. The allowance stays on the linked Sales Invoice or on
+the linked Journal Entry. The desk types that Journal Entry. This
+controller does not create that invoice, a journal, a payment, a
 cost-ledger row, or a Vehicle Unit, and it does not copy the customer onto
 the acquired unit.
 """
@@ -33,6 +34,7 @@ class TradeIn(Document):
 
 	def _evaluate(self, submitting):
 		self.customer = (self.customer or "").strip()
+		self.journal_entry = (self.journal_entry or "").strip()
 		try:
 			return evaluate_trade_in(
 				vehicle_sales_order=self.vehicle_sales_order,
@@ -46,6 +48,8 @@ class TradeIn(Document):
 				customer_found=self._exists("Customer", self.customer),
 				sales_invoice=self.sales_invoice,
 				**self._invoice_facts(),
+				journal_entry=self.journal_entry,
+				**self._journal_facts(),
 				odometer=self.odometer,
 				condition=self.condition,
 				encumbered=self.encumbered,
@@ -89,4 +93,21 @@ class TradeIn(Document):
 			"invoice_docstatus": row.get("docstatus"),
 			"invoice_vehicle_sales_order": row.get("vehicle_sales_order"),
 			"invoice_vehicle_unit": row.get("vehicle_unit"),
+		}
+
+	def _journal_facts(self):
+		empty = {
+			"journal_found": False,
+			"journal_docstatus": None,
+		}
+		if not self.journal_entry:
+			return empty
+		row = frappe.db.get_value(
+			"Journal Entry", self.journal_entry, ["docstatus"], as_dict=True
+		)
+		if not row:
+			return empty
+		return {
+			"journal_found": True,
+			"journal_docstatus": row.get("docstatus"),
 		}

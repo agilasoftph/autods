@@ -1,12 +1,13 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Trade In rules for ADR-032, ADR-035, ADR-045, and ADR-154.
+"""Trade In rules for ADR-032, ADR-035, ADR-045, ADR-154, and ADR-157.
 
 This module does not import Frappe. The DocType controller loads the documents
-and passes the values in. The allowance stays on the Sales Invoice.
-Customer is optional. Blank stays blank. When set, the Customer must exist.
-Blank text stays blank.
+and passes the values in. The allowance stays on the Sales Invoice or on the
+Journal Entry. Customer is optional. Blank stays blank. When set, the Customer
+must exist. Journal Entry is optional. Blank stays blank. When set, the
+Journal Entry must exist and must not be cancelled. Blank text stays blank.
 """
 
 DRAFT = "Draft"
@@ -32,6 +33,9 @@ def evaluate_trade_in(
 	invoice_docstatus,
 	invoice_vehicle_sales_order,
 	invoice_vehicle_unit,
+	journal_entry,
+	journal_found,
+	journal_docstatus,
 	odometer,
 	condition,
 	encumbered,
@@ -63,6 +67,7 @@ def evaluate_trade_in(
 		vehicle_sales_order,
 		sold_unit,
 	)
+	_check_journal_entry(journal_entry, journal_found, journal_docstatus)
 	_check_odometer(odometer)
 	_check_condition(condition)
 	_check_encumbered(encumbered)
@@ -106,6 +111,15 @@ def _check_sales_invoice(
 		raise TradeInError("Sales Invoice must name the same Vehicle Sales Order.")
 	if (invoice_vehicle_unit or "").strip() and invoice_vehicle_unit.strip() != sold_unit:
 		raise TradeInError("Sales Invoice must name the Vehicle Unit on the sale.")
+
+
+def _check_journal_entry(journal_entry, journal_found, journal_docstatus):
+	if not (journal_entry or "").strip():
+		return
+	if not journal_found:
+		raise TradeInError("Journal Entry was not found.")
+	if journal_docstatus == 2:
+		raise TradeInError("Journal Entry is cancelled.")
 
 
 def _check_odometer(value):

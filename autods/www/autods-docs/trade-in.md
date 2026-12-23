@@ -10,7 +10,7 @@ no_cache: 1
 
 **Trade In records the used unit taken against a sale, with the appraisal facts.**
 
-Customer is the person selling the used vehicle. Blank is allowed. The Sales Invoice link is where the allowance is invoiced.
+Customer is the person selling the used vehicle. Blank is allowed. The Sales Invoice link is where the allowance is invoiced. The Journal Entry link is the allowance journal the desk types.
 
 ## Prerequisites
 
@@ -52,6 +52,8 @@ Transfer Document. The transfer document reference. Blank is allowed.
 Status is Draft and Submitted.
 
 Sales Invoice. The allowance stays on this Sales Invoice. This trade-in stores no amount and posts no ledger.
+
+Journal Entry. The allowance stays on this Journal Entry. Blank is allowed. When set, the Journal Entry must exist and must not be cancelled. This trade-in stores no amount and does not write the journal.
 
 ## Related
 

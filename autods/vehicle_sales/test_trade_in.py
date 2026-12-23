@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Trade In follows ADR-032, ADR-035, ADR-045, and ADR-154.
+"""Trade In follows ADR-032, ADR-035, ADR-045, ADR-154, and ADR-157.
 
 This file reads the DocType JSON and the controller source, and it imports
 ``trade_in_rules``, which does not import Frappe. A bench that has already
@@ -27,7 +27,6 @@ RULES_PY = SALES / "trade_in_rules.py"
 
 MONEY_WORDS = (
 	"GL Entry",
-	"Journal Entry",
 	"Payment Entry",
 	"Vehicle Cost Ledger",
 	"grand_total",
@@ -56,6 +55,9 @@ def _trade(**overrides):
 		"invoice_docstatus": None,
 		"invoice_vehicle_sales_order": None,
 		"invoice_vehicle_unit": None,
+		"journal_entry": None,
+		"journal_found": False,
+		"journal_docstatus": None,
 		"odometer": None,
 		"condition": None,
 		"encumbered": 0,
@@ -80,6 +82,8 @@ class TestTradeInDocument(unittest.TestCase):
 		self.assertEqual(_field(meta, "acquired_vehicle_unit")["options"], "Vehicle Unit")
 		self.assertEqual(_field(meta, "acquired_vehicle_unit")["reqd"], 1)
 		self.assertEqual(_field(meta, "sales_invoice")["options"], "Sales Invoice")
+		self.assertEqual(_field(meta, "journal_entry")["options"], "Journal Entry")
+		self.assertFalse(_field(meta, "journal_entry").get("reqd"))
 		status = _field(meta, "status")
 		self.assertEqual(status["options"], "Draft\nSubmitted")
 		self.assertEqual(status.get("default"), "Draft")
@@ -113,12 +117,14 @@ class TestTradeInDocument(unittest.TestCase):
 		):
 			self.assertNotIn(copied, fieldnames)
 		self.assertIn("customer", fieldnames)
+		self.assertIn("journal_entry", fieldnames)
 		self.assertNotIn("Currency", fieldtypes)
 		source = TRADE_PY.read_text(encoding="utf-8")
 		self.assertIn("odometer", source)
 		self.assertIn("condition", source)
 		self.assertIn("encumbered", source)
 		self.assertIn("customer", source)
+		self.assertIn("journal_entry", source)
 		self.assertNotIn("supplier", source)
 		for word in MONEY_WORDS:
 			self.assertNotIn(word, source)
@@ -233,6 +239,7 @@ class TestTradeInRules(unittest.TestCase):
 		self.assertNotIn("Registration", links)
 		self.assertNotIn("Supplier", links)
 		self.assertIn("Customer", links)
+		self.assertIn("Journal Entry", links)
 		self.assertEqual(
 			_trade(incoming_registration="REG-1", transfer_document="Deed of sale"),
 			DRAFT,
@@ -272,3 +279,51 @@ class TestTradeInRules(unittest.TestCase):
 		self.assertIn("self.customer = (self.customer or \"\").strip()", source)
 		self.assertNotIn("set_value", source)
 		self.assertNotIn(".customer =", source.replace("self.customer = (self.customer or \"\").strip()", ""))
+
+	def test_journal_entry_is_optional_and_must_exist_when_set(self):
+		meta = _meta()
+		field = _field(meta, "journal_entry")
+		self.assertEqual(field["fieldtype"], "Link")
+		self.assertEqual(field["options"], "Journal Entry")
+		self.assertEqual(field["label"], "Journal Entry")
+		self.assertFalse(field.get("reqd"))
+		self.assertFalse(field.get("allow_on_submit"))
+		order = meta["field_order"]
+		self.assertLess(order.index("sales_invoice"), order.index("journal_entry"))
+		fieldnames = {item["fieldname"] for item in meta["fields"]}
+		self.assertNotIn("allowance", fieldnames)
+		self.assertNotIn("Currency", {item["fieldtype"] for item in meta["fields"]})
+		self.assertEqual(_trade(), DRAFT)
+		self.assertEqual(_trade(journal_entry="", journal_found=False), DRAFT)
+		self.assertEqual(_trade(journal_entry="   ", journal_found=False), DRAFT)
+		self.assertEqual(
+			_trade(journal_entry="JE-1", journal_found=True, journal_docstatus=0),
+			DRAFT,
+		)
+		self.assertEqual(
+			_trade(journal_entry="JE-1", journal_found=True, journal_docstatus=1),
+			DRAFT,
+		)
+		self.assertEqual(
+			_trade(
+				journal_entry="JE-1",
+				journal_found=True,
+				journal_docstatus=1,
+				submitting=True,
+			),
+			"Submitted",
+		)
+		with self.assertRaises(TradeInError) as missing:
+			_trade(journal_entry="Missing", journal_found=False)
+		self.assertEqual(str(missing.exception), "Journal Entry was not found.")
+		with self.assertRaises(TradeInError) as cancelled:
+			_trade(journal_entry="JE-1", journal_found=True, journal_docstatus=2)
+		self.assertEqual(str(cancelled.exception), "Journal Entry is cancelled.")
+		source = TRADE_PY.read_text(encoding="utf-8")
+		self.assertIn('self.journal_entry = (self.journal_entry or "").strip()', source)
+		self.assertIn('"Journal Entry"', source)
+		self.assertNotIn("insert(", source)
+		self.assertNotIn("set_value", source)
+		customer = _field(meta, "customer")
+		self.assertEqual(customer["options"], "Customer")
+		self.assertFalse(customer.get("reqd"))
