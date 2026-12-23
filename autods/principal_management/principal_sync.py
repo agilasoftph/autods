@@ -11,17 +11,17 @@ from autods.principal_management.principal_remote import (
 	list_remote,
 	logged_user,
 	remote_company_exists,
-	upsert_remote,
 )
 from autods.principal_management.principal_sync_rules import (
+	PRINCIPAL_MAKE_DOCTYPE,
+	PRINCIPAL_MAKE_FIELDS,
 	PrincipalSyncError,
 	connect_ready,
-	draft_target_action,
 	match_claim_connection,
 	match_order_connection,
 	next_catalog_status,
 	redact_secrets,
-	reuse_remote_name,
+	stop_missing_remote_document,
 	sync_allowed,
 )
 
@@ -203,102 +203,11 @@ def sync_order(order_name):
 	)
 	settings = _settings()
 	sync_allowed(auto_sync=settings.auto_sync, last_connect_ok=connection.get("last_connect_ok"))
-	doctype = connection.get("remote_order_doctype")
-	if not doctype:
-		raise PrincipalSyncError("Remote Order DocType is required.")
-	payload = {
-		"local_name": order.name,
-		"company": connection.get("remote_company"),
-		"order_kind": order.order_kind,
-		"vehicle_make": order.vehicle_make,
-		"items": [
-			{
-				"item": row.item,
-				"vehicle_model": row.vehicle_model,
-				"vehicle_variant": row.vehicle_variant,
-				"quantity": row.quantity,
-			}
-			for row in order.items
-		],
-	}
-	remote_name = upsert_remote(connection, doctype, reuse_remote_name(order.remote_name), payload)
-	order.db_set("remote_name", remote_name)
-	write_log(
-		direction="Out",
-		document_type="Principal Order",
-		local_name=order.name,
-		remote_name=remote_name,
-		outcome="Success",
-		message="Order sent.",
-		secrets=(connection.get("api_key"), connection.get("api_secret")),
-	)
-	from urllib.parse import quote
-
-	from autods.principal_management.principal_remote import remote_request
-
-	data = remote_request(
-		connection,
-		"GET",
-		f"/api/resource/{quote(doctype, safe='')}/{quote(remote_name, safe='')}",
-	)
-	remote = (data or {}).get("data") or {}
-	if remote.get("status"):
-		order.db_set("remote_status", remote.get("status"))
-	if remote.get("allocated_quantity") not in (None, ""):
-		order.db_set("allocated_quantity", remote.get("allocated_quantity"))
-
-
-def _remote_doc(connection, doctype, name):
-	from urllib.parse import quote
-
-	from autods.principal_management.principal_remote import remote_request
-
-	data = remote_request(
-		connection,
-		"GET",
-		f"/api/resource/{quote(doctype, safe='')}/{quote(name, safe='')}",
-	)
-	return (data or {}).get("data") or {}
+	stop_missing_remote_document("order")
 
 
 def _pull_advisories(connection):
-	doctype = connection.get("remote_advisory_doctype")
-	if not doctype:
-		return
-	for remote in list_remote(
-		connection, doctype, ["name", "advisory_type", "notice_code", "title", "message", "vehicle_make"]
-	):
-		notice = remote.get("notice_code") or remote.get("name")
-		existing = frappe.db.get_value(
-			"Principal Advisory",
-			{"notice_code": notice, "docstatus": 0},
-			"name",
-		)
-		if existing:
-			doc = frappe.get_doc("Principal Advisory", existing)
-		else:
-			doc = frappe.new_doc("Principal Advisory")
-		doc.advisory_type = remote.get("advisory_type") or "Bulletin"
-		doc.vehicle_make = remote.get("vehicle_make") or connection.get("vehicle_make")
-		doc.notice_code = notice
-		doc.title = remote.get("title")
-		doc.message = remote.get("message")
-		doc.remote_name = remote.get("name")
-		detail = {}
-		try:
-			detail = _remote_doc(connection, doctype, remote.get("name"))
-		except PrincipalSyncError:
-			detail = remote
-		doc.set("units", [])
-		for unit in detail.get("units") or []:
-			doc.append(
-				"units",
-				{
-					"vehicle_unit": unit.get("vehicle_unit"),
-					"vin": unit.get("vin") or unit.get("code"),
-				},
-			)
-		doc.save(ignore_permissions=True)
+	stop_missing_remote_document("advisory")
 
 
 def _stage_catalog_row(*, kind, code, description, vehicle_make=None, vehicle_model=None, remote_name=None):
@@ -325,97 +234,34 @@ def _stage_catalog_row(*, kind, code, description, vehicle_make=None, vehicle_mo
 	doc.save(ignore_permissions=True)
 
 
-def _pull_listed(connection, doctype, fields):
-	try:
-		return list_remote(connection, doctype, fields)
-	except PrincipalSyncError:
-		return []
-
-
 def _pull_catalog(connection):
-	for remote in _pull_listed(connection, "Vehicle Make", ["name", "code", "description"]):
+	for remote in list_remote(connection, PRINCIPAL_MAKE_DOCTYPE, list(PRINCIPAL_MAKE_FIELDS)):
 		_stage_catalog_row(
 			kind="Make",
 			code=remote.get("code") or remote.get("name"),
 			description=remote.get("description"),
 			remote_name=remote.get("name"),
 		)
-	for remote in _pull_listed(connection, "Vehicle Model", ["name", "code", "description", "make"]):
-		_stage_catalog_row(
-			kind="Model",
-			code=remote.get("code") or remote.get("name"),
-			description=remote.get("description"),
-			vehicle_make=remote.get("make"),
-			remote_name=remote.get("name"),
-		)
-	for remote in _pull_listed(
-		connection, "Vehicle Variant", ["name", "variant_code", "variant_name", "model"]
-	):
-		_stage_catalog_row(
-			kind="Variant",
-			code=remote.get("variant_code") or remote.get("name"),
-			description=remote.get("variant_name"),
-			vehicle_model=remote.get("model"),
-			remote_name=remote.get("name"),
-		)
-	for remote in _pull_listed(connection, "Item", ["name", "item_name"]):
-		_stage_catalog_row(
-			kind="Item",
-			code=remote.get("name"),
-			description=remote.get("item_name"),
-			remote_name=remote.get("name"),
-		)
+
+
+def _pull_models(connection):
+	stop_missing_remote_document("model")
+
+
+def _pull_variants(connection):
+	stop_missing_remote_document("variant")
+
+
+def _pull_items(connection):
+	stop_missing_remote_document("item")
 
 
 def _pull_coverage(connection):
-	for remote in _pull_listed(
-		connection,
-		"Principal Coverage Rule",
-		["name", "vehicle_make", "vehicle_model", "coverage", "months", "distance"],
-	):
-		make = remote.get("vehicle_make") or connection.get("vehicle_make")
-		existing = frappe.db.get_value(
-			"Principal Coverage Rule",
-			{"vehicle_make": make, "coverage": remote.get("coverage"), "docstatus": 0},
-			"name",
-		)
-		if existing:
-			doc = frappe.get_doc("Principal Coverage Rule", existing)
-		else:
-			doc = frappe.new_doc("Principal Coverage Rule")
-		doc.vehicle_make = make
-		doc.vehicle_model = remote.get("vehicle_model")
-		doc.coverage = remote.get("coverage")
-		doc.months = remote.get("months")
-		doc.distance = remote.get("distance")
-		doc.remote_name = remote.get("name")
-		if doc.vehicle_make and doc.coverage:
-			doc.save(ignore_permissions=True)
+	stop_missing_remote_document("coverage")
 
 
 def _pull_targets(connection):
-	make = connection.get("vehicle_make")
-	draft = frappe.db.get_value("Principal Target", {"vehicle_make": make, "docstatus": 0}, "name")
-	submitted = frappe.db.get_value("Principal Target", {"vehicle_make": make, "docstatus": 1}, "name")
-	action, name = draft_target_action(draft_name=draft, submitted_name=submitted)
-	quantity = None
-	try:
-		rows = list_remote(connection, "Principal Target", ["name", "vehicle_make", "quantity"])
-		for row in rows:
-			if row.get("vehicle_make") == make and row.get("quantity") not in (None, ""):
-				quantity = row.get("quantity")
-				break
-	except PrincipalSyncError:
-		return
-	if quantity in (None, ""):
-		return
-	if action == "update":
-		frappe.db.set_value("Principal Target", name, "quantity", quantity)
-		return
-	doc = frappe.new_doc("Principal Target")
-	doc.vehicle_make = make
-	doc.quantity = quantity
-	doc.insert(ignore_permissions=True)
+	stop_missing_remote_document("target")
 
 
 def run_auto_sync():
@@ -466,17 +312,14 @@ def run_auto_sync():
 		if not connection.get("enabled") or not connection.get("last_connect_ok"):
 			continue
 		try:
-			_pull_advisories(connection)
 			_pull_catalog(connection)
-			_pull_coverage(connection)
-			_pull_targets(connection)
 			write_log(
 				direction="In",
 				document_type="Principal Connection",
 				local_name=connection.get("name"),
 				remote_name="",
 				outcome="Success",
-				message="Pulled principal records.",
+				message="Read Principal Make.",
 				secrets=(connection.get("api_key"), connection.get("api_secret")),
 			)
 		except PrincipalSyncError as exc:
@@ -489,3 +332,23 @@ def run_auto_sync():
 				message=str(exc),
 				secrets=(connection.get("api_key"), connection.get("api_secret")),
 			)
+		for pull in (
+			_pull_models,
+			_pull_variants,
+			_pull_items,
+			_pull_coverage,
+			_pull_advisories,
+			_pull_targets,
+		):
+			try:
+				pull(connection)
+			except PrincipalSyncError as exc:
+				write_log(
+					direction="In",
+					document_type="Principal Connection",
+					local_name=connection.get("name"),
+					remote_name="",
+					outcome="Failed",
+					message=str(exc),
+					secrets=(connection.get("api_key"), connection.get("api_secret")),
+				)

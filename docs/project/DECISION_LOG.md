@@ -1654,3 +1654,13 @@ On submit, a Warranty Claim is checked against the matching Principal Coverage R
 A reimbursement Payment Entry is matched to the warranty Sales Invoice already linked on the claim. A Payment Entry that does not match that invoice is rejected. The claim stores no Currency amount. Money stays on the Sales Invoice and the Payment Entry. No reimbursement ledger.
 
 No new DocType. No new field on Warranty Claim. No second ledger. `hooks.py` adds the Payment Entry lifecycle hook this match requires. Frappe and ERPNext core are not changed.
+
+## ADR-156 — Principal app dealer connection
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-141 is the Service Appointment Vehicle Unit company on develop. ADR-118 is the principal webhook. ADR-117 is the principal app API. ADR-114 is the Principal Management connection. ADR-151 is the Vehicle Sales Quote leftover history on open pull request 352. ADR-154 is the Trade In customer on open pull request 355. ADR-155 is the registration and financing cover on develop. ADR-159 is the warranty coverage and reimbursement on develop. This record is ADR-156.
+
+The dealer connection aligns with the documents the AutoDS Principal app has now: Make, Network Warranty Claim, Retail Delivery Report, Principal Target Issue, Recall and Bulletin, ping, receive_export, and Dealer Connection. Connect still requires the principal ping. Claim and delivery export still post `receive_export`, and the principal still writes a decision or a target quantity through `receive`. Catalog pull reads Principal Make `code` and `description` into a Principal Catalog Row of kind Make. Principal Order sync stops with `The Principal app has no order document.` Coverage pull stops with `The Principal app has no Principal Coverage Rule document.` Model, variant, and Item catalog pulls stop because the Principal app has no Vehicle Model, Vehicle Variant, or Item catalog document. Advisory pull stops and does not map Recall and Bulletin onto Principal Advisory. Target pull stops and does not map Principal Target Issue onto Principal Target. This change does not add Principal Order, coverage, model, variant, or Item documents on the Principal app.
+
+Warranty Claim stays in Service. Principal Target stays in Vehicle Sales. Vehicle Make stays the dealer master. Money stays on ERPNext documents. No second ledger. No dock button. `hooks.py` is not edited.
