@@ -7,16 +7,21 @@ import json
 import unittest
 from pathlib import Path
 
+from urllib.error import HTTPError, URLError
+
 from autods.principal_management.principal_sync_rules import (
 	PrincipalSyncError,
 	accept_decision,
 	cancel_after_sync_message,
 	draft_target_action,
+	is_retryable_http_status,
+	is_retryable_remote_error,
 	match_claim_connection,
 	match_order_connection,
 	next_catalog_status,
 	purchase_rate,
 	redact_secrets,
+	remote_backoff_seconds,
 	require_https_url,
 	reuse_remote_name,
 	stop_missing_remote_document,
@@ -55,6 +60,25 @@ class TestPrincipalSyncRules(unittest.TestCase):
 		with self.assertRaises(PrincipalSyncError):
 			require_https_url("http://principal.example")
 		self.assertEqual(redact_secrets("token abc", ["abc"]), "token [redacted]")
+		self.assertTrue(is_retryable_http_status(502))
+		self.assertTrue(is_retryable_http_status(503))
+		self.assertTrue(is_retryable_http_status(504))
+		self.assertFalse(is_retryable_http_status(401))
+		self.assertFalse(is_retryable_http_status(403))
+		self.assertFalse(is_retryable_http_status(417))
+		self.assertTrue(is_retryable_remote_error(TimeoutError("timed out")))
+		self.assertTrue(is_retryable_remote_error(URLError("connection refused")))
+		self.assertTrue(
+			is_retryable_remote_error(HTTPError("https://principal.example", 503, "busy", hdrs=None, fp=None))
+		)
+		self.assertFalse(
+			is_retryable_remote_error(HTTPError("https://principal.example", 401, "no", hdrs=None, fp=None))
+		)
+		self.assertFalse(
+			is_retryable_remote_error(HTTPError("https://principal.example", 417, "bad", hdrs=None, fp=None))
+		)
+		self.assertEqual(remote_backoff_seconds(1), 0.4)
+		self.assertEqual(remote_backoff_seconds(2), 0.8)
 
 	def test_claim_match_uses_repair_company_and_make(self):
 		row = match_claim_connection(
@@ -198,7 +222,12 @@ class TestPrincipalSyncDocuments(unittest.TestCase):
 		export = (MODULE / "principal_export.py").read_text(encoding="utf-8")
 		self.assertIn('["code", "chassis_number", "make", "company"]', export)
 		self.assertIn("notify_principal", sync)
+		self.assertIn("connect_requires_remote_company", sync)
 		self.assertIn("PRINCIPAL_MAKE_DOCTYPE", sync)
+		remote = (MODULE / "principal_remote.py").read_text(encoding="utf-8")
+		self.assertIn("is_retryable_remote_error", remote)
+		self.assertIn("redact_secrets", remote)
+		self.assertIn("_NoRedirect", remote)
 		self.assertIn("Read Principal Make.", sync)
 		self.assertNotIn('"Vehicle Make"', sync)
 		self.assertNotIn('"Vehicle Model"', sync)

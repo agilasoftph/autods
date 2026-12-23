@@ -33,6 +33,11 @@ class PrincipalSettings(Document):
 				self.dealer_code = require_dealer_code(self.dealer_code)
 			except PrincipalSyncError as exc:
 				frappe.throw(_(str(exc)))
+		elif self.site_identifier:
+			try:
+				self.site_identifier = require_site_identifier(self.site_identifier)
+			except PrincipalSyncError as exc:
+				frappe.throw(_(str(exc)))
 		seen = set()
 		for row in self.connections or []:
 			if not row.company or not row.vehicle_make or not row.supplier:

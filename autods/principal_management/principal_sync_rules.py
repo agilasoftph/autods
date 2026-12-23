@@ -6,6 +6,7 @@
 This module does not import Frappe. Controllers load documents and pass values in.
 """
 
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 
 DRAFT = "Draft"
@@ -15,6 +16,9 @@ ACCEPTED = "Accepted"
 REJECTED = "Rejected"
 DECISIONS = ("Accepted", "Partial", "Rejected")
 SECRET_MARK = "[redacted]"
+RETRY_HTTP_STATUSES = (502, 503, 504)
+REMOTE_ATTEMPTS = 3
+REMOTE_BACKOFF_SECONDS = (0.4, 0.8)
 
 # Principal app documents this dealer connection reads. Claim and delivery
 # export stay on receive_export. A target quantity still arrives through receive.
@@ -54,6 +58,34 @@ def require_https_url(remote_url):
 	if parsed.query or parsed.fragment or parsed.username or parsed.password:
 		raise PrincipalSyncError("Remote URL must be an HTTPS site address.")
 	return f"https://{parsed.netloc}"
+
+
+def is_retryable_http_status(status):
+	try:
+		code = int(status)
+	except (TypeError, ValueError):
+		return False
+	return code in RETRY_HTTP_STATUSES
+
+
+def is_retryable_remote_error(exc):
+	"""Retry timeouts, connection errors, and HTTP 502/503/504. Auth and validation stay failed."""
+	if isinstance(exc, HTTPError):
+		return is_retryable_http_status(exc.code)
+	if isinstance(exc, TimeoutError):
+		return True
+	if isinstance(exc, URLError):
+		return True
+	if isinstance(exc, OSError):
+		return True
+	return False
+
+
+def remote_backoff_seconds(attempt):
+	index = max(int(attempt) - 1, 0)
+	if index >= len(REMOTE_BACKOFF_SECONDS):
+		return REMOTE_BACKOFF_SECONDS[-1]
+	return REMOTE_BACKOFF_SECONDS[index]
 
 
 def redact_secrets(text, secrets):

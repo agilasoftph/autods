@@ -7,6 +7,10 @@ This module does not import Frappe. The principal contract accepts only the
 fields named here. Customer contact, plate, cost, and ledger lines stay off.
 """
 
+import ipaddress
+import re
+from urllib.parse import urlparse
+
 from autods.principal_management.principal_sync_rules import PrincipalSyncError, clean
 
 DELIVERY_FIELDS = (
@@ -34,13 +38,51 @@ PING_METHOD = "autods_principal.principal.integration.ping"
 EXPORT_METHOD = "autods.principal_management.principal_export.get_export"
 INBOUND_METHOD = "autods.principal_management.principal_inbound.receive"
 DECISIONS = ("Accepted", "Partial", "Rejected")
+PRINCIPAL_APP = "autods_principal"
+HOST_LABEL = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
+
+
+def frappe_message(response):
+	if isinstance(response, dict) and "message" in response:
+		return response.get("message")
+	return response
 
 
 def require_site_identifier(value):
 	text = clean(value)
 	if not text:
 		raise PrincipalSyncError("Site Identifier is required.")
-	return text
+	return require_site_hostname(text)
+
+
+def require_site_hostname(value):
+	"""Return a lowercase hostname. Reject a URL, port, path, or blank."""
+	text = clean(value)
+	if not text:
+		raise PrincipalSyncError("Site Identifier is required.")
+	lowered = text.lower()
+	if "://" in lowered or lowered.startswith("http:") or lowered.startswith("https:"):
+		raise PrincipalSyncError("Site Identifier must be a hostname, not a URL.")
+	if any(mark in text for mark in ("/", "?", "#", "@", "\\", " ")):
+		raise PrincipalSyncError("Site Identifier must be a hostname with no path.")
+	if ":" in text:
+		raise PrincipalSyncError("Site Identifier must be a hostname with no port.")
+	parsed = urlparse("//" + text)
+	if parsed.username or parsed.password or parsed.port or parsed.path or parsed.query or parsed.fragment:
+		raise PrincipalSyncError("Site Identifier must be a hostname with no path or port.")
+	host = (parsed.hostname or "").rstrip(".").lower()
+	if not host:
+		raise PrincipalSyncError("Site Identifier must be a hostname.")
+	try:
+		ipaddress.ip_address(host)
+	except ValueError:
+		pass
+	else:
+		raise PrincipalSyncError("Site Identifier must be a hostname.")
+	labels = host.split(".")
+	if len(host) > 253 or any(not HOST_LABEL.match(label) for label in labels):
+		raise PrincipalSyncError("Site Identifier must be a hostname.")
+	return host
 
 
 def require_dealer_code(value):
@@ -119,6 +161,75 @@ def export_payload(*, site_identifier, dealer, deliveries, claims, allow_empty=F
 		"deliveries": delivery_rows,
 		"claims": claim_rows,
 	}
+
+
+def require_successful_ping(response):
+	message = frappe_message(response)
+	if message in (None, "", False, 0):
+		raise PrincipalSyncError("Principal ping failed.")
+	if isinstance(message, dict) and "ok" in message and not message.get("ok"):
+		raise PrincipalSyncError("Principal ping failed.")
+	return message
+
+
+def principal_app_identified(response):
+	message = frappe_message(response)
+	return isinstance(message, dict) and clean(message.get("app")) == PRINCIPAL_APP
+
+
+def connect_requires_remote_company(ping_response):
+	"""Principal app sites have no Company DocType. Older ERPNext sites still do."""
+	require_successful_ping(ping_response)
+	return not principal_app_identified(ping_response)
+
+
+def rejected_receive_reasons(message):
+	reasons = []
+	for item in (message or {}).get("exceptions") or ():
+		if isinstance(item, dict):
+			reason = clean(item.get("reason")) or clean(item.get("raw_line"))
+		else:
+			reason = clean(item)
+		if reason:
+			reasons.append(reason)
+	return reasons
+
+
+def require_accepted_receive(response):
+	"""HTTP 200 is not success when the principal rejected a row."""
+	message = frappe_message(response)
+	if not isinstance(message, dict):
+		return message
+	try:
+		rejected = int(message.get("rejected") or 0)
+	except (TypeError, ValueError):
+		rejected = 0
+	if rejected <= 0:
+		return message
+	reasons = rejected_receive_reasons(message)
+	detail = "; ".join(reasons) if reasons else f"{rejected} row(s) rejected."
+	raise PrincipalSyncError(f"Principal rejected the export. {detail}")
+
+
+def matching_submitted_deliveries(claim, deliveries):
+	chassis = clean((claim or {}).get("vehicle_chassis_number"))
+	unit = clean((claim or {}).get("vehicle_unit"))
+	matched = []
+	for row in deliveries or ():
+		if int(row.get("docstatus") or 0) != 1:
+			continue
+		row_chassis = clean(row.get("chassis_number"))
+		row_unit = clean(row.get("vehicle_unit"))
+		if chassis and row_chassis == chassis:
+			matched.append(row)
+		elif unit and row_unit == unit:
+			matched.append(row)
+	return matched
+
+
+def claim_export_rows(*, claim, deliveries):
+	"""Send the matching submitted delivery with the claim when that delivery exists."""
+	return matching_submitted_deliveries(claim, deliveries), [claim]
 
 
 def inbound_decision(*, dealer_document_reference, decision):

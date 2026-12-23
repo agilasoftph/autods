@@ -10,9 +10,11 @@ import frappe
 from autods.principal_management.principal_export_rules import (
 	RECEIVE_EXPORT_METHOD,
 	PrincipalSyncError,
+	claim_export_rows,
 	claim_row,
 	delivery_row,
 	export_payload,
+	require_accepted_receive,
 	require_dealer_code,
 	require_site_identifier,
 )
@@ -154,12 +156,13 @@ def notify_principal(*, deliveries=(), claims=()):
 			deliveries=grouped["deliveries"],
 			claims=grouped["claims"],
 		)
-		remote_request(
+		response = remote_request(
 			connection,
 			"POST",
 			f"/api/method/{RECEIVE_EXPORT_METHOD}",
 			payload,
 		)
+		require_accepted_receive(response)
 		write_log(
 			direction="Out",
 			document_type="Principal Settings",
@@ -188,12 +191,24 @@ def notify_delivery(name):
 		)
 
 
+def _submitted_deliveries_for_claim(claim):
+	rows = []
+	for delivery_name in frappe.get_all("Vehicle Delivery Note", filters={"docstatus": 1}, pluck="name"):
+		try:
+			row, _company, _make = collect_delivery(delivery_name)
+		except PrincipalSyncError:
+			continue
+		rows.append(row)
+	deliveries, _claims = claim_export_rows(claim=claim, deliveries=rows)
+	return deliveries
+
+
 def notify_claim(name):
 	try:
 		row, company, make = collect_claim(name)
 		if not _connection_for(company, make):
 			return
-		notify_principal(claims=[row])
+		notify_principal(deliveries=_submitted_deliveries_for_claim(row), claims=[row])
 	except Exception as exc:
 		write_log(
 			direction="Out",

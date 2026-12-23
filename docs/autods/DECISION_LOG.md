@@ -1553,3 +1553,21 @@ Date: 23 December 2026 (Asia/Manila). The same section is in `docs/project/DECIS
 ADR-114 is the Principal Management connection. ADR-141 is the Service Appointment Vehicle Unit company. ADR-154 is the Trade In customer on develop. ADR-155 is the Registration and financing cover on develop. ADR-156 is the Principal app dealer connection on develop. ADR-159 is the Warranty coverage and reimbursement on develop. ADR-160 is the Lead replacement on develop. ADR-161 is the Spareparts Request removal on develop. ADR-157 is the Trade In journal entry on develop. ADR-151 is taken by open pull request 352. This record is ADR-158.
 
 Spareparts workspace, sidebar, and workspace sidebar open Principal Order filtered to `order_kind` Parts, and Principal Catalog Row filtered to kind Item. Vehicle Sales workspace and sidebar open Principal Catalog Row filtered to kind in Make, Model, and Variant. The DocType names stay Principal Order and Principal Catalog Row. Principal Management keeps the unfiltered lists. Sidebar and workspace sidebar rows store the Frappe filters. Workspace card links have no filter field, so the list scripts apply the same filter when that desk opens the list. No dock button. Money documents stay unchanged. No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-162 — Principal Connect without a remote Company
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-114 is the Principal Management connection. ADR-117 is the principal app API. ADR-118 is the principal webhook. ADR-156 is the Principal app dealer connection. ADR-158 is the filtered Principal desk links. This record is ADR-162.
+
+Connect still uses HTTPS token auth, `frappe.auth.get_logged_user`, and the principal ping `autods_principal.principal.integration.ping`. When that ping identifies the Principal app (`app` = `autods_principal`), Connect does not call `/api/resource/Company/...`. The Principal app is Frappe-only and has no Company DocType. Remote Company stays a required field on Principal Connection for matching. If the remote site is not the Principal app, Connect still requires that Company record.
+
+Principal Settings Site Identifier is the dealer hostname stored on the principal Network Dealer, for example `dealer.example`. A URL, port, path, or blank is rejected when a connection exists. Dealer Code stays required.
+
+After `receive_export`, AutoDS reads the Frappe `message`. A dict with `rejected` greater than zero is Failed. Principal Sync Log stores the exception reasons. The send raises so hourly Auto Sync can retry. HTTP 200 alone is not Success.
+
+Transient HTTPS failures retry with a short backoff: timeouts, connection errors, and HTTP 502, 503, and 504. Auth failures and validation errors are not retried. API secrets stay redacted. Redirects to another host stay refused.
+
+When a Warranty Claim is notified, the payload includes the matching submitted Vehicle Delivery Note for the same chassis when that delivery exists. A claim with no matching delivery is still sent, and a principal rejection is a logged failure. Duplicate sends keep the dealer document name. Principal receive stays idempotent by that name.
+
+Warranty Claim stays in Service. Money stays on ERPNext documents. No second ledger. Principal Sync Log stays. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

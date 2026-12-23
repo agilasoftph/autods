@@ -6,13 +6,17 @@
 from __future__ import annotations
 
 import json
+import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from autods.principal_management.principal_sync_rules import (
+	REMOTE_ATTEMPTS,
 	PrincipalSyncError,
+	is_retryable_remote_error,
 	redact_secrets,
+	remote_backoff_seconds,
 	require_https_url,
 )
 
@@ -26,28 +30,53 @@ def _secrets(connection):
 	return (connection.get("api_key"), connection.get("api_secret"))
 
 
-def remote_request(connection, method, path, payload=None):
+def _raise_remote_error(connection, exc):
+	if isinstance(exc, PrincipalSyncError):
+		raise PrincipalSyncError(redact_secrets(str(exc), _secrets(connection))) from None
+	if isinstance(exc, HTTPError):
+		detail = exc.read().decode("utf-8", errors="replace") if exc.fp else str(exc)
+		raise PrincipalSyncError(redact_secrets(detail or str(exc), _secrets(connection))) from None
+	raise PrincipalSyncError(redact_secrets(str(exc), _secrets(connection))) from None
+
+
+def remote_request(connection, method, path, payload=None, *, sleeper=None, attempts=None):
 	base = require_https_url(connection.get("remote_url"))
 	url = base + path
 	body = None if payload is None else json.dumps(payload).encode("utf-8")
 	token = f"{connection.get('api_key')}:{connection.get('api_secret')}"
-	request = Request(url, data=body, method=method)
-	request.add_header("Authorization", f"token {token}")
-	request.add_header("Accept", "application/json")
-	if body is not None:
-		request.add_header("Content-Type", "application/json")
-	opener = build_opener(_NoRedirect)
-	try:
-		with opener.open(request, timeout=30) as response:
-			raw = response.read().decode("utf-8") or "{}"
-			return json.loads(raw)
-	except PrincipalSyncError:
-		raise
-	except HTTPError as exc:
-		detail = exc.read().decode("utf-8", errors="replace") if exc.fp else str(exc)
-		raise PrincipalSyncError(redact_secrets(detail or str(exc), _secrets(connection))) from None
-	except (URLError, TimeoutError, json.JSONDecodeError) as exc:
-		raise PrincipalSyncError(redact_secrets(str(exc), _secrets(connection))) from None
+	tries = REMOTE_ATTEMPTS if attempts is None else int(attempts)
+	wait = sleeper or time.sleep
+	last_error = None
+	for attempt in range(1, tries + 1):
+		request = Request(url, data=body, method=method)
+		request.add_header("Authorization", f"token {token}")
+		request.add_header("Accept", "application/json")
+		if body is not None:
+			request.add_header("Content-Type", "application/json")
+		opener = build_opener(_NoRedirect)
+		try:
+			with opener.open(request, timeout=30) as response:
+				raw = response.read().decode("utf-8") or "{}"
+				return json.loads(raw)
+		except PrincipalSyncError as exc:
+			_raise_remote_error(connection, exc)
+		except HTTPError as exc:
+			last_error = exc
+			if attempt < tries and is_retryable_remote_error(exc):
+				if exc.fp:
+					exc.read()
+				wait(remote_backoff_seconds(attempt))
+				continue
+			_raise_remote_error(connection, exc)
+		except (URLError, TimeoutError, OSError) as exc:
+			last_error = exc
+			if attempt < tries and is_retryable_remote_error(exc):
+				wait(remote_backoff_seconds(attempt))
+				continue
+			_raise_remote_error(connection, exc)
+		except json.JSONDecodeError as exc:
+			_raise_remote_error(connection, exc)
+	_raise_remote_error(connection, last_error or PrincipalSyncError("Remote request failed."))
 
 
 def logged_user(connection):

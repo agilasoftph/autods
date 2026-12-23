@@ -459,3 +459,13 @@ ADR-158. Spareparts opens Principal Order filtered to Parts and Principal Catalo
 
 34 tests, 0 failures.
 
+## ADR-162 Principal Connect without a remote Company
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-162. Connect to a Principal app site logs in and pings. It does not require a Company record on that site. Site Identifier is the dealer hostname. A receive with rejected rows is Failed. Transient HTTPS failures retry. A claim payload includes the matching submitted delivery when that delivery exists. Offline test, no site. Bench tests were not run. The live two-site HTTPS path was not retested here. The feature is not marked complete.
+
+`python3 -m unittest autods.principal_management.test_principal_export autods.principal_management.test_principal_sync autods.principal_management.test_principal_remote autods.test_principal_management autods.test_desk_documentation`
+
+31 tests, 0 failures.
+

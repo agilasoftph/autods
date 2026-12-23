@@ -102,12 +102,15 @@ def connect(connection_name):
 		user = logged_user(payload)
 		if not user:
 			raise PrincipalSyncError("Remote login failed.")
-		if not remote_company_exists(payload):
-			raise PrincipalSyncError("Remote Company was not found.")
-		from autods.principal_management.principal_export_rules import PING_METHOD
+		from autods.principal_management.principal_export_rules import (
+			PING_METHOD,
+			connect_requires_remote_company,
+		)
 		from autods.principal_management.principal_remote import remote_request
 
-		remote_request(payload, "GET", f"/api/method/{PING_METHOD}")
+		ping = remote_request(payload, "GET", f"/api/method/{PING_METHOD}")
+		if connect_requires_remote_company(ping) and not remote_company_exists(payload):
+			raise PrincipalSyncError("Remote Company was not found.")
 		target.last_connect_ok = 1
 		target.last_connect_message = "Connected."
 		settings.save()

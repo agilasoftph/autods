@@ -39,7 +39,7 @@ Supplier is required. It names Supplier.
 
 Remote URL is required. It is filled on this form.
 
-Remote Company is required. It is filled on this form.
+Remote Company is required. Used for matching. Connect does not require a Company record when the remote ping identifies the AutoDS Principal app.
 
 API Key is filled on this form.
 

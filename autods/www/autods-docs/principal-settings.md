@@ -26,7 +26,7 @@ Open the form, then save it.
 
 Brand is required. The desk icon name. Blank keeps Principal Management.
 
-Site Identifier. The dealer site name stored on the principal Network Dealer.
+Site Identifier. The dealer hostname stored on the principal Network Dealer, for example dealer.example. A URL, port, path, or blank is rejected when a connection exists.
 
 Dealer Code. The Network Dealer code on the principal site.
 

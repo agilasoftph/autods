@@ -22,7 +22,7 @@
    "reqd": 1
   },
   {
-   "description": "The dealer site name stored on the principal Network Dealer.",
+   "description": "The dealer hostname stored on the principal Network Dealer, for example dealer.example. A URL, port, path, or blank is rejected when a connection exists.",
    "fieldname": "site_identifier",
    "fieldtype": "Data",
    "label": "Site Identifier"

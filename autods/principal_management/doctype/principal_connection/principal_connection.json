@@ -51,6 +51,7 @@
    "reqd": 1
   },
   {
+   "description": "Used for matching. Connect does not require a Company record when the remote ping identifies the AutoDS Principal app.",
    "fieldname": "remote_company",
    "fieldtype": "Data",
    "label": "Remote Company",
