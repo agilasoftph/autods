@@ -295,7 +295,13 @@ Connection 3: Dealer South / TOY / Toyota Philippines → principal-toyota.examp
 python3 -m unittest autods.principal_management.test_principal_sync
 python3 -m unittest autods.principal_management.test_principal_export
 python3 -m unittest autods.principal_management.test_integration_e2e
-python3 -m unittest autods_principal.principal.test_integration_rules
+python3 -m unittest autods.test_principal_package
+```
+
+Run the Principal app checks from the AutoDS Principal checkout:
+
+```bash
+python3 -m unittest autods_principal.test_rules autods_principal.test_autods_contract autods_principal.test_principal_module autods_principal.test_autods_remote autods_principal.test_dealer_connectivity autods_principal.test_site_integration
 ```
 
 ### Integration Tests (Requires Frappe Site)
