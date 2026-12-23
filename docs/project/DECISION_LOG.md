@@ -1567,11 +1567,21 @@ A ShopFloor Schedule that names a Vehicle Unit and a Repair Order checks that un
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
+## ADR-137 — Repair Order Vehicle Unit company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-140 is the ShopFloor Schedule Vehicle Unit company on develop. ADR-144 is the Gate Pass Job Card company. ADR-125 is the Repair Order estimate unit. ADR-105 is the Sales Invoice unit company. This record is ADR-137.
+
+A Repair Order that names a Vehicle Unit checks that unit's company before the Repair Order is saved and again before submit. A Vehicle Unit whose stored company differs from the company already stored on the Repair Order cannot be used on a Repair Order for that company. A Repair Order with no Vehicle Unit is left as it is. A blank company is not filled from the Vehicle Unit or from the Repair Order. The check does not write a company, a Vehicle Unit, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
 ## ADR-141 — Service Appointment Vehicle Unit company
 
 Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
 
-ADR-140 is the ShopFloor Schedule Vehicle Unit company on develop. ADR-144 is the Gate Pass Job Card company. ADR-145 is the ShopFloor Schedule Job Card company. ADR-148 is the Warranty Claim Repair Order company. ADR-136 is the Service Appointment Repair Order company. ADR-153 is the Service Appointment Repair Estimate company. ADR-152 is the Service Appointment Repair Estimate unit. ADR-149 is the Repair Estimate Repair Order unit. ADR-150 is the Service Appointment Repair Order unit. ADR-147 is the Spareparts Request Repair Order company. ADR-142 is the Repair Estimate Vehicle Unit company. ADR-138 is the Job Card Vehicle Unit company. ADR-135 is the Repair Estimate Repair Order company. ADR-139 is the Warranty Claim Vehicle Unit company. ADR-137 stays on open pull request 334. This record is ADR-141.
+ADR-137 is the Repair Order Vehicle Unit company on develop. ADR-140 is the ShopFloor Schedule Vehicle Unit company. ADR-144 is the Gate Pass Job Card company. ADR-145 is the ShopFloor Schedule Job Card company. ADR-148 is the Warranty Claim Repair Order company. ADR-136 is the Service Appointment Repair Order company. ADR-153 is the Service Appointment Repair Estimate company. ADR-152 is the Service Appointment Repair Estimate unit. ADR-149 is the Repair Estimate Repair Order unit. ADR-150 is the Service Appointment Repair Order unit. ADR-147 is the Spareparts Request Repair Order company. ADR-142 is the Repair Estimate Vehicle Unit company. ADR-138 is the Job Card Vehicle Unit company. ADR-135 is the Repair Estimate Repair Order company. ADR-139 is the Warranty Claim Vehicle Unit company. This record is ADR-141.
 
 A Service Appointment that names a Vehicle Unit checks that unit's stored company before the appointment is saved and again before submit. A Vehicle Unit whose stored company differs from the company already stored on the appointment cannot be used on a Service Appointment for that company. An appointment with no Vehicle Unit is left as it is. A blank company is not filled from the Vehicle Unit or from the appointment. The check does not write a company, a Vehicle Unit, or an amount.
 
