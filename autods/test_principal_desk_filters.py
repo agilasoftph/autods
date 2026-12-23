@@ -14,9 +14,9 @@ from pathlib import Path
 APP = Path(__file__).resolve().parent
 REPO = APP.parent
 
-SPAREPARTS_ORDER = '[[\"Principal Order\", \"order_kind\", \"=\", \"Parts\"]]'
-SPAREPARTS_CATALOG = '[[\"Principal Catalog Row\", \"kind\", \"=\", \"Item\"]]'
-SALES_CATALOG = '[[\"Principal Catalog Row\", \"kind\", \"in\", [\"Make\", \"Model\", \"Variant\"]]]'
+SPAREPARTS_ORDER = '[["Principal Order", "order_kind", "=", "Parts"]]'
+SPAREPARTS_CATALOG = '[["Principal Catalog Row", "kind", "=", "Item"]]'
+SALES_CATALOG = '[["Principal Catalog Row", "kind", "in", ["Make", "Model", "Variant"]]]'
 
 DECISION_LOGS = (
 	REPO / "docs" / "autods" / "DECISION_LOG.md",
@@ -56,9 +56,9 @@ class TestPrincipalDeskFilters(unittest.TestCase):
 		self.assertEqual(order["link_to"], "Principal Order")
 		self.assertEqual(catalog["link_to"], "Principal Catalog Row")
 
-		order_list = (
-			APP / "principal_management/doctype/principal_order/principal_order_list.js"
-		).read_text(encoding="utf-8")
+		order_list = (APP / "principal_management/doctype/principal_order/principal_order_list.js").read_text(
+			encoding="utf-8"
+		)
 		catalog_list = (
 			APP / "principal_management/doctype/principal_catalog_row/principal_catalog_row_list.js"
 		).read_text(encoding="utf-8")
@@ -94,9 +94,7 @@ class TestPrincipalDeskFilters(unittest.TestCase):
 		self.assertIn('desk === "Vehicle Sales"', catalog_list)
 
 	def test_principal_management_lists_stay_unfiltered(self):
-		sidebar = _load(
-			APP / "principal_management/sidebar/principal_management/principal_management.json"
-		)
+		sidebar = _load(APP / "principal_management/sidebar/principal_management/principal_management.json")
 		order = _link(sidebar["items"], "Principal Order")
 		catalog = _link(sidebar["items"], "Principal Catalog Row")
 		self.assertFalse(order.get("filters"))
@@ -110,9 +108,7 @@ class TestPrincipalDeskFilters(unittest.TestCase):
 
 	def test_doctype_names_dock_and_hooks_stay(self):
 		order = _load(APP / "principal_management/doctype/principal_order/principal_order.json")
-		catalog = _load(
-			APP / "principal_management/doctype/principal_catalog_row/principal_catalog_row.json"
-		)
+		catalog = _load(APP / "principal_management/doctype/principal_catalog_row/principal_catalog_row.json")
 		self.assertEqual(order["name"], "Principal Order")
 		self.assertEqual(catalog["name"], "Principal Catalog Row")
 		self.assertFalse((APP / "principal_management/doctype/parts_principal_order").exists())

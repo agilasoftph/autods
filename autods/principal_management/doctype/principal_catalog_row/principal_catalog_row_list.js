@@ -41,7 +41,10 @@ function autods_principal_desk() {
 		if (text.indexOf("vehicle sales") !== -1 || text.indexOf("vehicle-sales") !== -1) {
 			return "Vehicle Sales";
 		}
-		if (text.indexOf("principal management") !== -1 || text.indexOf("principal-management") !== -1) {
+		if (
+			text.indexOf("principal management") !== -1 ||
+			text.indexOf("principal-management") !== -1
+		) {
 			return "Principal Management";
 		}
 	}
@@ -49,6 +52,7 @@ function autods_principal_desk() {
 }
 
 function autods_list_has_field(listview, fieldname) {
-	const current = (listview.filter_area && listview.filter_area.get && listview.filter_area.get()) || [];
+	const current =
+		(listview.filter_area && listview.filter_area.get && listview.filter_area.get()) || [];
 	return current.some((row) => row[1] === fieldname);
 }
