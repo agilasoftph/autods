@@ -1,14 +1,16 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Trade In (ADR-032, ADR-035, ADR-045).
+"""Trade In (ADR-032, ADR-035, ADR-045, ADR-154).
 
 The trade-in links a Vehicle Sales Order and the acquired Vehicle Unit. The
 appraisal stores an odometer, a condition, and whether the incoming
 registration is encumbered. Optional text stores the incoming registration
-and the transfer document. The allowance stays on the linked Sales Invoice.
+and the transfer document. Customer is the person selling the used vehicle.
+Blank stays blank. The allowance stays on the linked Sales Invoice.
 This controller does not create that invoice, a journal, a payment, a
-cost-ledger row, or a Vehicle Unit, and it does not require a party.
+cost-ledger row, or a Vehicle Unit, and it does not copy the customer onto
+the acquired unit.
 """
 
 import frappe
@@ -30,6 +32,7 @@ class TradeIn(Document):
 		self.db_set("status", self.status)
 
 	def _evaluate(self, submitting):
+		self.customer = (self.customer or "").strip()
 		try:
 			return evaluate_trade_in(
 				vehicle_sales_order=self.vehicle_sales_order,
@@ -39,6 +42,8 @@ class TradeIn(Document):
 				),
 				acquired_vehicle_unit=self.acquired_vehicle_unit,
 				acquired_found=self._exists("Vehicle Unit", self.acquired_vehicle_unit),
+				customer=self.customer,
+				customer_found=self._exists("Customer", self.customer),
 				sales_invoice=self.sales_invoice,
 				**self._invoice_facts(),
 				odometer=self.odometer,

@@ -1450,6 +1450,20 @@ A Service Appointment that names a Vehicle Unit checks that unit's stored compan
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
+## ADR-154 — Trade In customer
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-032 left Supplier versus Customer open. ADR-035 did not choose that party. ADR-045 kept Supplier and Customer off Trade In. Jeff chose Customer as the party: the person selling the used vehicle. ADR-153 is the Service Appointment Repair Estimate company on develop. ADR-141 is the Service Appointment Vehicle Unit company on develop. ADR-151 is taken by open pull request 352. This record is ADR-154.
+
+Trade In (`autods/vehicle_sales/doctype/trade_in`), placed after `acquired_vehicle_unit`:
+
+| Field | Choice |
+|---|---|
+| `customer` | Link to Customer. Optional. Label Customer. No `allow_on_submit`. Blank stays blank. When set, the Customer must exist. The customer is the person selling the used vehicle. It is not copied from the Vehicle Sales Order. It is not copied onto the acquired Vehicle Unit. |
+
+No Supplier. No Currency amount. No journal, Sales Invoice line, Payment Entry, GL Entry, or Vehicle Cost Ledger row. The allowance stays on the optional Sales Invoice. Status stays Draft, then Submitted. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
 ## ADR-155 — Registration and financing cover
 
 Date: 23 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. ADR-044 left a conduction sticker, a chattel mortgage, and compulsory cover out. ADR-045 closed paper release, the financing link, and the delivery link, and kept Customer off Registration. ADR-043 left a chattel mortgage and an ERPNext loan tool out. ADR-036 keeps down payment and proceeds on the one Sales Invoice. ADR-151 is taken by open pull request 352. ADR-154 is taken by open pull request 355. This record is ADR-155.
