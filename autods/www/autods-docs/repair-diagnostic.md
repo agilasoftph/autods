@@ -29,7 +29,7 @@ Add the record, then save it.
 
 Code is filled on this form.
 
-Description is filled on this form.
+Description is filled on this form. The list and the Diagnostic picker also show Description, so a code such as BDR-1 can be matched to its meaning.
 
 Is General Repair is a tick on this form.
 
