@@ -453,7 +453,7 @@ ADR-157. Trade In stores an optional Journal Entry for the allowance. Blank stay
 
 Recorded 23 December 2026 (Asia/Manila).
 
-ADR-158. Spareparts opens Principal Order filtered to Parts and Principal Catalog Row filtered to Item. Vehicle Sales opens Principal Catalog Row filtered to Make, Model, and Variant. Principal Management keeps the unfiltered lists. ADR-155 is on develop after pull request 356. ADR-151 is taken by open pull request 352. ADR-154 is taken by open pull request 355. ADR-156 is taken by open pull request 357. ADR-157 is taken by open pull request 358. Offline test, no site. The test reads the desk JSON, the list scripts, and the decision logs. The feature is not marked complete.
+ADR-158. Spareparts opens Principal Order filtered to Parts and Principal Catalog Row filtered to Item. Vehicle Sales opens Principal Catalog Row filtered to Make, Model, and Variant. Principal Management keeps the unfiltered lists. ADR-155 is on develop after pull request 356. ADR-159 is on develop after pull request 361. ADR-151 is taken by open pull request 352. ADR-154 is taken by open pull request 355. ADR-156 is taken by open pull request 357. ADR-157 is taken by open pull request 358. Offline test, no site. The test reads the desk JSON, the list scripts, and the decision logs. The feature is not marked complete.
 
 `python3 -m unittest autods.test_principal_desk_filters autods.test_principal_management autods.test_desk_layout autods.vehicle_sales.test_principal_target`
 
