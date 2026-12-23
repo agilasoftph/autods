@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Warranty Claim coverage follows ADR-158.
+"""Warranty Claim coverage follows ADR-159.
 
 This file reads the Warranty Claim controller source and imports
 ``warranty_claim_coverage_rules``, which does not import Frappe.
@@ -132,10 +132,10 @@ class TestWarrantyClaimCoverageController(unittest.TestCase):
 			self.assertNotIn(banned, check)
 		self.assertNotIn("Currency", CLAIM_JSON.read_text(encoding="utf-8"))
 
-	def test_adr_158_records_the_coverage_check(self):
+	def test_adr_159_records_the_coverage_check(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
-			self.assertIn("## ADR-158 — Warranty coverage and reimbursement", text)
+			self.assertIn("## ADR-159 — Warranty coverage and reimbursement", text)
 			self.assertIn("A claim outside that coverage is rejected", text)
 			self.assertIn("blank coverage value stays blank", text)
 			self.assertIn("does not guess a company", text)

@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Warranty reimbursement Payment Entry match for ADR-158.
+"""Warranty reimbursement Payment Entry match for ADR-159.
 
 This module does not import Frappe. Money stays on the Sales Invoice and the
 Payment Entry. The Warranty Claim stores no Currency amount. A blank invoice

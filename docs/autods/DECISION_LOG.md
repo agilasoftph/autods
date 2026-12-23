@@ -1450,11 +1450,11 @@ A Service Appointment that names a Vehicle Unit checks that unit's stored compan
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
-## ADR-158 — Warranty coverage and reimbursement
+## ADR-159 — Warranty coverage and reimbursement
 
 Date: 23 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
 
-ADR-031 is the Warranty Claim. ADR-086 is the warranty claim and invoice links. ADR-114 stores the Principal Coverage Rule. ADR-153 is the Service Appointment Repair Estimate company on develop. ADR-151 is taken by open pull request 352. ADR-154 is taken by open pull request 355. ADR-155 is taken by open pull request 356. ADR-156 is taken by open pull request 357. ADR-157 is taken by open pull request 358. This record is ADR-158.
+ADR-031 is the Warranty Claim. ADR-086 is the warranty claim and invoice links. ADR-114 stores the Principal Coverage Rule. ADR-153 is the Service Appointment Repair Estimate company on develop. ADR-151 is taken by open pull request 352. ADR-154 is taken by open pull request 355. ADR-155 is taken by open pull request 356. ADR-156 is taken by open pull request 357. ADR-157 is taken by open pull request 358. ADR-158 is taken by open pull request 360. This record is ADR-159.
 
 On submit, a Warranty Claim is checked against the matching Principal Coverage Rule: coverage months and distance. The matching rule is the submitted rule for the Vehicle Unit make, preferring a rule that also names the unit model. When the Repair Order already stores coverage text, that text selects the rule. A claim outside that coverage is rejected. A blank coverage value stays blank and is not filled from the rule. A blank months, distance, failure date, delivery date, or odometer is not filled. The check does not guess a company.
 

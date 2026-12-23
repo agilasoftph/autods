@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Warranty reimbursement match follows ADR-158.
+"""Warranty reimbursement match follows ADR-159.
 
 This file reads the Payment Entry hook source and imports
 ``warranty_reimbursement_rules``, which does not import Frappe.
@@ -86,10 +86,10 @@ class TestWarrantyReimbursementHook(unittest.TestCase):
 		self.assertNotIn("Payment Entry", claim)
 		self.assertNotIn("Currency", CLAIM_JSON.read_text(encoding="utf-8"))
 
-	def test_adr_158_records_the_reimbursement_match(self):
+	def test_adr_159_records_the_reimbursement_match(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
-			self.assertIn("## ADR-158 — Warranty coverage and reimbursement", text)
+			self.assertIn("## ADR-159 — Warranty coverage and reimbursement", text)
 			self.assertIn("does not match that invoice is rejected", text)
 			self.assertIn("stores no Currency amount", text)
 			self.assertIn("No reimbursement ledger", text)

@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Warranty Claim coverage check for ADR-158.
+"""Warranty Claim coverage check for ADR-159.
 
 This module does not import Frappe. It does not return a coverage value to
 write on the Repair Order. A blank coverage value stays blank. A blank
