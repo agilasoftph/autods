@@ -395,3 +395,17 @@ ADR-153. A Service Appointment that names a Repair Estimate checks that Repair E
 
 8 tests, 0 failures.
 
+## ADR-158 Warranty coverage and reimbursement
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-158. On submit, a Warranty Claim outside the matching Principal Coverage Rule months or distance is rejected. A blank coverage value stays blank. A reimbursement Payment Entry that does not match the warranty Sales Invoice already linked on the claim is rejected. The claim stores no Currency amount. No reimbursement ledger. ADR-151 is taken by open pull request 352. ADR-154 is taken by open pull request 355. ADR-155 is taken by open pull request 356. ADR-156 is taken by open pull request 357. ADR-157 is taken by open pull request 358. Offline test, no site. The tests import `warranty_claim_coverage_rules` and `warranty_reimbursement_rules`, which do not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_warranty_claim_coverage`
+
+8 tests, 0 failures.
+
+`python3 -m unittest autods.service.test_warranty_reimbursement`
+
+6 tests, 0 failures.
+

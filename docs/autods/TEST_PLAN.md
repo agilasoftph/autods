@@ -72,6 +72,7 @@ These are not written as tests in this pull request.
 | T-29 | Warranty Claim submit posts the principal webhook. Hourly Auto Sync posts the current export. `get_export` may return empty lists | Unit (`test_principal_export`, `test_principal_sync`) |
 | T-30 | A cancelled Service Appointment can be amended. Amended From names the cancelled appointment. The new draft starts as Scheduled. Status and Cancellation Reason are not copied | Unit (`test_service_appointment_amend`) |
 | T-31 | Service Appointment cancel asks for Cancellation Reason, stores it, and shows it read only after cancel. A blank reason is rejected. The field stays hidden on draft and submitted appointments | Unit (`test_service_appointment_cancel`) |
+| T-32 | Warranty Claim submit outside the matching Principal Coverage Rule months or distance is rejected. A blank coverage value stays blank. A reimbursement Payment Entry that does not match the warranty Sales Invoice on the claim is rejected. The claim stores no Currency | Unit (`test_warranty_claim_coverage`, `test_warranty_reimbursement`) |
 
 ## Site rule
 
