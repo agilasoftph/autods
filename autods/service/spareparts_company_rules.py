@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Spareparts Request company comes from the Repair Order or the Job Card."""
+"""Job Card Material Request company comes from the Repair Order or the Job Card."""
 
 
 class SparepartsCompanyError(Exception):

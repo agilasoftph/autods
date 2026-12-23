@@ -30,3 +30,4 @@ autods.patches.post_model_sync.set_vehicle_unit_ownership_ambiguous
 autods.patches.post_model_sync.sync_repair_order_status
 autods.patches.post_model_sync.apply_principal_desk_icon_brand
 autods.patches.post_model_sync.retire_vehicle_lead
+autods.patches.post_model_sync.remove_spareparts_request_doctype

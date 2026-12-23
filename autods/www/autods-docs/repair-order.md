@@ -296,7 +296,6 @@ Other pages for this form.
 - [Job Card](/autods-docs/job-card)
 - [Gate Pass](/autods-docs/gate-pass)
 - [ShopFloor Schedule](/autods-docs/shopfloor-schedule)
-- [Spareparts Request](/autods-docs/spareparts-request)
 - [Service Inspection](/autods-docs/service-inspection)
 - [Repair Estimate](/autods-docs/repair-estimate)
 - [Service Appointment](/autods-docs/service-appointment)

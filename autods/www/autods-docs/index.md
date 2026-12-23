@@ -125,8 +125,6 @@ The workshop visit, from the appointment to the gate pass.
 - [Service Template Service Inspections](/autods-docs/service-template-service-inspections) — row on Service Template
 - [Service Type](/autods-docs/service-type)
 - [ShopFloor Schedule](/autods-docs/shopfloor-schedule)
-- [Spareparts Request](/autods-docs/spareparts-request)
-- [Spareparts Request Item](/autods-docs/spareparts-request-item) — row on Spareparts Request
 - [Technician Group](/autods-docs/technician-group)
 - [Technician Skill](/autods-docs/technician-skill) — row on Technician Skills Group
 - [Technician Skills Group](/autods-docs/technician-skills-group)

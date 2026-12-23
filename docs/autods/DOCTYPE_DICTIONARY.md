@@ -2,7 +2,7 @@
 
 **Assessed tree:** `origin/develop` at `b1dda31` (9 December 2026, Asia/Manila). Warranty Claim (ADR-031), Trade In (ADR-032, appraisal facts in ADR-035), Financing (ADR-033, lender in ADR-036), and Registration (ADR-034, fee and authority labels in ADR-037) were added on 10 December 2026 (Asia/Manila). Customer Notice (ADR-038) was added the same day. ADR-039 queues its email and stores no address. Principal Target (ADR-041) links a Vehicle Make and an optional Sales Invoice.
 
-**Method:** Every DocType JSON under `autods/`. 99 files. This catalog lists what is in the repository. It does not claim that a site has data in each table.
+**Method:** Every DocType JSON under `autods/`. 97 files. This catalog lists what is in the repository. It does not claim that a site has data in each table. ADR-161 removed Spareparts Request and Spareparts Request Item.
 
 Two files share the name Vehicle Unit. The operational document is `autods/vehicle_sales/doctype/vehicle_unit` (40 fields, status Available / Reserved / Sold / In Service). The stub is `autods/autods/doctype/vehicle_unit` (16 fields, controller is `pass`).
 
@@ -12,12 +12,12 @@ Child tables have no permission rows. `issingle` is the Frappe single-document f
 ## Counts
 | Measure | Count |
 |---|---|
-| DocTypes | 99 |
-| Main | 52 |
-| Child | 43 |
+| DocTypes | 97 |
+| Main | 51 |
+| Child | 42 |
 | Single | 4 |
 | Submittable | 14 |
-| Module Service | 50 |
+| Module Service | 48 |
 | Module Vehicle Sales | 25 |
 | Module AutoDS | 17 |
 | Module Sales and Pricing | 4 |
@@ -90,8 +90,6 @@ Child tables have no permission rows. `issingle` is the Frappe single-document f
 | Service | Service Template Service Inspections | Child | No | `—` | — | 2 | `autods/service/doctype/service_template_service_inspections/service_template_service_inspections.json` |
 | Service | Service Type | Main | No | `field:code` | System Manager | 8 | `autods/service/doctype/service_type/service_type.json` |
 | Service | ShopFloor Schedule | Main | Yes | `naming_series:` | System Manager | 14 | `autods/service/doctype/shopfloor_schedule/shopfloor_schedule.json` |
-| Service | Spareparts Request | Main | No | `naming_series:` | System Manager | 13 | `autods/service/doctype/spareparts_request/spareparts_request.json` |
-| Service | Spareparts Request Item | Child | No | `—` | — | 6 | `autods/service/doctype/spareparts_request_item/spareparts_request_item.json` |
 | Service | Technician Group | Main | No | `field:code` | System Manager | 2 | `autods/service/doctype/technician_group/technician_group.json` |
 | Service | Technician Skill | Child | No | `—` | — | 2 | `autods/service/doctype/technician_skill/technician_skill.json` |
 | Service | Technician Skills Group | Main | No | `field:skill_group_name` | System Manager | 3 | `autods/service/doctype/technician_skills_group/technician_skills_group.json` |
@@ -231,10 +229,6 @@ Links: item → Item; bill_to → Customer; warehouse → Warehouse
 - status: Scheduled / In Progress / Completed / Cancelled
 Links: repair_order → Repair Order; vehicle_unit → Vehicle Unit
 
-### Spareparts Request
-- status: Draft / Requested / Approved / Rejected / Issued / Cancelled
-Links: repair_order → Repair Order; items → Spareparts Request Item
-
 ### Parts Supersession
 - status: Active / Inactive
 Links: original_part → Item; superseded_part → Item
@@ -297,7 +291,6 @@ Links: item → Item; warehouse → Warehouse; sales_invoice → Sales Invoice; 
 | Warranty Claim | WC-.YYYY.- |
 | Customer Notice | CN-.YYYY.- |
 | ShopFloor Schedule | SFS.######### |
-| Spareparts Request | SPR.######### |
 | Parts Compatibility | PC.######### |
 | Parts Supersession | PS.######### |
 | Spareparts Settings | PS.######### |

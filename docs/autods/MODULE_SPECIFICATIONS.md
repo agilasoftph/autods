@@ -56,7 +56,7 @@ Paper release is `paper_release_date` on Registration. `financing` and `vehicle_
 
 **Home:** Frappe module Service.
 
-**Evidence:** Service Appointment, Repair Estimate, Repair Order, Job Card, Gate Pass, ShopFloor Schedule, Service Inspection, Service Template, Spareparts Request, Work Area, Technician Group, Technician Skills Group, Employee Service Skill. Planning code is `autods/service/job_card_planning.py`. Schedule conflict checks are `autods/service/vehicle_schedule_utils.py`. Settings single holds planning windows, default warehouse, and insurance fee items.
+**Evidence:** Service Appointment, Repair Estimate, Repair Order, Job Card, Gate Pass, ShopFloor Schedule, Service Inspection, Service Template, Work Area, Technician Group, Technician Skills Group, Employee Service Skill. Workshop parts demand is a Material Request. Planning code is `autods/service/job_card_planning.py`. Schedule conflict checks are `autods/service/vehicle_schedule_utils.py`. Settings single holds planning windows, default warehouse, and insurance fee items.
 
 **Target:** Align Repair Order status options with the reports, or align the reports with the options, after one approved list. Keep approval on the server. Submit or explicitly document the draft Material Request. Quality inspection records that exist (Service Inspection) stay the inspection document.
 

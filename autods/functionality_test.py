@@ -62,7 +62,7 @@ AUTODS_MODULES = {
 		"Repair Estimate Service Inspection", "Default Service Inspection Template",
 		"Service Inspection", "Service Inspection Item", "Service Inspection Template", "Service Inspection Template Item",
 		"Default Service Inspection", "Job Card", "Job Card Work Detail", "Job Card Spareparts Request",
-		"Spareparts Request", "Spareparts Request Item", "Gate Pass", "ShopFloor Schedule",
+		"Gate Pass", "ShopFloor Schedule",
 		"Technician Group", "Technician Skill", "Technician Skills Group", "Employee Service Skill", "Work Area",
 		"Repair Concern", "Service Type", "Repair Concern Order Type", "RO Customer Bill",
 		"RO Insurance Bill"],
@@ -342,7 +342,7 @@ def check_industry_alignment() -> str:
 	lines.append("### Automotive Dealer Industry Coverage\n\n")
 	lines.append("| Domain | Status | Key Features |\n|--------|--------|-------------|\n")
 	lines.append("| Vehicle Sales | ✅ | Vehicle Unit, Make/Model/Variant, Quotation, Sales Order, Delivery |\n")
-	lines.append("| Service | ✅ | Repair Order, Job Card, Service Inspection, Spareparts Request |\n")
+	lines.append("| Service | ✅ | Repair Order, Job Card, Service Inspection, Material Request |\n")
 	lines.append("| Service | ✅ | Service Template, Repair Estimate, Service Appointment |\n")
 	lines.append("| Spareparts | ✅ | Parts Compatibility, Parts Supersession |\n")
 	lines.append("| Sales & Pricing | ✅ | Insurance Company, Pricing Strategy |\n")

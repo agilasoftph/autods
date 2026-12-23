@@ -34,7 +34,6 @@ TRANSACTIONS = {
 	"Job Card": APP / "service/doctype/job_card/job_card.json",
 	"ShopFloor Schedule": APP / "service/doctype/shopfloor_schedule/shopfloor_schedule.json",
 	"Gate Pass": APP / "service/doctype/gate_pass/gate_pass.json",
-	"Spareparts Request": APP / "service/doctype/spareparts_request/spareparts_request.json",
 	"Service Inspection": APP / "service/doctype/service_inspection/service_inspection.json",
 	"Warranty Claim": APP / "service/doctype/warranty_claim/warranty_claim.json",
 	"Customer Notice": APP / "service/doctype/customer_notice/customer_notice.json",
@@ -80,7 +79,6 @@ EXPECTED_LINKS = {
 		("Job Card", "repair_order"),
 		("Gate Pass", "repair_order"),
 		("ShopFloor Schedule", "repair_order"),
-		("Spareparts Request", "repair_order"),
 		("Service Inspection", "repair_order"),
 		("Repair Estimate", "repair_order"),
 		("Service Appointment", "repair_order"),
@@ -95,7 +93,6 @@ EXPECTED_LINKS = {
 	"Job Card": {
 		("Gate Pass", "job_card"),
 		("ShopFloor Schedule", "job_card"),
-		("Spareparts Request", "job_card"),
 		("Vehicle Cost Ledger", "voucher_no"),
 		("Job Card Spareparts Request", "material_request"),
 		("Job Card Spareparts Request", "stock_entry"),

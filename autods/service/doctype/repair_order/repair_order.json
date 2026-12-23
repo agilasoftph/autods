@@ -1067,11 +1067,6 @@
   },
   {
    "group": "Reference",
-   "link_doctype": "Spareparts Request",
-   "link_fieldname": "repair_order"
-  },
-  {
-   "group": "Reference",
    "link_doctype": "Service Inspection",
    "link_fieldname": "repair_order"
   },

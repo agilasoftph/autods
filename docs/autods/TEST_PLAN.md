@@ -27,7 +27,7 @@ Static `assert` counts (source inspection, not a run):
 | `autods/vehicle_sales/doctype/vehicle_unit/test_vehicle_unit.py` | 6 | 7 |
 | `autods/vehicle_sales/test_sales_reporting.py` | 4 | 17 |
 
-Empty scaffold classes (0 `def test_`) include the AutoDS-module tests for Body Type, Drive Type, Financing Institution, Fuel Type, Insurance, Repair Diagnostic, Repair Type, Service BOM, Service BOO, Transmission Type, Vehicle Item, the stub Vehicle Unit, VINCheck, Insurance Company, and several service masters (Gate Pass DocType test, Repair Concern, Service Inspection, Service Settings, ShopFloor Schedule, Spareparts Request, technician masters, Work Area) plus Vehicle Make, Model, Accessory, and Delivery Checklist Item.
+Empty scaffold classes (0 `def test_`) include the AutoDS-module tests for Body Type, Drive Type, Financing Institution, Fuel Type, Insurance, Repair Diagnostic, Repair Type, Service BOM, Service BOO, Transmission Type, Vehicle Item, the stub Vehicle Unit, VINCheck, Insurance Company, and several service masters (Gate Pass DocType test, Repair Concern, Service Inspection, Service Settings, ShopFloor Schedule, technician masters, Work Area) plus Vehicle Make, Model, Accessory, and Delivery Checklist Item.
 
 `autods/functionality_test.py` checks that DocTypes and files exist. `autods/docs/functionality_test_results.md` is a stored write-up. This assessment does not adopt that write-up as a current result.
 
@@ -73,6 +73,7 @@ These are not written as tests in this pull request.
 | T-30 | A cancelled Service Appointment can be amended. Amended From names the cancelled appointment. The new draft starts as Scheduled. Status and Cancellation Reason are not copied | Unit (`test_service_appointment_amend`) |
 | T-31 | Service Appointment cancel asks for Cancellation Reason, stores it, and shows it read only after cancel. A blank reason is rejected. The field stays hidden on draft and submitted appointments | Unit (`test_service_appointment_cancel`) |
 | T-32 | Warranty Claim submit outside the matching Principal Coverage Rule months or distance is rejected. A blank coverage value stays blank. A reimbursement Payment Entry that does not match the warranty Sales Invoice on the claim is rejected. The claim stores no Currency | Unit (`test_warranty_claim_coverage`, `test_warranty_reimbursement`) |
+| T-33 | Spareparts Request is gone. Service opens Material Request. Job Card can still create a Material Request. Job Card Spareparts Request stays | Unit (`test_spareparts_job_card_order`) |
 
 ## Site rule
 
