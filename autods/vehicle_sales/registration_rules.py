@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Registration rules for ADR-034, ADR-037, ADR-044, ADR-045, and ADR-154.
+"""Registration rules for ADR-034, ADR-037, ADR-044, ADR-045, and ADR-155.
 
 This module does not import Frappe. The DocType controller loads the documents
 and passes the values in. The filing date, the user who filed, the receipt

@@ -26,7 +26,7 @@ Frappe module names are AutoDS, Vehicle Sales, Service, Spareparts, Sales and Pr
 
 **Built slice (ADR-034, ADR-037, ADR-044):** Registration in Vehicle Sales. Fields are `vehicle_unit` (required; status must be Sold), `filing_date` (optional Date), `filed_by` (optional link to User), `receipt_number` (optional), `certificate_number` (optional), `sales_invoice` (optional link; no amount on the registration), and `status` Draft then Submitted. Series `RG-.YYYY.-`. filing_date, filed_by (User), receipt_number, and certificate_number are already optional. The registration does not copy the unit and does not post a ledger. The fee is not a column. LTO, OR, and CR are not labels, not links, and not statuses.
 
-Paper release is `paper_release_date` on Registration. `financing` and `vehicle_delivery_note` are links on Registration. The fee line stays on the Sales Invoice. ADR-154 adds optional `temporary_authority`, `security_interest` (link to Financing), and `compulsory_cover` (link to Insurance Company). LTO, OR, and CR stay off the labels. Customer stays off the document.
+Paper release is `paper_release_date` on Registration. `financing` and `vehicle_delivery_note` are links on Registration. The fee line stays on the Sales Invoice. ADR-155 adds optional `temporary_authority`, `security_interest` (link to Financing), and `compulsory_cover` (link to Insurance Company). LTO, OR, and CR stay off the labels. Customer stays off the document.
 
 **Class:** ENHANCE.
 
@@ -99,7 +99,7 @@ Failure date, coverage, campaign, failed-part return, and principal decision liv
 
 Repair Order `insurance_company` is a Link to Customer, not to Insurance Company.
 
-**Built slice (ADR-033, ADR-036, ADR-043):** Financing in Vehicle Sales. Fields are `vehicle_sales_order` (required; the order must name a Vehicle Unit, and that unit is not copied), `financing_institution` (required link to the code-and-name lender master), `decision` (optional Select: blank, Approval, Condition, or Decline; it is not document status), `policy` (optional link to Insurance), `sales_invoice` (optional link; no amount on the record), and `status` Draft then Submitted. Series `FN-.YYYY.-`. The record does not post a ledger. There is no second invoice link, no amortization table, and no term, rate, or installment amount. Down payment, proceeds, amortization, premium, and an ERPNext loan tool stay off the document. ADR-154 adds optional `security_interest`. There is no second invoice. Document status stays Draft, then Submitted. Financing Institution stays code and name.
+**Built slice (ADR-033, ADR-036, ADR-043):** Financing in Vehicle Sales. Fields are `vehicle_sales_order` (required; the order must name a Vehicle Unit, and that unit is not copied), `financing_institution` (required link to the code-and-name lender master), `decision` (optional Select: blank, Approval, Condition, or Decline; it is not document status), `policy` (optional link to Insurance), `sales_invoice` (optional link; no amount on the record), and `status` Draft then Submitted. Series `FN-.YYYY.-`. The record does not post a ledger. There is no second invoice link, no amortization table, and no term, rate, or installment amount. Down payment, proceeds, amortization, premium, and an ERPNext loan tool stay off the document. ADR-155 adds optional `security_interest`. There is no second invoice. Document status stays Draft, then Submitted. Financing Institution stays code and name.
 
 **Class:** ENHANCE the slice. REFACTOR the shells.
 

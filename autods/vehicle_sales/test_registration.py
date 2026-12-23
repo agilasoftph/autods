@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Registration follows ADR-034, ADR-037, ADR-044, ADR-045, and ADR-154.
+"""Registration follows ADR-034, ADR-037, ADR-044, ADR-045, and ADR-155.
 
 This file reads the DocType JSON and the controller source, and it imports
 ``registration_rules``, which does not import Frappe. A bench that has already

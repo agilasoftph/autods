@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Financing follows ADR-033, ADR-036, ADR-043, and ADR-154.
+"""Financing follows ADR-033, ADR-036, ADR-043, and ADR-155.
 
 This file reads the DocType JSON and the controller source, and it imports
 ``financing_rules``, which does not import Frappe. A bench that has already

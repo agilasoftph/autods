@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Registration (ADR-034, ADR-037, ADR-044, ADR-045, ADR-154).
+"""Registration (ADR-034, ADR-037, ADR-044, ADR-045, ADR-155).
 
 The registration links a Sold Vehicle Unit and the filing facts: the date,
 the user who filed, the receipt number, the certificate number, the paper

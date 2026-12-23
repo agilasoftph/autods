@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Financing (ADR-033, ADR-036, ADR-043, ADR-154).
+"""Financing (ADR-033, ADR-036, ADR-043, ADR-155).
 
 The record links a Vehicle Sales Order, the Financing Institution that is the
 lender, an optional decision, an optional Insurance policy, and an optional

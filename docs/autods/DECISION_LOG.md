@@ -1450,9 +1450,9 @@ A Service Appointment that names a Vehicle Unit checks that unit's stored compan
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
-## ADR-154 — Registration and financing cover
+## ADR-155 — Registration and financing cover
 
-Date: 23 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. ADR-044 left a conduction sticker, a chattel mortgage, and compulsory cover out. ADR-045 closed paper release, the financing link, and the delivery link, and kept Customer off Registration. ADR-043 left a chattel mortgage and an ERPNext loan tool out. ADR-036 keeps down payment and proceeds on the one Sales Invoice. ADR-151 is taken by open pull request 352. This record is ADR-154.
+Date: 23 December 2026 (Asia/Manila). The same row is in `docs/project/DECISION_LOG.md`. ADR-044 left a conduction sticker, a chattel mortgage, and compulsory cover out. ADR-045 closed paper release, the financing link, and the delivery link, and kept Customer off Registration. ADR-043 left a chattel mortgage and an ERPNext loan tool out. ADR-036 keeps down payment and proceeds on the one Sales Invoice. ADR-151 is taken by open pull request 352. ADR-154 is taken by open pull request 355. This record is ADR-155.
 
 Registration (`autods/vehicle_sales/doctype/registration`) gains three optional fields, placed after `paper_release_date`:
 

@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Financing rules for ADR-033, ADR-036, ADR-043, and ADR-154.
+"""Financing rules for ADR-033, ADR-036, ADR-043, and ADR-155.
 
 This module does not import Frappe. The DocType controller loads the documents
 and passes the values in. Down payment, proceeds, and amortization stay off
