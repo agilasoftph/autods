@@ -2,7 +2,7 @@
 
 **Assessed tree:** `origin/develop` at `b1dda31` (9 December 2026, Asia/Manila). Warranty Claim (ADR-031), Trade In (ADR-032, appraisal facts in ADR-035), Financing (ADR-033, lender in ADR-036), and Registration (ADR-034, fee and authority labels in ADR-037) were added on 10 December 2026 (Asia/Manila). Customer Notice (ADR-038) was added the same day. ADR-039 queues its email and stores no address. Principal Target (ADR-041) links a Vehicle Make and an optional Sales Invoice.
 
-**Method:** Every DocType JSON under `autods/`. 97 files. This catalog lists what is in the repository. It does not claim that a site has data in each table. ADR-135 removed Spareparts Request and Spareparts Request Item.
+**Method:** Every DocType JSON under `autods/`. 97 files. This catalog lists what is in the repository. It does not claim that a site has data in each table. ADR-161 removed Spareparts Request and Spareparts Request Item.
 
 Two files share the name Vehicle Unit. The operational document is `autods/vehicle_sales/doctype/vehicle_unit` (40 fields, status Available / Reserved / Sold / In Service). The stub is `autods/autods/doctype/vehicle_unit` (16 fields, controller is `pass`).
 
@@ -263,7 +263,7 @@ Links: vehicle_unit → Vehicle Unit; sales_invoice → Sales Invoice
 - status: Draft / Submitted
 - condition: blank / Good / Fair / Poor
 - encumbered: Check
-Links: vehicle_sales_order → Vehicle Sales Order; acquired_vehicle_unit → Vehicle Unit; sales_invoice → Sales Invoice
+Links: vehicle_sales_order → Vehicle Sales Order; acquired_vehicle_unit → Vehicle Unit; customer → Customer; sales_invoice → Sales Invoice
 
 ### Vehicle Sales Order
 - status: Draft / To Deliver and Bill / To Bill / To Deliver / Completed / Cancelled / Closed

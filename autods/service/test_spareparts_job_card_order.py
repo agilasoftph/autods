@@ -3,8 +3,8 @@
 
 """Spareparts Request is removed. Workshop parts demand stays on Material Request.
 
-ADR-134 stays in the decision log as the earlier Spareparts Request rule.
-ADR-135 records the removal.
+ADR-134, ADR-146, and ADR-147 stay in the decision log as the earlier Spareparts Request rules.
+ADR-161 records the removal.
 """
 
 import unittest
@@ -28,6 +28,10 @@ REMOVED = (
 	APP / "service" / "doctype" / "spareparts_request",
 	APP / "service" / "doctype" / "spareparts_request_item",
 	APP / "service" / "spareparts_job_card_order_rules.py",
+	APP / "service" / "spareparts_job_card_company_rules.py",
+	APP / "service" / "spareparts_repair_order_company_rules.py",
+	APP / "service" / "test_spareparts_job_card_company.py",
+	APP / "service" / "test_spareparts_repair_order_company.py",
 )
 
 
@@ -68,15 +72,20 @@ class TestSparepartsRequestRemoved(unittest.TestCase):
 			source.index("_copy_open_requests_to_material_request"), source.index("frappe.delete_doc")
 		)
 
-	def test_adr_135_follows_the_spareparts_request_job_card_repair_order(self):
+	def test_adr_161_follows_lead_replacing_vehicle_lead(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
 			self.assertLess(text.index("## ADR-110"), text.index("## ADR-111"))
 			self.assertLess(text.index("## ADR-133"), text.index("## ADR-134"))
 			self.assertLess(text.index("## ADR-134"), text.index("## ADR-135"))
+			self.assertLess(text.index("## ADR-160"), text.index("## ADR-161"))
 			self.assertIn("## ADR-134 — Spareparts Request Job Card Repair Order", text)
-			self.assertIn("## ADR-135 — Workshop parts demand uses Material Request", text)
-			self.assertIn("ADR-134 is the Spareparts Request Job Card Repair Order on develop", text)
+			self.assertIn("## ADR-135 — Repair Estimate Repair Order company", text)
+			self.assertIn("## ADR-146 — Spareparts Request Job Card company", text)
+			self.assertIn("## ADR-147 — Spareparts Request Repair Order company", text)
+			self.assertIn("## ADR-160 — Lead replaces Vehicle Lead", text)
+			self.assertIn("## ADR-161 — Workshop parts demand uses Material Request", text)
+			self.assertIn("ADR-160 is Lead replaces Vehicle Lead on develop", text)
 			self.assertIn("Issue 110 asked to delete Spareparts Request", text)
 			self.assertIn("Job Card Spareparts Request stays", text)
 			self.assertIn("does not issue stock", text)

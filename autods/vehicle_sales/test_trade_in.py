@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Trade In follows ADR-032, ADR-035, and ADR-045.
+"""Trade In follows ADR-032, ADR-035, ADR-045, and ADR-154.
 
 This file reads the DocType JSON and the controller source, and it imports
 ``trade_in_rules``, which does not import Frappe. A bench that has already
@@ -49,6 +49,8 @@ def _trade(**overrides):
 		"order_vehicle_unit": "NEW-1",
 		"acquired_vehicle_unit": "USED-1",
 		"acquired_found": True,
+		"customer": None,
+		"customer_found": False,
 		"sales_invoice": None,
 		"invoice_found": False,
 		"invoice_docstatus": None,
@@ -108,17 +110,20 @@ class TestTradeInDocument(unittest.TestCase):
 			"grand_total",
 			"allowance",
 			"supplier",
-			"customer",
 		):
 			self.assertNotIn(copied, fieldnames)
+		self.assertIn("customer", fieldnames)
 		self.assertNotIn("Currency", fieldtypes)
 		source = TRADE_PY.read_text(encoding="utf-8")
 		self.assertIn("odometer", source)
 		self.assertIn("condition", source)
 		self.assertIn("encumbered", source)
+		self.assertIn("customer", source)
+		self.assertNotIn("supplier", source)
 		for word in MONEY_WORDS:
 			self.assertNotIn(word, source)
 		self.assertNotIn("insert(", source)
+		self.assertNotIn("set_value", source)
 		self.assertIn("evaluate_trade_in", source)
 		self.assertNotIn("sys.modules", RULES_PY.read_text(encoding="utf-8"))
 
@@ -222,12 +227,12 @@ class TestTradeInRules(unittest.TestCase):
 		self.assertLess(order.index("encumbered"), order.index("incoming_registration"))
 		self.assertLess(order.index("incoming_registration"), order.index("transfer_document"))
 		fieldnames = {field["fieldname"] for field in meta["fields"]}
-		for absent in ("supplier", "customer", "allowance"):
+		for absent in ("supplier", "allowance"):
 			self.assertNotIn(absent, fieldnames)
 		links = {field.get("options") for field in meta["fields"] if field["fieldtype"] == "Link"}
 		self.assertNotIn("Registration", links)
 		self.assertNotIn("Supplier", links)
-		self.assertNotIn("Customer", links)
+		self.assertIn("Customer", links)
 		self.assertEqual(
 			_trade(incoming_registration="REG-1", transfer_document="Deed of sale"),
 			DRAFT,
@@ -239,3 +244,31 @@ class TestTradeInRules(unittest.TestCase):
 			_trade(incoming_registration=1)
 		with self.assertRaises(TradeInError):
 			_trade(transfer_document=2)
+
+	def test_customer_is_optional_and_must_exist_when_set(self):
+		meta = _meta()
+		field = _field(meta, "customer")
+		self.assertEqual(field["fieldtype"], "Link")
+		self.assertEqual(field["options"], "Customer")
+		self.assertEqual(field["label"], "Customer")
+		self.assertFalse(field.get("reqd"))
+		self.assertFalse(field.get("allow_on_submit"))
+		order = meta["field_order"]
+		self.assertLess(order.index("acquired_vehicle_unit"), order.index("customer"))
+		self.assertLess(order.index("customer"), order.index("odometer"))
+		self.assertEqual(_trade(), DRAFT)
+		self.assertEqual(_trade(customer="", customer_found=False), DRAFT)
+		self.assertEqual(_trade(customer="   ", customer_found=False), DRAFT)
+		self.assertEqual(_trade(customer="CUST-1", customer_found=True), DRAFT)
+		self.assertEqual(
+			_trade(customer="CUST-1", customer_found=True, submitting=True),
+			"Submitted",
+		)
+		with self.assertRaises(TradeInError) as raised:
+			_trade(customer="Missing", customer_found=False)
+		self.assertEqual(str(raised.exception), "Customer was not found.")
+		source = TRADE_PY.read_text(encoding="utf-8")
+		self.assertIn('self._exists("Customer", self.customer)', source)
+		self.assertIn("self.customer = (self.customer or \"\").strip()", source)
+		self.assertNotIn("set_value", source)
+		self.assertNotIn(".customer =", source.replace("self.customer = (self.customer or \"\").strip()", ""))

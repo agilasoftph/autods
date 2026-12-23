@@ -41,6 +41,8 @@ Decision. The lender's answer. Blank is allowed. Approval, Condition, and Declin
 
 Policy. The cover the lender requires. Links to Insurance. This link stores no premium.
 
+Security Interest. The security interest on this financing. Blank is allowed. This is not an amount and not a second invoice.
+
 Status is read only. It is Draft and Submitted.
 
 Sales Invoice. Financing money stays on this Sales Invoice. This record stores no amount and posts no ledger.

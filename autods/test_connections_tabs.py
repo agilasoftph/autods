@@ -64,7 +64,7 @@ EXPECTED_LINKS = {
 		("Vehicle Receiving", "vehicle_cost_ledger"),
 		("Vehicle Delivery Note", "vehicle_cost_ledger"),
 	},
-	"Financing": {("Registration", "financing")},
+	"Financing": {("Registration", "financing"), ("Registration", "security_interest")},
 	"Service Appointment": {
 		("Repair Estimate", "service_appointment"),
 		("Repair Order", "service_appointment"),

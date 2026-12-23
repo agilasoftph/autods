@@ -19,6 +19,7 @@ from autods.principal_management.principal_sync_rules import (
 	redact_secrets,
 	require_https_url,
 	reuse_remote_name,
+	stop_missing_remote_document,
 	sync_allowed,
 )
 
@@ -124,6 +125,29 @@ class TestPrincipalSyncRules(unittest.TestCase):
 		self.assertEqual(purchase_rate(12), 12)
 		self.assertEqual(draft_target_action(draft_name="PT-1", submitted_name="PT-2"), ("update", "PT-1"))
 		self.assertEqual(draft_target_action(draft_name="", submitted_name="PT-2"), ("insert", None))
+		with self.assertRaises(PrincipalSyncError) as order_stop:
+			stop_missing_remote_document("order")
+		self.assertEqual(str(order_stop.exception), "The Principal app has no order document.")
+		with self.assertRaises(PrincipalSyncError) as advisory_stop:
+			stop_missing_remote_document("advisory")
+		self.assertIn("Recall and Bulletin", str(advisory_stop.exception))
+		self.assertIn("does not map", str(advisory_stop.exception))
+		with self.assertRaises(PrincipalSyncError) as coverage_stop:
+			stop_missing_remote_document("coverage")
+		self.assertEqual(str(coverage_stop.exception), "The Principal app has no Principal Coverage Rule document.")
+		with self.assertRaises(PrincipalSyncError) as model_stop:
+			stop_missing_remote_document("model")
+		self.assertEqual(str(model_stop.exception), "The Principal app has no Vehicle Model document.")
+		with self.assertRaises(PrincipalSyncError) as variant_stop:
+			stop_missing_remote_document("variant")
+		self.assertEqual(str(variant_stop.exception), "The Principal app has no Vehicle Variant document.")
+		with self.assertRaises(PrincipalSyncError) as item_stop:
+			stop_missing_remote_document("item")
+		self.assertEqual(str(item_stop.exception), "The Principal app has no Item catalog document.")
+		with self.assertRaises(PrincipalSyncError) as target_stop:
+			stop_missing_remote_document("target")
+		self.assertIn("Principal Target Issue", str(target_stop.exception))
+		self.assertIn("does not map", str(target_stop.exception))
 
 
 class TestPrincipalSyncDocuments(unittest.TestCase):
@@ -174,8 +198,25 @@ class TestPrincipalSyncDocuments(unittest.TestCase):
 		export = (MODULE / "principal_export.py").read_text(encoding="utf-8")
 		self.assertIn('["code", "chassis_number", "make", "company"]', export)
 		self.assertIn("notify_principal", sync)
-		self.assertIn("Vehicle Make", sync)
-		self.assertIn("Principal Coverage Rule", sync)
+		self.assertIn("PRINCIPAL_MAKE_DOCTYPE", sync)
+		self.assertIn("Read Principal Make.", sync)
+		self.assertNotIn('"Vehicle Make"', sync)
+		self.assertNotIn('"Vehicle Model"', sync)
+		self.assertNotIn('"Vehicle Variant"', sync)
+		self.assertNotIn('"Principal Coverage Rule"', sync)
+		self.assertNotIn('"Principal Target"', sync)
+		self.assertIn('stop_missing_remote_document("order")', sync)
+		self.assertIn('stop_missing_remote_document("advisory")', sync)
+		self.assertIn('stop_missing_remote_document("coverage")', sync)
+		self.assertIn('stop_missing_remote_document("model")', sync)
+		self.assertIn('stop_missing_remote_document("variant")', sync)
+		self.assertIn('stop_missing_remote_document("item")', sync)
+		self.assertIn('stop_missing_remote_document("target")', sync)
+		self.assertNotIn("upsert_remote", sync)
+		rules = (MODULE / "principal_sync_rules.py").read_text(encoding="utf-8")
+		self.assertIn('PRINCIPAL_MAKE_DOCTYPE = "Make"', rules)
+		self.assertIn("Recall and Bulletin", rules)
+		self.assertIn("Principal Target Issue", rules)
 		notice = (APP / "public/js/principal_notice.js").read_text(encoding="utf-8")
 		self.assertIn("autods-sa-head", notice)
 		self.assertIn("autods-jc-dash", notice)

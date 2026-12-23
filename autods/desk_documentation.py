@@ -104,6 +104,7 @@ PURPOSES = {
 	),
 	"Trade In": (
 		"Records the used unit taken against a sale, with the appraisal facts. "
+		"Customer is the person selling the used vehicle. Blank is allowed. "
 		"The Sales Invoice link is where the allowance is invoiced."
 	),
 	"Vehicle Cost Ledger": (

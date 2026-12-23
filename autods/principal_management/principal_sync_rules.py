@@ -16,6 +16,27 @@ REJECTED = "Rejected"
 DECISIONS = ("Accepted", "Partial", "Rejected")
 SECRET_MARK = "[redacted]"
 
+# Principal app documents this dealer connection reads. Claim and delivery
+# export stay on receive_export. A target quantity still arrives through receive.
+PRINCIPAL_MAKE_DOCTYPE = "Make"
+PRINCIPAL_MAKE_FIELDS = ("name", "code", "description")
+
+MISSING_REMOTE_PULLS = {
+	"order": "The Principal app has no order document.",
+	"advisory": (
+		"The Principal app document is Recall and Bulletin. "
+		"AutoDS does not map Recall and Bulletin onto Principal Advisory."
+	),
+	"coverage": "The Principal app has no Principal Coverage Rule document.",
+	"model": "The Principal app has no Vehicle Model document.",
+	"variant": "The Principal app has no Vehicle Variant document.",
+	"item": "The Principal app has no Item catalog document.",
+	"target": (
+		"The Principal app document is Principal Target Issue. "
+		"AutoDS does not map Principal Target Issue onto a Principal Target pull."
+	),
+}
+
 
 class PrincipalSyncError(Exception):
 	"""A principal document or sync step cannot proceed as given."""
@@ -182,3 +203,10 @@ def draft_target_action(*, draft_name, submitted_name):
 	if clean(draft_name):
 		return "update", clean(draft_name)
 	return "insert", None
+
+
+def stop_missing_remote_document(kind):
+	message = MISSING_REMOTE_PULLS.get(clean(kind))
+	if not message:
+		raise PrincipalSyncError("The Principal app document for this pull is not named.")
+	raise PrincipalSyncError(message)
