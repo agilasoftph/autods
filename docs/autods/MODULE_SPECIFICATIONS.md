@@ -6,9 +6,9 @@ Frappe module names are AutoDS, Vehicle Sales, Service, Spareparts, Sales and Pr
 
 ## CRM — customer relationship
 
-**Home:** ERPNext CRM, extended by `autods/crm/` and `autods/public/js/opportunity.js`, `customer.js`, `prospect.js`.
+**Home:** ERPNext CRM, extended by `autods/crm/` and `autods/public/js/lead.js`, `opportunity.js`, `customer.js`, `prospect.js`.
 
-**Evidence:** `make_opportunity` is the whitelisted override. Gravatar URLs are cleared on Lead and CRM Lead. Quote mappers exist on Vehicle Sales Quote: `make_from_opportunity`, `make_from_lead`, `make_from_prospect`, `make_from_customer`.
+**Evidence:** `make_opportunity` is the whitelisted override. Gravatar URLs are cleared on Lead and CRM Lead. Quote mappers exist on Vehicle Sales Quote: `make_from_opportunity`, `make_from_lead`, `make_from_prospect`, `make_from_customer`. The Lead form opens Vehicle Sales Quote. Vehicle Sales lists Lead. AutoDS has no Vehicle Lead DocType (ADR-160).
 
 **Target:** Assignment, test drive, and campaign stay future records. They reference Opportunity and Vehicle Unit. They are not built. No DocType for them was found.
 

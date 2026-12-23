@@ -1507,3 +1507,15 @@ ADR-141 is the Service Appointment Vehicle Unit company on develop. ADR-118 is t
 The dealer connection aligns with the documents the AutoDS Principal app has now: Make, Network Warranty Claim, Retail Delivery Report, Principal Target Issue, Recall and Bulletin, ping, receive_export, and Dealer Connection. Connect still requires the principal ping. Claim and delivery export still post `receive_export`, and the principal still writes a decision or a target quantity through `receive`. Catalog pull reads Principal Make `code` and `description` into a Principal Catalog Row of kind Make. Principal Order sync stops with `The Principal app has no order document.` Coverage pull stops with `The Principal app has no Principal Coverage Rule document.` Model, variant, and Item catalog pulls stop because the Principal app has no Vehicle Model, Vehicle Variant, or Item catalog document. Advisory pull stops and does not map Recall and Bulletin onto Principal Advisory. Target pull stops and does not map Principal Target Issue onto Principal Target. This change does not add Principal Order, coverage, model, variant, or Item documents on the Principal app.
 
 Warranty Claim stays in Service. Principal Target stays in Vehicle Sales. Vehicle Make stays the dealer master. Money stays on ERPNext documents. No second ledger. No dock button. `hooks.py` is not edited.
+
+## ADR-160 — Lead replaces Vehicle Lead
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-135 is the Repair Estimate Repair Order company on develop. ADR-156 is the Principal app dealer connection on develop. ADR-159 is the Warranty coverage and reimbursement on develop. ADR-151 is taken by open pull request 352. ADR-157 is taken by open pull request 358. ADR-158 is taken by open pull request 360. This record is ADR-160. Issue 114 asks to remove Vehicle Lead.
+
+An inquiry stays on ERPNext Lead. AutoDS does not add a Vehicle Lead DocType. Vehicle Sales lists Lead before Vehicle Sales Quote. The Lead form still opens Vehicle Sales Quote through `make_from_lead`.
+
+A site that still has a Vehicle Lead DocType copies each named row onto Lead. A linked Lead, a matching email, or a matching mobile number reuses that Lead. A linked CRM Lead fills a blank name, phone, or email before the copy. Desk links that open Vehicle Lead are removed. The Vehicle Lead DocType is deleted only when it is custom or its module belongs to AutoDS. Another app's Vehicle Lead stays until that app removes it. A row with no name stops the delete.
+
+No new AutoDS DocType. No amount. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
