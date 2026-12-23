@@ -1471,3 +1471,15 @@ Financing (`autods/vehicle_sales/doctype/financing`) gains one optional field, p
 | `security_interest` | Data. Label Security Interest. Optional. Blank stays blank. Text. No amount. |
 
 No second Sales Invoice. No ERPNext loan tool. Down payment and proceeds stay on the one Sales Invoice. Status stays Draft, then Submitted. No new module, desktop icon, or Module Workspace. `hooks.py` is not edited. No column is dropped. These controllers do not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row.
+
+## ADR-159 — Warranty coverage and reimbursement
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-031 is the Warranty Claim. ADR-086 is the warranty claim and invoice links. ADR-114 stores the Principal Coverage Rule. ADR-153 is the Service Appointment Repair Estimate company on develop. ADR-155 is the Registration and financing cover on develop after pull request 356. ADR-151 is taken by open pull request 352. ADR-154 is taken by open pull request 355. ADR-156 is taken by open pull request 357. ADR-157 is taken by open pull request 358. ADR-158 is taken by open pull request 360. This record is ADR-159.
+
+On submit, a Warranty Claim is checked against the matching Principal Coverage Rule: coverage months and distance. The matching rule is the submitted rule for the Vehicle Unit make, preferring a rule that also names the unit model. When the Repair Order already stores coverage text, that text selects the rule. A claim outside that coverage is rejected. A blank coverage value stays blank and is not filled from the rule. A blank months, distance, failure date, delivery date, or odometer is not filled. The check does not guess a company.
+
+A reimbursement Payment Entry is matched to the warranty Sales Invoice already linked on the claim. A Payment Entry that does not match that invoice is rejected. The claim stores no Currency amount. Money stays on the Sales Invoice and the Payment Entry. No reimbursement ledger.
+
+No new DocType. No new field on Warranty Claim. No second ledger. `hooks.py` adds the Payment Entry lifecycle hook this match requires. Frappe and ERPNext core are not changed.
