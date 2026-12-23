@@ -1427,11 +1427,191 @@ A Spareparts Request that names a Job Card and a Repair Order checks that Job Ca
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
-## ADR-135 — Lead replaces Vehicle Lead
+## ADR-135 — Repair Estimate Repair Order company
 
 Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
 
-ADR-134 is the Spareparts Request Job Card Repair Order on develop. This record is ADR-135. Issue 114 asks to remove Vehicle Lead.
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-133 is the Gate Pass Job Card Repair Order. ADR-124 is the Repair Order estimate company. This record is ADR-135.
+
+A Repair Estimate that names a Repair Order checks that order's company before the estimate is saved and again before submit. A Repair Order whose stored company differs from the company already stored on the estimate cannot be used on a Repair Estimate for that company. An estimate with no Repair Order is left as it is. A blank company is not filled from the Repair Order or from the estimate. The check does not write a company, a Repair Order, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-138 — Job Card Vehicle Unit company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-133 is the Gate Pass Job Card Repair Order on develop. ADR-112 is the Job Card Repair Order company. ADR-113 is the Job Card Repair Order unit. ADR-134 is the Spareparts Request Job Card Repair Order on open pull request 331. ADR-135 is the Repair Estimate Repair Order company on open pull request 332. ADR-136 is the Service Appointment Repair Order company on open pull request 333. ADR-137 is the Repair Order Vehicle Unit company on open pull request 334. This record is ADR-138.
+
+A Job Card that names a Vehicle Unit checks that unit's stored company before the Job Card is saved and again before submit marks the Job Card completed. A Vehicle Unit whose stored company differs from the company already stored on the Job Card cannot be used on a Job Card for that company. A Job Card with no Vehicle Unit is left as it is. A blank company is not filled from the Vehicle Unit or from the Job Card. The check does not write a company, a Vehicle Unit, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-139 — Warranty Claim Vehicle Unit company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-133 is the Gate Pass Job Card Repair Order. ADR-031 is the Warranty Claim. ADR-135 is the Repair Estimate Repair Order company on open pull request 332. ADR-136 is the Service Appointment Repair Order company on open pull request 333. ADR-137 is the Repair Order Vehicle Unit company on open pull request 334. ADR-138 is the Job Card Vehicle Unit company on open pull request 335. This record is ADR-139.
+
+A Warranty Claim that names a Vehicle Unit checks that unit's stored company before the claim is saved and again before submit. A Vehicle Unit whose stored company differs from the company already stored on the Warranty Claim cannot be used on a Warranty Claim for that company. A Warranty Claim with no Vehicle Unit is left as it is. A blank company is not filled from the Vehicle Unit or from the Warranty Claim. The check does not write a company, a Vehicle Unit, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-142 — Repair Estimate Vehicle Unit company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-135 through ADR-141 stay on open pull requests 332 through 338. This record is ADR-142.
+
+A Repair Estimate that names a Vehicle Unit checks that unit's stored company before the estimate is saved and again before submit. A Vehicle Unit whose stored company differs from the company already stored on the estimate cannot be used on a Repair Estimate for that company. An estimate with no Vehicle Unit is left as it is. A blank company is not filled from the Vehicle Unit or from the estimate. The check does not write a company, a Vehicle Unit, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-147 — Spareparts Request Repair Order company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-146 is the Spareparts Request Job Card company on open pull request 344. ADR-075 stores the Repair Order company on the request when that company is blank. This record is ADR-147.
+
+A Spareparts Request that names a Repair Order checks that Repair Order's company before the request is saved and again before submit. A Repair Order whose stored company differs from the company already stored on the request cannot be used on a Spareparts Request for that company. The check runs before the request copies a company from the Repair Order. A request with no Repair Order is left as it is. A blank company is not filled from the Repair Order or from the request. The check does not write a Repair Order, a company, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-150 — Service Appointment Repair Order unit
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-139 is the Warranty Claim Vehicle Unit company on develop. ADR-122 is the Repair Order appointment unit. ADR-149 is the Repair Estimate Repair Order unit on open pull request 350. ADR-136 is the Service Appointment Repair Order company on open pull request 333. This record is ADR-150.
+
+A Service Appointment that names a Repair Order checks that Repair Order's Vehicle Unit before the appointment is saved and again before submit. A Repair Order whose stored Vehicle Unit differs from the Vehicle Unit already stored on the appointment cannot be used on a Service Appointment for that Vehicle Unit. An appointment with no Repair Order is left as it is. A blank unit is not filled from the Repair Order or from the appointment. The check does not write a unit, a Repair Order, a company, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-149 — Repair Estimate Repair Order unit
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-125 is the Repair Order estimate unit. ADR-120 is the Repair Estimate appointment unit. ADR-148 is the Warranty Claim Repair Order company on open pull request 349. This record is ADR-149.
+
+A Repair Estimate that names a Repair Order checks that Repair Order's Vehicle Unit before the estimate is saved and again before submit. A Repair Order whose stored Vehicle Unit differs from the Vehicle Unit already stored on the estimate cannot be used on a Repair Estimate for that Vehicle Unit. An estimate with no Repair Order is left as it is. A blank unit is not filled from the Repair Order or from the estimate. The check does not write a unit, a Repair Order, a company, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-152 — Service Appointment Repair Estimate unit
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-149 is the Repair Estimate Repair Order unit on develop. ADR-147 is the Spareparts Request Repair Order company on develop. ADR-142 is the Repair Estimate Vehicle Unit company on develop. ADR-150 is the Service Appointment Repair Order unit on develop. ADR-138 is the Job Card Vehicle Unit company on develop. ADR-135 is the Repair Estimate Repair Order company on develop. ADR-120 is the Repair Estimate appointment unit. ADR-151 is the Vehicle Sales Quote leftover history on open pull request 352. ADR-136 is the Service Appointment Repair Order company on open pull request 333. This record is ADR-152.
+
+A Service Appointment that names a Repair Estimate checks that Repair Estimate's Vehicle Unit before the appointment is saved and again before submit. A Repair Estimate whose stored Vehicle Unit differs from the Vehicle Unit already stored on the appointment cannot be used on a Service Appointment for that Vehicle Unit. An appointment with no Repair Estimate is left as it is. A blank unit is not filled from the Repair Estimate or from the appointment. The check does not write a unit, a Repair Estimate, a company, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-153 — Service Appointment Repair Estimate company
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-142 is the Repair Estimate Vehicle Unit company on develop. ADR-147 is the Spareparts Request Repair Order company on develop. ADR-149 is the Repair Estimate Repair Order unit on develop. ADR-150 is the Service Appointment Repair Order unit on develop. ADR-152 is the Service Appointment Repair Estimate unit on develop. ADR-119 is the Repair Estimate appointment company. ADR-151 is taken by open pull request 352. ADR-136 is the Service Appointment Repair Order company on open pull request 333. This record is ADR-153.
+
+A Service Appointment that names a Repair Estimate checks that estimate's company before the appointment is saved and again before submit. A Repair Estimate whose stored company differs from the company already stored on the appointment cannot be used on a Service Appointment for that company. An appointment with no Repair Estimate is left as it is. A blank company is not filled from the Repair Estimate or from the appointment. The check does not write a company, a Repair Estimate, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-136 — Service Appointment Repair Order company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-150 is the Service Appointment Repair Order unit on develop. ADR-135 is the Repair Estimate Repair Order company. ADR-134 is the Spareparts Request Job Card Repair Order. ADR-123 is the Repair Order appointment company. This record is ADR-136.
+
+A Service Appointment that names a Repair Order checks that Repair Order's company before the appointment is saved and again before submit. A Repair Order whose stored company differs from the company already stored on the appointment cannot be used on a Service Appointment for that company. An appointment with no Repair Order is left as it is. A blank company is not filled from the Repair Order or from the appointment. The check does not write a company, a Repair Order, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-148 — Warranty Claim Repair Order company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-136 is the Service Appointment Repair Order company on develop. ADR-153 is the Service Appointment Repair Estimate company. ADR-152 is the Service Appointment Repair Estimate unit. ADR-149 is the Repair Estimate Repair Order unit. ADR-147 is the Spareparts Request Repair Order company. ADR-142 is the Repair Estimate Vehicle Unit company. ADR-138 is the Job Card Vehicle Unit company. ADR-135 is the Repair Estimate Repair Order company. ADR-150 is the Service Appointment Repair Order unit. ADR-139 is the Warranty Claim Vehicle Unit company. ADR-134 is the Spareparts Request Job Card Repair Order. ADR-031 is the Warranty Claim. This record is ADR-148.
+
+A Warranty Claim that names a Repair Order checks that Repair Order's company before the claim is saved and again before submit. A Repair Order whose stored company differs from the company already stored on the Warranty Claim cannot be used on a Warranty Claim for that company. The check runs before the claim copies a company from the Repair Order. A Warranty Claim with no Repair Order is left as it is. A blank company is not filled from the Repair Order or from the Warranty Claim. The check does not write a Repair Order, a company, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-145 — ShopFloor Schedule Job Card company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-130 is the ShopFloor Schedule Job Card Repair Order. ADR-112 is the Job Card Repair Order company. ADR-135 is the Repair Estimate Repair Order company on open pull request 332. ADR-136 is the Service Appointment Repair Order company on open pull request 333. ADR-137 is the Repair Order Vehicle Unit company on open pull request 334. ADR-138 is the Job Card Vehicle Unit company on open pull request 335. ADR-139 is the Warranty Claim Vehicle Unit company on develop. ADR-140 is the ShopFloor Schedule Vehicle Unit company on open pull request 337. ADR-141 is the Service Appointment Vehicle Unit company on open pull request 338. ADR-142 is the Repair Estimate Vehicle Unit company on open pull request 339. ADR-143 is the Gate Pass Vehicle Unit company on open pull request 341. ADR-144 is the Gate Pass Job Card company on open pull request 342. ShopFloor Schedule has no company field. This record is ADR-145.
+
+A ShopFloor Schedule that names a Job Card and a Repair Order checks that Job Card's stored company against that Repair Order's stored company before the schedule is saved and again before submit. A Job Card whose stored company differs from the Repair Order's stored company cannot be used on a ShopFloor Schedule for that company. A schedule with no Job Card is left as it is. A schedule with no Repair Order is left as it is. A blank company is not filled from the Job Card, the Repair Order, or the schedule. The check does not write a company, a Job Card, a Repair Order, or an amount. ShopFloor Schedule has no company field, so the companies this check reads are the companies already stored on the Job Card and the Repair Order.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-144 — Gate Pass Job Card company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-133 is the Gate Pass Job Card Repair Order. ADR-112 is the Job Card Repair Order company. ADR-135 is the Repair Estimate Repair Order company on open pull request 332. ADR-136 is the Service Appointment Repair Order company on open pull request 333. ADR-137 is the Repair Order Vehicle Unit company on open pull request 334. ADR-138 is the Job Card Vehicle Unit company on open pull request 335. ADR-139 is the Warranty Claim Vehicle Unit company on open pull request 336. ADR-140 is the ShopFloor Schedule Vehicle Unit company on open pull request 337. ADR-141 is the Service Appointment Vehicle Unit company on open pull request 338. ADR-142 is the Repair Estimate Vehicle Unit company on open pull request 339. ADR-143 is the Gate Pass Vehicle Unit company on open pull request 341. Gate Pass has no company field. This record is ADR-144.
+
+A Gate Pass that names a Job Card and a Repair Order checks that Job Card's stored company against that Repair Order's stored company before the Gate Pass is saved and again before submit. A Job Card whose stored company differs from the Repair Order's stored company cannot be used on a Gate Pass for that company. A Gate Pass with no Job Card is left as it is. A Gate Pass with no Repair Order is left as it is. A blank company is not filled from the Job Card, the Repair Order, or the Gate Pass. The check does not write a company, a Job Card, a Repair Order, or an amount. Gate Pass has no company field, so the companies this check reads are the companies already stored on the Job Card and the Repair Order.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-140 — ShopFloor Schedule Vehicle Unit company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-129 is the ShopFloor Schedule Repair Order unit. ADR-126 is the ShopFloor Schedule Job Card unit. ADR-135 is the Repair Estimate Repair Order company on open pull request 332. ADR-136 is the Service Appointment Repair Order company on open pull request 333. ADR-137 is the Repair Order Vehicle Unit company on open pull request 334. ADR-138 is the Job Card Vehicle Unit company on open pull request 335. ADR-139 is the Warranty Claim Vehicle Unit company on open pull request 336. This record is ADR-140.
+
+A ShopFloor Schedule that names a Vehicle Unit and a Repair Order checks that unit's stored company against that Repair Order's stored company before the schedule is saved and again before submit. A Vehicle Unit whose stored company differs from the Repair Order's stored company cannot be used on a ShopFloor Schedule for that company. A schedule with no Vehicle Unit is left as it is. A schedule with no Repair Order is left as it is. A blank company is not filled from the Vehicle Unit, the Repair Order, or the schedule. The check does not write a company, a Vehicle Unit, a Repair Order, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-137 — Repair Order Vehicle Unit company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-140 is the ShopFloor Schedule Vehicle Unit company on develop. ADR-144 is the Gate Pass Job Card company. ADR-125 is the Repair Order estimate unit. ADR-105 is the Sales Invoice unit company. This record is ADR-137.
+
+A Repair Order that names a Vehicle Unit checks that unit's company before the Repair Order is saved and again before submit. A Vehicle Unit whose stored company differs from the company already stored on the Repair Order cannot be used on a Repair Order for that company. A Repair Order with no Vehicle Unit is left as it is. A blank company is not filled from the Vehicle Unit or from the Repair Order. The check does not write a company, a Vehicle Unit, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-143 — Gate Pass Vehicle Unit company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-132 is the Gate Pass Repair Order unit. ADR-131 is the Gate Pass Job Card unit. ADR-135 is the Repair Estimate Repair Order company on open pull request 332. ADR-136 is the Service Appointment Repair Order company on open pull request 333. ADR-137 is the Repair Order Vehicle Unit company on open pull request 334. ADR-138 is the Job Card Vehicle Unit company on open pull request 335. ADR-139 is the Warranty Claim Vehicle Unit company on open pull request 336. ADR-140 is the ShopFloor Schedule Vehicle Unit company on open pull request 337. ADR-141 is the Service Appointment Vehicle Unit company on open pull request 338. ADR-142 is the Repair Estimate Vehicle Unit company on open pull request 339. Gate Pass has no company field. This record is ADR-143.
+
+A Gate Pass that names a Vehicle Unit and a Repair Order checks that unit's stored company against that Repair Order's stored company before the Gate Pass is saved and again before submit. A Vehicle Unit whose stored company differs from the Repair Order's stored company cannot be used on a Gate Pass for that company. A Gate Pass with no Vehicle Unit is left as it is. A Gate Pass with no Repair Order is left as it is. A blank company is not filled from the Vehicle Unit, the Repair Order, or the Gate Pass. The check does not write a company, a Vehicle Unit, a Repair Order, or an amount. Gate Pass has no company field, so the company already stored on the Repair Order is the company this check reads.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-146 — Spareparts Request Job Card company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-134 is the Spareparts Request Job Card Repair Order on develop. ADR-145 is the ShopFloor Schedule Job Card company on open pull request 343. ADR-075 stores the Job Card company on the request when that company is blank. This record is ADR-146.
+
+A Spareparts Request that names a Job Card checks that Job Card's company before the request is saved and again before submit. A Job Card whose stored company differs from the company already stored on the request cannot be used on a Spareparts Request for that company. The check runs before the request copies a company from the Job Card. A request with no Job Card is left as it is. A blank company is not filled from the Job Card or from the request. The check does not write a Job Card, a company, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-141 — Service Appointment Vehicle Unit company
+
+Date: 22 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-146 is the Spareparts Request Job Card company on develop. ADR-143 is the Gate Pass Vehicle Unit company. ADR-137 is the Repair Order Vehicle Unit company. ADR-140 is the ShopFloor Schedule Vehicle Unit company. ADR-144 is the Gate Pass Job Card company. ADR-145 is the ShopFloor Schedule Job Card company. ADR-148 is the Warranty Claim Repair Order company. ADR-136 is the Service Appointment Repair Order company. ADR-153 is the Service Appointment Repair Estimate company. ADR-152 is the Service Appointment Repair Estimate unit. ADR-149 is the Repair Estimate Repair Order unit. ADR-150 is the Service Appointment Repair Order unit. ADR-147 is the Spareparts Request Repair Order company. ADR-142 is the Repair Estimate Vehicle Unit company. ADR-138 is the Job Card Vehicle Unit company. ADR-135 is the Repair Estimate Repair Order company. ADR-139 is the Warranty Claim Vehicle Unit company. This record is ADR-141.
+
+A Service Appointment that names a Vehicle Unit checks that unit's stored company before the appointment is saved and again before submit. A Vehicle Unit whose stored company differs from the company already stored on the appointment cannot be used on a Service Appointment for that company. An appointment with no Vehicle Unit is left as it is. A blank company is not filled from the Vehicle Unit or from the appointment. The check does not write a company, a Vehicle Unit, or an amount.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-159 — Lead replaces Vehicle Lead
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-135 is the Repair Estimate Repair Order company on develop. ADR-141 is the Service Appointment Vehicle Unit company on develop. ADR-151 is taken by open pull request 352. ADR-154 is taken by open pull request 355. ADR-155 is taken by open pull request 356. ADR-156 is taken by open pull request 357. ADR-157 is taken by open pull request 358. ADR-158 is taken by open pull requests 360 and 361. This record is ADR-159. Issue 114 asks to remove Vehicle Lead.
 
 An inquiry stays on ERPNext Lead. AutoDS does not add a Vehicle Lead DocType. Vehicle Sales lists Lead before Vehicle Sales Quote. The Lead form still opens Vehicle Sales Quote through `make_from_lead`.
 

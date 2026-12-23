@@ -15,17 +15,29 @@ from frappe.model.document import Document
 from autods.principal_management.principal_export import notify_claim
 from autods.principal_management.principal_sync import preview_claim_connection
 from autods.principal_management.principal_sync_rules import cancel_after_sync_message
+from autods.service.warranty_claim_repair_order_company_rules import (
+	WarrantyClaimRepairOrderCompanyError,
+	check_warranty_claim_repair_order_company,
+)
 from autods.service.warranty_claim_rules import DRAFT, WarrantyClaimError, evaluate_warranty_claim
+from autods.service.warranty_claim_unit_company_rules import (
+	WarrantyClaimUnitCompanyError,
+	check_warranty_claim_unit_company,
+)
 
 
 class WarrantyClaim(Document):
 	def validate(self):
 		self.status = self._evaluate(submitting=False)
+		self._check_warranty_claim_repair_order_company()
 		self._show_principal_fields()
+		self._check_warranty_claim_unit_company()
 
 	def before_submit(self):
 		self.status = self._evaluate(submitting=True)
+		self._check_warranty_claim_repair_order_company()
 		self._show_principal_fields()
+		self._check_warranty_claim_unit_company()
 
 	def on_submit(self):
 		notify_claim(self.name)
@@ -42,6 +54,38 @@ class WarrantyClaim(Document):
 		self.company = self._value("Repair Order", self.repair_order, "company")
 		self.principal_decision = self._value("Repair Order", self.repair_order, "principal_decision")
 		self.connection = preview_claim_connection(self.repair_order, self.vehicle_unit)
+
+	def _check_warranty_claim_repair_order_company(self):
+		"""Reject a Repair Order of another company. Write nothing on the claim or the Repair Order."""
+		name = (self.repair_order or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Repair Order", name, ["company"], as_dict=True)
+		try:
+			check_warranty_claim_repair_order_company(
+				name,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except WarrantyClaimRepairOrderCompanyError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_warranty_claim_unit_company(self):
+		"""Reject a Vehicle Unit of another company. Write nothing on the claim or the unit."""
+		name = (self.vehicle_unit or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Vehicle Unit", name, ["company"], as_dict=True)
+		try:
+			check_warranty_claim_unit_company(
+				name,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except WarrantyClaimUnitCompanyError as exc:
+			frappe.throw(_(str(exc)))
 
 	def _evaluate(self, submitting):
 		try:

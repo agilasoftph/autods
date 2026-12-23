@@ -11,9 +11,17 @@ from autods.service.spareparts_company_rules import (
 	check_warehouses,
 	service_company,
 )
+from autods.service.spareparts_job_card_company_rules import (
+	SparepartsJobCardCompanyError,
+	check_spareparts_job_card_company,
+)
 from autods.service.spareparts_job_card_order_rules import (
 	SparepartsJobCardOrderError,
 	check_spareparts_job_card_order,
+)
+from autods.service.spareparts_repair_order_company_rules import (
+	SparepartsRepairOrderCompanyError,
+	check_spareparts_repair_order_company,
 )
 from autods.service.template_charges import warehouse_state
 from autods.service.template_warehouse_rules import TemplateWarehouseError, check_charge_warehouses
@@ -25,11 +33,47 @@ class SparepartsRequest(Document):
 			self.requested_date = now()
 		if not self.requested_by:
 			self.requested_by = frappe.session.user
+		self._check_spareparts_job_card_company()
+		self._check_spareparts_repair_order_company()
 		self._set_service_company()
 		self._check_spareparts_job_card_order()
 
 	def before_submit(self):
+		self._check_spareparts_job_card_company()
+		self._check_spareparts_repair_order_company()
 		self._check_spareparts_job_card_order()
+
+	def _check_spareparts_job_card_company(self):
+		"""Reject a Job Card of another company. Write nothing on the request or the Job Card."""
+		name = (self.job_card or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Job Card", name, ["company"], as_dict=True)
+		try:
+			check_spareparts_job_card_company(
+				name,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except SparepartsJobCardCompanyError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_spareparts_repair_order_company(self):
+		"""Reject a Repair Order of another company. Write nothing on the request or the Repair Order."""
+		name = (self.repair_order or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Repair Order", name, ["company"], as_dict=True)
+		try:
+			check_spareparts_repair_order_company(
+				name,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except SparepartsRepairOrderCompanyError as exc:
+			frappe.throw(_(str(exc)))
 
 	def _check_spareparts_job_card_order(self):
 		"""Reject a Job Card of another Repair Order. Write nothing on the request or the Job Card."""
