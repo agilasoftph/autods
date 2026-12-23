@@ -26,7 +26,6 @@ ESTIMATE_JS = SERVICE / "doctype" / "repair_estimate" / "repair_estimate.js"
 ORDER = SERVICE / "doctype" / "repair_order" / "repair_order.py"
 ORDER_JS = SERVICE / "doctype" / "repair_order" / "repair_order.js"
 JOB_CARD = SERVICE / "doctype" / "job_card" / "job_card.py"
-REQUEST = SERVICE / "doctype" / "spareparts_request" / "spareparts_request.py"
 HOOKS = SERVICE.parent / "hooks.py"
 DECISION_LOGS = (
 	REPO / "docs" / "autods" / "DECISION_LOG.md",
@@ -130,14 +129,12 @@ class TestTemplateWarehouse(unittest.TestCase):
 		self.assertNotIn("template_warehouse_rules", HOOKS.read_text(encoding="utf-8"))
 
 	def test_material_request_rejects_a_warehouse_that_cannot_issue(self):
-		job = _method(JOB_CARD.read_text(encoding="utf-8"), "_create_material_request_from_repair_order")
-		request = _method(REQUEST.read_text(encoding="utf-8"), "create_material_request_from_spareparts_request")
-		for create in (job, request):
-			self.assertLess(create.index("check_warehouses"), create.index("check_charge_warehouses"))
-			self.assertLess(create.index("check_charge_warehouses"), create.index("material_request.company"))
-			self.assertLess(create.index("material_request.company"), create.index("material_request.insert"))
-			for banned in ("get_default_company", "get_user_default", "default_company", "Global Defaults"):
-				self.assertNotIn(banned, create)
+		create = _method(JOB_CARD.read_text(encoding="utf-8"), "_create_material_request_from_repair_order")
+		self.assertLess(create.index("check_warehouses"), create.index("check_charge_warehouses"))
+		self.assertLess(create.index("check_charge_warehouses"), create.index("material_request.company"))
+		self.assertLess(create.index("material_request.company"), create.index("material_request.insert"))
+		for banned in ("get_default_company", "get_user_default", "default_company", "Global Defaults"):
+			self.assertNotIn(banned, create)
 
 	def test_adr_096_records_the_template_warehouse(self):
 		for path in DECISION_LOGS:

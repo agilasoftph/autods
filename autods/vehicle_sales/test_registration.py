@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Registration follows ADR-034, ADR-037, ADR-044, and ADR-045.
+"""Registration follows ADR-034, ADR-037, ADR-044, ADR-045, and ADR-155.
 
 This file reads the DocType JSON and the controller source, and it imports
 ``registration_rules``, which does not import Frappe. A bench that has already
@@ -57,6 +57,14 @@ def _registration(**overrides):
 		"receipt_number": None,
 		"certificate_number": None,
 		"paper_release_date": None,
+		"temporary_authority": None,
+		"security_interest": None,
+		"security_interest_found": False,
+		"security_interest_order": None,
+		"security_interest_order_found": False,
+		"security_interest_order_vehicle_unit": None,
+		"compulsory_cover": None,
+		"compulsory_cover_found": False,
 		"financing": None,
 		"financing_found": False,
 		"financing_order": None,
@@ -160,14 +168,20 @@ class TestRegistrationDocument(unittest.TestCase):
 			"release_date",
 			"conduction_sticker",
 			"chattel_mortgage",
-			"compulsory_cover",
 			"fee_amount",
 		):
 			self.assertNotIn(refused, fieldnames)
 		links = {field["options"] for field in meta["fields"] if field["fieldtype"] == "Link"}
 		self.assertEqual(
 			links,
-			{"Vehicle Unit", "Sales Invoice", "User", "Financing", "Vehicle Delivery Note"},
+			{
+				"Vehicle Unit",
+				"Sales Invoice",
+				"User",
+				"Financing",
+				"Vehicle Delivery Note",
+				"Insurance Company",
+			},
 		)
 		self.assertNotIn("Customer", links)
 		filing_date = _field(meta, "filing_date")
@@ -343,6 +357,37 @@ class TestRegistrationRules(unittest.TestCase):
 		self.assertNotIn("Currency", {field["fieldtype"] for field in meta["fields"]})
 		self.assertNotIn("customer", {field["fieldname"] for field in meta["fields"]})
 
+	def test_cover_fields_are_optional_and_country_neutral(self):
+		meta = _meta()
+		temporary = _field(meta, "temporary_authority")
+		self.assertEqual(temporary["fieldtype"], "Data")
+		self.assertEqual(temporary["label"], "Temporary Authority")
+		self.assertFalse(temporary.get("reqd"))
+		self.assertFalse(temporary.get("allow_on_submit"))
+		security = _field(meta, "security_interest")
+		self.assertEqual(security["fieldtype"], "Link")
+		self.assertEqual(security["options"], "Financing")
+		self.assertEqual(security["label"], "Security Interest")
+		self.assertFalse(security.get("reqd"))
+		self.assertFalse(security.get("allow_on_submit"))
+		cover = _field(meta, "compulsory_cover")
+		self.assertEqual(cover["fieldtype"], "Link")
+		self.assertEqual(cover["options"], "Insurance Company")
+		self.assertEqual(cover["label"], "Compulsory Cover")
+		self.assertFalse(cover.get("reqd"))
+		self.assertFalse(cover.get("allow_on_submit"))
+		order = meta["field_order"]
+		self.assertEqual(order[order.index("paper_release_date") + 1], "temporary_authority")
+		self.assertEqual(order[order.index("temporary_authority") + 1], "security_interest")
+		self.assertEqual(order[order.index("security_interest") + 1], "compulsory_cover")
+		self.assertNotIn("customer", {field["fieldname"] for field in meta["fields"]})
+		self.assertNotIn("fee", {field["fieldname"] for field in meta["fields"]})
+		self.assertNotIn("Currency", {field["fieldtype"] for field in meta["fields"]})
+		for field in meta["fields"]:
+			for key in ("fieldname", "label", "options"):
+				tokens = {token.upper() for token in _LABEL_TOKENS.findall(field.get(key) or "")}
+				self.assertTrue(_BANNED_LABEL_TOKENS.isdisjoint(tokens), field.get(key))
+
 	def test_blank_paper_release_date_saves(self):
 		self.assertEqual(_registration(filing_date="2026-12-11"), DRAFT)
 		self.assertEqual(_registration(paper_release_date=None), DRAFT)
@@ -395,6 +440,78 @@ class TestRegistrationRules(unittest.TestCase):
 			with self.assertRaises(RegistrationError) as raised:
 				_registration(paper_release_date=paper_release_date, filing_date=None)
 			self.assertEqual(str(raised.exception), "Paper Release Date must be a date.")
+
+	def test_blank_cover_fields_save(self):
+		self.assertEqual(_registration(temporary_authority=None), DRAFT)
+		self.assertEqual(_registration(temporary_authority=""), DRAFT)
+		self.assertEqual(_registration(temporary_authority="  kept  "), DRAFT)
+		self.assertEqual(_registration(security_interest=None), DRAFT)
+		self.assertEqual(_registration(security_interest=""), DRAFT)
+		self.assertEqual(_registration(security_interest="   "), DRAFT)
+		self.assertEqual(_registration(compulsory_cover=None), DRAFT)
+		self.assertEqual(_registration(compulsory_cover=""), DRAFT)
+		self.assertEqual(_registration(compulsory_cover="   "), DRAFT)
+
+	def test_temporary_authority_is_text(self):
+		with self.assertRaises(RegistrationError) as raised:
+			_registration(temporary_authority=100)
+		self.assertEqual(str(raised.exception), "Temporary Authority must be text.")
+
+	def test_security_interest_must_name_this_unit(self):
+		with self.assertRaises(RegistrationError) as raised:
+			_registration(security_interest="FN-MISSING", security_interest_found=False)
+		self.assertEqual(str(raised.exception), "Security Interest was not found.")
+		with self.assertRaises(RegistrationError) as raised:
+			_registration(
+				security_interest="FN-1",
+				security_interest_found=True,
+				security_interest_order="VSO-MISSING",
+				security_interest_order_found=False,
+			)
+		self.assertEqual(str(raised.exception), "Vehicle Sales Order was not found.")
+		for unit in ("", None, "   "):
+			with self.assertRaises(RegistrationError) as raised:
+				_registration(
+					security_interest="FN-1",
+					security_interest_found=True,
+					security_interest_order="VSO-1",
+					security_interest_order_found=True,
+					security_interest_order_vehicle_unit=unit,
+				)
+			self.assertEqual(str(raised.exception), "Vehicle Sales Order must name this Vehicle Unit.")
+		self.assertEqual(
+			_registration(
+				security_interest="FN-1",
+				security_interest_found=True,
+				security_interest_order="VSO-1",
+				security_interest_order_found=True,
+				security_interest_order_vehicle_unit="UNIT-1",
+			),
+			DRAFT,
+		)
+
+	def test_compulsory_cover_must_name_an_insurer(self):
+		with self.assertRaises(RegistrationError) as raised:
+			_registration(compulsory_cover="INS-MISSING", compulsory_cover_found=False)
+		self.assertEqual(str(raised.exception), "Compulsory Cover was not found.")
+		self.assertEqual(
+			_registration(compulsory_cover="INS-CO", compulsory_cover_found=True),
+			DRAFT,
+		)
+		self.assertEqual(
+			_registration(
+				temporary_authority="TA-1",
+				security_interest="FN-1",
+				security_interest_found=True,
+				security_interest_order="VSO-1",
+				security_interest_order_found=True,
+				security_interest_order_vehicle_unit="UNIT-1",
+				compulsory_cover="INS-CO",
+				compulsory_cover_found=True,
+				submitting=True,
+			),
+			SUBMITTED,
+		)
 
 	def test_blank_financing_saves(self):
 		self.assertEqual(_registration(financing=None), DRAFT)

@@ -129,10 +129,10 @@ class TestVehicleSalesQuoteHistoryController(unittest.TestCase):
 		self.assertIn("TIMELINE_LINKS", source)
 		self.assertNotIn("DELETE FROM `tabVehicle Sales Quote`", source)
 
-	def test_adr_151_follows_the_appointment_repair_order_unit_record(self):
+	def test_adr_151_follows_the_one_repair_order_appointment_record(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
-			self.assertLess(text.index("## ADR-150"), text.index("## ADR-151"))
+			self.assertLess(text.index("## ADR-162"), text.index("## ADR-151"))
 			self.assertIn("## ADR-151 — Vehicle Sales Quote leftover history", text)
 			self.assertIn("cancelled Vehicle Sales Quote now stays", text)
 			self.assertIn("does not reuse", text)

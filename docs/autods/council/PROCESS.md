@@ -109,7 +109,7 @@ Repair order status options are Draft, Submitted, Approved, Rejected, and Conver
 
 Insurance lines require `insurance_company`, a Customer. Warranty lines require `warranty`, a Customer with `custom_is_warranty`. `insurance_claim_no` is text copied from the estimate to the order. It is the insurer's reference on the repair, not a claim document.
 
-The appointment creates the order from the estimate only when that estimate is Approved and not yet converted. Otherwise it creates a blank order. The estimate's own `create_repair_order` still accepts Submitted. A walk-in order does not need an appointment. The repair order controller does not require one.
+The appointment creates the order from the estimate only when that estimate is Approved and not yet converted. If the estimate already has a Repair Order, or a Repair Order already names the appointment, the appointment refuses a second order. Otherwise it creates a blank order. Creating the order from the estimate writes that order onto the appointment. The estimate's own `create_repair_order` still accepts Submitted. A walk-in order does not need an appointment. The repair order controller does not require one.
 
 ## Five operations the controllers do not run
 

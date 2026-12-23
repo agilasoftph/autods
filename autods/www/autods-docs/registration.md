@@ -44,6 +44,12 @@ Certificate Number. The certificate or title for this unit. The number is not a 
 
 Paper Release Date. The date the papers were released. Blank is allowed. This is not a fee.
 
+Temporary Authority. The temporary movement authority. Blank is allowed. This is not a fee.
+
+Security Interest. When set, that Financing record's order must name this Vehicle Unit. Blank is allowed.
+
+Compulsory Cover. When set, that insurer must exist. Blank is allowed. This link stores no premium.
+
 Financing. When set, that Financing record's order must name this Vehicle Unit.
 
 Vehicle Delivery Note. When set, that delivery must name this Vehicle Unit.

@@ -192,7 +192,8 @@
    "fieldtype": "Link",
    "label": "Repair Order",
    "no_copy": 1,
-   "options": "Repair Order"
+   "options": "Repair Order",
+   "read_only": 1
   },
   {
    "fieldname": "other_section",

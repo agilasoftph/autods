@@ -32,6 +32,13 @@ The plan records what migrate already does and what must be rehearsed on a copy 
 - `migrate_service_template_charges`
 - `migrate_service_charge_qty_from_hours`
 - `remove_item_applicable_all_vehicle_units`
+- `set_vehicle_unit_ownership_ambiguous`
+- `sync_repair_order_status`
+- `apply_principal_desk_icon_brand`
+- `retire_vehicle_lead`
+- `remove_spareparts_request_doctype`
+
+`remove_spareparts_request_doctype` copies an open Spareparts Request with items onto a draft Material Request, then deletes Spareparts Request and Spareparts Request Item. Job Card Spareparts Request stays. The copy does not submit the Material Request and does not issue stock.
 
 `after_migrate` calls `autods.vehicle_sales.setup.after_migrate`, which installs custom fields and vehicle sales defaults. The comment in `patches.txt` points at the Frappe v14 migration document. The app’s Frappe version is unpinned.
 

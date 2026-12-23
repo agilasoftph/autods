@@ -82,7 +82,7 @@ Contact Mobile is filled on this form.
 
 Repair Estimate is read only. It names [Repair Estimate](/autods-docs/repair-estimate).
 
-Repair Order names [Repair Order](/autods-docs/repair-order).
+Repair Order is read only. It names [Repair Order](/autods-docs/repair-order).
 
 ### Other
 

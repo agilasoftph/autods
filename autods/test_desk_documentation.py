@@ -216,8 +216,8 @@ class TestDeskDocumentation(unittest.TestCase):
 		self.assertIn("row on Vehicle Sales Settings", company)
 		settings = link_line(module_block(index, "Vehicle Sales"), "Vehicle Sales Settings")
 		self.assertIn("(settings)", settings)
-		spare = link_line(module_block(index, "Service"), "Spareparts Request Item")
-		self.assertIn("row on Spareparts Request", spare)
+		spare = link_line(module_block(index, "Service"), "Job Card Spareparts Request")
+		self.assertIn("row on Job Card", spare)
 		legacy = link_line(module_block(index, "AutoDS"), "Vehicle Unit")
 		self.assertIn("/autods-docs/vehicle-unit", legacy)
 		self.assertIn("the vehicle in stock is Vehicle Sales → Vehicle Unit", legacy)
@@ -251,17 +251,13 @@ class TestDeskDocumentation(unittest.TestCase):
 		self.assertNotIn("Load Service Template", estimate)
 		self.assertIn("Draft, Submitted, Approved, Rejected, and Converted to RO", estimate)
 		self.assertIn("Approved comes from the Approve button", estimate)
-		spare = pages["spareparts-request.md"]
-		spare_steps = procedure_text(spare)
-		self.assertIn(
-			"Spareparts Request asks the parts counter for items on a repair, "
-			"and the quantity on hand stays on the Item.",
-			spare,
-		)
-		self.assertIn("Create Material Request", spare_steps)
-		self.assertIn("draft", spare_steps)
-		self.assertIn("the same company", spare_steps)
-		self.assertNotRegex(spare_steps, r"(?m)^\d+\. Submit\.")
+		self.assertNotIn("spareparts-request.md", pages)
+		self.assertNotIn("spareparts-request-item.md", pages)
+		job = pages["job-card.md"]
+		job_steps = procedure_text(job)
+		self.assertIn("Create Material Request", job_steps)
+		self.assertIn("Material Request", job_steps)
+		self.assertIn("draft", job_steps)
 		appointment = pages["service-appointment.md"]
 		self.assertIn("Cancel asks for the reason.", procedure_text(appointment))
 		order = pages["repair-order.md"]

@@ -220,6 +220,10 @@ doc_events = {
 		"on_submit": "autods.vehicle_sales.si_integration.on_si_submit",
 		"on_cancel": "autods.vehicle_sales.si_integration.on_si_cancel",
 	},
+	"Payment Entry": {
+		"validate": "autods.service.warranty_reimbursement.check_warranty_reimbursement_payment_entry",
+		"before_submit": "autods.service.warranty_reimbursement.check_warranty_reimbursement_payment_entry",
+	},
 	"CRM Lead": {
 		"before_save": "autods.crm.lead_image.clear_gravatar_image",
 	},

@@ -1,11 +1,12 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Registration (ADR-034, ADR-037, ADR-044, ADR-045).
+"""Registration (ADR-034, ADR-037, ADR-044, ADR-045, ADR-155).
 
 The registration links a Sold Vehicle Unit and the filing facts: the date,
-the user who filed, the receipt number, the certificate number, and the paper
-release date. Optional links name the Financing record and the Vehicle
+the user who filed, the receipt number, the certificate number, the paper
+release date, and the temporary authority. Optional links name the security
+interest, the compulsory cover, the Financing record, and the Vehicle
 Delivery Note for this unit. Any fee stays on the linked Sales Invoice.
 Authority names are not labels on this document. This controller does not
 create that invoice, a journal, a payment, a cost-ledger row, or change the
@@ -42,6 +43,11 @@ class Registration(Document):
 				receipt_number=self.receipt_number,
 				certificate_number=self.certificate_number,
 				paper_release_date=self.paper_release_date,
+				temporary_authority=self.temporary_authority,
+				security_interest=self.security_interest,
+				**self._security_interest_facts(),
+				compulsory_cover=self.compulsory_cover,
+				compulsory_cover_found=self._exists("Insurance Company", self.compulsory_cover),
 				financing=self.financing,
 				**self._financing_facts(),
 				vehicle_delivery_note=self.vehicle_delivery_note,
@@ -63,18 +69,30 @@ class Registration(Document):
 			return None
 		return frappe.db.get_value(doctype, name, fieldname)
 
+	def _security_interest_facts(self):
+		facts = self._linked_financing_facts(self.security_interest)
+		return {
+			"security_interest_found": facts["financing_found"],
+			"security_interest_order": facts["financing_order"],
+			"security_interest_order_found": facts["financing_order_found"],
+			"security_interest_order_vehicle_unit": facts["financing_order_vehicle_unit"],
+		}
+
 	def _financing_facts(self):
+		return self._linked_financing_facts(self.financing)
+
+	def _linked_financing_facts(self, financing):
 		empty = {
 			"financing_found": False,
 			"financing_order": None,
 			"financing_order_found": False,
 			"financing_order_vehicle_unit": None,
 		}
-		if not isinstance(self.financing, str) or not self.financing.strip():
+		if not isinstance(financing, str) or not financing.strip():
 			return empty
-		if not frappe.db.exists("Financing", self.financing):
+		if not frappe.db.exists("Financing", financing):
 			return empty
-		order = frappe.db.get_value("Financing", self.financing, "vehicle_sales_order")
+		order = frappe.db.get_value("Financing", financing, "vehicle_sales_order")
 		if (
 			not isinstance(order, str)
 			or not order.strip()

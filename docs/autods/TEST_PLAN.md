@@ -27,7 +27,7 @@ Static `assert` counts (source inspection, not a run):
 | `autods/vehicle_sales/doctype/vehicle_unit/test_vehicle_unit.py` | 6 | 7 |
 | `autods/vehicle_sales/test_sales_reporting.py` | 4 | 17 |
 
-Empty scaffold classes (0 `def test_`) include the AutoDS-module tests for Body Type, Drive Type, Financing Institution, Fuel Type, Insurance, Repair Diagnostic, Repair Type, Service BOM, Service BOO, Transmission Type, Vehicle Item, the stub Vehicle Unit, VINCheck, Insurance Company, and several service masters (Gate Pass DocType test, Repair Concern, Service Inspection, Service Settings, ShopFloor Schedule, Spareparts Request, technician masters, Work Area) plus Vehicle Make, Model, Accessory, and Delivery Checklist Item.
+Empty scaffold classes (0 `def test_`) include the AutoDS-module tests for Body Type, Drive Type, Financing Institution, Fuel Type, Insurance, Repair Diagnostic, Repair Type, Service BOM, Service BOO, Transmission Type, Vehicle Item, the stub Vehicle Unit, VINCheck, Insurance Company, and several service masters (Gate Pass DocType test, Repair Concern, Service Inspection, Service Settings, ShopFloor Schedule, technician masters, Work Area) plus Vehicle Make, Model, Accessory, and Delivery Checklist Item.
 
 `autods/functionality_test.py` checks that DocTypes and files exist. `autods/docs/functionality_test_results.md` is a stored write-up. This assessment does not adopt that write-up as a current result.
 
@@ -54,9 +54,9 @@ These are not written as tests in this pull request.
 | T-11 | A user without Sales Invoice create cannot call repair `make_sales_invoice` | Integration |
 | T-12 | `add_cost_to_vehicle_serial` is denied for a user without the approved role, after B-10 | Integration |
 | T-13 | Warranty Claim links a Sold Vehicle Unit and the same Repair Order. Status is Draft, then Submitted. The Sales Invoice is the only money link | Unit (`test_warranty_claim`) |
-| T-14 | Trade In links a Vehicle Sales Order and a different acquired Vehicle Unit. Odometer, condition, and encumbrance are optional and checked. Status is Draft, then Submitted. The Sales Invoice is the only money link. No allowance column | Unit (`test_trade_in`) |
-| T-15 | Financing links a Vehicle Sales Order that names a Vehicle Unit and a Financing Institution. Status is Draft, then Submitted. The Sales Invoice is the only money link. No down payment, proceeds, or amortization column | Unit (`test_financing`) |
-| T-16 | Registration links a Sold Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice is the only money link. No fee column. LTO, OR, and CR are not labels, links, or statuses | Unit (`test_registration`) |
+| T-14 | Trade In links a Vehicle Sales Order and a different acquired Vehicle Unit. Customer is optional. Blank stays blank. When set, the Customer must exist. Journal Entry is optional. Blank stays blank. When set, the Journal Entry must exist and must not be cancelled. Odometer, condition, and encumbrance are optional and checked. Status is Draft, then Submitted. The Sales Invoice and the Journal Entry are the money links. No allowance column | Unit (`test_trade_in`) |
+| T-15 | Financing links a Vehicle Sales Order that names a Vehicle Unit and a Financing Institution. Status is Draft, then Submitted. The Sales Invoice is the only money link. No down payment, proceeds, or amortization column. Security Interest is optional text | Unit (`test_financing`) |
+| T-16 | Registration links a Sold Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice is the only money link. No fee column. LTO, OR, and CR are not labels, links, or statuses. Temporary Authority, Security Interest, and Compulsory Cover are optional | Unit (`test_registration`) |
 | T-17 | Customer Notice names one Service Appointment or one Sales Invoice. Status is Draft, then Submitted. Submit queues one email to `Customer.email_id` and does not store the address. The invoice is the only money link. No customer column or amount | Unit (`test_customer_notice`) |
 | T-18 | `/customer-notice` is a Portal User session. Guest is redirected before a query. The page lists only that user's submitted notices, as the email sentence. No amount, plate, or address | Unit (`test_customer_notice`) |
 | T-19 | Principal Target links a Vehicle Make. Status is Draft, then Submitted. The Sales Invoice is the only money link. No quantity, incentive, or holdback column | Unit (`test_principal_target`) |
@@ -72,6 +72,9 @@ These are not written as tests in this pull request.
 | T-29 | Warranty Claim submit posts the principal webhook. Hourly Auto Sync posts the current export. `get_export` may return empty lists | Unit (`test_principal_export`, `test_principal_sync`) |
 | T-30 | A cancelled Service Appointment can be amended. Amended From names the cancelled appointment. The new draft starts as Scheduled. Status and Cancellation Reason are not copied | Unit (`test_service_appointment_amend`) |
 | T-31 | Service Appointment cancel asks for Cancellation Reason, stores it, and shows it read only after cancel. A blank reason is rejected. The field stays hidden on draft and submitted appointments | Unit (`test_service_appointment_cancel`) |
+| T-32 | Warranty Claim submit outside the matching Principal Coverage Rule months or distance is rejected. A blank coverage value stays blank. A reimbursement Payment Entry that does not match the warranty Sales Invoice on the claim is rejected. The claim stores no Currency | Unit (`test_warranty_claim_coverage`, `test_warranty_reimbursement`) |
+| T-33 | Spareparts Request is gone. Service opens Material Request. Job Card can still create a Material Request. Job Card Spareparts Request stays | Unit (`test_spareparts_job_card_order`) |
+| T-34 | One Service Appointment keeps one Repair Order. An estimate that creates the order writes it onto the appointment. The appointment refuses a second order when the estimate or an existing order already names that visit | Unit (`test_appointment_repair_order`) |
 
 ## Site rule
 
