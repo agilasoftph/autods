@@ -54,9 +54,9 @@ These are not written as tests in this pull request.
 | T-11 | A user without Sales Invoice create cannot call repair `make_sales_invoice` | Integration |
 | T-12 | `add_cost_to_vehicle_serial` is denied for a user without the approved role, after B-10 | Integration |
 | T-13 | Warranty Claim links a Sold Vehicle Unit and the same Repair Order. Status is Draft, then Submitted. The Sales Invoice is the only money link | Unit (`test_warranty_claim`) |
-| T-14 | Trade In links a Vehicle Sales Order and a different acquired Vehicle Unit. Odometer, condition, and encumbrance are optional and checked. Status is Draft, then Submitted. The Sales Invoice is the only money link. No allowance column | Unit (`test_trade_in`) |
-| T-15 | Financing links a Vehicle Sales Order that names a Vehicle Unit and a Financing Institution. Status is Draft, then Submitted. The Sales Invoice is the only money link. No down payment, proceeds, or amortization column | Unit (`test_financing`) |
-| T-16 | Registration links a Sold Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice is the only money link. No fee column. LTO, OR, and CR are not labels, links, or statuses | Unit (`test_registration`) |
+| T-14 | Trade In links a Vehicle Sales Order and a different acquired Vehicle Unit. Customer is optional. Blank stays blank. When set, the Customer must exist. Odometer, condition, and encumbrance are optional and checked. Status is Draft, then Submitted. The Sales Invoice is the only money link. No allowance column | Unit (`test_trade_in`) |
+| T-15 | Financing links a Vehicle Sales Order that names a Vehicle Unit and a Financing Institution. Status is Draft, then Submitted. The Sales Invoice is the only money link. No down payment, proceeds, or amortization column. Security Interest is optional text | Unit (`test_financing`) |
+| T-16 | Registration links a Sold Vehicle Unit. Status is Draft, then Submitted. The Sales Invoice is the only money link. No fee column. LTO, OR, and CR are not labels, links, or statuses. Temporary Authority, Security Interest, and Compulsory Cover are optional | Unit (`test_registration`) |
 | T-17 | Customer Notice names one Service Appointment or one Sales Invoice. Status is Draft, then Submitted. Submit queues one email to `Customer.email_id` and does not store the address. The invoice is the only money link. No customer column or amount | Unit (`test_customer_notice`) |
 | T-18 | `/customer-notice` is a Portal User session. Guest is redirected before a query. The page lists only that user's submitted notices, as the email sentence. No amount, plate, or address | Unit (`test_customer_notice`) |
 | T-19 | Principal Target links a Vehicle Make. Status is Draft, then Submitted. The Sales Invoice is the only money link. No quantity, incentive, or holdback column | Unit (`test_principal_target`) |
@@ -72,6 +72,7 @@ These are not written as tests in this pull request.
 | T-29 | Warranty Claim submit posts the principal webhook. Hourly Auto Sync posts the current export. `get_export` may return empty lists | Unit (`test_principal_export`, `test_principal_sync`) |
 | T-30 | A cancelled Service Appointment can be amended. Amended From names the cancelled appointment. The new draft starts as Scheduled. Status and Cancellation Reason are not copied | Unit (`test_service_appointment_amend`) |
 | T-31 | Service Appointment cancel asks for Cancellation Reason, stores it, and shows it read only after cancel. A blank reason is rejected. The field stays hidden on draft and submitted appointments | Unit (`test_service_appointment_cancel`) |
+| T-32 | Warranty Claim submit outside the matching Principal Coverage Rule months or distance is rejected. A blank coverage value stays blank. A reimbursement Payment Entry that does not match the warranty Sales Invoice on the claim is rejected. The claim stores no Currency | Unit (`test_warranty_claim_coverage`, `test_warranty_reimbursement`) |
 
 ## Site rule
 

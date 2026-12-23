@@ -69,14 +69,15 @@ class TestVehicleLeadRetirement(unittest.TestCase):
 		self.assertIn("make_from_lead", lead_js)
 		self.assertIn("Vehicle Sales Quote", lead_js)
 
-	def test_decision_logs_keep_adr_135_and_record_lead_as_adr_159(self):
+	def test_decision_logs_keep_develop_adrs_and_record_lead_as_adr_160(self):
 		repo = APP.parent
 		for relative in ("docs/autods/DECISION_LOG.md", "docs/project/DECISION_LOG.md"):
 			text = (repo / relative).read_text()
 			self.assertIn("## ADR-135 — Repair Estimate Repair Order company", text)
-			self.assertIn("## ADR-159 — Lead replaces Vehicle Lead", text)
-			self.assertNotIn("## ADR-135 — Lead replaces Vehicle Lead", text)
-			self.assertLess(text.index("## ADR-141"), text.index("## ADR-159"))
+			self.assertIn("## ADR-159 — Warranty coverage and reimbursement", text)
+			self.assertIn("## ADR-160 — Lead replaces Vehicle Lead", text)
+			self.assertNotIn("## ADR-159 — Lead replaces Vehicle Lead", text)
+			self.assertLess(text.index("## ADR-156"), text.index("## ADR-160"))
 
 
 if __name__ == "__main__":

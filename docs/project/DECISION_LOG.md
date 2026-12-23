@@ -1607,11 +1607,69 @@ A Service Appointment that names a Vehicle Unit checks that unit's stored compan
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
-## ADR-159 — Lead replaces Vehicle Lead
+## ADR-154 — Trade In customer
 
 Date: 23 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
 
-ADR-135 is the Repair Estimate Repair Order company on develop. ADR-141 is the Service Appointment Vehicle Unit company on develop. ADR-151 is taken by open pull request 352. ADR-154 is taken by open pull request 355. ADR-155 is taken by open pull request 356. ADR-156 is taken by open pull request 357. ADR-157 is taken by open pull request 358. ADR-158 is taken by open pull requests 360 and 361. This record is ADR-159. Issue 114 asks to remove Vehicle Lead.
+ADR-032 left Supplier versus Customer open. ADR-035 did not choose that party. ADR-045 kept Supplier and Customer off Trade In. Jeff chose Customer as the party: the person selling the used vehicle. ADR-153 is the Service Appointment Repair Estimate company on develop. ADR-141 is the Service Appointment Vehicle Unit company on develop. ADR-151 is taken by open pull request 352. This record is ADR-154.
+
+Trade In (`autods/vehicle_sales/doctype/trade_in`), placed after `acquired_vehicle_unit`:
+
+| Field | Choice |
+|---|---|
+| `customer` | Link to Customer. Optional. Label Customer. No `allow_on_submit`. Blank stays blank. When set, the Customer must exist. The customer is the person selling the used vehicle. It is not copied from the Vehicle Sales Order. It is not copied onto the acquired Vehicle Unit. |
+
+No Supplier. No Currency amount. No journal, Sales Invoice line, Payment Entry, GL Entry, or Vehicle Cost Ledger row. The allowance stays on the optional Sales Invoice. Status stays Draft, then Submitted. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-155 — Registration and financing cover
+
+Date: 23 December 2026 (Asia/Manila). The same row is in `docs/autods/DECISION_LOG.md`. ADR-044 left a conduction sticker, a chattel mortgage, and compulsory cover out. ADR-045 closed paper release, the financing link, and the delivery link, and kept Customer off Registration. ADR-043 left a chattel mortgage and an ERPNext loan tool out. ADR-036 keeps down payment and proceeds on the one Sales Invoice. ADR-151 is taken by open pull request 352. ADR-154 is taken by open pull request 355. This record is ADR-155.
+
+Registration (`autods/vehicle_sales/doctype/registration`) gains three optional fields, placed after `paper_release_date`:
+
+| Field | Choice |
+|---|---|
+| `temporary_authority` | Data. Label Temporary Authority. Optional. Blank stays blank. Text. No fee. |
+| `security_interest` | Link to Financing. Label Security Interest. Optional. When set, that Financing row must exist, its `vehicle_sales_order` must exist, and that order's `vehicle_unit` must equal Registration `vehicle_unit`. A blank unit on the order fails. Blank stays blank. |
+| `compulsory_cover` | Link to Insurance Company. Label Compulsory Cover. Optional. When set, that insurer must exist. Blank stays blank. No premium. |
+
+LTO, OR, and CR are not labels, links, or statuses. No Customer field. No fee amount. The optional Sales Invoice remains the only money link. The existing `financing` link stays.
+
+Financing (`autods/vehicle_sales/doctype/financing`) gains one optional field, placed after `policy`:
+
+| Field | Choice |
+|---|---|
+| `security_interest` | Data. Label Security Interest. Optional. Blank stays blank. Text. No amount. |
+
+No second Sales Invoice. No ERPNext loan tool. Down payment and proceeds stay on the one Sales Invoice. Status stays Draft, then Submitted. No new module, desktop icon, or Module Workspace. `hooks.py` is not edited. No column is dropped. These controllers do not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row.
+
+## ADR-159 — Warranty coverage and reimbursement
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-031 is the Warranty Claim. ADR-086 is the warranty claim and invoice links. ADR-114 stores the Principal Coverage Rule. ADR-153 is the Service Appointment Repair Estimate company on develop. ADR-155 is the Registration and financing cover on develop after pull request 356. ADR-151 is taken by open pull request 352. ADR-154 is taken by open pull request 355. ADR-156 is taken by open pull request 357. ADR-157 is taken by open pull request 358. ADR-158 is taken by open pull request 360. This record is ADR-159.
+
+On submit, a Warranty Claim is checked against the matching Principal Coverage Rule: coverage months and distance. The matching rule is the submitted rule for the Vehicle Unit make, preferring a rule that also names the unit model. When the Repair Order already stores coverage text, that text selects the rule. A claim outside that coverage is rejected. A blank coverage value stays blank and is not filled from the rule. A blank months, distance, failure date, delivery date, or odometer is not filled. The check does not guess a company.
+
+A reimbursement Payment Entry is matched to the warranty Sales Invoice already linked on the claim. A Payment Entry that does not match that invoice is rejected. The claim stores no Currency amount. Money stays on the Sales Invoice and the Payment Entry. No reimbursement ledger.
+
+No new DocType. No new field on Warranty Claim. No second ledger. `hooks.py` adds the Payment Entry lifecycle hook this match requires. Frappe and ERPNext core are not changed.
+
+## ADR-156 — Principal app dealer connection
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-141 is the Service Appointment Vehicle Unit company on develop. ADR-118 is the principal webhook. ADR-117 is the principal app API. ADR-114 is the Principal Management connection. ADR-151 is the Vehicle Sales Quote leftover history on open pull request 352. ADR-154 is the Trade In customer on open pull request 355. ADR-155 is the registration and financing cover on develop. ADR-159 is the warranty coverage and reimbursement on develop. This record is ADR-156.
+
+The dealer connection aligns with the documents the AutoDS Principal app has now: Make, Network Warranty Claim, Retail Delivery Report, Principal Target Issue, Recall and Bulletin, ping, receive_export, and Dealer Connection. Connect still requires the principal ping. Claim and delivery export still post `receive_export`, and the principal still writes a decision or a target quantity through `receive`. Catalog pull reads Principal Make `code` and `description` into a Principal Catalog Row of kind Make. Principal Order sync stops with `The Principal app has no order document.` Coverage pull stops with `The Principal app has no Principal Coverage Rule document.` Model, variant, and Item catalog pulls stop because the Principal app has no Vehicle Model, Vehicle Variant, or Item catalog document. Advisory pull stops and does not map Recall and Bulletin onto Principal Advisory. Target pull stops and does not map Principal Target Issue onto Principal Target. This change does not add Principal Order, coverage, model, variant, or Item documents on the Principal app.
+
+Warranty Claim stays in Service. Principal Target stays in Vehicle Sales. Vehicle Make stays the dealer master. Money stays on ERPNext documents. No second ledger. No dock button. `hooks.py` is not edited.
+
+## ADR-160 — Lead replaces Vehicle Lead
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-135 is the Repair Estimate Repair Order company on develop. ADR-156 is the Principal app dealer connection on develop. ADR-159 is the Warranty coverage and reimbursement on develop. ADR-151 is taken by open pull request 352. ADR-157 is taken by open pull request 358. ADR-158 is taken by open pull request 360. This record is ADR-160. Issue 114 asks to remove Vehicle Lead.
 
 An inquiry stays on ERPNext Lead. AutoDS does not add a Vehicle Lead DocType. Vehicle Sales lists Lead before Vehicle Sales Quote. The Lead form still opens Vehicle Sales Quote through `make_from_lead`.
 

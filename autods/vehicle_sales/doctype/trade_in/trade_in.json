@@ -9,6 +9,7 @@
   "naming_series",
   "vehicle_sales_order",
   "acquired_vehicle_unit",
+  "customer",
   "odometer",
   "condition",
   "encumbered",
@@ -46,6 +47,14 @@
    "label": "Acquired Vehicle Unit",
    "options": "Vehicle Unit",
    "reqd": 1
+  },
+  {
+   "description": "The person selling the used vehicle. Blank is allowed. When set, the Customer must exist. This is not copied onto the Vehicle Unit.",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Customer",
+   "options": "Customer"
   },
   {
    "description": "Reading on the acquired unit at appraisal. The delivery odometer is a different reading. Blank is allowed.",
@@ -112,7 +121,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-11 08:40:00",
+ "modified": "2026-12-23 09:20:00",
  "modified_by": "Administrator",
  "module": "Vehicle Sales",
  "name": "Trade In",
@@ -148,7 +157,7 @@
   }
  ],
  "row_format": "Dynamic",
- "search_fields": "vehicle_sales_order, acquired_vehicle_unit, sales_invoice",
+ "search_fields": "vehicle_sales_order, acquired_vehicle_unit, customer, sales_invoice",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []
