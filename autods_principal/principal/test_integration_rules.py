@@ -43,10 +43,17 @@ class TestIntegrationRules(unittest.TestCase):
 		with self.assertRaises(PrincipalIntegrationError):
 			validate_export_payload({})
 		with self.assertRaises(PrincipalIntegrationError):
-			validate_export_payload({"site_identifier": "", "dealer": "D-001", "deliveries": [], "claims": []})
+			validate_export_payload(
+				{"site_identifier": "", "dealer": "D-001", "deliveries": [], "claims": []}
+			)
 		with self.assertRaises(PrincipalIntegrationError):
 			validate_export_payload(
-				{"site_identifier": "north.example", "dealer": "D-001", "deliveries": "not a list", "claims": []}
+				{
+					"site_identifier": "north.example",
+					"dealer": "D-001",
+					"deliveries": "not a list",
+					"claims": [],
+				}
 			)
 
 	def test_validate_delivery_row(self):
