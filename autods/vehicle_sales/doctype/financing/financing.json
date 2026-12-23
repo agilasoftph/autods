@@ -11,6 +11,7 @@
   "financing_institution",
   "decision",
   "policy",
+  "security_interest",
   "column_break_status",
   "status",
   "sales_invoice",
@@ -59,6 +60,12 @@
    "options": "Insurance"
   },
   {
+   "description": "The security interest on this financing. Blank is allowed. This is not an amount and not a second invoice.",
+   "fieldname": "security_interest",
+   "fieldtype": "Data",
+   "label": "Security Interest"
+  },
+  {
    "fieldname": "column_break_status",
    "fieldtype": "Column Break"
   },
@@ -98,7 +105,7 @@
    "link_fieldname": "financing"
   }
  ],
- "modified": "2026-12-11 06:10:00",
+ "modified": "2026-12-23 09:20:00",
  "modified_by": "Administrator",
  "module": "Vehicle Sales",
  "name": "Financing",

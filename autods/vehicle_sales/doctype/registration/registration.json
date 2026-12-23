@@ -13,6 +13,9 @@
   "receipt_number",
   "certificate_number",
   "paper_release_date",
+  "temporary_authority",
+  "security_interest",
+  "compulsory_cover",
   "financing",
   "vehicle_delivery_note",
   "column_break_status",
@@ -71,6 +74,26 @@
    "label": "Paper Release Date"
   },
   {
+   "description": "The temporary movement authority. Blank is allowed. This is not a fee.",
+   "fieldname": "temporary_authority",
+   "fieldtype": "Data",
+   "label": "Temporary Authority"
+  },
+  {
+   "description": "When set, that Financing record's order must name this Vehicle Unit. Blank is allowed.",
+   "fieldname": "security_interest",
+   "fieldtype": "Link",
+   "label": "Security Interest",
+   "options": "Financing"
+  },
+  {
+   "description": "When set, that insurer must exist. Blank is allowed. This link stores no premium.",
+   "fieldname": "compulsory_cover",
+   "fieldtype": "Link",
+   "label": "Compulsory Cover",
+   "options": "Insurance Company"
+  },
+  {
    "description": "When set, that Financing record's order must name this Vehicle Unit.",
    "fieldname": "financing",
    "fieldtype": "Link",
@@ -116,7 +139,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-11 08:40:00",
+ "modified": "2026-12-23 09:20:00",
  "modified_by": "Administrator",
  "module": "Vehicle Sales",
  "name": "Registration",

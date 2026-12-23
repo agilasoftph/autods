@@ -20,7 +20,7 @@ Cancel of the order releases Reserved to Available only when no other submitted 
 
 Implemented slice (ADR-034, ADR-037, ADR-044): Registration links a Vehicle Unit whose status is Sold. Status is Draft, then Submitted. filing_date, filed_by (User), receipt_number, and certificate_number are already optional. The Sales Invoice link is the fee. The registration does not store a fee amount. LTO, OR, and CR are not labels, links, or statuses. It does not post a ledger and does not copy the unit.
 
-**Target, no document:** test drive, unallocated quote, discount approval, commission, pre-delivery inspection as its own record, release authorization separate from the checklist. Paper release is paper_release_date on Registration. financing and vehicle_delivery_note are links on Registration.
+**Target, no document:** test drive, unallocated quote, discount approval, commission, pre-delivery inspection as its own record, release authorization separate from the checklist. Paper release is paper_release_date on Registration. financing and vehicle_delivery_note are links on Registration. ADR-154 adds temporary_authority, security_interest, and compulsory_cover.
 
 ## Workshop
 
@@ -57,7 +57,7 @@ Failure date, coverage, campaign, principal decision, and failed-part return liv
 
 ## Finance and insurance at the sale
 
-Implemented slice: Financing (ADR-033, ADR-036, ADR-043) links a Vehicle Sales Order that names a Vehicle Unit and a Financing Institution. decision is an optional Select: blank, Approval, Condition, or Decline. It is not document status. policy is an optional link to Insurance. Document status stays Draft, then Submitted. The Sales Invoice link is the money for both the down payment and the proceeds. The record does not post a ledger. Down payment, proceeds, amortization, premium, chattel mortgage, and an ERPNext loan tool stay off the document.
+Implemented slice: Financing (ADR-033, ADR-036, ADR-043) links a Vehicle Sales Order that names a Vehicle Unit and a Financing Institution. decision is an optional Select: blank, Approval, Condition, or Decline. It is not document status. policy is an optional link to Insurance. Document status stays Draft, then Submitted. The Sales Invoice link is the money for both the down payment and the proceeds. The record does not post a ledger. Down payment, proceeds, amortization, premium, and an ERPNext loan tool stay off the document. ADR-154 adds security_interest. There is no second invoice.
 
 **Target:** Insurance Company in Sales and Pricing is not on the quote.
 

@@ -1,12 +1,12 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Registration rules for ADR-034, ADR-037, ADR-044, and ADR-045.
+"""Registration rules for ADR-034, ADR-037, ADR-044, ADR-045, and ADR-154.
 
 This module does not import Frappe. The DocType controller loads the documents
 and passes the values in. The filing date, the user who filed, the receipt
-number, the certificate number, and the paper release date are facts. A fee
-is not stored here.
+number, the certificate number, the paper release date, and the temporary
+authority are facts. A fee is not stored here.
 """
 
 from datetime import date, datetime
@@ -31,6 +31,14 @@ def evaluate_registration(
 	receipt_number,
 	certificate_number,
 	paper_release_date,
+	temporary_authority,
+	security_interest,
+	security_interest_found,
+	security_interest_order,
+	security_interest_order_found,
+	security_interest_order_vehicle_unit,
+	compulsory_cover,
+	compulsory_cover_found,
 	financing,
 	financing_found,
 	financing_order,
@@ -57,13 +65,25 @@ def evaluate_registration(
 	_check_filed_by(filed_by, user_found)
 	_check_text(receipt_number, "Receipt Number")
 	_check_text(certificate_number, "Certificate Number")
-	_check_financing(
+	_check_text(temporary_authority, "Temporary Authority")
+	_check_linked_financing(
+		security_interest,
+		security_interest_found,
+		security_interest_order,
+		security_interest_order_found,
+		security_interest_order_vehicle_unit,
+		vehicle_unit,
+		"Security Interest was not found.",
+	)
+	_check_compulsory_cover(compulsory_cover, compulsory_cover_found)
+	_check_linked_financing(
 		financing,
 		financing_found,
 		financing_order,
 		financing_order_found,
 		financing_order_vehicle_unit,
 		vehicle_unit,
+		"Financing was not found.",
 	)
 	_check_delivery(
 		vehicle_delivery_note,
@@ -130,18 +150,19 @@ def _optional_link(value, missing):
 	return cleaned
 
 
-def _check_financing(
+def _check_linked_financing(
 	financing,
 	financing_found,
 	financing_order,
 	financing_order_found,
 	financing_order_vehicle_unit,
 	vehicle_unit,
+	missing,
 ):
-	if _optional_link(financing, "Financing was not found.") is None:
+	if _optional_link(financing, missing) is None:
 		return
 	if not financing_found:
-		raise RegistrationError("Financing was not found.")
+		raise RegistrationError(missing)
 	if (
 		_optional_link(financing_order, "Vehicle Sales Order was not found.") is None
 		or not financing_order_found
@@ -166,6 +187,13 @@ def _check_delivery(vehicle_delivery_note, delivery_found, delivery_vehicle_unit
 	)
 	if unit is None or unit != vehicle_unit:
 		raise RegistrationError("Vehicle Delivery Note must name this Vehicle Unit.")
+
+
+def _check_compulsory_cover(compulsory_cover, compulsory_cover_found):
+	if _optional_link(compulsory_cover, "Compulsory Cover was not found.") is None:
+		return
+	if not compulsory_cover_found:
+		raise RegistrationError("Compulsory Cover was not found.")
 
 
 def _check_filed_by(filed_by, user_found):
