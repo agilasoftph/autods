@@ -1563,3 +1563,13 @@ ADR-158 is the Filtered Principal desk links on develop. ADR-161 is the Sparepar
 A Service Appointment keeps one Repair Order. Creating a Repair Order from a Repair Estimate writes that Repair Order onto the appointment when the appointment link is still blank. A second Repair Order from the same appointment is refused when the appointment already stores one, when the linked estimate already stores one, or when a Repair Order that is not cancelled already names the appointment. The desk hides Create Repair Order in those cases and offers Open Repair Order. The appointment Repair Order field is read only. A walk-in Repair Order with no appointment stays allowed. Existing duplicate orders are not rewritten. A blank appointment link is filled only when the estimate creates the order, or when the appointment later finds the order that already exists and then refuses a second create.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-151 — Vehicle Sales Quote leftover history
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-162 is One Repair Order per Service Appointment on develop. ADR-149 is the Repair Estimate Repair Order unit on develop. This record is ADR-151.
+
+A new Vehicle Sales Quote was opening with submit and cancel lines from an earlier quote that had used the same number. Frappe reuses the last number after delete, and timeline cleanup after delete runs later. A cancelled Vehicle Sales Quote now stays. A draft may still be deleted. Draft delete clears Version, Comment, View Log, Document Follow, and Notification Log for that quote name in the same delete, then keeps the series number so the next quote does not reuse it. A migrate patch removes leftover timeline rows whose Vehicle Sales Quote name is gone. Live quote history stays. The Activity list stays the Frappe timeline. `track_changes` stays on. Naming series stays `VSQ-.YYYY.-`.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
