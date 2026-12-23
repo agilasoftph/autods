@@ -1,11 +1,12 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Financing rules for ADR-033, ADR-036, and ADR-043.
+"""Financing rules for ADR-033, ADR-036, ADR-043, and ADR-155.
 
 This module does not import Frappe. The DocType controller loads the documents
 and passes the values in. Down payment, proceeds, and amortization stay off
-this record. The decision is a status. The policy is a link. Neither is an amount.
+this record. The decision is a status. The policy is a link. The security
+interest is text. None of them is an amount.
 """
 
 DRAFT = "Draft"
@@ -27,6 +28,7 @@ def evaluate_financing(
 	decision,
 	policy,
 	policy_found,
+	security_interest,
 	sales_invoice,
 	invoice_found,
 	invoice_docstatus,
@@ -46,6 +48,7 @@ def evaluate_financing(
 	_check_lender(financing_institution, institution_found)
 	_check_decision(decision)
 	_check_policy(policy, policy_found)
+	_check_security_interest(security_interest)
 	_check_sales_invoice(
 		sales_invoice,
 		invoice_found,
@@ -78,6 +81,13 @@ def _check_decision(value):
 		return
 	if not isinstance(value, str) or value.strip() not in ("", *DECISIONS):
 		raise FinancingError("Decision must be Approval, Condition, or Decline.")
+
+
+def _check_security_interest(value):
+	if value is None or value == "":
+		return
+	if not isinstance(value, str):
+		raise FinancingError("Security Interest must be text.")
 
 
 def _check_policy(policy, policy_found):

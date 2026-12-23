@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Financing follows ADR-033, ADR-036, and ADR-043.
+"""Financing follows ADR-033, ADR-036, ADR-043, and ADR-155.
 
 This file reads the DocType JSON and the controller source, and it imports
 ``financing_rules``, which does not import Frappe. A bench that has already
@@ -69,6 +69,7 @@ def _financing(**overrides):
 		"decision": None,
 		"policy": None,
 		"policy_found": False,
+		"security_interest": None,
 		"sales_invoice": None,
 		"invoice_found": False,
 		"invoice_docstatus": None,
@@ -117,6 +118,13 @@ class TestFinancingDocument(unittest.TestCase):
 		self.assertEqual(policy["options"], "Insurance")
 		self.assertEqual(policy["label"], "Policy")
 		self.assertFalse(policy.get("reqd"))
+		security = _field(meta, "security_interest")
+		self.assertEqual(security["fieldtype"], "Data")
+		self.assertEqual(security["label"], "Security Interest")
+		self.assertFalse(security.get("reqd"))
+		self.assertFalse(security.get("allow_on_submit"))
+		order = meta["field_order"]
+		self.assertEqual(order[order.index("policy") + 1], "security_interest")
 
 	def test_record_does_not_copy_identity_or_store_money(self):
 		meta = _meta()
@@ -125,8 +133,21 @@ class TestFinancingDocument(unittest.TestCase):
 		for copied in COPIED:
 			self.assertNotIn(copied, fieldnames)
 		self.assertNotIn("Currency", fieldtypes)
-		for amount_name in ("premium", "approval_amount", "condition_amount", "decline_amount"):
+		for amount_name in (
+			"premium",
+			"approval_amount",
+			"condition_amount",
+			"decline_amount",
+			"down_payment",
+			"proceeds",
+			"loan",
+			"chattel_mortgage",
+		):
 			self.assertNotIn(amount_name, fieldnames)
+		self.assertEqual(
+			[field["fieldname"] for field in meta["fields"] if field.get("options") == "Sales Invoice"],
+			["sales_invoice"],
+		)
 		source = FINANCING_PY.read_text(encoding="utf-8")
 		for word in MONEY_WORDS:
 			self.assertNotIn(word, source)
@@ -134,6 +155,7 @@ class TestFinancingDocument(unittest.TestCase):
 		self.assertIn("financing_institution", source)
 		self.assertIn("decision", source)
 		self.assertIn("policy", source)
+		self.assertIn("security_interest", source)
 		self.assertIn('db_set("status"', source)
 		self.assertNotIn("set_value", source)
 		rules = RULES_PY.read_text(encoding="utf-8")
@@ -261,3 +283,13 @@ class TestFinancingRules(unittest.TestCase):
 		self.assertEqual(str(raised.exception), "Policy was not found.")
 		with self.assertRaises(FinancingError):
 			_financing(policy=1, policy_found=True)
+
+	def test_security_interest_is_optional_text(self):
+		self.assertEqual(_financing(security_interest=None), DRAFT)
+		self.assertEqual(_financing(security_interest=""), DRAFT)
+		self.assertEqual(_financing(security_interest="   "), DRAFT)
+		self.assertEqual(_financing(security_interest="SI-1"), DRAFT)
+		self.assertEqual(_financing(security_interest="SI-1", submitting=True), SUBMITTED)
+		with self.assertRaises(FinancingError) as raised:
+			_financing(security_interest=1)
+		self.assertEqual(str(raised.exception), "Security Interest must be text.")
