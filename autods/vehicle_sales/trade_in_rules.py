@@ -1,11 +1,12 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Trade In rules for ADR-032, ADR-035, and ADR-045.
+"""Trade In rules for ADR-032, ADR-035, ADR-045, and ADR-154.
 
 This module does not import Frappe. The DocType controller loads the documents
 and passes the values in. The allowance stays on the Sales Invoice.
-evaluate_trade_in does not require a party. Blank text stays blank.
+Customer is optional. Blank stays blank. When set, the Customer must exist.
+Blank text stays blank.
 """
 
 DRAFT = "Draft"
@@ -24,6 +25,8 @@ def evaluate_trade_in(
 	order_vehicle_unit,
 	acquired_vehicle_unit,
 	acquired_found,
+	customer,
+	customer_found,
 	sales_invoice,
 	invoice_found,
 	invoice_docstatus,
@@ -50,6 +53,7 @@ def evaluate_trade_in(
 		raise TradeInError("Acquired Vehicle Unit was not found.")
 	if acquired_vehicle_unit == sold_unit:
 		raise TradeInError("Acquired Vehicle Unit must be a different unit from the one on the sale.")
+	_check_customer(customer, customer_found)
 	_check_sales_invoice(
 		sales_invoice,
 		invoice_found,
@@ -72,6 +76,13 @@ def _required(value, label):
 	if not cleaned:
 		raise TradeInError(f"{label} is required.")
 	return cleaned
+
+
+def _check_customer(customer, customer_found):
+	if not (customer or "").strip():
+		return
+	if not customer_found:
+		raise TradeInError("Customer was not found.")
 
 
 def _check_sales_invoice(

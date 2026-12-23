@@ -395,3 +395,13 @@ ADR-153. A Service Appointment that names a Repair Estimate checks that Repair E
 
 8 tests, 0 failures.
 
+## ADR-154 Trade In customer
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-154. Trade In stores an optional Customer, the person selling the used vehicle. Blank stays blank. When set, the Customer must exist. The customer is not copied onto the Vehicle Unit. No Supplier and no allowance amount. ADR-151 is taken by open pull request 352, so this change records ADR-154. Offline test, no site. The test reads the DocType JSON and the controller, and imports `trade_in_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.vehicle_sales.test_trade_in`
+
+13 tests, 0 failures.
+

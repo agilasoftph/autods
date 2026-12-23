@@ -1449,3 +1449,17 @@ ADR-146 is the Spareparts Request Job Card company on develop. ADR-143 is the Ga
 A Service Appointment that names a Vehicle Unit checks that unit's stored company before the appointment is saved and again before submit. A Vehicle Unit whose stored company differs from the company already stored on the appointment cannot be used on a Service Appointment for that company. An appointment with no Vehicle Unit is left as it is. A blank company is not filled from the Vehicle Unit or from the appointment. The check does not write a company, a Vehicle Unit, or an amount.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-154 — Trade In customer
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-032 left Supplier versus Customer open. ADR-035 did not choose that party. ADR-045 kept Supplier and Customer off Trade In. Jeff chose Customer as the party: the person selling the used vehicle. ADR-153 is the Service Appointment Repair Estimate company on develop. ADR-141 is the Service Appointment Vehicle Unit company on develop. ADR-151 is taken by open pull request 352. This record is ADR-154.
+
+Trade In (`autods/vehicle_sales/doctype/trade_in`), placed after `acquired_vehicle_unit`:
+
+| Field | Choice |
+|---|---|
+| `customer` | Link to Customer. Optional. Label Customer. No `allow_on_submit`. Blank stays blank. When set, the Customer must exist. The customer is the person selling the used vehicle. It is not copied from the Vehicle Sales Order. It is not copied onto the acquired Vehicle Unit. |
+
+No Supplier. No Currency amount. No journal, Sales Invoice line, Payment Entry, GL Entry, or Vehicle Cost Ledger row. The allowance stays on the optional Sales Invoice. Status stays Draft, then Submitted. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

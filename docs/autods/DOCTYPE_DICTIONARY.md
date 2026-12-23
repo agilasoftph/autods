@@ -269,7 +269,7 @@ Links: vehicle_unit → Vehicle Unit; sales_invoice → Sales Invoice
 - status: Draft / Submitted
 - condition: blank / Good / Fair / Poor
 - encumbered: Check
-Links: vehicle_sales_order → Vehicle Sales Order; acquired_vehicle_unit → Vehicle Unit; sales_invoice → Sales Invoice
+Links: vehicle_sales_order → Vehicle Sales Order; acquired_vehicle_unit → Vehicle Unit; customer → Customer; sales_invoice → Sales Invoice
 
 ### Vehicle Sales Order
 - status: Draft / To Deliver and Bill / To Bill / To Deliver / Completed / Cancelled / Closed

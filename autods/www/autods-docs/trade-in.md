@@ -10,7 +10,7 @@ no_cache: 1
 
 **Trade In records the used unit taken against a sale, with the appraisal facts.**
 
-The Sales Invoice link is where the allowance is invoiced.
+Customer is the person selling the used vehicle. Blank is allowed. The Sales Invoice link is where the allowance is invoiced.
 
 ## Prerequisites
 
@@ -36,6 +36,8 @@ Series is required. It is TI-.YYYY.-.
 Vehicle Sales Order is required. The sale. The order must name the Vehicle Unit being sold.
 
 Acquired Vehicle Unit is required. The used unit. It must be a different Vehicle Unit from the one on the sale. Plate, engine, and chassis stay on the unit.
+
+Customer. The person selling the used vehicle. Blank is allowed. When set, the Customer must exist. This is not copied onto the Vehicle Unit.
 
 Odometer. Reading on the acquired unit at appraisal. The delivery odometer is a different reading. Blank is allowed.
 
