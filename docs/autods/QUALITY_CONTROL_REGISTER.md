@@ -478,3 +478,15 @@ ADR-151. A cancelled Vehicle Sales Quote stays. A draft may be deleted. Draft de
 `python3 -m unittest autods.vehicle_sales.test_vehicle_sales_quote_history autods.vehicle_sales.test_vehicle_sales_quote_unit autods.test_desk_documentation`
 
 29 tests, 0 failures.
+
+## ADR-163 Vehicle Sales Quote sold unit
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-163. A Vehicle Sales Quote cannot name a Sold Vehicle Unit. The quote list hides Sold units. Available, Reserved, and In Service stay quotable. A blank unit stays allowed. ADR-151 is Vehicle Sales Quote leftover history on develop. Offline test, no site. The test reads the controller and the form script, and it imports `vehicle_sales_quote_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.vehicle_sales.test_vehicle_sales_quote_sold autods.vehicle_sales.test_vehicle_sales_quote_unit autods.vehicle_sales.test_vehicle_sales_quote_history`
+
+29 tests, 0 failures.
+
+`autods.test_desk_documentation` still fails on current develop as well: `repair-diagnostic.md` does not match the desk documentation renderer.

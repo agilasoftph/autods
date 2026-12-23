@@ -186,6 +186,7 @@ EXTRAS = {
 		"When the quote is submitted and status is not Cancelled, Lost, Expired, or Ordered, "
 		"the form shows Create → Sales Order, which opens a Vehicle Sales Order.",
 		"The accessories row is added on the quote, in Accessories.",
+		"The Vehicle Unit list hides Sold units. Saving or submitting a quote that names a Sold unit is refused.",
 	),
 	"Repair Estimate": (
 		"Actions → Approve is on the form while the estimate is submitted and status is Submitted. "

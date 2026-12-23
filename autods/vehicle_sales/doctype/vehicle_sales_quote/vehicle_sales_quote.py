@@ -15,7 +15,11 @@ from autods.vehicle_sales.vehicle_sales_quote_history_rules import (
 	quote_series_to_keep,
 	series_current_after_delete,
 )
-from autods.vehicle_sales.vehicle_sales_quote_rules import QuoteUnitError, check_quoted_unit
+from autods.vehicle_sales.vehicle_sales_quote_rules import (
+	QuoteUnitError,
+	check_quoted_unit,
+	check_quoted_unit_status,
+)
 
 
 class VehicleSalesQuote(Document):
@@ -77,11 +81,13 @@ class VehicleSalesQuote(Document):
 		opp.set_status(status=status, update=True)
 
 	def _check_quoted_unit(self):
-		"""Reject another company's unit or a customer-owned unit. Write nothing on the unit."""
+		"""Reject another company's unit, a customer-owned unit, or a Sold unit. Write nothing on the unit."""
 		name = (self.vehicle_unit or "").strip()
 		if not name:
 			return
-		row = frappe.db.get_value("Vehicle Unit", name, ["ownership", "company"], as_dict=True)
+		row = frappe.db.get_value(
+			"Vehicle Unit", name, ["ownership", "company", "status"], as_dict=True
+		)
 		try:
 			check_quoted_unit(
 				name,
@@ -90,6 +96,7 @@ class VehicleSalesQuote(Document):
 				self.company,
 				bool(row),
 			)
+			check_quoted_unit_status(name, row.status if row else None)
 		except QuoteUnitError as exc:
 			frappe.throw(_(str(exc)))
 
