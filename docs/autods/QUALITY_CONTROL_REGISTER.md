@@ -399,7 +399,7 @@ ADR-153. A Service Appointment that names a Repair Estimate checks that Repair E
 
 Recorded 23 December 2026 (Asia/Manila).
 
-ADR-154. Registration stores optional Temporary Authority, Security Interest, and Compulsory Cover. Security Interest links to Financing when set. Compulsory Cover links to Insurance Company when set. Blank stays blank. No fee. No Customer. LTO, OR, and CR are not labels. Financing stores the same country-neutral Security Interest as optional text. Down payment and proceeds stay on the one Sales Invoice. No second invoice and no ERPNext loan tool. Offline test, no site. The test reads the DocType JSON and the controller, and imports `registration_rules` and `financing_rules`, which do not import Frappe. Bench tests were not run. The feature is not marked complete.
+ADR-154. Registration stores optional Temporary Authority, Security Interest, and Compulsory Cover. Security Interest links to Financing when set. Compulsory Cover links to Insurance Company when set. Blank stays blank. No fee. No Customer. LTO, OR, and CR are not labels. Financing stores the same country-neutral Security Interest as optional text. Down payment and proceeds stay on the one Sales Invoice. No second invoice and no ERPNext loan tool. Offline test. The test reads the DocType JSON and the controller, and imports `registration_rules` and `financing_rules`, which do not import Frappe. A local site showed those labels on the new Registration and Financing forms. Bench tests were not run. The feature is not marked complete.
 
 `python3 -m unittest autods.vehicle_sales.test_registration autods.vehicle_sales.test_financing`
 
