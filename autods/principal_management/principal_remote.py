@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -15,6 +16,11 @@ from autods.principal_management.principal_sync_rules import (
 	redact_secrets,
 	require_https_url,
 )
+
+DEFAULT_TIMEOUT = 30
+MAX_RETRIES = 3
+RETRY_DELAYS = (1, 2, 4)
+RETRYABLE_STATUS_CODES = (408, 429, 500, 502, 503, 504)
 
 
 class _NoRedirect(HTTPRedirectHandler):
@@ -26,28 +32,68 @@ def _secrets(connection):
 	return (connection.get("api_key"), connection.get("api_secret"))
 
 
-def remote_request(connection, method, path, payload=None):
+def _is_retryable(exc):
+	"""Check if an error is retryable."""
+	if isinstance(exc, HTTPError) and exc.code in RETRYABLE_STATUS_CODES:
+		return True
+	if isinstance(exc, URLError | TimeoutError):
+		return True
+	return False
+
+
+def remote_request(connection, method, path, payload=None, retries=MAX_RETRIES):
+	"""Make an HTTP request to the remote principal site with retry logic.
+
+	Args:
+		connection: The principal connection configuration
+		method: HTTP method (GET, POST, PUT)
+		path: URL path
+		payload: Optional request body
+		retries: Number of retry attempts for transient failures
+
+	Returns:
+		Parsed JSON response
+
+	Raises:
+		PrincipalSyncError: On permanent failures or after all retries exhausted
+	"""
 	base = require_https_url(connection.get("remote_url"))
 	url = base + path
 	body = None if payload is None else json.dumps(payload).encode("utf-8")
 	token = f"{connection.get('api_key')}:{connection.get('api_secret')}"
-	request = Request(url, data=body, method=method)
-	request.add_header("Authorization", f"token {token}")
-	request.add_header("Accept", "application/json")
-	if body is not None:
-		request.add_header("Content-Type", "application/json")
 	opener = build_opener(_NoRedirect)
-	try:
-		with opener.open(request, timeout=30) as response:
-			raw = response.read().decode("utf-8") or "{}"
-			return json.loads(raw)
-	except PrincipalSyncError:
-		raise
-	except HTTPError as exc:
-		detail = exc.read().decode("utf-8", errors="replace") if exc.fp else str(exc)
-		raise PrincipalSyncError(redact_secrets(detail or str(exc), _secrets(connection))) from None
-	except (URLError, TimeoutError, json.JSONDecodeError) as exc:
-		raise PrincipalSyncError(redact_secrets(str(exc), _secrets(connection))) from None
+	last_error = None
+	for attempt in range(retries + 1):
+		request = Request(url, data=body, method=method)
+		request.add_header("Authorization", f"token {token}")
+		request.add_header("Accept", "application/json")
+		if body is not None:
+			request.add_header("Content-Type", "application/json")
+		try:
+			with opener.open(request, timeout=DEFAULT_TIMEOUT) as response:
+				raw = response.read().decode("utf-8") or "{}"
+				return json.loads(raw)
+		except PrincipalSyncError:
+			raise
+		except HTTPError as exc:
+			if _is_retryable(exc) and attempt < retries:
+				last_error = exc
+				time.sleep(RETRY_DELAYS[min(attempt, len(RETRY_DELAYS) - 1)])
+				continue
+			detail = exc.read().decode("utf-8", errors="replace") if exc.fp else str(exc)
+			raise PrincipalSyncError(redact_secrets(detail or str(exc), _secrets(connection))) from None
+		except (URLError, TimeoutError) as exc:
+			if _is_retryable(exc) and attempt < retries:
+				last_error = exc
+				time.sleep(RETRY_DELAYS[min(attempt, len(RETRY_DELAYS) - 1)])
+				continue
+			raise PrincipalSyncError(redact_secrets(str(exc), _secrets(connection))) from None
+		except json.JSONDecodeError as exc:
+			raise PrincipalSyncError(redact_secrets(str(exc), _secrets(connection))) from None
+	if last_error:
+		raise PrincipalSyncError(
+			redact_secrets(f"Request failed after {retries} retries: {last_error}", _secrets(connection))
+		) from None
 
 
 def logged_user(connection):
