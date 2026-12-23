@@ -13,6 +13,57 @@ function autods_set_repair_type_query(frm) {
 	});
 }
 
+function autods_offer_repair_order(frm) {
+	var pending = 0;
+	var found = '';
+	function consider(name) {
+		if (name && !found) {
+			found = name;
+		}
+		pending -= 1;
+		if (pending > 0) {
+			return;
+		}
+		if (found) {
+			frm.add_custom_button(__('Open Repair Order'), function() {
+				frappe.set_route('Form', 'Repair Order', found);
+			}, __('View'));
+			return;
+		}
+		frm.add_custom_button(__('Create Repair Order'), function() {
+			frappe.confirm(
+				__('Create a new Repair Order from this appointment?'),
+				function() {
+					frm.call({
+						doc: frm.doc,
+						method: 'create_repair_order',
+						callback: function(r) {
+							if (r.message) {
+								frappe.set_route('Form', 'Repair Order', r.message);
+							}
+						}
+					});
+				}
+			);
+		}, __('Create'));
+	}
+	if (frm.doc.repair_estimate) {
+		pending += 1;
+		frappe.db.get_value('Repair Estimate', frm.doc.repair_estimate, 'repair_order', function(r) {
+			consider(r && r.repair_order);
+		});
+	}
+	pending += 1;
+	frappe.db.get_value(
+		'Repair Order',
+		{ service_appointment: frm.doc.name, docstatus: ['<', 2] },
+		'name',
+		function(r) {
+			consider(r && r.name);
+		}
+	);
+}
+
 function autods_show_cancellation_reason(frm) {
 	frm.toggle_display('cancellation_reason', frm.doc.docstatus === 2);
 	frm.set_df_property('cancellation_reason', 'read_only', 1);
@@ -103,22 +154,7 @@ frappe.ui.form.on('Service Appointment', {
 		}
 
 		if (allowed && !frm.doc.repair_order) {
-			frm.add_custom_button(__('Create Repair Order'), function() {
-				frappe.confirm(
-					__('Create a new Repair Order from this appointment?'),
-					function() {
-						frm.call({
-							doc: frm.doc,
-							method: 'create_repair_order',
-							callback: function(r) {
-								if (r.message) {
-									frappe.set_route('Form', 'Repair Order', r.message);
-								}
-							}
-						});
-					}
-				);
-			}, __('Create'));
+			autods_offer_repair_order(frm);
 		}
 
 		if (frm.doc.repair_estimate) {

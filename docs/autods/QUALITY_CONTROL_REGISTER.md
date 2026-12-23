@@ -459,3 +459,13 @@ ADR-158. Spareparts opens Principal Order filtered to Parts and Principal Catalo
 
 34 tests, 0 failures.
 
+## ADR-162 One Repair Order per Service Appointment
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-162. One Service Appointment keeps one Repair Order. Creating the order from the estimate writes it onto the appointment. The appointment refuses a second order when the estimate or an existing order already names that visit. ADR-135 on develop is the Repair Estimate Repair Order company. Offline test, no site. The test reads the JSON, the controllers, and the form script, and it imports `appointment_repair_order_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_appointment_repair_order autods.test_desk_documentation autods.service.test_appointment_company autods.service.test_appointment_repair_order_unit autods.service.test_appointment_repair_order_company`
+
+39 tests, 0 failures.
+

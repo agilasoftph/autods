@@ -1553,3 +1553,13 @@ Date: 23 December 2026 (Asia/Manila). The same section is in `docs/project/DECIS
 ADR-114 is the Principal Management connection. ADR-141 is the Service Appointment Vehicle Unit company. ADR-154 is the Trade In customer on develop. ADR-155 is the Registration and financing cover on develop. ADR-156 is the Principal app dealer connection on develop. ADR-159 is the Warranty coverage and reimbursement on develop. ADR-160 is the Lead replacement on develop. ADR-161 is the Spareparts Request removal on develop. ADR-157 is the Trade In journal entry on develop. ADR-151 is taken by open pull request 352. This record is ADR-158.
 
 Spareparts workspace, sidebar, and workspace sidebar open Principal Order filtered to `order_kind` Parts, and Principal Catalog Row filtered to kind Item. Vehicle Sales workspace and sidebar open Principal Catalog Row filtered to kind in Make, Model, and Variant. The DocType names stay Principal Order and Principal Catalog Row. Principal Management keeps the unfiltered lists. Sidebar and workspace sidebar rows store the Frappe filters. Workspace card links have no filter field, so the list scripts apply the same filter when that desk opens the list. No dock button. Money documents stay unchanged. No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-162 — One Repair Order per Service Appointment
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-158 is the Filtered Principal desk links on develop. ADR-161 is the Spareparts Request removal on develop. ADR-135 is the Repair Estimate Repair Order company on develop. This record is ADR-162. It closes GitHub issue 118.
+
+A Service Appointment keeps one Repair Order. Creating a Repair Order from a Repair Estimate writes that Repair Order onto the appointment when the appointment link is still blank. A second Repair Order from the same appointment is refused when the appointment already stores one, when the linked estimate already stores one, or when a Repair Order that is not cancelled already names the appointment. The desk hides Create Repair Order in those cases and offers Open Repair Order. The appointment Repair Order field is read only. A walk-in Repair Order with no appointment stays allowed. Existing duplicate orders are not rewritten. A blank appointment link is filled only when the estimate creates the order, or when the appointment later finds the order that already exists and then refuses a second create.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

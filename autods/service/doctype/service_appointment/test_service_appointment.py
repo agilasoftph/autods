@@ -134,6 +134,10 @@ class TestServiceAppointment(UnitTestCase):
 				"autods.service.doctype.service_appointment.service_appointment.frappe.db.has_column",
 				return_value=True,
 			),
+			patch(
+				"autods.service.doctype.service_appointment.service_appointment.frappe.get_all",
+				return_value=[],
+			),
 		):
 			result = ServiceAppointment.create_repair_order(doc)
 
@@ -177,6 +181,10 @@ class TestServiceAppointment(UnitTestCase):
 			patch(
 				"autods.service.doctype.service_appointment.service_appointment.frappe.db.has_column",
 				return_value=True,
+			),
+			patch(
+				"autods.service.doctype.service_appointment.service_appointment.frappe.get_all",
+				return_value=[],
 			),
 		):
 			ServiceAppointment.create_repair_order(doc)

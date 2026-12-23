@@ -74,6 +74,7 @@ These are not written as tests in this pull request.
 | T-31 | Service Appointment cancel asks for Cancellation Reason, stores it, and shows it read only after cancel. A blank reason is rejected. The field stays hidden on draft and submitted appointments | Unit (`test_service_appointment_cancel`) |
 | T-32 | Warranty Claim submit outside the matching Principal Coverage Rule months or distance is rejected. A blank coverage value stays blank. A reimbursement Payment Entry that does not match the warranty Sales Invoice on the claim is rejected. The claim stores no Currency | Unit (`test_warranty_claim_coverage`, `test_warranty_reimbursement`) |
 | T-33 | Spareparts Request is gone. Service opens Material Request. Job Card can still create a Material Request. Job Card Spareparts Request stays | Unit (`test_spareparts_job_card_order`) |
+| T-34 | One Service Appointment keeps one Repair Order. An estimate that creates the order writes it onto the appointment. The appointment refuses a second order when the estimate or an existing order already names that visit | Unit (`test_appointment_repair_order`) |
 
 ## Site rule
 
