@@ -1545,3 +1545,11 @@ Trade In (`autods/vehicle_sales/doctype/trade_in`), placed after `sales_invoice`
 | `journal_entry` | Link to Journal Entry. Optional. Label Journal Entry. No `allow_on_submit`. Blank stays blank. When set, the Journal Entry must exist and must not be cancelled. The desk types that Journal Entry. Trade In does not write it. |
 
 No allowance amount. No Currency field. The optional Sales Invoice link stays. The Customer link from ADR-154 stays. Status stays Draft, then Submitted. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-157 — Filtered Principal desk links
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-114 is the Principal Management connection. ADR-141 is the Service Appointment Vehicle Unit company. ADR-151 is taken by open pull request 352. ADR-154 is taken by open pull request 355. ADR-155 is taken by open pull request 356. ADR-156 is taken by open pull request 357. This record is ADR-157.
+
+Spareparts workspace, sidebar, and workspace sidebar open Principal Order filtered to `order_kind` Parts, and Principal Catalog Row filtered to kind Item. Vehicle Sales workspace and sidebar open Principal Catalog Row filtered to kind in Make, Model, and Variant. The DocType names stay Principal Order and Principal Catalog Row. Principal Management keeps the unfiltered lists. Sidebar and workspace sidebar rows store the Frappe filters. Workspace card links have no filter field, so the list scripts apply the same filter when that desk opens the list. No dock button. Money documents stay unchanged. No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

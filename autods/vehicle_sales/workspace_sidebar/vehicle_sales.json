@@ -30,9 +30,9 @@
     {"child": 1, "collapsible": 1, "icon": "trending-up", "indent": 0, "keep_closed": 0, "label": "Vehicle Sales Trend", "link_to": "Vehicle Sales Trend", "link_type": "Report", "show_arrow": 0, "type": "Link"},
     {"child": 1, "collapsible": 1, "icon": "bar-chart", "indent": 0, "keep_closed": 0, "label": "Vehicle Sales by Make Model", "link_to": "Vehicle Sales by Make Model", "link_type": "Report", "show_arrow": 0, "type": "Link"},
     {"child": 1, "collapsible": 1, "icon": "target", "indent": 0, "keep_closed": 0, "label": "Principal Target", "link_to": "Principal Target", "link_type": "DocType", "show_arrow": 0, "type": "Link"},
-    {"child": 1, "collapsible": 1, "icon": "list", "indent": 0, "keep_closed": 0, "label": "Principal Catalog Row", "link_to": "Principal Catalog Row", "link_type": "DocType", "show_arrow": 0, "type": "Link"}
+    {"child": 1, "collapsible": 1, "filters": "[[\"Principal Catalog Row\", \"kind\", \"in\", [\"Make\", \"Model\", \"Variant\"]]]", "icon": "list", "indent": 0, "keep_closed": 0, "label": "Principal Catalog Row", "link_to": "Principal Catalog Row", "link_type": "DocType", "show_arrow": 0, "type": "Link"}
   ],
-  "modified": "2026-02-06 00:00:00.000000",
+  "modified": "2026-12-23 00:00:00.000000",
   "modified_by": "Administrator",
   "module": "Vehicle Sales",
   "name": "Vehicle Sales",
