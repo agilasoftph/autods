@@ -105,7 +105,8 @@ PURPOSES = {
 	"Trade In": (
 		"Records the used unit taken against a sale, with the appraisal facts. "
 		"Customer is the person selling the used vehicle. Blank is allowed. "
-		"The Sales Invoice link is where the allowance is invoiced."
+		"The Sales Invoice link is where the allowance is invoiced. "
+		"The Journal Entry link is the allowance journal the desk types."
 	),
 	"Vehicle Cost Ledger": (
 		"The automotive cost subledger for one unit. The row names its voucher. "

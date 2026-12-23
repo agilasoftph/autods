@@ -1531,3 +1531,17 @@ Workshop parts demand is a Material Request. Job Card `create_material_request` 
 Migrate copies an open Spareparts Request that still has items onto a draft Material Request of type Material Issue, unless that request is Cancelled or Rejected, a Material Request already names that Spareparts Request, or a Material Request already names the same Job Card. The copy does not submit the Material Request and does not issue stock. Then the Spareparts Request DocTypes are deleted. ADR-075, ADR-134, ADR-146, and ADR-147 stay as the earlier Spareparts Request rules.
 
 No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-157 — Trade In journal entry
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-032 left the allowance amount on the Sales Invoice until a later decision added the line or a journal. ADR-035 kept that amount off Trade In. ADR-154 kept Customer on Trade In and left the allowance off the trade-in. Jeff chose a Journal Entry for the allowance. The desk types the Journal Entry. ADR-154 is the Trade In customer on develop. ADR-151 is taken by open pull request 352. ADR-155 is the registration and financing cover on develop. ADR-156 is the Principal app dealer connection on develop. ADR-159 is the warranty coverage and reimbursement on develop. ADR-160 is the Lead replacement on develop. ADR-161 is the workshop parts demand on develop. This record is ADR-157.
+
+Trade In (`autods/vehicle_sales/doctype/trade_in`), placed after `sales_invoice`:
+
+| Field | Choice |
+|---|---|
+| `journal_entry` | Link to Journal Entry. Optional. Label Journal Entry. No `allow_on_submit`. Blank stays blank. When set, the Journal Entry must exist and must not be cancelled. The desk types that Journal Entry. Trade In does not write it. |
+
+No allowance amount. No Currency field. The optional Sales Invoice link stays. The Customer link from ADR-154 stays. Status stays Draft, then Submitted. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
