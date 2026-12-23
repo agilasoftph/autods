@@ -36,7 +36,7 @@ def _is_retryable(exc):
 	"""Check if an error is retryable."""
 	if isinstance(exc, HTTPError) and exc.code in RETRYABLE_STATUS_CODES:
 		return True
-	if isinstance(exc, (URLError, TimeoutError)):
+	if isinstance(exc, URLError | TimeoutError):
 		return True
 	return False
 
