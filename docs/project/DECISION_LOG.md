@@ -1620,3 +1620,25 @@ Trade In (`autods/vehicle_sales/doctype/trade_in`), placed after `acquired_vehic
 | `customer` | Link to Customer. Optional. Label Customer. No `allow_on_submit`. Blank stays blank. When set, the Customer must exist. The customer is the person selling the used vehicle. It is not copied from the Vehicle Sales Order. It is not copied onto the acquired Vehicle Unit. |
 
 No Supplier. No Currency amount. No journal, Sales Invoice line, Payment Entry, GL Entry, or Vehicle Cost Ledger row. The allowance stays on the optional Sales Invoice. Status stays Draft, then Submitted. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-155 — Registration and financing cover
+
+Date: 23 December 2026 (Asia/Manila). The same row is in `docs/autods/DECISION_LOG.md`. ADR-044 left a conduction sticker, a chattel mortgage, and compulsory cover out. ADR-045 closed paper release, the financing link, and the delivery link, and kept Customer off Registration. ADR-043 left a chattel mortgage and an ERPNext loan tool out. ADR-036 keeps down payment and proceeds on the one Sales Invoice. ADR-151 is taken by open pull request 352. ADR-154 is taken by open pull request 355. This record is ADR-155.
+
+Registration (`autods/vehicle_sales/doctype/registration`) gains three optional fields, placed after `paper_release_date`:
+
+| Field | Choice |
+|---|---|
+| `temporary_authority` | Data. Label Temporary Authority. Optional. Blank stays blank. Text. No fee. |
+| `security_interest` | Link to Financing. Label Security Interest. Optional. When set, that Financing row must exist, its `vehicle_sales_order` must exist, and that order's `vehicle_unit` must equal Registration `vehicle_unit`. A blank unit on the order fails. Blank stays blank. |
+| `compulsory_cover` | Link to Insurance Company. Label Compulsory Cover. Optional. When set, that insurer must exist. Blank stays blank. No premium. |
+
+LTO, OR, and CR are not labels, links, or statuses. No Customer field. No fee amount. The optional Sales Invoice remains the only money link. The existing `financing` link stays.
+
+Financing (`autods/vehicle_sales/doctype/financing`) gains one optional field, placed after `policy`:
+
+| Field | Choice |
+|---|---|
+| `security_interest` | Data. Label Security Interest. Optional. Blank stays blank. Text. No amount. |
+
+No second Sales Invoice. No ERPNext loan tool. Down payment and proceeds stay on the one Sales Invoice. Status stays Draft, then Submitted. No new module, desktop icon, or Module Workspace. `hooks.py` is not edited. No column is dropped. These controllers do not insert a Sales Invoice, Journal Entry, Payment Entry, GL Entry, or Vehicle Cost Ledger row.
