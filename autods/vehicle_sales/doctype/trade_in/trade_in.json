@@ -9,6 +9,7 @@
   "naming_series",
   "vehicle_sales_order",
   "acquired_vehicle_unit",
+  "customer",
   "odometer",
   "condition",
   "encumbered",
@@ -17,6 +18,7 @@
   "column_break_status",
   "status",
   "sales_invoice",
+  "journal_entry",
   "connections_tab"
  ],
  "fields": [
@@ -46,6 +48,14 @@
    "label": "Acquired Vehicle Unit",
    "options": "Vehicle Unit",
    "reqd": 1
+  },
+  {
+   "description": "The person selling the used vehicle. Blank is allowed. When set, the Customer must exist. This is not copied onto the Vehicle Unit.",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Customer",
+   "options": "Customer"
   },
   {
    "description": "Reading on the acquired unit at appraisal. The delivery odometer is a different reading. Blank is allowed.",
@@ -102,6 +112,14 @@
    "options": "Sales Invoice"
   },
   {
+   "description": "The allowance stays on this Journal Entry. Blank is allowed. When set, the Journal Entry must exist and must not be cancelled. This trade-in stores no amount and does not write the journal.",
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Journal Entry",
+   "options": "Journal Entry"
+  },
+  {
    "fieldname": "connections_tab",
    "fieldtype": "Tab Break",
    "label": "Connections",
@@ -112,7 +130,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-11 08:40:00",
+ "modified": "2026-12-23 09:40:00",
  "modified_by": "Administrator",
  "module": "Vehicle Sales",
  "name": "Trade In",
@@ -148,7 +166,7 @@
   }
  ],
  "row_format": "Dynamic",
- "search_fields": "vehicle_sales_order, acquired_vehicle_unit, sales_invoice",
+ "search_fields": "vehicle_sales_order, acquired_vehicle_unit, customer, sales_invoice, journal_entry",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []

@@ -355,12 +355,117 @@ ADR-128. Cancel of a submitted Service Appointment asks for Cancellation Reason,
 
 7 tests, 0 failures.
 
-## ADR-135 One Repair Order per Service Appointment
+## ADR-150 Service Appointment Repair Order unit
 
-Recorded 22 December 2026 (Asia/Manila).
+Recorded 23 December 2026 (Asia/Manila).
 
-ADR-135. One Service Appointment keeps one Repair Order. Creating the order from the estimate writes it onto the appointment. The appointment refuses a second order when the estimate or an existing order already names that visit. Offline test, no site. The test reads the JSON, the controllers, and the form script, and it imports `appointment_repair_order_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+ADR-150. A Service Appointment that names a Repair Order checks that Repair Order's Vehicle Unit on save and again before submit. A mismatch is rejected. A blank unit is not filled from the Repair Order. ADR-149 is taken by open pull request 350, so this change records ADR-150. Spareparts Request was left unchanged. Offline test, no site. The test reads the controller and the decision logs, and it imports `appointment_repair_order_unit_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
 
-`python3 -m unittest autods.service.test_appointment_repair_order autods.test_desk_documentation`
+`python3 -m unittest autods.service.test_appointment_repair_order_unit`
 
-17 tests, 0 failures.
+8 tests, 0 failures.
+
+## ADR-149 Repair Estimate Repair Order unit
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-149. A Repair Estimate that names a Repair Order checks that Repair Order's Vehicle Unit on save and again before submit. A mismatch is rejected. A blank unit is not filled from the Repair Order. ADR-148 is taken by open pull request 349, so this change records ADR-149. Spareparts Request was left unchanged. Offline test, no site. The test reads the controller and the decision logs, and it imports `estimate_repair_order_unit_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_estimate_repair_order_unit`
+
+8 tests, 0 failures.
+
+## ADR-152 Service Appointment Repair Estimate unit
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-152. A Service Appointment that names a Repair Estimate checks that Repair Estimate's Vehicle Unit on save and again before submit. A mismatch is rejected. A blank unit is not filled from the Repair Estimate. ADR-135, ADR-138, ADR-142, ADR-147, ADR-149, and ADR-150 are on develop. ADR-151 is taken by open pull request 352, so this change records ADR-152. Spareparts Request was left unchanged. Offline test, no site. The test reads the controller and the decision logs, and it imports `appointment_repair_estimate_unit_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_appointment_repair_estimate_unit`
+
+8 tests, 0 failures.
+
+## ADR-153 Service Appointment Repair Estimate company
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-153. A Service Appointment that names a Repair Estimate checks that Repair Estimate's company on save and again before submit. A mismatch is rejected. A blank company is not filled from the Repair Estimate. ADR-142 is on develop after pull request 339. ADR-147 is on develop after pull request 346. ADR-149 is on develop after pull request 350. ADR-152 is on develop after pull request 353. ADR-151 is taken by open pull request 352, so this change records ADR-153. Spareparts Request was left unchanged. Offline test, no site. The test reads the controller and the decision logs, and it imports `appointment_repair_estimate_company_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_appointment_repair_estimate_company`
+
+8 tests, 0 failures.
+
+## ADR-154 Trade In customer
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-154. Trade In stores an optional Customer, the person selling the used vehicle. Blank stays blank. When set, the Customer must exist. The customer is not copied onto the Vehicle Unit. No Supplier and no allowance amount. ADR-151 is taken by open pull request 352, so this change records ADR-154. Offline test, no site. The test reads the DocType JSON and the controller, and imports `trade_in_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.vehicle_sales.test_trade_in`
+
+13 tests, 0 failures.
+
+## ADR-155 Registration and financing cover
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-155. Registration stores optional Temporary Authority, Security Interest, and Compulsory Cover. Security Interest links to Financing when set. Compulsory Cover links to Insurance Company when set. Blank stays blank. No fee. No Customer. LTO, OR, and CR are not labels. Financing stores the same country-neutral Security Interest as optional text. Down payment and proceeds stay on the one Sales Invoice. No second invoice and no ERPNext loan tool. Offline test. The test reads the DocType JSON and the controller, and imports `registration_rules` and `financing_rules`, which do not import Frappe. A local site showed those labels on the new Registration and Financing forms. Bench tests were not run. The feature is not marked complete.
+
+`python3 -m unittest autods.vehicle_sales.test_registration autods.vehicle_sales.test_financing`
+
+52 tests, 0 failures.
+
+## ADR-159 Warranty coverage and reimbursement
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-159. On submit, a Warranty Claim outside the matching Principal Coverage Rule months or distance is rejected. A blank coverage value stays blank. A reimbursement Payment Entry that does not match the warranty Sales Invoice already linked on the claim is rejected. The claim stores no Currency amount. No reimbursement ledger. ADR-155 is on develop after pull request 356. ADR-151 is taken by open pull request 352. ADR-154 is taken by open pull request 355. ADR-156 is taken by open pull request 357. ADR-157 is taken by open pull request 358. ADR-158 is taken by open pull request 360. Offline test, no site. The tests import `warranty_claim_coverage_rules` and `warranty_reimbursement_rules`, which do not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_warranty_claim_coverage`
+
+8 tests, 0 failures.
+
+`python3 -m unittest autods.service.test_warranty_reimbursement`
+
+6 tests, 0 failures.
+
+## ADR-161 Workshop parts demand uses Material Request
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-161. Spareparts Request and Spareparts Request Item are removed. Workshop parts demand stays on Material Request. Job Card `create_material_request` stays. Job Card Spareparts Request stays. Service navigation points at Material Request. Migrate copies an open Spareparts Request with items onto a draft Material Request, then deletes the Spareparts Request DocTypes. The copy does not submit the Material Request and does not issue stock. ADR-135 on develop is the Repair Estimate Repair Order company. ADR-160 is Lead replaces Vehicle Lead. Offline test, no site. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.test_principal_management autods.principal_management.test_principal_sync autods.vehicle_sales.test_principal_target autods.service.test_warranty_claim autods.service.test_repair_order_facts autods.test_desk_layout autods.test_desk_documentation autods.test_connections_tabs autods.vehicle_sales.test_discount_approval autods.vehicle_sales.test_vin_decode autods.vehicle_sales.test_test_drive autods.vehicle_sales.test_assignment autods.vehicle_sales.test_pre_delivery_inspection autods.vehicle_sales.test_release_authorization autods.service.test_workshop_load_suggestion autods.spareparts.test_parts_demand_suggestion autods.service.test_customer_notice autods.service.test_next_pms autods.service.test_customer_portal autods.service.test_job_card_order_company autods.vehicle_sales.test_vehicle_unit_ownership autods.test_master_code_rename autods.service.test_warranty_details autods.service.test_warranty_claim_invoice_reconciliation autods.service.test_spareparts_job_card_order autods.service.test_spareparts_company autods.service.test_template_warehouse autods.service.test_job_card_material_request autods.vehicle_sales.test_sales_reporting autods.crm.test_vehicle_lead_retirement autods.service.test_appointment_repair_estimate_company autods.service.test_appointment_repair_estimate_unit autods.service.test_appointment_repair_order_company autods.service.test_appointment_repair_order_unit autods.service.test_appointment_unit_company autods.service.test_estimate_repair_order_company autods.service.test_estimate_repair_order_unit autods.service.test_estimate_unit_company autods.service.test_gate_pass_job_card_company autods.service.test_gate_pass_unit_company autods.service.test_job_card_unit_company autods.service.test_order_unit_company autods.service.test_shopfloor_job_card_company autods.service.test_shopfloor_unit_company autods.service.test_warranty_claim_coverage autods.service.test_warranty_claim_repair_order_company autods.service.test_warranty_claim_unit_company autods.service.test_warranty_reimbursement autods.vehicle_sales.test_trade_in autods.vehicle_sales.test_registration autods.vehicle_sales.test_financing`
+
+728 tests, 0 failures.
+
+## ADR-157 Trade In journal entry
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-157. Trade In stores an optional Journal Entry for the allowance. Blank stays blank. When set, the Journal Entry must exist and must not be cancelled. The desk types that Journal Entry. Trade In does not write it. No allowance amount and no Currency field. The Customer link from ADR-154 stays. ADR-154, ADR-155, ADR-156, ADR-159, ADR-160, and ADR-161 are on develop. ADR-151 is taken by open pull request 352, so this change records ADR-157. Offline test, no site. The test reads the DocType JSON and the controller, and imports `trade_in_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.vehicle_sales.test_trade_in`
+
+14 tests, 0 failures.
+
+## ADR-158 Filtered Principal desk links
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-158. Spareparts opens Principal Order filtered to Parts and Principal Catalog Row filtered to Item. Vehicle Sales opens Principal Catalog Row filtered to Make, Model, and Variant. Principal Management keeps the unfiltered lists. ADR-154 is on develop after pull request 355. ADR-155 is on develop after pull request 356. ADR-156 is on develop after pull request 357. ADR-159 is on develop after pull request 361. ADR-160 is on develop after pull request 340. ADR-161 is on develop after pull request 345. ADR-157 is on develop after pull request 358. ADR-151 is taken by open pull request 352. Offline test, no site. The test reads the desk JSON, the list scripts, and the decision logs. The feature is not marked complete.
+
+`python3 -m unittest autods.test_principal_desk_filters autods.test_principal_management autods.test_desk_layout autods.vehicle_sales.test_principal_target`
+
+34 tests, 0 failures.
+
+## ADR-162 One Repair Order per Service Appointment
+
+Recorded 23 December 2026 (Asia/Manila).
+
+ADR-162. One Service Appointment keeps one Repair Order. Creating the order from the estimate writes it onto the appointment. The appointment refuses a second order when the estimate or an existing order already names that visit. ADR-135 on develop is the Repair Estimate Repair Order company. Offline test, no site. The test reads the JSON, the controllers, and the form script, and it imports `appointment_repair_order_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_appointment_repair_order autods.test_desk_documentation autods.service.test_appointment_company autods.service.test_appointment_repair_order_unit autods.service.test_appointment_repair_order_company`
+
+39 tests, 0 failures.
+

@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""One Repair Order per Service Appointment. ADR-135.
+"""One Repair Order per Service Appointment. ADR-162.
 
 This file reads controller source, the DocType JSON, and the form script,
 and it imports ``appointment_repair_order_rules``, which does not import
@@ -123,11 +123,11 @@ class TestAppointmentRepairOrderControllers(unittest.TestCase):
 		self.assertIn("Open Repair Order", script)
 		self.assertNotIn("if (allowed && !frm.doc.repair_order) {\n\t\t\tfrm.add_custom_button(__('Create Repair Order')", script)
 
-	def test_adr_135_records_one_order_per_appointment(self):
+	def test_adr_162_records_one_order_per_appointment(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
-			self.assertLess(text.index("## ADR-134"), text.index("## ADR-135"))
-			self.assertIn("## ADR-135 — One Repair Order per Service Appointment", text)
+			self.assertLess(text.index("## ADR-161"), text.index("## ADR-162"))
+			self.assertIn("## ADR-162 — One Repair Order per Service Appointment", text)
 			self.assertIn("A second Repair Order from the same appointment is refused", text)
 			self.assertIn("writes that Repair Order onto the appointment", text)
 

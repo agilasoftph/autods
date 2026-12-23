@@ -98,17 +98,15 @@ PURPOSES = {
 		"The salesperson's inspection before delivery is Pre-Delivery Inspection."
 	),
 	"ShopFloor Schedule": "A row on the workshop schedule.",
-	"Spareparts Request": (
-		"Spareparts Request asks the parts counter for items on a repair, "
-		"and the quantity on hand stays on the Item."
-	),
 	"Test Drive": (
 		"Records a drive. The desk names the unit, one Customer or a prospect name, "
 		"the User, and when the drive starts. The prospect name is text the desk types."
 	),
 	"Trade In": (
 		"Records the used unit taken against a sale, with the appraisal facts. "
-		"The Sales Invoice link is where the allowance is invoiced."
+		"Customer is the person selling the used vehicle. Blank is allowed. "
+		"The Sales Invoice link is where the allowance is invoiced. "
+		"The Journal Entry link is the allowance journal the desk types."
 	),
 	"Vehicle Cost Ledger": (
 		"The automotive cost subledger for one unit. The row names its voucher. "
@@ -197,9 +195,10 @@ EXTRAS = {
 		"before it creates the order.",
 		"When a repair order is linked, the form shows View → Open Repair Order.",
 	),
-	"Spareparts Request": (
-		"Actions → Create Material Request is on the form while the request is a draft and the "
-		"Items table has rows. Item warehouses on that request have to belong to the same company.",
+	"Job Card": (
+		"Create Material Request is on the form. It asks stock for the spareparts on this job. "
+		"The Material Request is submitted when the user may submit Material Request. "
+		"Otherwise the draft stays, and parts are issued only after that request is submitted.",
 	),
 	"Pre-Delivery Inspection": (
 		"When the checklist is empty, the form loads every Delivery Checklist Item. "

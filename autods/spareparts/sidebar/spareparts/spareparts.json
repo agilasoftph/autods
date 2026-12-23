@@ -490,6 +490,7 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
+   "filters": "[[\"Principal Order\", \"order_kind\", \"=\", \"Parts\"]]",
    "label": "Principal Order",
    "link_to": "Principal Order",
    "link_type": "DocType",
@@ -506,6 +507,7 @@
    "indent": 0,
    "is_default_module": 0,
    "keep_closed": 0,
+   "filters": "[[\"Principal Catalog Row\", \"kind\", \"=\", \"Item\"]]",
    "label": "Principal Catalog Row",
    "link_to": "Principal Catalog Row",
    "link_type": "DocType",
@@ -514,7 +516,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-10 00:00:00.000000",
+ "modified": "2026-12-23 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Spareparts",
  "name": "Spareparts",

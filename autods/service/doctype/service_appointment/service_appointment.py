@@ -11,6 +11,26 @@ from frappe.utils.data import get_time, getdate, today
 
 from autods.service.appointment_company_rules import appointment_company, child_company
 from autods.service.appointment_repair_order_rules import existing_appointment_repair_order
+from autods.service.appointment_repair_order_company_rules import (
+	AppointmentRepairOrderCompanyError,
+	check_appointment_repair_order_company,
+)
+from autods.service.appointment_repair_estimate_company_rules import (
+	AppointmentRepairEstimateCompanyError,
+	check_appointment_repair_estimate_company,
+)
+from autods.service.appointment_repair_estimate_unit_rules import (
+	AppointmentRepairEstimateUnitError,
+	check_appointment_repair_estimate_unit,
+)
+from autods.service.appointment_repair_order_unit_rules import (
+	AppointmentRepairOrderUnitError,
+	check_appointment_repair_order_unit,
+)
+from autods.service.appointment_unit_company_rules import (
+	AppointmentUnitCompanyError,
+	check_appointment_unit_company,
+)
 from autods.service.service_appointment_amend_rules import (
 	amended_draft_cancellation_reason,
 	amended_draft_status,
@@ -30,6 +50,66 @@ class ServiceAppointment(Document):
 		self.validate_expected_completion()
 		self.validate_time_range()
 		self.validate_vehicle_schedule()
+		self._check_appointment_repair_order_unit()
+		self._check_appointment_repair_estimate_company()
+		self._check_appointment_repair_estimate_unit()
+		self._check_appointment_repair_order_company()
+		self._check_appointment_unit_company()
+
+	def before_submit(self):
+		self._check_appointment_repair_order_unit()
+		self._check_appointment_repair_estimate_company()
+		self._check_appointment_repair_estimate_unit()
+		self._check_appointment_repair_order_company()
+		self._check_appointment_unit_company()
+
+	def _check_appointment_repair_estimate_company(self):
+		"""Reject a Repair Estimate of another company. Write nothing on the appointment or the estimate."""
+		name = (self.repair_estimate or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Repair Estimate", name, ["company"], as_dict=True)
+		try:
+			check_appointment_repair_estimate_company(
+				name,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except AppointmentRepairEstimateCompanyError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_appointment_repair_order_unit(self):
+		"""Reject a Repair Order of another Vehicle Unit. Write nothing on the appointment or the order."""
+		name = (self.repair_order or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Repair Order", name, ["vehicle_unit"], as_dict=True)
+		try:
+			check_appointment_repair_order_unit(
+				name,
+				row.vehicle_unit if row else None,
+				self.vehicle_unit,
+				bool(row),
+			)
+		except AppointmentRepairOrderUnitError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_appointment_repair_estimate_unit(self):
+		"""Reject a Repair Estimate of another Vehicle Unit. Write nothing on the appointment or the estimate."""
+		name = (self.repair_estimate or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Repair Estimate", name, ["vehicle_unit"], as_dict=True)
+		try:
+			check_appointment_repair_estimate_unit(
+				name,
+				row.vehicle_unit if row else None,
+				self.vehicle_unit,
+				bool(row),
+			)
+		except AppointmentRepairEstimateUnitError as exc:
+			frappe.throw(_(str(exc)))
 
 	def _reset_amended_draft(self):
 		self.status = amended_draft_status(self.docstatus, self.amended_from, self.status)
@@ -60,6 +140,38 @@ class ServiceAppointment(Document):
 		if self.vehicle_unit:
 			self.plate_no = frappe.db.get_value("Vehicle Unit", self.vehicle_unit, "plate_no")
 		validate_vehicle_service_appointment_conflict(self)
+
+	def _check_appointment_repair_order_company(self):
+		"""Reject a Repair Order of another company. Write nothing on the appointment or the order."""
+		name = (self.repair_order or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Repair Order", name, ["company"], as_dict=True)
+		try:
+			check_appointment_repair_order_company(
+				name,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except AppointmentRepairOrderCompanyError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_appointment_unit_company(self):
+		"""Reject a Vehicle Unit of another company. Write nothing on the appointment or the unit."""
+		name = (self.vehicle_unit or "").strip()
+		if not name:
+			return
+		row = frappe.db.get_value("Vehicle Unit", name, ["company"], as_dict=True)
+		try:
+			check_appointment_unit_company(
+				name,
+				row.company if row else None,
+				self.company,
+				bool(row),
+			)
+		except AppointmentUnitCompanyError as exc:
+			frappe.throw(_(str(exc)))
 
 	def on_submit(self):
 		if self.status == "Scheduled":

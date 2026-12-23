@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""One Repair Order per Service Appointment for ADR-135.
+"""One Repair Order per Service Appointment for ADR-162.
 
 This module does not import Frappe. It returns the Repair Order name an
 appointment already has. It does not write a link, a charge, or an amount.

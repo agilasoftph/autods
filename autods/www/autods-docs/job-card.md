@@ -26,6 +26,10 @@ Add the record, save it, and submit it.
 4. Save.
 5. Submit.
 
+### Also on this form
+
+Create Material Request is on the form. It asks stock for the spareparts on this job. The Material Request is submitted when the user may submit Material Request. Otherwise the draft stays, and parts are issued only after that request is submitted.
+
 ## Dashboard
 
 Dashboard (dashboard_html) is shown on the form.
@@ -92,6 +96,5 @@ Other pages for this form.
 - [Job Card Spareparts Request](/autods-docs/job-card-spareparts-request)
 - [Gate Pass](/autods-docs/gate-pass)
 - [ShopFloor Schedule](/autods-docs/shopfloor-schedule)
-- [Spareparts Request](/autods-docs/spareparts-request)
 - [Vehicle Cost Ledger](/autods-docs/vehicle-cost-ledger)
 - [AutoDS documentation index](/autods-docs)

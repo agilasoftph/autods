@@ -33,7 +33,6 @@ Read from DocType JSON permissions at `b1dda31`. This is the current matrix, not
 | Repair Order | System Manager |
 | Gate Pass | System Manager |
 | ShopFloor Schedule | System Manager |
-| Spareparts Request | System Manager |
 | Parts Compatibility | System Manager |
 | Parts Supersession | System Manager |
 
