@@ -78,5 +78,6 @@ class TestVehicleLeadRetirement(unittest.TestCase):
 			self.assertNotIn("## ADR-135 — Lead replaces Vehicle Lead", text)
 			self.assertLess(text.index("## ADR-141"), text.index("## ADR-159"))
 
+
 if __name__ == "__main__":
 	unittest.main()
