@@ -2,6 +2,16 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on('Vehicle Sales Quote', {
+	setup: function(frm) {
+		frm.set_query('vehicle_unit', function() {
+			return {
+				filters: {
+					status: ['!=', 'Sold'],
+				},
+			};
+		});
+	},
+
 	refresh: function(frm) {
 		if (frm.doc.docstatus === 2) {
 			frm.set_intro(__('This cancelled quote stays. It is not deleted.'), 'blue');

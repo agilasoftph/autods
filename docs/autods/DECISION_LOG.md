@@ -1573,3 +1573,13 @@ ADR-162 is One Repair Order per Service Appointment on develop. ADR-149 is the R
 A new Vehicle Sales Quote was opening with submit and cancel lines from an earlier quote that had used the same number. Frappe reuses the last number after delete, and timeline cleanup after delete runs later. A cancelled Vehicle Sales Quote now stays. A draft may still be deleted. Draft delete clears Version, Comment, View Log, Document Follow, and Notification Log for that quote name in the same delete, then keeps the series number so the next quote does not reuse it. A migrate patch removes leftover timeline rows whose Vehicle Sales Quote name is gone. Live quote history stays. The Activity list stays the Frappe timeline. `track_changes` stays on. Naming series stays `VSQ-.YYYY.-`.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-163 — Vehicle Sales Quote sold unit
+
+Date: 23 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-151 is the Vehicle Sales Quote leftover history on develop. This record is ADR-163. It closes GitHub issue 121.
+
+A Vehicle Sales Quote that names a Vehicle Unit checks that unit's status before the quote is saved and again before the quote is submitted. A Sold unit is already sold and cannot be quoted. The desk list hides Sold units. Available, Reserved, and In Service stay quotable. A blank status is not treated as Sold. A quote with no Vehicle Unit is left as it is. Delivery still marks the unit Sold. There is no separate Delivered status. The check leaves the unit status unchanged. It does not write a company, an ownership, a status, or a cost. ADR-098 still rejects a customer-owned unit and a Dealership unit of another company.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
