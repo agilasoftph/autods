@@ -48,6 +48,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	background: #eceef1;
 }
 
 .autods-vu-open {
@@ -182,27 +183,16 @@
 }
 
 .autods-vu-placeholder {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 0.65rem;
-	color: var(--text-muted, #6b7280);
-	padding: 1.5rem;
+	display: block;
+	width: 100%;
+	height: 100%;
 }
 
-.autods-vu-placeholder svg {
-	width: min(220px, 70%);
-	fill: none;
-	stroke: #94a3b8;
-	stroke-width: 4;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-}
-
-.autods-vu-placeholder span {
-	font-size: 0.85rem;
-	font-weight: 600;
+.autods-vu-placeholder img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
 }
 
 .autods-vu-main {

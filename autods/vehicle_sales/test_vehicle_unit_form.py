@@ -11,6 +11,7 @@ APP = Path(__file__).resolve().parents[1]
 HOOKS = APP / "hooks.py"
 FORM_JS = APP / "public" / "js" / "vehicle_unit_form.js"
 FORM_CSS = APP / "public" / "css" / "vehicle_unit_form.css"
+PLACEHOLDER = APP / "public" / "images" / "vehicle-photo-placeholder.jpg"
 UNIT_JS = APP / "vehicle_sales" / "doctype" / "vehicle_unit" / "vehicle_unit.js"
 UNIT_JSON = APP / "vehicle_sales" / "doctype" / "vehicle_unit" / "vehicle_unit.json"
 
@@ -29,7 +30,10 @@ class TestVehicleUnitForm(unittest.TestCase):
 		self.assertIn("attachments", script)
 		self.assertIn("Add Photo", script)
 		self.assertIn("FileUploader", script)
-		self.assertIn("No photos yet", script)
+		self.assertIn("No vehicle photo uploaded", script)
+		self.assertIn("/assets/autods/images/vehicle-photo-placeholder.jpg", script)
+		self.assertNotIn("No photos yet", script)
+		self.assertTrue(PLACEHOLDER.is_file())
 		self.assertIn("Vehicle Information", script)
 		self.assertIn("autods-vu-lightbox", script)
 		self.assertIn("__details", script)
@@ -57,6 +61,7 @@ class TestVehicleUnitForm(unittest.TestCase):
 		self.assertIn(".autods-vu-shell", css)
 		self.assertIn(".autods-vu-gallery", css)
 		self.assertIn(".autods-vu-placeholder", css)
+		self.assertIn(".autods-vu-placeholder img", css)
 		self.assertIn(".autods-vu-lightbox", css)
 		self.assertIn(".autods-vu-form .autods-vu-footer", css)
 

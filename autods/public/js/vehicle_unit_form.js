@@ -158,18 +158,9 @@
 
 	function placeholder_markup() {
 		return `
-			<div class="autods-vu-placeholder" aria-hidden="true">
-				<svg viewBox="0 0 240 140" role="img" focusable="false">
-					<rect x="18" y="62" width="204" height="42" rx="16"></rect>
-					<path d="M48 62 L72 34 H168 L196 62"></path>
-					<circle cx="70" cy="108" r="16"></circle>
-					<circle cx="170" cy="108" r="16"></circle>
-					<circle cx="70" cy="108" r="6"></circle>
-					<circle cx="170" cy="108" r="6"></circle>
-					<rect x="86" y="40" width="32" height="18" rx="3"></rect>
-					<rect x="124" y="40" width="32" height="18" rx="3"></rect>
-				</svg>
-				<span>${esc(__("No photos yet"))}</span>
+			<div class="autods-vu-placeholder">
+				<img src="/assets/autods/images/vehicle-photo-placeholder.jpg"
+					alt="${esc(__("No vehicle photo uploaded"))}" />
 			</div>
 		`;
 	}
