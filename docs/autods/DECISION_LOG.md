@@ -1637,3 +1637,17 @@ ADR-167 is the Repair Estimate concern copy on develop. This record is ADR-168. 
 Create → Repair Order on a submitted Repair Estimate still copies the Service Inspection rows onto the new Repair Order. After insert, conversion also sets Repair Order on that Service Inspection when the inspection is blank or already names this order. A Service Inspection already named on a different Repair Order stays. The Repair Order Inspection tab can then show the copied row, and the Service Inspection picker, which lists inspections for this Repair Order, can find the same inspection. A migrate links inspections already named on a Repair Order inspection row or on the converted estimate. A draft Repair Order that names the estimate also receives any estimate inspection rows it does not already have. A submitted Repair Order is not rewritten. An inspection named on two Repair Orders is left blank.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-169 — Principal identity, claim export diagnostics
+
+Date: 28 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-168 is the Repair Estimate inspection link on develop. This record is ADR-169.
+
+Principal Settings adds Principal Integration Enabled. Site Identifier and Dealer Code are required when that field is checked, a Principal Connection exists, or Auto Sync is on. A site that does not participate may leave identity blank. Auto Sync stays the outbound push flag. Pull export works while Auto Sync is off. Connect and inbound receive use the same identity check. Migrate turns the new field on when a connection, both identity fields, or Auto Sync is already stored.
+
+Warranty Claim export still requires Failure Date, because the principal importer rejects a blank Failure Date. Repair Order still allows a blank Failure Date. Export no longer hides that skip. System Manager Export Diagnostics reports document type, local name, eligibility, company, vehicle make, skip category, skip reason, and counts. Diagnostics omit customer contact, credentials, cost, and ledger data, and they do not write a Principal Sync Log row on each hourly export.
+
+Claim make comes from the linked Vehicle Unit. A blank make may fall back to the same unit on the Repair Order or to the Vehicle Delivery Note named on that unit. Conflicting vehicle identity is rejected. Export does not invent a make and does not rewrite submitted documents.
+
+`get_export` keeps the existing payload fields. Warranty Claim stays in Service. No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

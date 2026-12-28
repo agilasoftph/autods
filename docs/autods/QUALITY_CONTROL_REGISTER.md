@@ -542,3 +542,13 @@ ADR-168. Create Repair Order from a submitted Repair Estimate copies the Service
 `python3 -m unittest autods.service.test_estimate_inspection_link`
 
 11 tests, 0 failures.
+
+## ADR-169 Principal identity, claim export diagnostics
+
+Recorded 28 December 2026 (Asia/Manila).
+
+ADR-169. Principal Settings requires Site Identifier and Dealer Code when Principal integration is active. Auto Sync is not the integration flag. Warranty Claim export still requires Failure Date. Export Diagnostics names skipped records. A blank claim make may fall back only from the same vehicle. ADR-168 is the Repair Estimate inspection link on develop. Offline test, no site. The tests import `principal_export_rules`, which does not import Frappe. Bench tests were not run. Production records were not read. The live MAZDA Warranty Claim skip reason was not confirmed on the dealer site. The feature is not marked complete.
+
+`python3 -m unittest autods.principal_management.test_principal_export autods.principal_management.test_principal_sync autods.principal_management.test_integration_e2e autods.test_principal_management`
+
+51 tests, 0 failures.

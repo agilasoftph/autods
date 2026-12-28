@@ -196,7 +196,10 @@ class TestPrincipalManagement(unittest.TestCase):
 		fields = {row["fieldname"]: row for row in meta["fields"]}
 		self.assertEqual(fields["brand"]["fieldname"], "brand")
 		self.assertIn("auto_sync", fields)
+		self.assertIn("integration_enabled", fields)
 		self.assertIn("connections", fields)
+		self.assertEqual(fields["integration_enabled"]["fieldtype"], "Check")
+		self.assertEqual(fields["integration_enabled"]["label"], "Principal Integration Enabled")
 		self.assertEqual(fields["brand"]["fieldtype"], "Data")
 		self.assertEqual(fields["brand"]["label"], "Brand")
 		self.assertEqual(fields["brand"]["default"], DEFAULT_DESK_ICON_NAME)
@@ -226,6 +229,9 @@ class TestPrincipalManagement(unittest.TestCase):
 		self.assertIn("apply_desk_icon_name()", patch)
 		patches = (APP / "patches.txt").read_text(encoding="utf-8")
 		self.assertIn("autods.patches.post_model_sync.apply_principal_desk_icon_brand", patches)
+		self.assertIn("autods.patches.post_model_sync.enable_principal_integration", patches)
+		enable = (APP / "patches/post_model_sync/enable_principal_integration.py").read_text(encoding="utf-8")
+		self.assertIn("integration_enabled", enable)
 		hooks = (APP / "hooks.py").read_text(encoding="utf-8")
 		self.assertEqual(hooks.count("autods.principal_management.desk_icon.apply_desk_icon_name"), 2)
 

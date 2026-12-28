@@ -7,7 +7,11 @@ from __future__ import annotations
 
 import frappe
 
-from autods.principal_management.principal_export_rules import inbound_decision, inbound_target
+from autods.principal_management.principal_export_rules import (
+	inbound_decision,
+	inbound_target,
+	require_dealer_identity,
+)
 from autods.principal_management.principal_sync import write_log
 from autods.principal_management.principal_sync_rules import PrincipalSyncError, draft_target_action
 
@@ -16,6 +20,17 @@ from autods.principal_management.principal_sync_rules import PrincipalSyncError,
 def receive(kind=None, dealer_document_reference=None, decision=None, vehicle_make=None, quantity=None):
 	if frappe.session.user == "Guest":
 		frappe.throw("Sign in to write a principal update.")
+	settings = frappe.get_single("Principal Settings")
+	try:
+		require_dealer_identity(
+			site_identifier=settings.site_identifier,
+			dealer_code=settings.dealer_code,
+			integration_enabled=settings.integration_enabled,
+			connections=settings.connections,
+			auto_sync=settings.auto_sync,
+		)
+	except PrincipalSyncError as exc:
+		frappe.throw(str(exc))
 	try:
 		if kind == "decision":
 			payload = inbound_decision(

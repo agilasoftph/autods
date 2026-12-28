@@ -7,7 +7,7 @@ This module does not import Frappe. The principal contract accepts only the
 fields named here. Customer contact, plate, cost, and ledger lines stay off.
 """
 
-from autods.principal_management.principal_sync_rules import PrincipalSyncError, clean
+from autods.principal_management.principal_sync_rules import PrincipalSyncError, clean, enabled_connections
 
 DELIVERY_FIELDS = (
 	"name",
@@ -35,6 +35,27 @@ EXPORT_METHOD = "autods.principal_management.principal_export.get_export"
 INBOUND_METHOD = "autods.principal_management.principal_inbound.receive"
 DECISIONS = ("Accepted", "Partial", "Rejected")
 
+REASON_EXPORTED = "exported"
+REASON_DRAFT = "draft"
+REASON_OUTSIDE_COMPANY = "outside_company_scope"
+REASON_OUTSIDE_MAKE = "outside_make_scope"
+REASON_MISSING_LINK = "missing_linked_record"
+REASON_MISSING_FIELD = "missing_mandatory_field"
+REASON_INVALID = "invalid_export_data"
+REASON_UNRESOLVED_MAKE = "unresolved_vehicle_make"
+REASON_CONFLICT = "conflicting_vehicle_identity"
+
+SITE_IDENTIFIER_REQUIRED = (
+	"Site Identifier is required when Principal integration is enabled, "
+	"a Principal Connection exists, or Auto Sync is on. "
+	"Enter the dealer site name stored on the principal Network Dealer."
+)
+DEALER_CODE_REQUIRED = (
+	"Dealer Code is required when Principal integration is enabled, "
+	"a Principal Connection exists, or Auto Sync is on. "
+	"Enter the Network Dealer code on the principal site."
+)
+
 
 def require_site_identifier(value):
 	text = clean(value)
@@ -48,6 +69,201 @@ def require_dealer_code(value):
 	if not text:
 		raise PrincipalSyncError("Dealer Code is required.")
 	return text
+
+
+def integration_is_active(*, integration_enabled=0, connections=(), auto_sync=0):
+	"""Return True when this site participates in a Principal network.
+
+	Auto Sync is not the integration flag. Pull-based export stays available
+	while Auto Sync is off. Existing connection rows still count as active so
+	saved configurations keep their identity requirement.
+	"""
+	if integration_enabled:
+		return True
+	if connections:
+		return True
+	if auto_sync:
+		return True
+	return False
+
+
+def require_dealer_identity(
+	*,
+	site_identifier,
+	dealer_code,
+	integration_enabled=0,
+	connections=(),
+	auto_sync=0,
+):
+	"""Require Site Identifier and Dealer Code when integration is active.
+
+	A site that does not participate may leave both blank. Filling either
+	field requires the other, so a partial identity cannot be saved.
+	"""
+	site = clean(site_identifier)
+	dealer = clean(dealer_code)
+	active = integration_is_active(
+		integration_enabled=integration_enabled,
+		connections=connections,
+		auto_sync=auto_sync,
+	)
+	if not active and not site and not dealer:
+		return "", ""
+	if not site:
+		raise PrincipalSyncError(SITE_IDENTIFIER_REQUIRED if active else "Site Identifier is required.")
+	if not dealer:
+		raise PrincipalSyncError(DEALER_CODE_REQUIRED if active else "Dealer Code is required.")
+	return site, dealer
+
+
+def enabled_scope_pairs(connections):
+	pairs = set()
+	for row in enabled_connections(connections):
+		company = clean(row.get("company"))
+		make = clean(row.get("vehicle_make"))
+		if company and make:
+			pairs.add((company, make))
+	return pairs
+
+
+def scope_mismatch(company, make, pairs):
+	company = clean(company)
+	make = clean(make)
+	if (company, make) in pairs:
+		return None
+	companies = {pair[0] for pair in pairs}
+	if company not in companies:
+		return {
+			"category": REASON_OUTSIDE_COMPANY,
+			"reason": "Company is outside the enabled Principal Connection scope.",
+		}
+	return {
+		"category": REASON_OUTSIDE_MAKE,
+		"reason": "Vehicle Make is outside the enabled Principal Connection scope for this company.",
+	}
+
+
+def resolve_claim_vehicle(
+	*,
+	claim_vehicle_unit,
+	repair_vehicle_unit,
+	unit_found,
+	unit_make,
+	unit_company,
+	unit_chassis,
+	unit_code,
+	repair_unit_found=False,
+	repair_unit_make="",
+	repair_unit_company="",
+	repair_unit_chassis="",
+	repair_unit_code="",
+	delivery_name="",
+	delivery_vehicle_unit="",
+	delivery_make="",
+):
+	"""Resolve the claim vehicle without inventing a make.
+
+	The claim Vehicle Unit is authoritative when present. The Repair Order
+	must name the same unit. A blank unit make may fall back to the same
+	unit on the Repair Order, or to the Vehicle Delivery Note named on that
+	unit, only when those records refer to the same vehicle.
+	"""
+	claim_unit = clean(claim_vehicle_unit)
+	repair_unit = clean(repair_vehicle_unit)
+	if claim_unit and repair_unit and claim_unit != repair_unit:
+		raise PrincipalSyncError("Warranty Claim and Repair Order name different vehicles.")
+	vehicle_unit = claim_unit or repair_unit
+	if not vehicle_unit:
+		raise PrincipalSyncError("Vehicle Unit is required.")
+	if claim_unit and not unit_found:
+		raise PrincipalSyncError("Vehicle Unit was not found.")
+	if repair_unit and repair_unit != claim_unit and not repair_unit_found:
+		raise PrincipalSyncError("Repair Order Vehicle Unit was not found.")
+
+	makes = []
+	companies = []
+	_collect_vehicle_fact(makes, unit_make)
+	_collect_vehicle_fact(companies, unit_company)
+	if repair_unit and repair_unit == vehicle_unit:
+		_collect_vehicle_fact(makes, repair_unit_make)
+		_collect_vehicle_fact(companies, repair_unit_company)
+	delivery_unit = clean(delivery_vehicle_unit)
+	if clean(delivery_name):
+		if delivery_unit and delivery_unit != vehicle_unit:
+			raise PrincipalSyncError("Vehicle Delivery Note names a different vehicle.")
+		if delivery_unit == vehicle_unit:
+			_collect_vehicle_fact(makes, delivery_make)
+
+	make = _one_fact(makes, "Vehicle Make conflicts across linked vehicle records.")
+	if not make:
+		raise PrincipalSyncError("Vehicle Make cannot be resolved.")
+	company = _one_fact(companies, "Vehicle company conflicts across linked vehicle records.")
+	chassis = (
+		clean(unit_chassis)
+		or clean(unit_code)
+		or clean(repair_unit_chassis)
+		or clean(repair_unit_code)
+		or vehicle_unit
+	)
+	return {
+		"vehicle_unit": vehicle_unit,
+		"make": make,
+		"company": company,
+		"chassis": chassis,
+	}
+
+
+def classify_export_error(exc):
+	message = str(exc)
+	if message in (
+		"Vehicle Unit is required.",
+		"Vehicle Unit was not found.",
+		"Repair Order is required.",
+		"Repair Order was not found.",
+		"Repair Order Vehicle Unit was not found.",
+		"Warranty Claim was not found.",
+		"Vehicle Delivery Note was not found.",
+	):
+		return REASON_MISSING_LINK, message
+	if message in (
+		"Vehicle Make cannot be resolved.",
+		"Vehicle Make is required.",
+		"Vehicle Unit has no make.",
+	):
+		return REASON_UNRESOLVED_MAKE, message
+	if "conflicts" in message or "different vehicle" in message or "differs" in message:
+		return REASON_CONFLICT, message
+	if message.endswith(" is required.") or message in (
+		"Chassis is required.",
+		"Failure Date is required.",
+		"Posting Date is required.",
+		"Repair Order has no company.",
+	):
+		return REASON_MISSING_FIELD, _mandatory_remediation(message)
+	return REASON_INVALID, message
+
+
+def diagnostic_record(
+	*,
+	document_type,
+	name,
+	docstatus,
+	eligible,
+	company="",
+	vehicle_make="",
+	category="",
+	reason="",
+):
+	return {
+		"document_type": document_type,
+		"name": clean(name),
+		"docstatus": docstatus,
+		"eligible": 1 if eligible else 0,
+		"company": clean(company),
+		"vehicle_make": clean(vehicle_make),
+		"category": category or (REASON_EXPORTED if eligible else ""),
+		"reason": reason or ("Exported." if eligible else ""),
+	}
 
 
 def delivery_row(*, name, docstatus, posting_date, chassis_number, vehicle_unit, make):
@@ -163,3 +379,30 @@ def _odometer(value):
 	if text.isdigit():
 		return text
 	raise PrincipalSyncError("Odometer must be a whole number of zero or more.")
+
+
+def _collect_vehicle_fact(bucket, value):
+	text = clean(value)
+	if text and text not in bucket:
+		bucket.append(text)
+
+
+def _one_fact(values, conflict_message):
+	if len(values) > 1:
+		raise PrincipalSyncError(conflict_message)
+	if not values:
+		return ""
+	return values[0]
+
+
+def _mandatory_remediation(message):
+	if message == "Failure Date is required.":
+		return (
+			"Failure Date is required. Set Failure Date on the linked Repair Order. "
+			"The principal site rejects a claim with a blank Failure Date."
+		)
+	if message == "Chassis is required.":
+		return "Chassis is required. Set Chassis Number or Code on the linked Vehicle Unit."
+	if message == "Repair Order has no company.":
+		return "Repair Order has no company. Set Company on the linked Repair Order."
+	return message
