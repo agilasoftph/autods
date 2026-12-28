@@ -1784,3 +1784,13 @@ ADR-166 is the Repair Order budget column on develop. This record is ADR-167. It
 Create → Repair Order on a submitted Repair Estimate copies the valid Concern rows and Diagnostic rows onto the new Repair Order. The converter reloads the stored estimate first, so the copy uses the saved tables. A blank concern row is skipped. A blank diagnostic row is skipped. Description stays as stored. When Description is blank and Concern Code is set, the copy fills Description from Repair Concern. After insert, a Repair Order that still has no valid concern rows receives those estimate rows. A new Repair Order that names a Repair Estimate and has no valid concern rows copies them the same way. Customer Concern, Concern Category, Concern Code, and Notes come from the estimate. Concern Category and Repair Concern stay the Service masters the advisor picks from. The Service Appointment still does not store concerns. Load Service Template still does not fill concerns.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-168 — Repair Estimate inspection link
+
+Date: 28 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-167 is the Repair Estimate concern copy on develop. This record is ADR-168. It closes GitHub issue 235.
+
+Create → Repair Order on a submitted Repair Estimate still copies the Service Inspection rows onto the new Repair Order. After insert, conversion also sets Repair Order on that Service Inspection when the inspection is blank or already names this order. A Service Inspection already named on a different Repair Order stays. The Repair Order Inspection tab can then show the copied row, and the Service Inspection picker, which lists inspections for this Repair Order, can find the same inspection. A migrate links inspections already named on a Repair Order inspection row or on the converted estimate. A draft Repair Order that names the estimate also receives any estimate inspection rows it does not already have. A submitted Repair Order is not rewritten. An inspection named on two Repair Orders is left blank.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

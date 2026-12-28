@@ -532,3 +532,13 @@ ADR-167. Create Repair Order from a submitted Repair Estimate copies valid Conce
 `python3 -m unittest autods.service.test_estimate_concern_copy`
 
 9 tests, 0 failures.
+
+## ADR-168 Repair Estimate inspection link
+
+Recorded 28 December 2026 (Asia/Manila).
+
+ADR-168. Create Repair Order from a submitted Repair Estimate copies the Service Inspection rows and sets Repair Order on each linked Service Inspection that is blank or already names this order. A Service Inspection named on a different Repair Order stays. A migrate links inspections already named on the Repair Order or the converted estimate. A draft Repair Order receives missing estimate inspection rows. A submitted Repair Order is not rewritten. ADR-167 is the Repair Estimate concern copy on develop. Offline test, no site. The test reads the controller, the sync helper, the patch, and the decision logs, and it imports `estimate_inspection_link`, which does not import Frappe. A local desk check converted Repair Estimate RE-000000005 to Repair Order GR000000004: the Inspection tab listed SI000000004, the picker offered that inspection, and the Service Inspection Repair Order field stored GR000000004. Bench tests were not run. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_estimate_inspection_link`
+
+11 tests, 0 failures.

@@ -3,6 +3,11 @@
 
 import frappe
 
+from autods.service.estimate_inspection_link import (
+	missing_inspection_rows,
+	repair_order_to_store,
+	sole_repair_order,
+)
 from autods.service.inspected_by_rules import resolve_inspected_by
 
 SI_RO_FIELDS = ["name", "inspection_name", "status", "inspection_date", "inspected_by", "remarks"]
@@ -194,3 +199,106 @@ def link_service_inspection_to_repair_order(si_doc):
 			ro.save(ignore_permissions=True)
 	finally:
 		frappe.flags.in_service_inspection_ro_sync = False
+
+
+def link_estimate_inspections_to_repair_order(estimate, repair_order):
+	"""Point each estimate Service Inspection at the new Repair Order.
+
+	The Repair Order name is written only when the inspection is blank or
+	already names this order. An inspection on a different Repair Order stays.
+	"""
+	order_name = (repair_order or "").strip()
+	if not order_name:
+		return
+	for row in getattr(estimate, "quality_inspections", None) or []:
+		inspection_name = (getattr(row, "quality_inspection", None) or "").strip()
+		if not inspection_name or not frappe.db.exists("Service Inspection", inspection_name):
+			continue
+		current = frappe.db.get_value("Service Inspection", inspection_name, "repair_order")
+		stored = repair_order_to_store(current, order_name)
+		if stored and (current or "").strip() != stored:
+			frappe.db.set_value(
+				"Service Inspection",
+				inspection_name,
+				"repair_order",
+				stored,
+				update_modified=False,
+			)
+
+
+def ensure_repair_order_inspection_rows(repair_order, estimate):
+	"""Copy estimate inspection rows the draft Repair Order does not already have."""
+	if not repair_order or int(getattr(repair_order, "docstatus", 0) or 0) != 0:
+		return
+	missing = missing_inspection_rows(
+		getattr(estimate, "quality_inspections", None),
+		getattr(repair_order, "quality_inspections", None),
+	)
+	if not missing:
+		return
+	for row in missing:
+		repair_order.append(
+			"quality_inspections",
+			{
+				"inspection_name": getattr(row, "inspection_name", None),
+				"quality_inspection": getattr(row, "quality_inspection", None),
+				"status": getattr(row, "status", None),
+				"inspection_date": getattr(row, "inspection_date", None),
+				"inspected_by": getattr(row, "inspected_by", None),
+				"remarks": getattr(row, "remarks", None),
+			},
+		)
+	repair_order.flags.ignore_validate = True
+	repair_order.save(ignore_permissions=True)
+
+
+def repair_estimate_inspection_links():
+	"""Link Service Inspections already copied onto a Repair Order.
+
+	A draft Repair Order that names a Repair Estimate also receives any
+	estimate inspection rows it does not already have. A submitted Repair
+	Order is not rewritten. An inspection named on two Repair Orders is left
+	blank.
+	"""
+	if not frappe.db.exists("DocType", "Repair Order") or not frappe.db.has_table("Repair Order"):
+		return
+	orders = frappe.get_all(
+		"Repair Order",
+		filters={"repair_estimate": ["is", "set"], "docstatus": ["<", 2]},
+		fields=["name", "repair_estimate", "docstatus"],
+	)
+	claimed = {}
+	for order in orders:
+		estimate_name = (order.repair_estimate or "").strip()
+		if not estimate_name or not frappe.db.exists("Repair Estimate", estimate_name):
+			continue
+		estimate = frappe.get_doc("Repair Estimate", estimate_name)
+		repair_order = frappe.get_doc("Repair Order", order.name)
+		if int(order.docstatus or 0) == 0:
+			ensure_repair_order_inspection_rows(repair_order, estimate)
+			repair_order.reload()
+		for row in repair_order.quality_inspections or []:
+			inspection_name = (row.quality_inspection or "").strip()
+			if inspection_name:
+				claimed.setdefault(inspection_name, []).append(repair_order.name)
+		for row in estimate.quality_inspections or []:
+			inspection_name = (row.quality_inspection or "").strip()
+			if inspection_name:
+				claimed.setdefault(inspection_name, []).append(repair_order.name)
+
+	for inspection_name, order_names in claimed.items():
+		if not frappe.db.exists("Service Inspection", inspection_name):
+			continue
+		target = sole_repair_order(order_names)
+		if not target:
+			continue
+		current = frappe.db.get_value("Service Inspection", inspection_name, "repair_order")
+		stored = repair_order_to_store(current, target)
+		if stored and (current or "").strip() != stored:
+			frappe.db.set_value(
+				"Service Inspection",
+				inspection_name,
+				"repair_order",
+				stored,
+				update_modified=False,
+			)

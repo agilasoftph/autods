@@ -34,7 +34,10 @@ from autods.service.estimate_unit_company_rules import (
 	check_estimate_unit_company,
 )
 from autods.service.service_appointment_utils import get_expected_completion_datetime
-from autods.service.service_inspection_sync import map_quality_inspection_employees
+from autods.service.service_inspection_sync import (
+	link_estimate_inspections_to_repair_order,
+	map_quality_inspection_employees,
+)
 
 # Service Manager and System Manager may approve. The Service Manager record
 # is created on install. This check still requires the caller to hold the role.
@@ -677,6 +680,7 @@ class RepairEstimate(Document):
 
 		ro.insert()
 		self._ensure_order_concerns(ro)
+		link_estimate_inspections_to_repair_order(self, ro.name)
 
 		# Update estimate: status and link to RO
 		frappe.db.set_value("Repair Estimate", self.name, "status", "Converted to RO")
