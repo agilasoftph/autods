@@ -500,3 +500,15 @@ ADR-164. Repair Estimate Status is read only. Submit, Approve, and Create Repair
 `python3 -m unittest autods.service.test_estimate_approval autods.service.test_repair_order_status autods.test_desk_documentation.TestDeskDocumentation.test_procedures_for_quote_estimate_parts_and_units`
 
 28 tests, 0 failures.
+
+## ADR-165 Inspected By stores Employee
+
+Recorded 28 December 2026 (Asia/Manila).
+
+ADR-165. Inspected By on Service Inspection, Repair Estimate Service Inspection, and Repair Order Service Inspection stays a Link to Employee. A blank Service Inspection uses the current user's Employee. A login user is mapped to that Employee. A login with no Employee is not stored. Repair Estimate and Repair Order map Inspected By before the Employee link check, and they also map the linked Service Inspection so fetch_from does not copy a login back onto the row. A migrate patch rewrites stored login values. ADR-164 is Repair Estimate status is read only on develop. Offline test, no site. The test reads the controllers, the form scripts, the patch, and the decision logs, and it imports `inspected_by_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_inspected_by`
+
+10 tests, 0 failures.
+
+`autods.test_desk_documentation` still fails on current develop as well: `repair-diagnostic.md` does not match the desk documentation renderer.

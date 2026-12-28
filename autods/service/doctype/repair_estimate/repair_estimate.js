@@ -245,6 +245,39 @@ frappe.ui.form.on('Repair Estimate', {
 	}
 });
 
+frappe.ui.form.on('Repair Estimate Service Inspection', {
+	quality_inspection: function(frm, cdt, cdn) {
+		frappe.after_ajax(function() {
+			autods_map_inspected_by(cdt, cdn);
+		});
+	},
+	inspected_by: function(frm, cdt, cdn) {
+		autods_map_inspected_by(cdt, cdn);
+	},
+});
+
+function autods_map_inspected_by(cdt, cdn) {
+	var row = locals[cdt] && locals[cdt][cdn];
+	if (!row || !row.inspected_by || row._autods_mapping_inspected_by) {
+		return;
+	}
+	row._autods_mapping_inspected_by = true;
+	frappe.call({
+		method: 'autods.service.service_inspection_sync.get_inspected_by_employee',
+		args: { inspected_by: row.inspected_by },
+		callback: function(r) {
+			var employee = r.message || '';
+			if (employee !== (row.inspected_by || '')) {
+				frappe.model.set_value(cdt, cdn, 'inspected_by', employee);
+			}
+			row._autods_mapping_inspected_by = false;
+		},
+		error: function() {
+			row._autods_mapping_inspected_by = false;
+		},
+	});
+}
+
 frappe.ui.form.on('Repair Estimate Charges', {
 	charges_add: function() {},
 	service_item_type: function(frm, cdt, cdn) {

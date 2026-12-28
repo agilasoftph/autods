@@ -590,7 +590,37 @@ frappe.ui.form.on('Repair Order Service Inspection', {
 	quality_inspections_add: function(frm, cdt, cdn) {
 		autods_fetch_service_inspection_for_row(frm, cdt, cdn);
 	},
+	quality_inspection: function(frm, cdt, cdn) {
+		frappe.after_ajax(function() {
+			autods_map_inspected_by(cdt, cdn);
+		});
+	},
+	inspected_by: function(frm, cdt, cdn) {
+		autods_map_inspected_by(cdt, cdn);
+	},
 });
+
+function autods_map_inspected_by(cdt, cdn) {
+	var row = locals[cdt] && locals[cdt][cdn];
+	if (!row || !row.inspected_by || row._autods_mapping_inspected_by) {
+		return;
+	}
+	row._autods_mapping_inspected_by = true;
+	frappe.call({
+		method: 'autods.service.service_inspection_sync.get_inspected_by_employee',
+		args: { inspected_by: row.inspected_by },
+		callback: function(r) {
+			var employee = r.message || '';
+			if (employee !== (row.inspected_by || '')) {
+				frappe.model.set_value(cdt, cdn, 'inspected_by', employee);
+			}
+			row._autods_mapping_inspected_by = false;
+		},
+		error: function() {
+			row._autods_mapping_inspected_by = false;
+		},
+	});
+}
 
 function autods_fetch_service_inspection_for_row(frm, cdt, cdn) {
 	var row = locals[cdt][cdn];

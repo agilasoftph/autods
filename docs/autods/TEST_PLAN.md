@@ -76,6 +76,7 @@ These are not written as tests in this pull request.
 | T-33 | Spareparts Request is gone. Service opens Material Request. Job Card can still create a Material Request. Job Card Spareparts Request stays | Unit (`test_spareparts_job_card_order`) |
 | T-34 | One Service Appointment keeps one Repair Order. An estimate that creates the order writes it onto the appointment. The appointment refuses a second order when the estimate or an existing order already names that visit | Unit (`test_appointment_repair_order`) |
 | T-35 | A Vehicle Sales Quote cannot name a Sold Vehicle Unit. The quote list hides Sold units. Available, Reserved, and In Service stay quotable. A blank unit stays allowed | Unit (`test_vehicle_sales_quote_sold`) |
+| T-36 | Inspected By stores an Employee. A login user is mapped to that Employee. A Repair Estimate can add a Service Inspection whose Inspected By is a login and save | Unit (`test_inspected_by`) |
 
 ## Site rule
 

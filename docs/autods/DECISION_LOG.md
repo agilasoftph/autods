@@ -1595,3 +1595,13 @@ Status is read only. The Select stays Draft, Submitted, Approved, Rejected, and 
 ADR-015 had left Status editable because Rejected was still a Select value. This record makes the field read only. Rejected stays on the list for stored estimates and list filters. This change does not add a Reject action.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-165 — Inspected By stores Employee
+
+Date: 28 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-164 is Repair Estimate status is read only on develop. This record is ADR-165. It closes GitHub issue 207.
+
+Inspected By on Service Inspection, Repair Estimate Service Inspection, and Repair Order Service Inspection stays a Link to Employee. A blank Service Inspection uses the current user's Employee. A login user is mapped to that Employee. A login with no Employee is not stored. Repair Estimate and Repair Order map Inspected By before the Employee link check, and they also map the linked Service Inspection so fetch_from does not copy a login back onto the row. A migrate patch rewrites stored login values. The field is not changed back to User.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

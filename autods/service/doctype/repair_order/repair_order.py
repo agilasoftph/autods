@@ -43,11 +43,16 @@ from autods.service.repair_order_status_rules import (
 from autods.service.service_appointment_utils import get_expected_completion_datetime
 from autods.service.service_inspection_sync import (
 	find_service_inspection,
+	map_quality_inspection_employees,
 	sync_repair_order_inspection_links,
 )
 
 
 class RepairOrder(Document):
+	def _validate_links(self):
+		map_quality_inspection_employees(self)
+		super()._validate_links()
+
 	def validate(self):
 		self.set_expected_completion_from_appointment()
 		self.set_financial_defaults()
