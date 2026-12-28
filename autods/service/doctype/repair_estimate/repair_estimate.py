@@ -33,6 +33,7 @@ from autods.service.estimate_unit_company_rules import (
 	check_estimate_unit_company,
 )
 from autods.service.service_appointment_utils import get_expected_completion_datetime
+from autods.service.service_inspection_sync import map_quality_inspection_employees
 
 # Service Manager and System Manager may approve. The Service Manager record
 # is created on install. This check still requires the caller to hold the role.
@@ -47,6 +48,12 @@ def user_can_approve_estimate(user=None):
 
 
 class RepairEstimate(Document):
+	def _validate_links(self):
+		# fetch_from copies Service Inspection.inspected_by during the link check.
+		# Map login users to Employee before that check, including the linked inspection.
+		map_quality_inspection_employees(self)
+		super()._validate_links()
+
 	def validate(self):
 		self._reject_manual_approval()
 		self.set_expected_completion_from_appointment()

@@ -3,7 +3,14 @@
 
 import frappe
 
+from autods.service.inspected_by_rules import resolve_inspected_by
+
 SI_RO_FIELDS = ["name", "inspection_name", "status", "inspection_date", "inspected_by", "remarks"]
+INSPECTED_BY_DOCTYPES = (
+	"Service Inspection",
+	"Repair Estimate Service Inspection",
+	"Repair Order Service Inspection",
+)
 
 
 def map_si_status_to_ro(status):
@@ -21,6 +28,71 @@ def map_user_to_employee(user):
 	if frappe.db.exists("Employee", user):
 		return user
 	return frappe.db.get_value("Employee", {"user_id": user}, "name")
+
+
+def employee_for_inspected_by(value, default_user=None):
+	"""Return the Employee to store on Inspected By.
+
+	A blank value uses ``default_user`` when that login has an Employee.
+	A login with no Employee is not stored.
+	"""
+	current = (value or "").strip()
+	employee_exists = bool(current and frappe.db.exists("Employee", current))
+	employee_for_user = None
+	if current and not employee_exists:
+		employee_for_user = frappe.db.get_value("Employee", {"user_id": current}, "name")
+	default_employee = map_user_to_employee(default_user) if default_user and not current else None
+	return resolve_inspected_by(current, employee_exists, employee_for_user, default_employee)
+
+
+def apply_inspected_by_employee(doc, default_user=None):
+	doc.inspected_by = employee_for_inspected_by(getattr(doc, "inspected_by", None), default_user)
+
+
+def map_quality_inspection_employees(doc):
+	for row in doc.quality_inspections or []:
+		apply_inspected_by_employee(row)
+		_store_employee_on_linked_inspection(getattr(row, "quality_inspection", None))
+
+
+def _store_employee_on_linked_inspection(inspection_name):
+	"""Keep the linked Service Inspection on Employee so fetch_from stays valid."""
+	name = (inspection_name or "").strip()
+	if not name or not frappe.db.exists("Service Inspection", name):
+		return
+	current = frappe.db.get_value("Service Inspection", name, "inspected_by")
+	mapped = employee_for_inspected_by(current)
+	if (current or None) != mapped:
+		frappe.db.set_value(
+			"Service Inspection",
+			name,
+			"inspected_by",
+			mapped,
+			update_modified=False,
+		)
+
+
+def repair_stored_inspected_by():
+	"""Rewrite stored Inspected By values that are login users."""
+	for doctype in INSPECTED_BY_DOCTYPES:
+		if not frappe.db.exists("DocType", doctype) or not frappe.db.has_table(doctype):
+			continue
+		for row in frappe.get_all(doctype, fields=["name", "inspected_by"]):
+			mapped = employee_for_inspected_by(row.inspected_by)
+			if (row.inspected_by or None) != mapped:
+				frappe.db.set_value(
+					doctype,
+					row.name,
+					"inspected_by",
+					mapped,
+					update_modified=False,
+				)
+
+
+@frappe.whitelist()
+def get_inspected_by_employee(inspected_by=None):
+	"""Return the Employee for a stored Inspected By value."""
+	return employee_for_inspected_by(inspected_by)
 
 
 def get_ro_row_values_from_si(si_doc):

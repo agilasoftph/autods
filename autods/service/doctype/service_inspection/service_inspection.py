@@ -6,19 +6,26 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils.data import today
 
-from autods.service.service_inspection_sync import link_service_inspection_to_repair_order
+from autods.service.service_inspection_sync import (
+	employee_for_inspected_by,
+	link_service_inspection_to_repair_order,
+)
 
 
 class ServiceInspection(Document):
+	def _validate_links(self):
+		# Link checks run before validate. Store Employee first so a login is not rejected.
+		self.inspected_by = employee_for_inspected_by(self.inspected_by, frappe.session.user)
+		super()._validate_links()
+
 	def validate(self):
 		"""Validate inspection data"""
 		# Auto-set inspection date if not set
 		if not self.inspection_date:
 			self.inspection_date = today()
 
-		# Auto-set inspected_by to current user if not set
-		if not self.inspected_by:
-			self.inspected_by = frappe.session.user
+		# Inspected By is an Employee. A blank value uses the current user's Employee.
+		self.inspected_by = employee_for_inspected_by(self.inspected_by, frappe.session.user)
 
 		# Calculate overall result based on items if not manually set
 		if not self.overall_result or self.overall_result == "Pending":

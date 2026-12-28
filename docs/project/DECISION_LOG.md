@@ -1740,3 +1740,13 @@ ADR-151 is the Vehicle Sales Quote leftover history on develop. This record is A
 A Vehicle Sales Quote that names a Vehicle Unit checks that unit's status before the quote is saved and again before the quote is submitted. A Sold unit is already sold and cannot be quoted. The desk list hides Sold units. Available, Reserved, and In Service stay quotable. A blank status is not treated as Sold. A quote with no Vehicle Unit is left as it is. Delivery still marks the unit Sold. There is no separate Delivered status. The check leaves the unit status unchanged. It does not write a company, an ownership, a status, or a cost. ADR-098 still rejects a customer-owned unit and a Dealership unit of another company.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-164 — Inspected By stores Employee
+
+Date: 28 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-163 is the Vehicle Sales Quote sold unit on develop. This record is ADR-164. It closes GitHub issue 207.
+
+Inspected By on Service Inspection, Repair Estimate Service Inspection, and Repair Order Service Inspection stays a Link to Employee. A blank Service Inspection uses the current user's Employee. A login user is mapped to that Employee. A login with no Employee is not stored. Repair Estimate and Repair Order map Inspected By before the Employee link check, and they also map the linked Service Inspection so fetch_from does not copy a login back onto the row. A migrate patch rewrites stored login values. The field is not changed back to User.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
