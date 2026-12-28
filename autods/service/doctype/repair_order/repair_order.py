@@ -11,6 +11,10 @@ from autods.service.charge_service_row import (
 	resolve_charge_parent_service_links,
 	validate_charge_service_links,
 )
+from autods.service.estimate_concern_copy import (
+	copied_concern_rows,
+	copied_diagnostic_rows,
+)
 from autods.service.gate_pass_utils import has_entry_gate_pass, require_entry_gate_pass
 from autods.service.job_card_planning import get_locked_charge_row_names
 from autods.service.order_appointment_company_rules import (
@@ -52,6 +56,9 @@ class RepairOrder(Document):
 	def _validate_links(self):
 		map_quality_inspection_employees(self)
 		super()._validate_links()
+
+	def before_insert(self):
+		self._copy_estimate_concerns_if_missing()
 
 	def validate(self):
 		self.set_expected_completion_from_appointment()
@@ -103,6 +110,29 @@ class RepairOrder(Document):
 
 	def before_cancel(self):
 		self.status = status_for_cancel()
+
+	def _copy_estimate_concerns_if_missing(self):
+		"""Copy valid estimate concerns onto a new order that still has none."""
+		estimate_name = (self.repair_estimate or "").strip()
+		if not estimate_name or not frappe.db.exists("Repair Estimate", estimate_name):
+			return
+		need_concerns = not copied_concern_rows(self.concerns)
+		need_diagnostics = not copied_diagnostic_rows(self.diagnostics)
+		if not need_concerns and not need_diagnostics:
+			return
+		estimate = frappe.get_doc("Repair Estimate", estimate_name)
+		if need_concerns:
+			self.set("concerns", [])
+			for data in copied_concern_rows(estimate.concerns):
+				if not (data.get("description") or "").strip() and data.get("concern"):
+					data["description"] = frappe.db.get_value(
+						"Repair Concern", data["concern"], "description"
+					)
+				self.append("concerns", data)
+		if need_diagnostics:
+			self.set("diagnostics", [])
+			for data in copied_diagnostic_rows(estimate.diagnostics):
+				self.append("diagnostics", data)
 
 	def _check_repair_order_status(self):
 		previous = self.get_doc_before_save()

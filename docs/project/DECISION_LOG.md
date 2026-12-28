@@ -1774,3 +1774,13 @@ A Purchase Order submit runs the ERPNext budget check. That check selects every 
 Migrate creates the Repair Order dimension when it is missing, then re-runs the ERPNext dimension installer for that dimension. The installer adds a missing Budget field. When the field is already on the DocType and the database column is missing, migrate adds the column. Install and every later migrate recheck both Vehicle Unit and Repair Order the same way. This change does not skip the budget check. It does not remove the Repair Order dimension. It does not write a Repair Order onto a parts Purchase Order. It does not post money.
 
 No new DocType. No second ledger. `hooks.py` adds the install and migrate recheck. Frappe and ERPNext core are not changed.
+
+## ADR-167 — Repair Estimate concern copy
+
+Date: 28 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-166 is the Repair Order budget column on develop. This record is ADR-167. It closes GitHub issue 228.
+
+Create → Repair Order on a submitted Repair Estimate copies the valid Concern rows and Diagnostic rows onto the new Repair Order. The converter reloads the stored estimate first, so the copy uses the saved tables. A blank concern row is skipped. A blank diagnostic row is skipped. Description stays as stored. When Description is blank and Concern Code is set, the copy fills Description from Repair Concern. After insert, a Repair Order that still has no valid concern rows receives those estimate rows. A new Repair Order that names a Repair Estimate and has no valid concern rows copies them the same way. Customer Concern, Concern Category, Concern Code, and Notes come from the estimate. Concern Category and Repair Concern stay the Service masters the advisor picks from. The Service Appointment still does not store concerns. Load Service Template still does not fill concerns.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

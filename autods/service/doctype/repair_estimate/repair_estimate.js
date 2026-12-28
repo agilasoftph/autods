@@ -214,11 +214,13 @@ frappe.ui.form.on('Repair Estimate', {
 		if (frm.doc.docstatus === 1 && (frm.doc.status === 'Submitted' || frm.doc.status === 'Approved') && !frm.doc.repair_order) {
 			frm.add_custom_button(__('Repair Order'), function() {
 				frm.call({
-					method: 'create_repair_order',
+					method: 'autods.service.doctype.repair_estimate.repair_estimate.create_repair_order',
 					args: {
 						doctype: frm.doctype,
 						name: frm.docname
 					},
+					freeze: true,
+					freeze_message: __('Creating Repair Order...'),
 					callback: function(r) {
 						if (r.message) {
 							frappe.set_route('Form', 'Repair Order', r.message);
