@@ -5,12 +5,15 @@
 
 import frappe
 
+from autods.accounts.dimension_repair import repair_dimension_columns
+
 
 def execute():
-	if frappe.db.exists("Accounting Dimension", {"document_type": "Repair Order"}):
-		return
-	dim = frappe.new_doc("Accounting Dimension")
-	dim.document_type = "Repair Order"
-	dim.label = "Repair Order"
-	dim.fieldname = "repair_order"
-	dim.insert()
+	if not frappe.db.exists("Accounting Dimension", {"document_type": "Repair Order"}):
+		dim = frappe.new_doc("Accounting Dimension")
+		dim.document_type = "Repair Order"
+		dim.label = "Repair Order"
+		dim.fieldname = "repair_order"
+		dim.insert()
+	# An existing dimension can still be missing the Budget column.
+	repair_dimension_columns(("Repair Order",))

@@ -29,6 +29,7 @@ The plan records what migrate already does and what must be rehearsed on a copy 
 - `add_vehicle_unit_accounting_dimension`
 - `repair_vehicle_unit_accounting_dimension`
 - `add_repair_order_accounting_dimension`
+- `repair_repair_order_accounting_dimension`
 - `migrate_service_template_charges`
 - `migrate_service_charge_qty_from_hours`
 - `remove_item_applicable_all_vehicle_units`

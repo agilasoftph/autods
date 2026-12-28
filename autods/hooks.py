@@ -130,6 +130,7 @@ after_install = [
 	"autods.vehicle_sales.setup.after_install",
 	"autods.service.setup.ensure_service_roles",
 	"autods.principal_management.desk_icon.apply_desk_icon_name",
+	"autods.accounts.dimension_repair.repair_accounting_dimensions",
 ]
 
 # Migration
@@ -138,6 +139,7 @@ after_migrate = [
 	"autods.vehicle_sales.setup.after_migrate",
 	"autods.service.setup.ensure_service_roles",
 	"autods.principal_management.desk_icon.apply_desk_icon_name",
+	"autods.accounts.dimension_repair.repair_accounting_dimensions",
 ]
 
 # Uninstallation

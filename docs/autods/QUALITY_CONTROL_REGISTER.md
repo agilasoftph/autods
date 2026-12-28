@@ -512,3 +512,13 @@ ADR-165. Inspected By on Service Inspection, Repair Estimate Service Inspection,
 10 tests, 0 failures.
 
 `autods.test_desk_documentation` still fails on current develop as well: `repair-diagnostic.md` does not match the desk documentation renderer.
+
+## ADR-166 Repair Order budget column
+
+Recorded 28 December 2026 (Asia/Manila).
+
+ADR-166. A registered Repair Order dimension is rechecked so Budget and the other accounting DocTypes have `repair_order`. A missing field is added by the ERPNext dimension installer. A field whose database column is missing is synced. Install and migrate recheck Vehicle Unit and Repair Order. The budget check stays. A parts Purchase Order is not given a Repair Order. ADR-165 is Inspected By stores Employee on develop. Offline test, no site. The test reads the repair helper, the patches, the hooks, and the decision logs. Bench tests were not run. The desk was not opened. Purchase Order submit on a site was not run. The feature is not marked complete.
+
+`python3 -m unittest autods.accounts.test_dimension_repair`
+
+6 tests, 0 failures.
