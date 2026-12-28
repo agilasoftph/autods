@@ -250,6 +250,7 @@ class TestDeskDocumentation(unittest.TestCase):
 		self.assertNotIn("Job cards", estimate)
 		self.assertNotIn("Load Service Template", estimate)
 		self.assertIn("Draft, Submitted, Approved, Rejected, and Converted to RO", estimate)
+		self.assertIn("Status is read only", estimate)
 		self.assertIn("Approved comes from the Approve button", estimate)
 		self.assertNotIn("spareparts-request.md", pages)
 		self.assertNotIn("spareparts-request-item.md", pages)
