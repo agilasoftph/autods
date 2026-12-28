@@ -32,7 +32,7 @@ Add the record, save it, and submit it.
 
 Actions → Approve is on the form while the estimate is submitted and status is Submitted. Service Manager and System Manager can approve.
 
-Create → Repair Order is on the form while the estimate is submitted, status is Submitted or Approved, and no repair order is linked. The form asks for at least one charge line before it creates the order.
+Create → Repair Order is on the form while the estimate is submitted, status is Submitted or Approved, and no repair order is linked. The form asks for at least one charge line before it creates the order. The new Repair Order receives the valid Concern and Diagnostic rows from this estimate.
 
 When a repair order is linked, the form shows View → Open Repair Order.
 

@@ -20,6 +20,7 @@ from autods.service.estimate_appointment_unit_rules import (
 	EstimateAppointmentUnitError,
 	check_estimate_appointment_unit,
 )
+from autods.service.estimate_concern_copy import copied_concern_rows, copied_diagnostic_rows
 from autods.service.estimate_repair_order_company_rules import (
 	EstimateRepairOrderCompanyError,
 	check_estimate_repair_order_company,
@@ -535,6 +536,8 @@ class RepairEstimate(Document):
 	@frappe.whitelist()
 	def create_repair_order(self):
 		"""Create Repair Order from this approved estimate. Only when status is Approved and not yet converted."""
+		if self.name and not self.is_new():
+			self.reload()
 		if self.docstatus != 1:
 			frappe.throw(_("Repair Estimate must be submitted before creating a Repair Order"))
 		if self.status not in ("Submitted", "Approved"):
@@ -614,29 +617,7 @@ class RepairEstimate(Document):
 					tax_row["row_id"] = row.row_id
 				ro.append("sales_taxes_and_charges", tax_row)
 
-		# Concerns
-		for row in self.concerns or []:
-			ro.append(
-				"concerns",
-				{
-					"customer_concern": row.customer_concern,
-					"concern_category": row.concern_category,
-					"concern": row.concern,
-					"description": row.description,
-					"notes": row.notes,
-				},
-			)
-		# Diagnostics
-		for row in self.diagnostics or []:
-			ro.append(
-				"diagnostics",
-				{
-					"customer_concern": row.customer_concern,
-					"concern": row.concern,
-					"diagnostic": row.diagnostic,
-					"notes": row.notes,
-				},
-			)
+		self._copy_concerns_and_diagnostics(ro)
 		# Unified charges
 		ro_meta_charges = ro.meta.get_field("charges")
 		for row in ch:
@@ -695,6 +676,7 @@ class RepairEstimate(Document):
 			)
 
 		ro.insert()
+		self._ensure_order_concerns(ro)
 
 		# Update estimate: status and link to RO
 		frappe.db.set_value("Repair Estimate", self.name, "status", "Converted to RO")
@@ -704,6 +686,40 @@ class RepairEstimate(Document):
 
 		frappe.msgprint(_("Repair Order {0} created from estimate").format(frappe.bold(ro.name)))
 		return ro.name
+
+	def _copy_concerns_and_diagnostics(self, repair_order):
+		"""Copy valid estimate concern and diagnostic rows onto the Repair Order."""
+		for data in copied_concern_rows(self.concerns):
+			if not (data.get("description") or "").strip() and data.get("concern"):
+				data["description"] = frappe.db.get_value("Repair Concern", data["concern"], "description")
+			repair_order.append("concerns", data)
+		for data in copied_diagnostic_rows(self.diagnostics):
+			repair_order.append("diagnostics", data)
+
+	def _ensure_order_concerns(self, repair_order):
+		"""Write estimate concerns onto the saved order when insert left those tables empty."""
+		repair_order.reload()
+		missing_concerns = copied_concern_rows(self.concerns) and not copied_concern_rows(
+			repair_order.concerns
+		)
+		missing_diagnostics = copied_diagnostic_rows(self.diagnostics) and not copied_diagnostic_rows(
+			repair_order.diagnostics
+		)
+		if not missing_concerns and not missing_diagnostics:
+			return
+		if missing_concerns:
+			repair_order.set("concerns", [])
+			for data in copied_concern_rows(self.concerns):
+				if not (data.get("description") or "").strip() and data.get("concern"):
+					data["description"] = frappe.db.get_value(
+						"Repair Concern", data["concern"], "description"
+					)
+				repair_order.append("concerns", data)
+		if missing_diagnostics:
+			repair_order.set("diagnostics", [])
+			for data in copied_diagnostic_rows(self.diagnostics):
+				repair_order.append("diagnostics", data)
+		repair_order.save()
 
 	def _existing_appointment_repair_order(self):
 		"""Return a Repair Order the linked appointment already has. Write nothing."""

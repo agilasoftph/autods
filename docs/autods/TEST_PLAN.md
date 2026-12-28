@@ -78,6 +78,7 @@ These are not written as tests in this pull request.
 | T-35 | A Vehicle Sales Quote cannot name a Sold Vehicle Unit. The quote list hides Sold units. Available, Reserved, and In Service stay quotable. A blank unit stays allowed | Unit (`test_vehicle_sales_quote_sold`) |
 | T-36 | Inspected By stores an Employee. A login user is mapped to that Employee. A Repair Estimate can add a Service Inspection whose Inspected By is a login and save | Unit (`test_inspected_by`) |
 | T-37 | A registered Repair Order dimension gets its `repair_order` column on Budget and the other accounting DocTypes. Install and migrate recheck Vehicle Unit and Repair Order. The budget check stays, and a parts Purchase Order is not given a Repair Order | Unit (`test_dimension_repair`) |
+| T-38 | Create Repair Order from a submitted Repair Estimate copies valid Concern and Diagnostic rows. A blank row is skipped. A new Repair Order that names the estimate and has no valid concern rows copies them the same way | Unit (`test_estimate_concern_copy`) |
 
 ## Site rule
 

@@ -522,3 +522,13 @@ ADR-166. A registered Repair Order dimension is rechecked so Budget and the othe
 `python3 -m unittest autods.accounts.test_dimension_repair`
 
 6 tests, 0 failures.
+
+## ADR-167 Repair Estimate concern copy
+
+Recorded 28 December 2026 (Asia/Manila).
+
+ADR-167. Create Repair Order from a submitted Repair Estimate copies valid Concern and Diagnostic rows onto the new order. The converter reloads the stored estimate. A blank row is skipped. A new Repair Order that names the estimate and has no valid concern rows copies them the same way. ADR-166 is the Repair Order budget column on develop. Offline test, no site. The test reads the controllers, the form script, and the decision logs, and it imports `estimate_concern_copy`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_estimate_concern_copy`
+
+9 tests, 0 failures.
