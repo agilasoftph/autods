@@ -1,7 +1,7 @@
 ---
 name: design
-description: AutoDS product design for Vehicle Sales, Service, and Spareparts. Use proactively when the council designs a change. Read only.
-model: inherit
+description: AutoDS product design for Vehicle Sales, Service, and Spareparts. Use only when the user explicitly requests a council design round. Read only.
+model: composer-2.5[]
 readonly: true
 ---
 

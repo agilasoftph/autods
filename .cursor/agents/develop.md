@@ -1,7 +1,7 @@
 ---
 name: develop
-description: Implements an accepted AutoDS design. Use only after design, experience, and quality have run, and only when the user asked to implement.
-model: inherit
+description: Implements an accepted AutoDS design. Use only in an explicitly requested council round, after design, experience, and quality have run, and only when the user asked to implement.
+model: composer-2.5[]
 readonly: false
 ---
 
