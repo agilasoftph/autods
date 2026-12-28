@@ -691,9 +691,7 @@ class RepairEstimate(Document):
 		"""Copy valid estimate concern and diagnostic rows onto the Repair Order."""
 		for data in copied_concern_rows(self.concerns):
 			if not (data.get("description") or "").strip() and data.get("concern"):
-				data["description"] = frappe.db.get_value(
-					"Repair Concern", data["concern"], "description"
-				)
+				data["description"] = frappe.db.get_value("Repair Concern", data["concern"], "description")
 			repair_order.append("concerns", data)
 		for data in copied_diagnostic_rows(self.diagnostics):
 			repair_order.append("diagnostics", data)
