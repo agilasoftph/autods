@@ -490,3 +490,13 @@ ADR-163. A Vehicle Sales Quote cannot name a Sold Vehicle Unit. The quote list h
 29 tests, 0 failures.
 
 `autods.test_desk_documentation` still fails on current develop as well: `repair-diagnostic.md` does not match the desk documentation renderer.
+
+## ADR-164 Repair Estimate status is read only
+
+Recorded 28 December 2026 (Asia/Manila).
+
+ADR-164. Repair Estimate Status is read only. Submit, Approve, and Create Repair Order set it. A save cannot change Status. ADR-163 is Vehicle Sales Quote sold unit on develop. Offline test, no site. The test reads the DocType JSON, the controller, and the decision logs. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_estimate_approval autods.service.test_repair_order_status autods.test_desk_documentation.TestDeskDocumentation.test_procedures_for_quote_estimate_parts_and_units`
+
+28 tests, 0 failures.

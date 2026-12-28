@@ -1583,3 +1583,15 @@ ADR-151 is the Vehicle Sales Quote leftover history on develop. This record is A
 A Vehicle Sales Quote that names a Vehicle Unit checks that unit's status before the quote is saved and again before the quote is submitted. A Sold unit is already sold and cannot be quoted. The desk list hides Sold units. Available, Reserved, and In Service stay quotable. A blank status is not treated as Sold. A quote with no Vehicle Unit is left as it is. Delivery still marks the unit Sold. There is no separate Delivered status. The check leaves the unit status unchanged. It does not write a company, an ownership, a status, or a cost. ADR-098 still rejects a customer-owned unit and a Dealership unit of another company.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-164 — Repair Estimate status is read only
+
+Date: 28 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-163 is the Vehicle Sales Quote sold unit on develop. This record is ADR-164. It closes GitHub issue 193. ADR-015 still decides who may set Approved: Administrator, Service Manager, or System Manager. ADR-095 still decides that a submitted estimate changes status only from Submitted to Approved, and only through `approve`.
+
+Status is read only. The Select stays Draft, Submitted, Approved, Rejected, and Converted to RO. The desk does not type Status. A new estimate starts as Draft. Submit stores Submitted. Approve stores Approved. Creating a Repair Order stores Converted to RO. A save that changes Status is rejected, including Rejected typed onto a draft. An unchanged Status still saves, including a stored Rejected draft. `status` stays the only Repair Estimate field with `allow_on_submit`, so Approve can still save that one transition.
+
+ADR-015 had left Status editable because Rejected was still a Select value. This record makes the field read only. Rejected stays on the list for stored estimates and list filters. This change does not add a Reject action.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
