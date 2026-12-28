@@ -53,9 +53,7 @@ def repair_dimension_columns(document_types=None):
 
 
 def _repair_one_dimension(document_type, fieldname, make_dimension_in_accounting_doctypes):
-	dim_name = frappe.db.get_value(
-		"Accounting Dimension", {"document_type": document_type}, "name"
-	)
+	dim_name = frappe.db.get_value("Accounting Dimension", {"document_type": document_type}, "name")
 	if not dim_name:
 		return
 	try:

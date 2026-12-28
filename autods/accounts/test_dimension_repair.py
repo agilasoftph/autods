@@ -14,9 +14,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 REPAIR_PY = REPO / "autods" / "accounts" / "dimension_repair.py"
 ADD_RO_PY = REPO / "autods" / "patches" / "add_repair_order_accounting_dimension.py"
-REPAIR_RO_PY = (
-	REPO / "autods" / "patches" / "post_model_sync" / "repair_repair_order_accounting_dimension.py"
-)
+REPAIR_RO_PY = REPO / "autods" / "patches" / "post_model_sync" / "repair_repair_order_accounting_dimension.py"
 PATCHES_TXT = REPO / "autods" / "patches.txt"
 HOOKS_PY = REPO / "autods" / "hooks.py"
 DECISION_LOGS = (
@@ -40,9 +38,7 @@ class TestDimensionRepairSources(unittest.TestCase):
 	def test_repair_patch_runs_after_the_repair_order_dimension_exists(self):
 		patches = PATCHES_TXT.read_text(encoding="utf-8")
 		add_at = patches.index("autods.patches.add_repair_order_accounting_dimension")
-		repair_at = patches.index(
-			"autods.patches.post_model_sync.repair_repair_order_accounting_dimension"
-		)
+		repair_at = patches.index("autods.patches.post_model_sync.repair_repair_order_accounting_dimension")
 		self.assertLess(add_at, repair_at)
 		self.assertTrue(REPAIR_RO_PY.exists())
 		repair_source = REPAIR_RO_PY.read_text(encoding="utf-8")
@@ -51,7 +47,10 @@ class TestDimensionRepairSources(unittest.TestCase):
 	def test_existing_repair_order_dimension_is_not_skipped(self):
 		source = ADD_RO_PY.read_text(encoding="utf-8")
 		self.assertIn("repair_dimension_columns", source)
-		self.assertNotIn("if frappe.db.exists(\"Accounting Dimension\", {\"document_type\": \"Repair Order\"}):\n\t\treturn", source)
+		self.assertNotIn(
+			'if frappe.db.exists("Accounting Dimension", {"document_type": "Repair Order"}):\n\t\treturn',
+			source,
+		)
 
 	def test_install_and_migrate_recheck_both_dimensions(self):
 		hooks = HOOKS_PY.read_text(encoding="utf-8")
