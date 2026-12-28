@@ -521,7 +521,9 @@ def select_body(meta, field) -> str:
 		return "It is Draft, then Submitted."
 	sentence = f"It is {join_names(choices)}."
 	if meta.get("name") == "Repair Estimate" and field.get("fieldname") == "status":
-		sentence += " Approved comes from the Approve button."
+		sentence += (
+			" Submit, Approve, and Create Repair Order set it. Approved comes from the Approve button."
+		)
 	return sentence
 
 

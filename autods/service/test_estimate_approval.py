@@ -1,11 +1,12 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Approved is set only by RepairEstimate.approve. The status Select cannot set it.
+"""Repair Estimate status is read only. Workflow actions set it.
 
-A submitted estimate may change status only from Submitted to Approved, and only
-through that method. Status is the only allow_on_submit field, so charge edits
-stay under Frappe's submitted-document check. docstatus stays 1.
+Approved is set only by RepairEstimate.approve. A submitted estimate may change
+status only from Submitted to Approved, and only through that method. A draft
+save cannot change status. Status is the only allow_on_submit field, so charge
+edits stay under Frappe's submitted-document check. docstatus stays 1.
 """
 
 import json
@@ -161,6 +162,8 @@ class TestEstimateApproval(unittest.TestCase):
 		meta = json.loads(_ESTIMATE_JSON.read_text())
 		status = next(field for field in meta["fields"] if field["fieldname"] == "status")
 		self.assertEqual(status["options"], "Draft\nSubmitted\nApproved\nRejected\nConverted to RO")
+		self.assertEqual(status.get("read_only"), 1)
+		self.assertEqual(status.get("default"), "Draft")
 
 	def test_editing_the_select_does_not_approve(self):
 		import frappe
@@ -177,8 +180,46 @@ class TestEstimateApproval(unittest.TestCase):
 		with patch.object(frappe.db, "get_value", return_value="Approved"):
 			RepairEstimate._reject_manual_approval(_estimate(status="Approved"))
 
-	def test_a_draft_may_still_be_saved_as_rejected(self):
-		RepairEstimate._reject_manual_approval(_estimate(status="Rejected", docstatus=0))
+	def test_a_draft_cannot_be_saved_as_rejected(self):
+		import frappe
+
+		doc = _estimate(status="Rejected", docstatus=0)
+		with patch.object(frappe.db, "get_value", return_value="Draft"):
+			with self.assertRaises(frappe.PermissionError) as raised:
+				RepairEstimate._reject_manual_approval(doc)
+		self.assertIn("workflow actions", str(raised.exception))
+
+	def test_a_draft_cannot_be_saved_as_submitted(self):
+		import frappe
+
+		doc = _estimate(status="Submitted", docstatus=0)
+		with patch.object(frappe.db, "get_value", return_value="Draft"):
+			with self.assertRaises(frappe.PermissionError) as raised:
+				RepairEstimate._reject_manual_approval(doc)
+		self.assertIn("workflow actions", str(raised.exception))
+
+	def test_a_draft_save_keeps_draft(self):
+		import frappe
+
+		doc = _estimate(status="Draft", docstatus=0)
+		with patch.object(frappe.db, "get_value", return_value="Draft"):
+			RepairEstimate._reject_manual_approval(doc)
+
+	def test_a_new_draft_cannot_start_as_submitted(self):
+		import frappe
+
+		doc = _estimate(status="Submitted", docstatus=0)
+		doc.is_new = lambda: True
+		with self.assertRaises(frappe.PermissionError) as raised:
+			RepairEstimate._reject_manual_approval(doc)
+		self.assertIn("workflow actions", str(raised.exception))
+
+	def test_a_stored_rejected_draft_can_still_be_saved(self):
+		import frappe
+
+		doc = _estimate(status="Rejected", docstatus=0)
+		with patch.object(frappe.db, "get_value", return_value="Rejected"):
+			RepairEstimate._reject_manual_approval(doc)
 
 	def test_status_is_the_only_field_allowed_on_submit(self):
 		meta = json.loads(_ESTIMATE_JSON.read_text())
@@ -243,6 +284,20 @@ class TestEstimateApproval(unittest.TestCase):
 			patch.object(frappe, "get_roles", lambda user=None: ["Service Manager"]),
 		):
 			self.assertTrue(user_can_approve_estimate())
+
+	def test_adr_164_records_the_read_only_status(self):
+		from pathlib import Path
+
+		root = Path(__file__).resolve().parents[2]
+		for path in (
+			root / "docs" / "autods" / "DECISION_LOG.md",
+			root / "docs" / "project" / "DECISION_LOG.md",
+		):
+			text = path.read_text(encoding="utf-8")
+			self.assertLess(text.index("## ADR-163"), text.index("## ADR-164"))
+			self.assertIn("## ADR-164 — Repair Estimate status is read only", text)
+			self.assertIn("GitHub issue 193", text)
+			self.assertIn("Status is read only", text)
 
 	def test_approve_method_is_not_rejected_as_a_select_edit(self):
 		import frappe

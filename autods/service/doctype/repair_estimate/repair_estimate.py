@@ -305,20 +305,23 @@ class RepairEstimate(Document):
 		self._reject_submitted_status_change()
 
 	def _reject_manual_approval(self):
-		"""Approved comes from approve(), not from the status Select."""
+		"""Status comes from workflow actions, not from the status Select."""
 		if cint(self.docstatus) == 1:
 			self._reject_submitted_status_change()
 			return
-		if self.status != "Approved":
-			return
-		if self.flags.get("via_approve_method"):
-			return
+		incoming = self.status or "Draft"
+		previous = "Draft"
 		if self.name and not self.is_new():
-			previous = frappe.db.get_value("Repair Estimate", self.name, "status")
-			if previous == "Approved":
-				return
+			previous = frappe.db.get_value("Repair Estimate", self.name, "status") or "Draft"
+		if incoming == previous:
+			return
+		if incoming == "Approved":
+			frappe.throw(
+				_("Approved is set only by Approve Estimate."),
+				frappe.PermissionError,
+			)
 		frappe.throw(
-			_("Approved is set only by Approve Estimate."),
+			_("Status changes only through workflow actions."),
 			frappe.PermissionError,
 		)
 

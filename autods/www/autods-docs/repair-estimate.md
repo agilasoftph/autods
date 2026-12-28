@@ -68,7 +68,7 @@ Engine Number is read only. It is filled on this form.
 
 Chassis Number is read only. It is filled on this form.
 
-Status is Draft, Submitted, Approved, Rejected, and Converted to RO. Approved comes from the Approve button.
+Status is read only. It is Draft, Submitted, Approved, Rejected, and Converted to RO. Submit, Approve, and Create Repair Order set it. Approved comes from the Approve button.
 
 Expected Completion Date. Shop local time (system timezone).
 

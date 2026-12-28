@@ -1,7 +1,7 @@
 # Copyright (c) 2026, Agilasoft Technologies Inc. and contributors
 # For license information, please see license.txt
 
-"""Inspected By follows ADR-164.
+"""Inspected By follows ADR-165.
 
 This file reads the Service Inspection, Repair Estimate, and Repair Order
 controllers and imports ``inspected_by_rules``, which does not import Frappe.
@@ -120,11 +120,11 @@ class TestInspectedByControllers(unittest.TestCase):
 		self.assertIn("map_user_to_employee", SYNC_PY.read_text(encoding="utf-8"))
 		self.assertNotIn("inspected_by_rules", HOOKS_PY.read_text(encoding="utf-8"))
 
-	def test_adr_164_follows_the_sold_quote_check(self):
+	def test_adr_165_follows_the_read_only_status(self):
 		for path in DECISION_LOGS:
 			text = path.read_text(encoding="utf-8")
-			self.assertLess(text.index("## ADR-163"), text.index("## ADR-164"))
-			self.assertIn("## ADR-164 — Inspected By stores Employee", text)
+			self.assertLess(text.index("## ADR-164"), text.index("## ADR-165"))
+			self.assertIn("## ADR-165 — Inspected By stores Employee", text)
 			self.assertIn("login user is mapped to that Employee", text)
 
 

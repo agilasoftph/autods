@@ -1584,11 +1584,23 @@ A Vehicle Sales Quote that names a Vehicle Unit checks that unit's status before
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
 
-## ADR-164 — Inspected By stores Employee
+## ADR-164 — Repair Estimate status is read only
 
 Date: 28 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
 
-ADR-163 is the Vehicle Sales Quote sold unit on develop. This record is ADR-164. It closes GitHub issue 207.
+ADR-163 is the Vehicle Sales Quote sold unit on develop. This record is ADR-164. It closes GitHub issue 193. ADR-015 still decides who may set Approved: Administrator, Service Manager, or System Manager. ADR-095 still decides that a submitted estimate changes status only from Submitted to Approved, and only through `approve`.
+
+Status is read only. The Select stays Draft, Submitted, Approved, Rejected, and Converted to RO. The desk does not type Status. A new estimate starts as Draft. Submit stores Submitted. Approve stores Approved. Creating a Repair Order stores Converted to RO. A save that changes Status is rejected, including Rejected typed onto a draft. An unchanged Status still saves, including a stored Rejected draft. `status` stays the only Repair Estimate field with `allow_on_submit`, so Approve can still save that one transition.
+
+ADR-015 had left Status editable because Rejected was still a Select value. This record makes the field read only. Rejected stays on the list for stored estimates and list filters. This change does not add a Reject action.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-165 — Inspected By stores Employee
+
+Date: 28 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-164 is Repair Estimate status is read only on develop. This record is ADR-165. It closes GitHub issue 207.
 
 Inspected By on Service Inspection, Repair Estimate Service Inspection, and Repair Order Service Inspection stays a Link to Employee. A blank Service Inspection uses the current user's Employee. A login user is mapped to that Employee. A login with no Employee is not stored. Repair Estimate and Repair Order map Inspected By before the Employee link check, and they also map the linked Service Inspection so fetch_from does not copy a login back onto the row. A migrate patch rewrites stored login values. The field is not changed back to User.
 

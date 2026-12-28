@@ -573,7 +573,8 @@
    "in_standard_filter": 1,
    "label": "Status",
    "no_copy": 1,
-   "options": "Draft\nSubmitted\nApproved\nRejected\nConverted to RO"
+   "options": "Draft\nSubmitted\nApproved\nRejected\nConverted to RO",
+   "read_only": 1
   },
   {
    "description": "Shop local time (system timezone)",
@@ -974,7 +975,7 @@
    "table_fieldname": "quality_inspections"
   }
  ],
- "modified": "2026-12-18 13:30:00.000000",
+ "modified": "2026-12-28 01:30:00.000000",
  "modified_by": "ejay.sambrano@agilasoft.com",
  "module": "Service",
  "name": "Repair Estimate",
