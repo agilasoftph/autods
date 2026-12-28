@@ -9,6 +9,7 @@
   "brand",
   "site_identifier",
   "dealer_code",
+  "integration_enabled",
   "auto_sync",
   "connections"
  ],
@@ -32,6 +33,13 @@
    "fieldname": "dealer_code",
    "fieldtype": "Data",
    "label": "Dealer Code"
+  },
+  {
+   "default": "0",
+   "description": "When checked, this site participates in a Principal network. Site Identifier and Dealer Code are then required. Pull export still works while Auto Sync is off.",
+   "fieldname": "integration_enabled",
+   "fieldtype": "Check",
+   "label": "Principal Integration Enabled"
   },
   {
    "default": "0",

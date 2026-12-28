@@ -35,3 +35,4 @@ autods.patches.post_model_sync.remove_spareparts_request_doctype
 autods.patches.post_model_sync.clear_orphaned_vehicle_sales_quote_history
 autods.patches.post_model_sync.map_inspected_by_to_employee
 autods.patches.post_model_sync.link_estimate_service_inspections
+autods.patches.post_model_sync.enable_principal_integration

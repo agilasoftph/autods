@@ -342,6 +342,39 @@ class TestSyncWorkflow(unittest.TestCase):
 			sync_allowed(auto_sync=1, last_connect_ok=0)
 		self.assertTrue(sync_allowed(auto_sync=1, last_connect_ok=1))
 
+	def test_pull_export_does_not_require_auto_sync(self):
+		export_code = (MODULE / "principal_export.py").read_text(encoding="utf-8")
+		get_export = export_code.split("def get_export()")[1].split("def get_export_diagnostics")[0]
+		self.assertNotIn("auto_sync", get_export)
+		self.assertIn("allow_empty=True", export_code)
+		self.assertIn("docstatus", export_code)
+
+	def test_repeat_export_contract_stays_idempotent_in_payload_shape(self):
+		delivery = delivery_row(
+			name="VDN-001",
+			docstatus=1,
+			posting_date="2026-02-01",
+			chassis_number="CHS123",
+			vehicle_unit="CHS123",
+			make="TOY",
+		)
+		first = export_payload(
+			site_identifier="north.dealer.example",
+			dealer="D-001",
+			deliveries=[delivery],
+			claims=[],
+			allow_empty=True,
+		)
+		second = export_payload(
+			site_identifier="north.dealer.example",
+			dealer="D-001",
+			deliveries=[delivery],
+			claims=[],
+			allow_empty=True,
+		)
+		self.assertEqual(first, second)
+		self.assertEqual(set(first), {"site_identifier", "dealer", "deliveries", "claims"})
+
 
 if __name__ == "__main__":
 	unittest.main()

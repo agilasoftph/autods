@@ -134,7 +134,9 @@ class TestPrincipalSyncRules(unittest.TestCase):
 		self.assertIn("does not map", str(advisory_stop.exception))
 		with self.assertRaises(PrincipalSyncError) as coverage_stop:
 			stop_missing_remote_document("coverage")
-		self.assertEqual(str(coverage_stop.exception), "The Principal app has no Principal Coverage Rule document.")
+		self.assertEqual(
+			str(coverage_stop.exception), "The Principal app has no Principal Coverage Rule document."
+		)
 		with self.assertRaises(PrincipalSyncError) as model_stop:
 			stop_missing_remote_document("model")
 		self.assertEqual(str(model_stop.exception), "The Principal app has no Vehicle Model document.")
@@ -196,8 +198,11 @@ class TestPrincipalSyncDocuments(unittest.TestCase):
 		self.assertIn("autods_recall_blank_company", repair)
 		sync = (MODULE / "principal_sync.py").read_text(encoding="utf-8")
 		export = (MODULE / "principal_export.py").read_text(encoding="utf-8")
-		self.assertIn('["code", "chassis_number", "make", "company"]', export)
+		self.assertIn('["code", "chassis_number", "make", "company", "vehicle_delivery_note"]', export)
+		self.assertIn("get_export_diagnostics", export)
+		self.assertIn("resolve_claim_vehicle", export)
 		self.assertIn("notify_principal", sync)
+		self.assertIn("require_dealer_identity", sync)
 		self.assertIn("PRINCIPAL_MAKE_DOCTYPE", sync)
 		self.assertIn("Read Principal Make.", sync)
 		self.assertNotIn('"Vehicle Make"', sync)

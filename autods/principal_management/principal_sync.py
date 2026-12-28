@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import frappe
 
+from autods.principal_management.principal_export_rules import require_dealer_identity
 from autods.principal_management.principal_remote import (
 	list_remote,
 	logged_user,
@@ -88,6 +89,16 @@ def connect(connection_name):
 			break
 	if not target:
 		frappe.throw("Principal Connection was not found.")
+	try:
+		require_dealer_identity(
+			site_identifier=settings.site_identifier,
+			dealer_code=settings.dealer_code,
+			integration_enabled=settings.integration_enabled,
+			connections=settings.connections,
+			auto_sync=settings.auto_sync,
+		)
+	except PrincipalSyncError as exc:
+		frappe.throw(str(exc))
 	payload = {
 		"company": target.company,
 		"remote_company": target.remote_company,
@@ -140,8 +151,17 @@ def connect(connection_name):
 
 def _claim_connection(claim):
 	repair_company = frappe.db.get_value("Repair Order", claim.repair_order, "company")
-	vehicle_make = frappe.db.get_value("Vehicle Unit", claim.vehicle_unit, "make")
-	vehicle_company = frappe.db.get_value("Vehicle Unit", claim.vehicle_unit, "company")
+	vehicle_unit = claim.vehicle_unit
+	if not vehicle_unit and claim.repair_order:
+		vehicle_unit = frappe.db.get_value("Repair Order", claim.repair_order, "vehicle_unit")
+	vehicle_make = frappe.db.get_value("Vehicle Unit", vehicle_unit, "make") if vehicle_unit else ""
+	vehicle_company = frappe.db.get_value("Vehicle Unit", vehicle_unit, "company") if vehicle_unit else ""
+	if not vehicle_make and vehicle_unit:
+		delivery_note = frappe.db.get_value("Vehicle Unit", vehicle_unit, "vehicle_delivery_note")
+		if delivery_note:
+			delivery_unit = frappe.db.get_value("Vehicle Delivery Note", delivery_note, "vehicle_unit")
+			if delivery_unit == vehicle_unit:
+				vehicle_make = frappe.db.get_value("Vehicle Delivery Note", delivery_note, "make")
 	return match_claim_connection(
 		repair_order=claim.repair_order,
 		repair_company=repair_company,

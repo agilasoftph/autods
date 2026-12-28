@@ -30,6 +30,8 @@ Site Identifier. The dealer site name stored on the principal Network Dealer.
 
 Dealer Code. The Network Dealer code on the principal site.
 
+Principal Integration Enabled. When checked, this site participates in a Principal network. Site Identifier and Dealer Code are then required. Pull export still works while Auto Sync is off.
+
 Auto Sync. When checked, and Connect has succeeded, the dealer site syncs with the principal.
 
 Connections names [Principal Connection](/autods-docs/principal-connection).
