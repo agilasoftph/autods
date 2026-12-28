@@ -77,6 +77,7 @@ These are not written as tests in this pull request.
 | T-34 | One Service Appointment keeps one Repair Order. An estimate that creates the order writes it onto the appointment. The appointment refuses a second order when the estimate or an existing order already names that visit | Unit (`test_appointment_repair_order`) |
 | T-35 | A Vehicle Sales Quote cannot name a Sold Vehicle Unit. The quote list hides Sold units. Available, Reserved, and In Service stay quotable. A blank unit stays allowed | Unit (`test_vehicle_sales_quote_sold`) |
 | T-36 | Inspected By stores an Employee. A login user is mapped to that Employee. A Repair Estimate can add a Service Inspection whose Inspected By is a login and save | Unit (`test_inspected_by`) |
+| T-37 | A registered Repair Order dimension gets its `repair_order` column on Budget and the other accounting DocTypes. Install and migrate recheck Vehicle Unit and Repair Order. The budget check stays, and a parts Purchase Order is not given a Repair Order | Unit (`test_dimension_repair`) |
 
 ## Site rule
 

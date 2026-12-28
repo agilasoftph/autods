@@ -67,7 +67,7 @@ Tax rows on the quote, order, and repair use ERPNext’s Sales Taxes and Charges
 
 ## Dimensions
 
-Registered patches add accounting dimensions Vehicle Unit and Repair Order. `apply_repair_order_dimensions` is called from the Stock Entry override when the fields exist. Reports can then slice ERPNext ledgers by unit or repair order. The dimension is a tag on the ERPNext row.
+Registered patches add accounting dimensions Vehicle Unit and Repair Order. After those dimensions exist, migrate rechecks that each accounting DocType, including Budget, has the matching column. `apply_repair_order_dimensions` is called from the Stock Entry override when the fields exist. Reports can then slice ERPNext ledgers by unit or repair order. The dimension is a tag on the ERPNext row.
 
 ## Integration map
 

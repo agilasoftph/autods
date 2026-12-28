@@ -1762,3 +1762,15 @@ ADR-164 is Repair Estimate status is read only on develop. This record is ADR-16
 Inspected By on Service Inspection, Repair Estimate Service Inspection, and Repair Order Service Inspection stays a Link to Employee. A blank Service Inspection uses the current user's Employee. A login user is mapped to that Employee. A login with no Employee is not stored. Repair Estimate and Repair Order map Inspected By before the Employee link check, and they also map the linked Service Inspection so fetch_from does not copy a login back onto the row. A migrate patch rewrites stored login values. The field is not changed back to User.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-166 — Repair Order budget column
+
+Date: 28 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-165 is Inspected By stores Employee on develop. This record is ADR-166. It closes GitHub issue 125.
+
+A Purchase Order submit runs the ERPNext budget check. That check selects every accounting dimension column, including `repair_order`. The Repair Order dimension can already exist while Budget has no `repair_order` column. Submit then fails with Unknown column 'repair_order', and the order stays Draft. A regular parts order does not need a Repair Order value. The column still has to exist.
+
+Migrate creates the Repair Order dimension when it is missing, then re-runs the ERPNext dimension installer for that dimension. The installer adds a missing Budget field. When the field is already on the DocType and the database column is missing, migrate adds the column. Install and every later migrate recheck both Vehicle Unit and Repair Order the same way. This change does not skip the budget check. It does not remove the Repair Order dimension. It does not write a Repair Order onto a parts Purchase Order. It does not post money.
+
+No new DocType. No second ledger. `hooks.py` adds the install and migrate recheck. Frappe and ERPNext core are not changed.
