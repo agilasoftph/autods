@@ -79,6 +79,7 @@ These are not written as tests in this pull request.
 | T-36 | Inspected By stores an Employee. A login user is mapped to that Employee. A Repair Estimate can add a Service Inspection whose Inspected By is a login and save | Unit (`test_inspected_by`) |
 | T-37 | A registered Repair Order dimension gets its `repair_order` column on Budget and the other accounting DocTypes. Install and migrate recheck Vehicle Unit and Repair Order. The budget check stays, and a parts Purchase Order is not given a Repair Order | Unit (`test_dimension_repair`) |
 | T-38 | Create Repair Order from a submitted Repair Estimate copies valid Concern and Diagnostic rows. A blank row is skipped. A new Repair Order that names the estimate and has no valid concern rows copies them the same way | Unit (`test_estimate_concern_copy`) |
+| T-39 | Create Repair Order from a submitted Repair Estimate copies the Service Inspection rows and sets Repair Order on each linked Service Inspection that is blank or already names this order. A Service Inspection named on a different Repair Order stays. The Repair Order Inspection picker can then find that inspection | Unit (`test_estimate_inspection_link`) |
 
 ## Site rule
 
