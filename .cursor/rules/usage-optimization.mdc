@@ -1,0 +1,18 @@
+---
+description: Lean agent activation and usage optimization for AutoDS.
+alwaysApply: true
+---
+
+# Usage optimization
+
+- The Chair works alone whenever practical. Never launch specialists for simple tasks; launch only specialists directly relevant to the task.
+- Run one specialist at a time in the foreground by default. Get user approval before expensive, large-scale, or parallel agent operations.
+- Only the Chair launches agents. Specialists return their results to the Chair and never delegate.
+- Hold multi-agent discussions, debates, or council rounds only when the user explicitly requests them.
+- Use economical models by default. Switch to a more expensive model only with a stated justification.
+- Read only relevant files. Search for specific functions, classes, and references before reading entire files, and consult only the relevant sections of project documents.
+- Reuse existing analysis and test results while they remain valid. Avoid repeated repository scans.
+- Write lengthy explanations, plans, or documentation only when requested.
+- Make the smallest effective code changes and leave unrelated code as it is.
+- Run targeted tests before considering full test suites.
+- Stop once the acceptance criteria are satisfied.
