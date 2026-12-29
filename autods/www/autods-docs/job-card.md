@@ -14,7 +14,9 @@ The desk opens the Job Card list to add or update the record.
 
 ## Prerequisites
 
-No other record is required.
+Create these records first.
+
+- [Repair Order](/autods-docs/repair-order)
 
 ## How to create Job Card
 
@@ -38,7 +40,7 @@ Dashboard (dashboard_html) is shown on the form.
 
 Naming Series is JC.#########.
 
-Repair Order names [Repair Order](/autods-docs/repair-order).
+Repair Order is required. It names [Repair Order](/autods-docs/repair-order).
 
 Company names Company.
 

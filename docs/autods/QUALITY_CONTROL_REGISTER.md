@@ -552,3 +552,15 @@ ADR-169. Principal Settings requires Site Identifier and Dealer Code when Princi
 `python3 -m unittest autods.principal_management.test_principal_export autods.principal_management.test_principal_sync autods.principal_management.test_integration_e2e autods.test_principal_management`
 
 51 tests, 0 failures.
+
+## ADR-170 Job Card Repair Order required
+
+Recorded 29 December 2026 (Asia/Manila).
+
+ADR-170. A Job Card must name a Repair Order. Save and Submit reject a blank Repair Order with “Repair Order is required.” A named Repair Order that does not exist is rejected. Existing submitted Job Cards are not rewritten. ADR-169 is Principal identity and claim export diagnostics on develop. Offline test, no site. The test reads the Job Card DocType, controller, and desk page, and it imports `job_card_repair_order_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_job_card_repair_order autods.service.test_job_card_order_company autods.service.test_job_card_order_unit autods.service.test_job_card_unit_company`
+
+32 tests, 0 failures.
+
+`autods.test_desk_documentation.TestDeskDocumentation.test_pages_on_disk_match_the_renderer` still fails on current develop as well: `repair-diagnostic.md` does not match the desk documentation renderer. The Job Card page matches.

@@ -81,6 +81,7 @@ These are not written as tests in this pull request.
 | T-38 | Create Repair Order from a submitted Repair Estimate copies valid Concern and Diagnostic rows. A blank row is skipped. A new Repair Order that names the estimate and has no valid concern rows copies them the same way | Unit (`test_estimate_concern_copy`) |
 | T-39 | Create Repair Order from a submitted Repair Estimate copies the Service Inspection rows and sets Repair Order on each linked Service Inspection that is blank or already names this order. A Service Inspection named on a different Repair Order stays. The Repair Order Inspection picker can then find that inspection | Unit (`test_estimate_inspection_link`) |
 | T-40 | Principal Settings requires Site Identifier and Dealer Code when Principal integration is active. A submitted Warranty Claim with a resolved make and Failure Date is exportable. A blank Failure Date or unresolved make is skipped with a diagnostic reason. Pull export does not require Auto Sync | Unit (`test_principal_export`, `test_integration_e2e`) |
+| T-41 | A Job Card cannot be saved or submitted without a Repair Order. A blank Repair Order is rejected with “Repair Order is required.” A named Repair Order that does not exist is rejected. A Job Card that names an existing Repair Order stays | Unit (`test_job_card_repair_order`) |
 
 ## Site rule
 

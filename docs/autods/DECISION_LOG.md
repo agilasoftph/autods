@@ -1651,3 +1651,13 @@ Warranty Claim export still requires Failure Date, because the principal importe
 Claim make comes from the linked Vehicle Unit. A blank make may fall back to the same unit on the Repair Order or to the Vehicle Delivery Note named on that unit. Conflicting vehicle identity is rejected. Export does not invent a make and does not rewrite submitted documents.
 
 `get_export` keeps the existing payload fields. Warranty Claim stays in Service. No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-170 — Job Card Repair Order required
+
+Date: 29 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-169 is Principal identity and claim export diagnostics on develop. This record is ADR-170. It closes GitHub issue 251.
+
+A Job Card must name a Repair Order. The Repair Order field is required. Save and Submit reject a blank Repair Order with “Repair Order is required.” A named Repair Order that does not exist is rejected. The same check runs on validate and before submit. Job Cards created from a Repair Order already set that link. Existing submitted Job Cards are not rewritten. No migrate fills a blank Repair Order.
+
+No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
