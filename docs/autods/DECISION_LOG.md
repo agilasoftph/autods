@@ -1661,3 +1661,13 @@ ADR-169 is Principal identity and claim export diagnostics on develop. This reco
 A Job Card must name a Repair Order. The Repair Order field is required. Save and Submit reject a blank Repair Order with “Repair Order is required.” A named Repair Order that does not exist is rejected. The same check runs on validate and before submit. Job Cards created from a Repair Order already set that link. Existing submitted Job Cards are not rewritten. No migrate fills a blank Repair Order.
 
 No new DocType. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-171 — One Repair Order per Repair Estimate
+
+Date: 29 December 2026 (Asia/Manila). The same section is in `docs/project/DECISION_LOG.md`.
+
+ADR-170 is the Job Card Repair Order required record on develop. ADR-162 is One Repair Order per Service Appointment. This record is ADR-171. It closes GitHub issue 253.
+
+A Repair Estimate keeps one non-cancelled Repair Order. Saving a Repair Order that names a Repair Estimate is rejected when another Repair Order that is not cancelled already names that estimate. The message is “Repair Estimate {name} is already used on Repair Order {existing}.” The same check runs before submit. Saving the same Repair Order again stays allowed. A cancelled Repair Order does not block a new one. A Repair Order with no Repair Estimate stays allowed. Create Repair Order on the estimate still refuses a second conversion when the estimate already stores a Repair Order. The appointment still keeps one Repair Order. Existing duplicate orders are not rewritten. A later save of either duplicate is rejected while both remain not cancelled. No unique database constraint is added, so a replacement can be saved after cancel.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
