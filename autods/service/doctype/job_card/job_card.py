@@ -15,6 +15,10 @@ from autods.service.job_card_order_company_rules import (
 	JobCardOrderCompanyError,
 	check_job_card_order_company,
 )
+from autods.service.job_card_repair_order_rules import (
+	JobCardRepairOrderError,
+	check_job_card_repair_order,
+)
 from autods.service.job_card_order_unit_rules import (
 	JobCardOrderUnitError,
 	check_job_card_order_unit,
@@ -43,6 +47,7 @@ class JobCard(Document):
 		self.populate_spareparts_from_charges()
 
 	def validate(self):
+		self._check_job_card_repair_order()
 		self.sync_expected_completion_from_repair_order()
 		self.calculate_total_hours()
 		self.set_work_details_total_hours()
@@ -172,10 +177,20 @@ class JobCard(Document):
 				frappe.throw(_("End Time must be greater than Start Time"))
 
 	def before_submit(self):
+		self._check_job_card_repair_order()
 		self._check_job_card_order_company()
 		self._check_job_card_order_unit()
 		self._check_job_card_unit_company()
 		self.mark_completed_for_close()
+
+	def _check_job_card_repair_order(self):
+		"""Reject a blank or missing Repair Order. Write nothing on the Job Card."""
+		name = (self.repair_order or "").strip()
+		found = bool(name) and bool(frappe.db.exists("Repair Order", name))
+		try:
+			check_job_card_repair_order(name, found)
+		except JobCardRepairOrderError as exc:
+			frappe.throw(_(str(exc)))
 
 	def on_submit(self):
 		if self.status != "Completed":
