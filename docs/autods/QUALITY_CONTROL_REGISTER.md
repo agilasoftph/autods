@@ -564,3 +564,13 @@ ADR-170. A Job Card must name a Repair Order. Save and Submit reject a blank Rep
 32 tests, 0 failures.
 
 `autods.test_desk_documentation.TestDeskDocumentation.test_pages_on_disk_match_the_renderer` still fails on current develop as well: `repair-diagnostic.md` does not match the desk documentation renderer. The Job Card page matches.
+
+## ADR-171 One Repair Order per Repair Estimate
+
+Recorded 29 December 2026 (Asia/Manila).
+
+ADR-171. Saving a Repair Order that names a Repair Estimate is rejected when another Repair Order that is not cancelled already names that estimate. The message names the existing Repair Order. The same check runs before submit. Saving the same order again stays allowed. A cancelled order does not block a new one. A Repair Order with no estimate stays allowed. Existing duplicate orders are not rewritten. ADR-170 is the Job Card Repair Order required record on develop. Offline test, no site. The test reads the Repair Order controller and imports `order_estimate_duplicate_rules`, which does not import Frappe. Bench tests were not run. The desk was not opened. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_order_estimate_duplicate autods.service.test_order_estimate_unit autods.service.test_order_estimate_company autods.service.test_appointment_repair_order`
+
+32 tests, 0 failures.

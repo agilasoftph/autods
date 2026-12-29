@@ -29,6 +29,10 @@ from autods.service.order_estimate_company_rules import (
 	OrderEstimateCompanyError,
 	check_order_estimate_company,
 )
+from autods.service.order_estimate_duplicate_rules import (
+	OrderEstimateDuplicateError,
+	check_order_estimate_duplicate,
+)
 from autods.service.order_estimate_unit_rules import (
 	OrderEstimateUnitError,
 	check_order_estimate_unit,
@@ -89,6 +93,7 @@ class RepairOrder(Document):
 		self._check_order_appointment_unit()
 		self._check_order_estimate_company()
 		self._check_order_estimate_unit()
+		self._check_order_estimate_duplicate()
 		self._check_order_unit_company()
 
 	def before_submit(self):
@@ -96,6 +101,7 @@ class RepairOrder(Document):
 		self._check_order_appointment_unit()
 		self._check_order_estimate_company()
 		self._check_order_estimate_unit()
+		self._check_order_estimate_duplicate()
 		self._check_order_unit_company()
 		require_entry_gate_pass(
 			vehicle_unit=self.vehicle_unit,
@@ -204,6 +210,23 @@ class RepairOrder(Document):
 				bool(row),
 			)
 		except OrderEstimateUnitError as exc:
+			frappe.throw(_(str(exc)))
+
+	def _check_order_estimate_duplicate(self):
+		"""Reject a Repair Estimate already named on another non-cancelled Repair Order."""
+		name = (self.repair_estimate or "").strip()
+		if not name:
+			return
+		order_names = frappe.get_all(
+			"Repair Order",
+			filters={"repair_estimate": name, "docstatus": ["<", 2]},
+			pluck="name",
+			order_by="creation asc",
+			limit_page_length=20,
+		)
+		try:
+			check_order_estimate_duplicate(name, self.name, order_names)
+		except OrderEstimateDuplicateError as exc:
 			frappe.throw(_(str(exc)))
 
 	def _check_order_unit_company(self):
