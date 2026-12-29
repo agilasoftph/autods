@@ -202,6 +202,45 @@
 		</div>`;
 	}
 
+	const CONCERN_LIST_VISIBLE_COUNT = 6;
+
+	function size_concern_stack_scroll(root) {
+		if (!root) {
+			return;
+		}
+		const stack = root.querySelector(".autods-sa-cc-stack--scroll");
+		if (!stack) {
+			return;
+		}
+		const cards = Array.from(
+			stack.querySelectorAll(":scope > .autods-sa-cc-card")
+		);
+		if (cards.length <= CONCERN_LIST_VISIBLE_COUNT) {
+			stack.style.maxHeight = "";
+			return;
+		}
+		const stackStyle = window.getComputedStyle(stack);
+		const gap =
+			parseFloat(stackStyle.rowGap || stackStyle.gap || "0") || 0;
+		let height = 0;
+		for (let i = 0; i < CONCERN_LIST_VISIBLE_COUNT; i++) {
+			const card = cards[i];
+			const summary = card.querySelector(".autods-sa-cc-summary");
+			const cardStyle = window.getComputedStyle(card);
+			const border =
+				(parseFloat(cardStyle.borderTopWidth) || 0) +
+				(parseFloat(cardStyle.borderBottomWidth) || 0);
+			height +=
+				(summary ? summary.offsetHeight : card.offsetHeight) + border;
+			if (i < CONCERN_LIST_VISIBLE_COUNT - 1) {
+				height += gap;
+			}
+		}
+		if (height > 0) {
+			stack.style.maxHeight = `${Math.ceil(height)}px`;
+		}
+	}
+
 	function render_estimate_concerns_cards(
 		concerns,
 		diagnostics,
@@ -332,8 +371,17 @@
 				</details>`;
 			})
 			.join("");
+		const scrollable = concerns.length > CONCERN_LIST_VISIBLE_COUNT;
+		const stackClass = scrollable
+			? "autods-sa-cc-stack autods-sa-cc-stack--scroll"
+			: "autods-sa-cc-stack";
+		const stackAttrs = scrollable
+			? ` tabindex="0" role="region" aria-label="${esc(
+					__("Concerns and Causes")
+			  )}"`
+			: "";
 		return `<div class="autods-sa-cc-wrap">
-			<div class="autods-sa-cc-stack">${cards}</div>
+			<div class="${stackClass}"${stackAttrs}>${cards}</div>
 			<p class="autods-sa-cc-actions">
 				<button type="button" class="autods-sa-insp-edit-btn" data-autods-focus-field="concerns">${esc(
 					__("Edit concerns & diagnostics")
@@ -1667,6 +1715,12 @@
 				}
 				frm.scroll_to_field(fieldname, true);
 			});
+		size_concern_stack_scroll($root.get(0));
+		$(window)
+			.off("resize.autodsSaConcerns")
+			.on("resize.autodsSaConcerns", function () {
+				size_concern_stack_scroll($root.get(0));
+			});
 	}
 
 	async function render_dashboard(frm) {
@@ -2727,6 +2781,16 @@
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
+}
+.autods-sa-cc-stack--scroll {
+	max-height: 42rem;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding-right: 0.35rem;
+	scrollbar-gutter: stable;
+}
+.autods-sa-cc-stack--scroll > .autods-sa-cc-card {
+	flex-shrink: 0;
 }
 .autods-sa-cc-card {
 	background: #fff;
