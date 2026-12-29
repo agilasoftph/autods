@@ -53,7 +53,7 @@ These are the values referenced inside the injected `<style>` blocks:
 
 Rough DOM / region model (class names):
 
-1. **Root** `.autods-sa` — max-width `1100px`, centered (`margin: 0 auto 2.5rem`), `border-radius: 12px`, `overflow: hidden`, `background: BG_MUTED`
+1. **Root** `.autods-sa` — width `100%`, max-width `min(1100px, 100%)`, centered (`margin: 0 auto 2.5rem`), `border-radius: 12px`, `overflow: hidden`, `container-type: inline-size`, `background: BG_MUTED`
 2. **Top** `.autods-sa-top` — white background, padding `1.35rem 1.5rem 0`
 3. **Head row** `.autods-sa-head` — flex, `align-items: flex-end`, `gap: 1.5rem`, wrap; contains vehicle photo, title block, optional gauge
 4. **Tabs** `.autods-sa-tabs` — flex wrap, bottom border `#dee2e6`, negative horizontal margin to align with top padding
@@ -68,9 +68,12 @@ Rough DOM / region model (class names):
 
 | Breakpoint | Behavior |
 |------------|----------|
-| `max-width: 640px` | Meta grid (header two‑column) collapses to one column |
-| `max-width: 720px` | Job card panels (`.autods-sa-jc-panel`) stack column; mechanic column full width cap |
-| `max-width: 900px` | Job card head row grid becomes two columns; third cell spans full width |
+| `max-width: 640px` (viewport or `.autods-sa` container) | Meta grid (header two‑column) collapses to one column |
+| `max-width: 720px` (viewport or `.autods-sa` container) | Job card panels (`.autods-sa-jc-panel`) stack column; mechanic column full width cap |
+| `max-width: 900px` (viewport or `.autods-sa` container) | Job card head row grid becomes two columns; third cell spans full width |
+| container `max-width: 520px` | Job card head row grid becomes one column |
+
+Repair Estimate, Repair Order, and Service Appointment also mark the form with `.autods-service-dash-form` so the desk tab strip can wrap inside a narrow form.
 
 ---
 

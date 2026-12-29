@@ -2069,9 +2069,13 @@
 	background: ${BG_MUTED};
 	border-radius: 12px;
 	overflow: hidden;
-	max-width: 1100px;
+	width: 100%;
+	max-width: min(1100px, 100%);
+	min-width: 0;
 	margin: 0 auto 2.5rem;
 	box-sizing: border-box;
+	container-type: inline-size;
+	container-name: autods-sa;
 }
 .autods-sa * { box-sizing: border-box; }
 .autods-sa-top {
@@ -2090,10 +2094,14 @@
 .autods-sa-body {
 	padding: 1rem 1.5rem 1.5rem;
 	background: ${BG_MUTED};
+	min-width: 0;
+	max-width: 100%;
 }
 .autods-sa-photo {
-	flex-shrink: 0;
-	width: min(220px, 38vw);
+	flex-shrink: 1;
+	width: min(220px, 42%);
+	max-width: 100%;
+	min-width: 0;
 	min-height: 100px;
 	max-height: 140px;
 	display: flex;
@@ -2126,8 +2134,8 @@
 	border-radius: 0;
 }
 .autods-sa-title-block {
-	flex: 1;
-	min-width: 200px;
+	flex: 1 1 180px;
+	min-width: 0;
 	align-self: center;
 	padding-bottom: 0.5rem;
 }
@@ -2152,6 +2160,11 @@
 	align-items: start;
 }
 @media (max-width: 640px) {
+	.autods-sa-meta-grid {
+		grid-template-columns: 1fr;
+	}
+}
+@container autods-sa (max-width: 640px) {
 	.autods-sa-meta-grid {
 		grid-template-columns: 1fr;
 	}
@@ -2242,6 +2255,8 @@
 	margin: 0 -1.5rem;
 	padding: 0.35rem 1.5rem 0;
 	background: ${HEADER_BG};
+	max-width: calc(100% + 3rem);
+	min-width: 0;
 }
 .autods-sa-tab {
 	background: none;
@@ -2292,6 +2307,8 @@
 	border-radius: 10px;
 	padding: 1.25rem;
 	box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+	min-width: 0;
+	max-width: 100%;
 }
 .autods-sa-panel { display: none; }
 .autods-sa-panel--active { display: block; }
@@ -2303,6 +2320,7 @@
 .autods-sa-jc-panel {
 	display: flex;
 	flex-direction: row;
+	flex-wrap: wrap;
 	align-items: stretch;
 	gap: 1.35rem;
 	background: #fff;
@@ -2311,6 +2329,8 @@
 	padding: 1.25rem 1.4rem;
 	margin-bottom: 1rem;
 	box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+	min-width: 0;
+	max-width: 100%;
 }
 .autods-sa-jc-panel:last-child { margin-bottom: 0; }
 .autods-sa-jc-panel--current {
@@ -2320,6 +2340,11 @@
 @media (max-width: 720px) {
 	.autods-sa-jc-panel { flex-direction: column; align-items: center; }
 	.autods-sa-jc-mechanic { width: 100% !important; max-width: 220px; }
+}
+@container autods-sa (max-width: 720px) {
+	.autods-sa-jc-panel { flex-direction: column; align-items: center; }
+	.autods-sa-jc-mechanic { width: 100% !important; max-width: 220px; }
+	.autods-sa-meta-grid { grid-template-columns: 1fr; }
 }
 .autods-sa-jc-mechanic {
 	width: 132px;
@@ -2401,8 +2426,9 @@
 	line-height: 1.3;
 }
 .autods-sa-jc-main {
-	flex: 1;
+	flex: 1 1 240px;
 	min-width: 0;
+	max-width: 100%;
 }
 .autods-sa-jc-headrow {
 	display: grid;
@@ -2417,6 +2443,18 @@
 		grid-template-columns: 1fr 1fr;
 	}
 	.autods-sa-jc-headcell:nth-child(3) { grid-column: 1 / -1; }
+}
+@container autods-sa (max-width: 900px) {
+	.autods-sa-jc-headrow {
+		grid-template-columns: 1fr 1fr;
+	}
+	.autods-sa-jc-headcell:nth-child(3) { grid-column: 1 / -1; }
+}
+@container autods-sa (max-width: 520px) {
+	.autods-sa-jc-headrow {
+		grid-template-columns: 1fr;
+	}
+	.autods-sa-jc-headcell:nth-child(3) { grid-column: auto; }
 }
 .autods-sa-jc-hl {
 	display: block;
@@ -2433,6 +2471,8 @@
 	font-weight: 600;
 	color: #333333;
 	line-height: 1.35;
+	overflow-wrap: anywhere;
+	word-break: break-word;
 }
 .autods-sa-jc-menu {
 	flex-shrink: 0;
@@ -2470,6 +2510,8 @@
 	color: #3d5a6c;
 	line-height: 1.3;
 	margin-bottom: 0.35rem;
+	overflow-wrap: anywhere;
+	word-break: break-word;
 }
 .autods-sa-jc-service-more {
 	font-size: 0.8rem;
@@ -3005,10 +3047,51 @@
 	frappe.provide("autods.dashboard");
 	autods.dashboard._debouncers = {};
 
+	function ensure_service_dash_form_reflow(frm) {
+		if (!frm) return;
+		const wrapper = frm.$wrapper && frm.$wrapper[0] ? frm.$wrapper[0] : frm.wrapper;
+		if (wrapper && wrapper.classList) {
+			wrapper.classList.add("autods-service-dash-form");
+		}
+		if (document.getElementById("autods-service-dash-form-reflow")) {
+			return;
+		}
+		const style = document.createElement("style");
+		style.id = "autods-service-dash-form-reflow";
+		style.textContent = `
+.autods-service-dash-form .form-layout,
+.autods-service-dash-form .form-page,
+.autods-service-dash-form .std-form-layout,
+.autods-service-dash-form .form-tabs-list,
+.autods-service-dash-form .form-tab-content,
+.autods-service-dash-form [data-fieldname="dashboard_html"],
+.autods-service-dash-form .frappe-control[data-fieldname="dashboard_html"] {
+	min-width: 0;
+	max-width: 100%;
+}
+.autods-service-dash-form .form-tabs-list {
+	overflow: visible;
+}
+.autods-service-dash-form .form-tabs {
+	display: flex;
+	flex-wrap: wrap !important;
+	overflow: visible !important;
+	max-width: 100%;
+	min-width: 0;
+	row-gap: 0.15rem;
+}
+.autods-service-dash-form .form-tabs .nav-item {
+	flex: 0 0 auto;
+}
+`;
+		document.head.appendChild(style);
+	}
+
 	function schedule_dashboard_render(frm) {
 		if (!frm || !frm.fields_dict || !frm.fields_dict.dashboard_html) {
 			return;
 		}
+		ensure_service_dash_form_reflow(frm);
 		const key = (frm.doctype || "") + ":" + (frm.docname || "new");
 		if (!autods.dashboard._debouncers[key]) {
 			autods.dashboard._debouncers[key] = frappe.utils.debounce(function (f) {
