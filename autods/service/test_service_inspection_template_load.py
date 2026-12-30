@@ -104,7 +104,7 @@ class TestServiceInspectionTemplateLoadController(unittest.TestCase):
 	def test_controller_saves_loaded_rows_with_write_permission(self):
 		source = SI_PY.read_text(encoding="utf-8")
 		method = _method(source, "load_from_template")
-		self.assertIn("check_permission(\"write\")", method)
+		self.assertIn('check_permission("write")', method)
 		self.assertIn("check_template_load", method)
 		self.assertIn("self.save()", method)
 		self.assertIn('"result": "Pending"', method)
@@ -114,7 +114,7 @@ class TestServiceInspectionTemplateLoadController(unittest.TestCase):
 	def test_form_calls_the_document_method(self):
 		source = SI_JS.read_text(encoding="utf-8")
 		self.assertIn("doc: frm.doc", source)
-		self.assertIn("method: 'load_from_template'", source)
+		self.assertIn('method: "load_from_template"', source)
 		self.assertIn("frm.is_new()", source)
 		self.assertIn("frm.reload_doc()", source)
 

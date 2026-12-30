@@ -21,9 +21,7 @@ def check_template_load(is_new, status, existing_item_count, template_name):
 	if is_new:
 		raise ServiceInspectionTemplateLoadError("Save the inspection before loading a template.")
 	if (status or "") in FINAL_STATUSES:
-		raise ServiceInspectionTemplateLoadError(
-			"A Completed or Rejected inspection cannot load a template."
-		)
+		raise ServiceInspectionTemplateLoadError("A Completed or Rejected inspection cannot load a template.")
 	if existing_item_count:
 		raise ServiceInspectionTemplateLoadError(
 			"This inspection already has items. Existing results are kept."

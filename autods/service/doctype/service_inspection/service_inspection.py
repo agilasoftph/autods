@@ -40,17 +40,17 @@ class ServiceInspection(Document):
 
 	def on_update(self):
 		link_service_inspection_to_repair_order(self)
-	
+
 	def calculate_overall_result(self):
 		"""Calculate overall result based on inspection items"""
 		if not self.inspection_items:
 			self.overall_result = "Pending"
 			return
-		
+
 		passed = 0
 		failed = 0
 		pending = 0
-		
+
 		for item in self.inspection_items:
 			if item.result == "Pass":
 				passed += 1
@@ -58,20 +58,20 @@ class ServiceInspection(Document):
 				failed += 1
 			else:
 				pending += 1
-		
+
 		if failed > 0:
 			self.overall_result = "Fail"
 		elif pending > 0:
 			self.overall_result = "Pending"
 		else:
 			self.overall_result = "Pass"
-	
+
 	def on_submit(self):
 		"""Update status when submitted"""
 		self.status = "Completed"
 		if not self.overall_result:
 			self.calculate_overall_result()
-	
+
 	@frappe.whitelist()
 	def load_from_template(self, template_name):
 		"""Load inspection items from template and keep them on the saved draft."""
