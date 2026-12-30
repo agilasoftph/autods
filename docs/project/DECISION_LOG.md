@@ -1828,3 +1828,13 @@ ADR-170 is the Job Card Repair Order required record on develop. ADR-162 is One 
 A Repair Estimate keeps one non-cancelled Repair Order. Saving a Repair Order that names a Repair Estimate is rejected when another Repair Order that is not cancelled already names that estimate. The message is “Repair Estimate {name} is already used on Repair Order {existing}.” The same check runs before submit. Saving the same Repair Order again stays allowed. A cancelled Repair Order does not block a new one. A Repair Order with no Repair Estimate stays allowed. Create Repair Order on the estimate still refuses a second conversion when the estimate already stores a Repair Order. The appointment still keeps one Repair Order. Existing duplicate orders are not rewritten. A later save of either duplicate is rejected while both remain not cancelled. No unique database constraint is added, so a replacement can be saved after cancel.
 
 No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.
+
+## ADR-172 — Service Inspection template load persists
+
+Date: 30 December 2026 (Asia/Manila). The same section is in `docs/autods/DECISION_LOG.md`.
+
+ADR-171 is One Repair Order per Repair Estimate on develop. This record is ADR-172. It closes GitHub issue 277.
+
+Load from Template on a saved draft Service Inspection copies the template rows onto the inspection and saves them. Each loaded row starts as Pending, and Overall Result is recalculated. The form calls the document method and then reloads the saved record, so the checklist remains after reload. An unsaved inspection must be saved first. A Completed or Rejected inspection cannot load a template. An inspection that already has items keeps those rows and their results. The method checks write permission. Existing inspections are not rewritten by a migrate.
+
+No new DocType. No new field. No second ledger. `hooks.py` is not edited. Frappe and ERPNext core are not changed.

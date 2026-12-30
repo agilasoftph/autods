@@ -10,6 +10,10 @@ from autods.service.service_inspection_sync import (
 	employee_for_inspected_by,
 	link_service_inspection_to_repair_order,
 )
+from autods.service.service_inspection_template_load import (
+	ServiceInspectionTemplateLoadError,
+	check_template_load,
+)
 
 
 class ServiceInspection(Document):
@@ -70,32 +74,50 @@ class ServiceInspection(Document):
 	
 	@frappe.whitelist()
 	def load_from_template(self, template_name):
-		"""Load inspection items from template"""
-		if not template_name:
-			frappe.throw(_("Template name is required"))
-		
+		"""Load inspection items from template and keep them on the saved draft."""
+		self.check_permission("write")
+		try:
+			template_name = check_template_load(
+				self.is_new(),
+				self.status,
+				len(self.inspection_items or []),
+				template_name,
+			)
+		except ServiceInspectionTemplateLoadError as exc:
+			frappe.throw(_(str(exc)))
+
 		try:
 			template = frappe.get_doc("Service Inspection Template", template_name)
-			
-			# Clear existing items
-			self.inspection_items = []
-			
-			# Load items from template
-			for template_item in template.inspection_items or []:
-				self.append("inspection_items", {
+		except frappe.DoesNotExistError:
+			frappe.throw(_("Template {0} not found").format(frappe.bold(template_name)))
+
+		self.inspection_items = []
+		for template_item in template.inspection_items or []:
+			self.append(
+				"inspection_items",
+				{
 					"item_code": template_item.item_code,
 					"item_name": template_item.item_name,
 					"specification": template_item.specification,
 					"expected_value": template_item.expected_value,
 					"uom": template_item.uom,
-					"is_mandatory": template_item.is_mandatory
-				})
-			
-			frappe.msgprint(_("Inspection items loaded from template {0}").format(
-				frappe.bold(template_name)
-			))
-			
-		except frappe.DoesNotExistError:
-			frappe.throw(_("Template {0} not found").format(
-				frappe.bold(template_name)
-			))
+					"is_mandatory": template_item.is_mandatory,
+					"result": "Pending",
+				},
+			)
+
+		# Blank Select values save as the first option. Keep loaded checks Pending.
+		self.overall_result = "Pending"
+		self.save()
+		frappe.msgprint(_("Inspection items loaded from template {0}").format(frappe.bold(template_name)))
+		return [
+			{
+				"item_code": row.item_code,
+				"item_name": row.item_name,
+				"specification": row.specification,
+				"expected_value": row.expected_value,
+				"uom": row.uom,
+				"is_mandatory": row.is_mandatory,
+			}
+			for row in self.inspection_items
+		]

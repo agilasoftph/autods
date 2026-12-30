@@ -8,13 +8,22 @@ frappe.ui.form.on('Service Inspection', {
 		if (frm.doc.service_inspection_template && (!frm.doc.inspection_items || frm.doc.inspection_items.length === 0)) {
 			frm.add_custom_button(__('Load from Template'), function() {
 				if (frm.doc.service_inspection_template) {
+					if (frm.is_new()) {
+						frappe.msgprint(__('Save the inspection before loading a template.'));
+						return;
+					}
 					frm.call({
+						doc: frm.doc,
 						method: 'load_from_template',
 						args: {
 							template_name: frm.doc.service_inspection_template
 						},
+						freeze: true,
+						freeze_message: __('Loading inspection items...'),
 						callback: function(r) {
-							frm.reload_doc();
+							if (!r.exc) {
+								frm.reload_doc();
+							}
 						}
 					});
 				} else {

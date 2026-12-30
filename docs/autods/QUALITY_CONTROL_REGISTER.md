@@ -574,3 +574,13 @@ ADR-171. Saving a Repair Order that names a Repair Estimate is rejected when ano
 `python3 -m unittest autods.service.test_order_estimate_duplicate autods.service.test_order_estimate_unit autods.service.test_order_estimate_company autods.service.test_appointment_repair_order`
 
 32 tests, 0 failures.
+
+## ADR-172 Service Inspection template load persists
+
+Recorded 30 December 2026 (Asia/Manila).
+
+ADR-172. Load from Template on a saved draft Service Inspection copies the template rows, saves them, and keeps them after reload. Each loaded row starts as Pending. An unsaved inspection is refused. A Completed or Rejected inspection is refused. An inspection that already has items keeps those rows and their results. ADR-171 is One Repair Order per Repair Estimate on develop. Offline test, no site. The test reads the Service Inspection controller and form script, and it imports `service_inspection_template_load`, which does not import Frappe. A local desk check loaded template 10-Point Safety Check onto Service Inspection SI000000003: after the click and after a page reload the form listed Brakes, Tires, Lights, Horn, Wipers, Mirrors, Seat belts, Battery, Fluids, and Leaks, each Result Pending, and Overall Result Pending. Bench integration tests were not run. The feature is not marked complete.
+
+`python3 -m unittest autods.service.test_service_inspection_template_load`
+
+9 tests, 0 failures.
