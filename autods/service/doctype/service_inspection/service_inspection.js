@@ -1,31 +1,43 @@
 // Copyright (c) 2025, Agilasoft Technologies Inc. and contributors
 // For license information, please see license.txt
 
-frappe.ui.form.on('Service Inspection', {
-	refresh: function(frm) {
+frappe.ui.form.on("Service Inspection", {
+	refresh: function (frm) {
 		autods_set_service_inspection_name_options(frm);
 		// Load items from template
-		if (frm.doc.service_inspection_template && (!frm.doc.inspection_items || frm.doc.inspection_items.length === 0)) {
-			frm.add_custom_button(__('Load from Template'), function() {
+		if (
+			frm.doc.service_inspection_template &&
+			(!frm.doc.inspection_items || frm.doc.inspection_items.length === 0)
+		) {
+			frm.add_custom_button(__("Load from Template"), function () {
 				if (frm.doc.service_inspection_template) {
+					if (frm.is_new()) {
+						frappe.msgprint(__("Save the inspection before loading a template."));
+						return;
+					}
 					frm.call({
-						method: 'load_from_template',
+						doc: frm.doc,
+						method: "load_from_template",
 						args: {
-							template_name: frm.doc.service_inspection_template
+							template_name: frm.doc.service_inspection_template,
 						},
-						callback: function(r) {
-							frm.reload_doc();
-						}
+						freeze: true,
+						freeze_message: __("Loading inspection items..."),
+						callback: function (r) {
+							if (!r.exc) {
+								frm.reload_doc();
+							}
+						},
 					});
 				} else {
-					frappe.msgprint(__('Please select a Service Inspection Template first'));
+					frappe.msgprint(__("Please select a Service Inspection Template first"));
 				}
 			});
 		}
 	},
-	repair_order: function(frm) {
+	repair_order: function (frm) {
 		autods_set_service_inspection_name_options(frm);
-	}
+	},
 });
 
 function autods_set_service_inspection_name_options(frm) {
@@ -33,15 +45,15 @@ function autods_set_service_inspection_name_options(frm) {
 		return;
 	}
 	frappe.call({
-		method: 'autods.service.doctype.repair_order.repair_order.get_repair_order_inspection_names',
+		method: "autods.service.doctype.repair_order.repair_order.get_repair_order_inspection_names",
 		args: { repair_order: frm.doc.repair_order },
-		callback: function(r) {
+		callback: function (r) {
 			var names = (r.message || []).filter(Boolean);
 			if (!names.length) {
 				return;
 			}
-			frm.set_df_property('inspection_name', 'options', names.join('\n'));
-			frm.refresh_field('inspection_name');
-		}
+			frm.set_df_property("inspection_name", "options", names.join("\n"));
+			frm.refresh_field("inspection_name");
+		},
 	});
 }
